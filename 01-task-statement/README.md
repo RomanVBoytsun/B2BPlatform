@@ -22,6 +22,7 @@
 - [14. Информационная безопасность и персональные данные](14-security-and-personal-data.md)
 - [15. Требования к интеграциям](15-integrations.md)
 - [16. Нефункциональные требования](16-non-functional-requirements.md)
+- [17. Тестирование и приёмка](17-testing-and-acceptance.md)
 
 ## Статус документа
 
