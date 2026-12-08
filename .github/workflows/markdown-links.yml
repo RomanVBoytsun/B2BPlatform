@@ -1,0 +1,25 @@
+name: Markdown links
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check-links:
+    name: Check local Markdown links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Validate Markdown links and fragments
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --verbose --no-progress --offline --include-fragments './**/*.md'
+          fail: true
+          jobSummary: true
