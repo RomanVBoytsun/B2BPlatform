@@ -2,8 +2,17 @@
 
 [← К функциональной модели платформы](../README.md)
 
-Каталог функционалов группы. Каждый функционал будет представлен отдельным каталогом, содержащим перечень функций. Каждая функция оформляется отдельным Markdown-файлом с таблицей подфункций и состава работ по этапам 0–4.
-
 ## Состав функционала
 
-*Будет заполнено по исходной функциональной матрице.*
+- [Организация перевозок](01-organizatsiya-perevozok/README.md)
+- [Экспедирование по иностранным территориям](02-ekspedirovanie-po-inostrannym-territoriyam/README.md)
+- [Управление вагонами](03-upravlenie-vagonami/README.md)
+- [Предоставление подвижного состава](04-predostavlenie-podvizhnogo-sostava/README.md)
+- [Управление арендой вагонов](05-upravlenie-arendoi-vagonov/README.md)
+- [Управление лизингом вагонов](06-upravlenie-lizingom-vagonov/README.md)
+- [Управление ремонтами вагонов](07-upravlenie-remontami-vagonov/README.md)
+- [Управление очисткой и промывкой](08-upravlenie-ochistkoi-i-promyvkoi/README.md)
+- [Управление отстоем вагонов](09-upravlenie-otstoem-vagonov/README.md)
+- [Купля-продажа вагонов](10-kuplya-prodazha-vagonov/README.md)
+- [Управление утилизацией и разделкой](11-upravlenie-utilizatsiei-i-razdelkoi/README.md)
+- [Управление образованием и реализацией лома](12-upravlenie-obrazovaniem-i-realizatsiei-loma/README.md)
