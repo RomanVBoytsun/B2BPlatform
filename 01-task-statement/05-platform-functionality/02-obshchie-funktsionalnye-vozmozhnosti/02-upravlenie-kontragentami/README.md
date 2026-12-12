@@ -6,6 +6,7 @@
 
 1. [Реестр контрагентов](01-reestr-kontragentov.md)
 2. [Карточка контрагента](02-kartochka-kontragenta.md)
+3. [Контрагенты организации](03-kontragenty-organizatsii.md)
 
 ## Правила описания
 
