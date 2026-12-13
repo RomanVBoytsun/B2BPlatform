@@ -7,7 +7,7 @@
 1. [Подготовка сервера](01-podgotovka-servera.md)
 2. [Сетевая инфраструктура](02-setevaya-infrastruktura.md)
 3. [Контейнерная платформа](03-konteinernaya-platforma.md)
-4. [Развёртывание приложений](04-razvyortyvanie-prilozhenii.md)
+4. [Подготовка окружения приложений](04-razvyortyvanie-prilozhenii.md)
 5. [TLS и сетевой периметр](05-tls-i-setevoi-perimetr.md)
 6. [Масштабирование](06-masshtabirovanie.md)
 7. [Подготовка к промышленной эксплуатации](07-podgotovka-k-promyshlennoi-ekspluatatsii.md)
