@@ -10,7 +10,7 @@
 4. [Подготовка окружения приложений](04-razvyortyvanie-prilozhenii.md)
 5. [TLS и сетевой периметр](05-tls-i-setevoi-perimetr.md)
 6. [Масштабирование](06-masshtabirovanie.md)
-7. [Подготовка к промышленной эксплуатации](07-podgotovka-k-promyshlennoi-ekspluatatsii.md)
+7. [Техническая готовность инфраструктуры к промышленной эксплуатации](07-podgotovka-k-promyshlennoi-ekspluatatsii.md)
 
 ## Правила описания
 
