@@ -16,5 +16,5 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [Назначение и цели проекта](../../01-task-statement/01-purpose-and-goals.md)
