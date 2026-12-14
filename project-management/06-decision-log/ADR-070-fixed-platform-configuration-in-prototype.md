@@ -26,6 +26,6 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-012. Разделение коммерческого права на функциональные блоки и технического подключения модулей](ADR-012-module-entitlement-and-activation.md)
 - [ADR-057. Исключение коммерческой тарификации из прототипа](ADR-057-exclude-commercial-tariffing-from-prototype.md)
