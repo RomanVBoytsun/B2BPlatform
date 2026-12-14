@@ -24,6 +24,6 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-061. Минимальный состав рабочего пространства в прототипе](ADR-061-minimal-workspace-in-prototype.md)
 - [ADR-062. Исключение отчётности и аналитики из прототипа](ADR-062-exclude-reporting-and-analytics-from-prototype.md)
