@@ -4,7 +4,7 @@
 
 ## Состав функций
 
-1. [Учёт доверенностей в прототипе](01-uchyot-doverennostei-v-prototipe.md)
+1. [Учёт доверенностей](01-uchyot-doverennostei-v-prototipe.md)
 2. [Учёт и контроль доверенностей](02-uchyot-i-kontrol-doverennostei.md)
 
 ## Правила описания
