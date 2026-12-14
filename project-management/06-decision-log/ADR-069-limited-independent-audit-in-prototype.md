@@ -29,5 +29,5 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-008. Разделение предметных, технических журналов и независимого аудита](ADR-008-audit-and-logging.md)
