@@ -22,5 +22,5 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-055. Договор сопровождения Владельца с Пользователем в прототипе](ADR-055-owner-user-support-agreement-in-prototype.md)
