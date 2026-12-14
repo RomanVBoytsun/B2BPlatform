@@ -25,6 +25,6 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-018. Определение состава прототипа через минимальные сквозные бизнес-сценарии](ADR-018-prototype-scenario-scope.md)
 - [ADR-058. Минимальный состав справочных данных прототипа](ADR-058-minimal-reference-data-for-prototype.md)
