@@ -23,6 +23,6 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-018. Определение состава прототипа через минимальные сквозные бизнес-сценарии](ADR-018-prototype-scenario-scope.md)
 - [ADR-067. Исключение импорта и экспорта данных из прототипа](ADR-067-exclude-data-import-export-from-prototype.md)
