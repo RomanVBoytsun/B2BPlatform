@@ -22,5 +22,5 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [ADR-072. Базовый поиск и реестры в прототипе](ADR-072-basic-search-and-registers-in-prototype.md)
