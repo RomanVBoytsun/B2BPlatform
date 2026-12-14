@@ -23,7 +23,7 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [Участники и бизнес-модель](../../01-task-statement/03-participants-and-business-model.md)
 - [ADR-018. Определение состава прототипа через минимальные сквозные бизнес-сценарии](ADR-018-prototype-scenario-scope.md)
 - [ADR-053. Организационная модель прототипа](ADR-053-prototype-organization-topology.md)
