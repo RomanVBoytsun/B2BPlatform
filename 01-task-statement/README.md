@@ -9,7 +9,7 @@
 - [01. Назначение и цели](01-purpose-and-goals.md)
 - [02. Контекст и общая концепция](02-project-context.md)
 - [03. Участники и бизнес-модель](03-participants-and-business-model.md)
-- [04. Этапы развития](05-development-stages.md)
+- [04. Этапы развития](04-development-stages.md)
 - [05. Функционал платформы](05-platform-functionality/README.md)
 - [06. Ограничения и обязательные принципы](06-project-constraints.md)
 - [07. Результаты и завершение этапов](07-deliverables-and-completion.md)
