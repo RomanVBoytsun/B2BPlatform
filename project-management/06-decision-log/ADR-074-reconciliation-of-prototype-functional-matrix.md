@@ -73,7 +73,7 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [Контрольный итог](../07-chat-handover/README.md)
 - [ADR-051. Глобальный реестр содержит только организации — участники платформы](ADR-051-registry-platform-participants-only.md)
 - [ADR-052. Одна глобальная запись на организацию — участника платформы](ADR-052-single-organization-identity.md)
