@@ -11,7 +11,7 @@
 - [03. Участники и бизнес-модель](03-participants-and-business-model.md)
 - [04. Этапы развития](04-development-stages.md)
 - [05. Функционал платформы](05-platform-functionality/README.md)
-- [06. Ограничения прототипа, пилота и использования данных](06-project-constraints.md)
+- [06. Ограничения и обязательные принципы](06-project-constraints.md)
 - [07. Результаты и завершение этапов](07-deliverables-and-completion.md)
 - [08. Обязательные подходы и принципы проектирования](08-design-principles.md)
 - [09. Архитектурная модель и организация сервисов](09-architecture-and-services.md)
