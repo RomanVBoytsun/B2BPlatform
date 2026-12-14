@@ -28,6 +28,6 @@
 ## Связанные материалы
 
 - [Журнал решений](README.md)
-- [Этапы развития проекта](../../01-task-statement/05-development-stages.md)
+- [Этапы развития проекта](../../01-task-statement/04-development-stages.md)
 - [Функционал платформы](../../01-task-statement/05-platform-functionality/README.md)
-- [Открытые вопросы](../../01-task-statement/08-source-documents-and-open-questions.md)
+- [Открытые вопросы](../04-open-questions/README.md)
