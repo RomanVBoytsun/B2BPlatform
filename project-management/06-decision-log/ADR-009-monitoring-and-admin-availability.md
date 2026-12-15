@@ -48,4 +48,4 @@
 
 - [Журнал решений](README.md)
 - [Контроль состояния и доступности платформы](../../01-task-statement/05-platform-functionality/01-yadro/01-upravlenie-platformoi/README.md)
-- [Мониторинг и диагностика](../../01-task-statement/05-platform-functionality/11-tekhnologicheskoe-obespechenie/05-monitoring-i-diagnostika/README.md)
+- [Мониторинг и диагностика](../../08-future-stage-inputs/17-technology-enablement/05-monitoring-i-diagnostika/README.md)
