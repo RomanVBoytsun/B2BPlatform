@@ -49,5 +49,5 @@
 
 - [Журнал решений](README.md)
 - [Независимый аудит](../../01-task-statement/05-platform-functionality/01-yadro/12-nezavisimyi-audit/README.md)
-- [Мониторинг и диагностика](../../01-task-statement/05-platform-functionality/11-tekhnologicheskoe-obespechenie/05-monitoring-i-diagnostika/README.md)
+- [Мониторинг и диагностика](../../08-future-stage-inputs/17-technology-enablement/05-monitoring-i-diagnostika/README.md)
 - [Управление бизнес-процессами](../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/README.md)
