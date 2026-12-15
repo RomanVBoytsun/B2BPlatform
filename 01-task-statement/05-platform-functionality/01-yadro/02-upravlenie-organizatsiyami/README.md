@@ -8,8 +8,7 @@
 2. [Регистрация идентичности организации](02-registratsiya-identichnosti-organizatsii.md)
 3. [Юридические и регистрационные сведения](03-yuridicheskie-i-registratsionnye-svedeniya.md)
 4. [Идентификация и сопоставление организаций](05-identifikatsiya-i-sopostavlenie-organizatsii.md)
-5. [Выявление дубликатов](06-vyyavlenie-dublikatov.md)
-6. [Контроль достоверности сведений](07-kontrol-dostovernosti-svedenii.md)
+5. [Контроль достоверности сведений](07-kontrol-dostovernosti-svedenii.md)
 
 ## Правила описания
 
