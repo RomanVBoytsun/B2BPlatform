@@ -5,10 +5,9 @@
 ## Состав функций
 
 1. [Глобальный реестр организаций](01-globalnyi-reestr-organizatsii.md)
-2. [Регистрация идентичности организации](02-registratsiya-identichnosti-organizatsii.md)
-3. [Юридические и регистрационные сведения](03-yuridicheskie-i-registratsionnye-svedeniya.md)
-4. [Идентификация и сопоставление организаций](05-identifikatsiya-i-sopostavlenie-organizatsii.md)
-5. [Контроль достоверности сведений](07-kontrol-dostovernosti-svedenii.md)
+2. [Юридические и регистрационные сведения](03-yuridicheskie-i-registratsionnye-svedeniya.md)
+3. [Идентификация и сопоставление организаций](05-identifikatsiya-i-sopostavlenie-organizatsii.md)
+4. [Контроль достоверности сведений](07-kontrol-dostovernosti-svedenii.md)
 
 ## Правила описания
 
