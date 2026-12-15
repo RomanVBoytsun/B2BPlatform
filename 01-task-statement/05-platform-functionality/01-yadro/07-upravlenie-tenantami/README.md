@@ -20,7 +20,6 @@
 4. [Жизненный цикл тенанта](04-zhiznennyi-tsikl-tenanta.md)
 5. [Реактивация тенанта](05-reaktivatsiya-tenanta.md)
 6. [Резервирование и архивирование](06-rezervirovanie-i-arkhivirovanie.md)
-7. [Миграция и целостность](07-migratsiya-i-tselostnost.md)
 
 ## Правила описания
 
