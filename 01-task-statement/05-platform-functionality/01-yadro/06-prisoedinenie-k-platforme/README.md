@@ -4,9 +4,8 @@
 
 ## Состав функций
 
-1. [Заявка на присоединение](01-zayavka-na-prisoedinenie.md)
-2. [Договор присоединения к платформе](02-dogovor-prisoedineniya-k-platforme.md)
-3. [Активация организации](03-aktivatsiya-organizatsii.md)
+1. [Договор присоединения к платформе](02-dogovor-prisoedineniya-k-platforme.md)
+2. [Активация организации](03-aktivatsiya-organizatsii.md)
 
 ## Правила описания
 
