@@ -19,7 +19,7 @@
 ## Отражение в документации
 
 - [Маршруты согласования](../../01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/01-marshruty-soglasovaniya.md)
-- [Решения по документам](../../01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/02-resheniya-po-dokumentам.md)
+- [Решения по документам](../../01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/02-resheniya-po-dokumentam.md)
 - [Управление документами](../../01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/02-upravlenie-dokumentami.md)
 - [Файловое пространство](../../01-task-statement/05-platform-functionality/03-dokumentooborot/02-upravlenie-failami-i-arkhivom/01-failovoe-prostranstvo.md)
 - [Этапы развития платформы](../../01-task-statement/04-development-stages.md)
