@@ -30,7 +30,7 @@
 2. [Создание тенанта](02-sozdanie-tenanta.md)
 3. [Первоначальная настройка рабочего пространства](03-pervichnaya-nastroika-i-aktivatsiya.md)
 4. [Жизненный цикл тенанта](04-zhiznennyi-tsikl-tenanta.md)
-5. [Возобновление тенанта](05-reaktivatsiya-tenanta.md)
+5. [Возобновление приостановленного тенанта](05-reaktivatsiya-tenanta.md)
 6. [Резервирование и архивирование](06-rezervirovanie-i-arkhivirovanie.md)
 
 ## Правила описания

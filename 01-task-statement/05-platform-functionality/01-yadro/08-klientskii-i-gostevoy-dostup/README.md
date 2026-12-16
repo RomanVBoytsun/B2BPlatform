@@ -13,7 +13,7 @@
 ## Состав функций
 
 1. [Подключение Клиента](01-podklyuchenie-klienta.md)
-2. [Индивидуальные права Клиента](02-individualnye-prava-klienta.md)
+2. [Внутреннее распределение прав пользователей Клиента](02-individualnye-prava-klienta.md)
 3. [Гостевой доступ](03-gostevoi-dostup.md)
 
 ## Правила описания
