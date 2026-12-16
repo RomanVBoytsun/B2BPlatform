@@ -5,7 +5,7 @@
 ## Состав функций
 
 1. [Определения процессов](01-opredeleniya-protsessov.md)
-2. [Каталог системных блоков](02-katalog-sistemnykh-blokov.md)
+2. [Каталог элементов бизнес-процессов](02-katalog-sistemnykh-blokov.md)
 3. [Проверка определений процессов](03-proverka-opredelenii-protsessov.md)
 4. [Исполнение процессов](04-ispolnenie-protsessov.md)
 5. [Условия и маршруты](05-usloviya-i-marshruty.md)
