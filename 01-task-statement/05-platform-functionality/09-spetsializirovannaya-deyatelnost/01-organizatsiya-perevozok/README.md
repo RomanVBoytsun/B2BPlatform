@@ -4,7 +4,7 @@
 
 ## Состав функций
 
-1. [Договор организации перевозки](01-dogovor-organizatsii-perevozki.md)
+1. [Договор организации перевозок](01-dogovor-organizatsii-perevozki.md)
 2. [Заявки на перевозку](02-zayavki-na-perevozku.md)
 3. [Планирование перевозки](03-planirovanie-perevozki.md)
 4. [Обеспечение перевозки](04-obespechenie-perevozki.md)
