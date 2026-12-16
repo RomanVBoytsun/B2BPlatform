@@ -1,6 +1,6 @@
 # Исполнение процессов и безопасность
 
-[Архитектура](README.md) · [Модель данных](domains.md) · [Бизнес-правила](../02-functional-requirements/rules.md)
+[Архитектура](README.md) · [Модель данных](domains.md) · [Бизнес-правила](../02-functional-requirements/stage-0/04-processes.md)
 
 ## Предоставление доступа
 

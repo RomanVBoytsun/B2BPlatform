@@ -1,6 +1,6 @@
 # Проверка и выпуск сборки прототипа
 
-[Каталог](README.md) · [Критерии приёмки](../02-functional-requirements/requirements.md) · [Проверки изоляции](../03-architecture/flows.md)
+[Каталог](README.md) · [Критерии приёмки](../02-functional-requirements/stage-0/02-register.md) · [Проверки изоляции](../03-architecture/flows.md)
 
 ## Что подтверждают источники
 
