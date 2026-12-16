@@ -1,6 +1,6 @@
 # 02. Функциональные требования
 
-[00. Общие положения](00-general.md) · [Архитектура](../03-architecture/README.md) · [Технологический стек](../04-technology-stack/README.md) · [Модель развёртывания](../05-deployment/README.md)
+[00. Общие положения](00-general.md) · [Шаблон карточки](01-requirement-template.md) · [Архитектура](../03-architecture/README.md) · [Технологический стек](../04-technology-stack/README.md) · [Модель развёртывания](../05-deployment/README.md)
 
 ## [Этап 0. Прототип](stage-0/README.md)
 
