@@ -122,6 +122,26 @@ DDL-файлы предназначены для ревью и не являют
 
 Перед применением каждый DDL должен быть сверён с ADR-127, границами Б3, ролями PostgreSQL и правилами миграций. Полные DDL остальных сервисов ещё не подготовлены.
 
+## JSON Schema конкретных событий
+
+Ниже приведены payload-контракты первой группы событий. Это drafts; перед использованием они должны пройти JSON Schema validation и согласование producer/consumer.
+
+- [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
+- [TenantReady v1](schemas/tenant-ready-v1.schema.json)
+- [ClientAccessRevoked v1](schemas/access-client-revoked-v1.schema.json)
+- [ContractStatusChanged v1](schemas/contract-status-changed-v1.schema.json)
+- [ApprovalDecisionRecorded v1](schemas/approval-decision-recorded-v1.schema.json)
+- [NotificationCreated v1](schemas/notification-created-v1.schema.json)
+- [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
+
+## SQL DDL drafts
+
+Это проектные файлы для ревью, не готовые миграции EF Core:
+- [Organization и Tenant catalog](sql/core-organization-tenant-draft.sql)
+- [Workforce & Identity Link](sql/workforce-identity-link-draft.sql)
+- [Contract Service](sql/contract-service-draft.sql)
+- [Document Registry Service](sql/document-registry-service-draft.sql)
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
