@@ -168,7 +168,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE svc_ctr_owner IN SCHEMA app
 |---|---|---|
 | PG-01 | Provisioner создаёт БД с Service Owner | БД создаётся; владелец — Service Owner; транзакционный блок не используется |
 | PG-02 | Provisioner пытается создать БД для чужого service_id | Запрос отклонён до DDL |
-| PG-03 | Provisioner пытается подключиться к организационной БД | Нет CONNECT, если отдельное право не предусмотрено |
+| PG-03 | Provisioner подключается к организационной БД без смены роли | Отказ по CONNECT; подключение с `Options=-c role=svc_<code>_owner` возможно только в доверенной provisioning-операции и даёт полномочия Service Owner в пределах БД этого микросервиса |
 | PG-04 | Migrator подключается с `Options=-c role=...` | `session_user` — Migrator, `current_user` — Service Owner |
 | PG-05 | Runtime пытается выполнить DDL | Отказ PostgreSQL |
 | PG-06 | Runtime пытается подключиться к БД другого микросервиса | Отказ по CONNECT |
