@@ -21,7 +21,7 @@ text{font-family:Arial,sans-serif;fill:#18344e}.h{font-size:38px;font-weight:700
 <rect x="980" y="215" width="500" height="115" rx="18" fill="#eaf3fc" stroke="#8bb8dc" stroke-width="3"/>
 <text x="1230" y="260" text-anchor="middle" class="group">Reverse Proxy · Caddy</text><text x="1230" y="291" text-anchor="middle" class="small">HTTPS · только публичные API</text>
 <path d="M730 270H980" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/><text x="855" y="248" text-anchor="middle" class="rel">HTTPS</text>
-<path d="M200 320H300" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/><text x="250" y="300" text-anchor="middle" class="rel">OIDC</text>
+<path d="M300 320H200" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/><text x="250" y="300" text-anchor="middle" class="rel">OIDC</text>
 <!-- Group areas -->
 <rect x="280" y="380" width="1810" height="350" rx="22" fill="#f0f6fc" stroke="#c1d9ec" stroke-width="2"/>
 <rect x="280" y="750" width="1810" height="350" rx="22" fill="#f7f9fc" stroke="#d0d9e3" stroke-width="2"/>
@@ -47,8 +47,7 @@ text{font-family:Arial,sans-serif;fill:#18344e}.h{font-size:38px;font-weight:700
 <rect x="1760" y="820" width="270" height="230" rx="16" fill="#fff" stroke="#b9c8d8" stroke-width="2"/><rect x="1760" y="820" width="270" height="76" rx="15" fill="#28577f"/><text x="1895" y="851" text-anchor="middle" class="name">Communication Service</text><text x="1895" y="877" text-anchor="middle" class="tech">.NET</text><text x="1895" y="945" text-anchor="middle" class="desc">Чаты и уведомления</text>
 </g>
 <!-- Public API fanout and service links summarized -->
-<path d="M1230 330V350H1175V450" fill="none" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/>
-<text x="1280" y="360" class="rel">Публичные API пользовательских сервисов</text>
+<path d="M1230 330V432H475M1230 432H1875" fill="none" stroke="#426b8e" stroke-width="3"/><path d="M475 432V450M825 432V450M1525 432V450M1875 432V450" fill="none" stroke="#426b8e" stroke-width="2.5" marker-end="url(#arr)"/><path d="M1230 432V805H445M1230 805H1895" fill="none" stroke="#426b8e" stroke-width="2.5"/><path d="M445 805V820M735 805V820M1025 805V820M1315 805V820M1605 805V820M1895 805V820" fill="none" stroke="#426b8e" stroke-width="2.5" marker-end="url(#arr)"/><text x="1490" y="410" class="rel">Публичные API · внутренние API не публикуются</text>
 <path d="M112 425V715H825V685" fill="none" stroke="#7b8794" stroke-width="2.5" stroke-dasharray="8 7" marker-end="url(#arr)"/>
 <text x="420" y="710" class="small">Внутренние вызовы · OAuth 2.0 Client Credentials</text>
 <path d="M825 685V770H735V820" fill="none" stroke="#426b8e" stroke-width="2.5" marker-end="url(#arr)"/>
@@ -72,15 +71,14 @@ text{font-family:Arial,sans-serif;fill:#18344e}.h{font-size:38px;font-weight:700
 <rect x="280" y="1400" width="1810" height="230" rx="20" fill="#f7fafc" stroke="#c7d2de" stroke-width="2"/>
 <text x="1185" y="1440" text-anchor="middle" class="group">PostgreSQL · логические группы отдельных БД</text>
 <g fill="#fff" stroke="#8aa5bd" stroke-width="2">
-<rect x="310" y="1470" width="250" height="115" rx="12"/><rect x="580" y="1470" width="250" height="115" rx="12"/><rect x="850" y="1470" width="250" height="115" rx="12"/><rect x="1120" y="1470" width="250" height="115" rx="12"/><rect x="1390" y="1470" width="300" height="115" rx="12"/><rect x="1710" y="1470" width="340" height="115" rx="12"/>
+<rect x="310" y="1470" width="320" height="115" rx="12"/><rect x="650" y="1470" width="320" height="115" rx="12"/><rect x="990" y="1470" width="320" height="115" rx="12"/><rect x="1330" y="1470" width="320" height="115" rx="12"/><rect x="1670" y="1470" width="380" height="115" rx="12"/>
 </g>
 <g class="db" text-anchor="middle">
-<text x="435" y="1510">Control Plane DBs</text><text x="435" y="1540" class="small">5 сервисных контуров Б3</text>
-<text x="705" y="1510">Business Plane DBs</text><text x="705" y="1540" class="small">6 сервисных контуров Б3</text>
-<text x="975" y="1510">Owner Business DBs</text><text x="975" y="1540" class="small">6 отдельных БД по сервисам</text>
-<text x="1245" y="1510">Independent Audit DB</text><text x="1245" y="1540" class="small">Отдельное хранилище аудита</text>
-<text x="1540" y="1510">Central Owner DB</text><text x="1540" y="1540" class="small">Отдельная схема tenant_catalog</text>
-<text x="1880" y="1510">Keycloak DB</text><text x="1880" y="1540" class="small">Владелец — внешний IdP</text>
+<text x="470" y="1510">Control Plane DBs</text><text x="470" y="1540" class="small">5 сервисных контуров Б3</text>
+<text x="810" y="1510">Business Plane DBs</text><text x="810" y="1540" class="small">6 сервисных контуров Б3</text>
+<text x="1150" y="1510">Owner Business DBs</text><text x="1150" y="1540" class="small">6 отдельных БД по сервисам</text>
+<text x="1490" y="1510">Independent Audit DB</text><text x="1490" y="1540" class="small">Отдельное хранилище аудита</text>
+<text x="1860" y="1510">Central Owner DB</text><text x="1860" y="1540" class="small">Схема tenant_catalog</text>
 </g>
 <path d="M1190 1370V1400" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/>
 <rect x="280" y="1645" width="1810" height="55" rx="12" fill="#fff8e8" stroke="#d7a84d" stroke-width="2"/>
