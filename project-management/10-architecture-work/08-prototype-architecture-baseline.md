@@ -113,7 +113,7 @@ C4Container
 
         ContainerDb(orgDb, "Organization DBs", "PostgreSQL", "Отдельные БД Organization Service по модели Б3.")
         ContainerDb(partDb, "Participation DBs", "PostgreSQL", "Отдельные БД Participation & Accession Service по модели Б3.")
-        ContainerDb(tenantDb, "Tenant Lifecycle DBs", "PostgreSQL", "Каталог и отдельные БД Tenant Lifecycle Service.")
+        ContainerDb(tenantDb, "Tenant Lifecycle DBs", "PostgreSQL", "Отдельные БД Tenant Lifecycle Service по модели Б3.")
         ContainerDb(workforceDb, "Workforce DBs", "PostgreSQL", "Отдельные БД Workforce & Identity Link Service по модели Б3.")
         ContainerDb(accessDb, "Access DBs", "PostgreSQL", "Отдельные БД Access Management Service по модели Б3.")
         ContainerDb(counterDb, "Counterparty DBs", "PostgreSQL", "Отдельные БД Counterparty Service по модели Б3.")
@@ -123,7 +123,7 @@ C4Container
         ContainerDb(workspaceDb, "Workspace DBs", "PostgreSQL", "Отдельные БД Workspace Service по модели Б3.")
         ContainerDb(commDb, "Communication DBs", "PostgreSQL", "Отдельные БД Communication Service по модели Б3.")
         ContainerDb(auditDb, "Independent Audit DB", "PostgreSQL", "Отдельная база независимого аудита.")
-        ContainerDb(ownerDb, "Central Owner DB", "PostgreSQL", "Управляющие данные платформы и каталог размещений.")
+        ContainerDb(ownerDb, "Central Owner DB", "PostgreSQL", "Административные данные платформы; каталог размещений в отдельной схеме Tenant Lifecycle Service.")
         ContainerDb(ownerCounterDb, "Owner Counterparty DBs", "PostgreSQL", "Хозяйственная БД Владельца для Counterparty Service.")
         ContainerDb(ownerContractDb, "Owner Contract DBs", "PostgreSQL", "Хозяйственная БД Владельца для Contract Service.")
         ContainerDb(ownerDocsDb, "Owner Document Registry DBs", "PostgreSQL", "Хозяйственная БД Владельца для Document Registry Service.")
