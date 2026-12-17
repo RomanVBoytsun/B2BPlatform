@@ -89,6 +89,8 @@
 
 ### Контейнерные образы и переносимость
 
+Для .NET используются официальные образы Microsoft: `mcr.microsoft.com/dotnet/sdk:11.0.101-resolute` для сборки/тестов и `mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute` для runtime. Оба основаны на Ubuntu 26.04 и публикуются для `linux/amd64` и `linux/arm64`. Для frontend build используется официальный `node:26.15.0-bookworm-slim`, multi-platform для AMD64/ARM64.
+
 Для PostgreSQL, Keycloak, Caddy и Jaeger используются образы, публикуемые самими проектами/официальными сопровождающими. Для PostgreSQL предварительно выбран `postgres:18.7-bookworm`; для Keycloak — `quay.io/keycloak/keycloak:26.8.3`; для Caddy — `caddy:2.11.9`; для Jaeger — `cr.jaegertracing.io/jaegertracing/jaeger:2.23.0`. Теги закрепляются digest-значениями после фиксации архитектуры CPU и проверки SBOM.
 
 У официального PostgreSQL image 18.7 и Keycloak 26.8.3 опубликованы multi-platform образы; Caddy 2.11.9 также публикуется для нескольких архитектур. Jaeger 2.23.0 имеет официальные бинарные сборки Linux AMD64 и ARM64. Для проекта обязательны как минимум `linux/amd64` и `linux/arm64`, если рабочие станции разработчиков и целевой Linux используют разные архитектуры.
@@ -101,7 +103,7 @@
 
 ADR-138 требует запускать pgBackRest на том же узле, где расположен PostgreSQL, от OS-пользователя `postgres`, с прямым файловым доступом к PGDATA и WAL. Для контейнерной разработки это означает не sidecar, а собственный образ PostgreSQL на базе официального `postgres:18.7-bookworm` с установкой пакета pgBackRest из PGDG для Debian 12: `2.60.1-1.pgdg12+1` (пакеты опубликованы для AMD64 и ARM64). Процесс pgBackRest выполняется внутри контейнера PostgreSQL как `postgres`; POSIX repository остаётся отдельным именованным/смонтированным томом. Не монтировать PGDATA одновременно в отдельный backup-контейнер и не менять принятую модель ADR-138. На Linux systemd timer хоста запускает `docker exec --user postgres` для backup-команды; в Docker Desktop разработчик запускает ту же команду вручную или через планировщик ОС. Точная сборка образа и права томов проверяются на стенде.
 
-Playwright .NET 1.66.0 требует совпадения версии NuGet-пакета и браузерных бинарных файлов. Для тестового контейнера на .NET 11 предпочтительно устанавливать браузеры командой `playwright.ps1 install --with-deps` в образе на базе `mcr.microsoft.com/dotnet/sdk:11.0`; готовый `mcr.microsoft.com/playwright/dotnet:v1.66.0-noble` основан на .NET SDK 10 и не должен автоматически считаться подходящим runner-образом для net11.
+Playwright .NET 1.66.0 требует совпадения версии NuGet-пакета и браузерных бинарных файлов. Для тестового контейнера использовать SDK image `mcr.microsoft.com/dotnet/sdk:11.0.101-resolute` и устанавливать браузеры командой `playwright.ps1 install --with-deps`; готовый `mcr.microsoft.com/playwright/dotnet:v1.66.0-noble` основан на .NET SDK 10 и не должен автоматически считаться подходящим runner-образом для net11. Поддержку системных browser dependencies на Ubuntu 26.04 подтвердить отдельным испытанием; если официальный installer пока не поддерживает resolute, тестовый образ должен использовать поддерживаемую Playwright базовую ОС с .NET SDK 11, а не переходить на SDK 10.
 
 Образы не использовать по плавающим тегам `latest`. После проверки digest каждого образа фиксируется в манифесте поставки. Для каждой собственной сборки сохраняются исходный тег/архив, контрольная сумма, Dockerfile, базовый image digest, SBOM, лицензии и результат сканирования уязвимостей.
 
