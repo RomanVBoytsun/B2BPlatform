@@ -1,62 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" role="img" aria-labelledby="title desc">
+<title id="title">B2BPlatform — контекст системы (C4 L1)</title>
+<desc id="desc">Три роли пользователей используют B2BPlatform. B2BPlatform использует Keycloak как внешний Identity Provider. Хозяйственные договоры заключаются вне платформы.</desc>
 <defs>
-  <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1 L11 6 L1 11 Z" fill="#174b7a"/></marker>
-  <style>
-    .h1{font:700 34px Arial,sans-serif;fill:#17324d}.h2{font:600 20px Arial,sans-serif;fill:#48627a}
-    .personTitle{font:700 23px Arial,sans-serif;fill:#17324d}.body{font:18px Arial,sans-serif;fill:#29465f}
-    .tag{font:600 16px Arial,sans-serif;fill:#174b7a}.sysTitle{font:700 30px Arial,sans-serif;fill:#fff}
-    .sysBody{font:19px Arial,sans-serif;fill:#fff}.rel{font:17px Arial,sans-serif;fill:#174b7a}
-  </style>
-</defs>
-<rect width="1600" height="900" fill="#fff"/>
-<text x="800" y="62" text-anchor="middle" class="h1">B2BPlatform — контекст системы (Этап 0)</text>
-<text x="800" y="100" text-anchor="middle" class="h2">C4 · Context (L1)</text>
-<!-- Relations behind elements -->
-<path d="M290 290 V210 H1120 V310 H1170" fill="none" stroke="#174b7a" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M660 290 V230 H1120 V365 H1170" fill="none" stroke="#174b7a" stroke-width="3" marker-end="url(#arrow)"/>
-<path d="M1030 290 V250 H1120 V420 H1170" fill="none" stroke="#174b7a" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="710" y="198" class="rel">Использует</text><text x="710" y="220" class="rel">Использует</text><text x="710" y="242" class="rel">Использует</text>
-<path d="M1320 530 V650 H470" fill="none" stroke="#174b7a" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="870" y="630" text-anchor="middle" class="rel">Передаёт пользователя на аутентификацию и проверяет результат</text>
-<!-- People -->
-<g>
- <rect x="80" y="290" width="420" height="250" rx="22" fill="#eaf3fc" stroke="#8bb7df" stroke-width="3"/>
- <circle cx="290" cy="245" r="35" fill="#174b7a"/><path d="M245 290 Q290 250 335 290 L335 310 L245 310 Z" fill="#174b7a"/>
- <text x="290" y="355" text-anchor="middle" class="personTitle">Пользователь платформы</text>
- <text x="290" y="385" text-anchor="middle" class="personTitle">— Владелец</text>
- <rect x="220" y="405" width="140" height="32" rx="16" fill="#fff" stroke="#174b7a" stroke-width="2"/><text x="290" y="427" text-anchor="middle" class="tag">Person</text>
- <text x="290" y="475" text-anchor="middle" class="body">Действует в B2BPlatform</text><text x="290" y="502" text-anchor="middle" class="body">от имени организации-Владельца.</text>
-</g>
-<g>
- <rect x="450" y="290" width="420" height="250" rx="22" fill="#eaf3fc" stroke="#8bb7df" stroke-width="3"/>
- <circle cx="660" cy="245" r="35" fill="#174b7a"/><path d="M615 290 Q660 250 705 290 L705 310 L615 310 Z" fill="#174b7a"/>
- <text x="660" y="355" text-anchor="middle" class="personTitle">Пользователь платформы</text>
- <text x="660" y="385" text-anchor="middle" class="personTitle">— Пользователь</text>
- <rect x="590" y="405" width="140" height="32" rx="16" fill="#fff" stroke="#174b7a" stroke-width="2"/><text x="660" y="427" text-anchor="middle" class="tag">Person</text>
- <text x="660" y="475" text-anchor="middle" class="body">Действует в B2BPlatform</text><text x="660" y="502" text-anchor="middle" class="body">от имени организации-Пользователя.</text>
-</g>
-<g>
- <rect x="820" y="290" width="420" height="250" rx="22" fill="#eaf3fc" stroke="#8bb7df" stroke-width="3"/>
- <circle cx="1030" cy="245" r="35" fill="#174b7a"/><path d="M985 290 Q1030 250 1075 290 L1075 310 L985 310 Z" fill="#174b7a"/>
- <text x="1030" y="355" text-anchor="middle" class="personTitle">Пользователь платформы</text>
- <text x="1030" y="385" text-anchor="middle" class="personTitle">— Клиент</text>
- <rect x="960" y="405" width="140" height="32" rx="16" fill="#fff" stroke="#174b7a" stroke-width="2"/><text x="1030" y="427" text-anchor="middle" class="tag">Person</text>
- <text x="1030" y="475" text-anchor="middle" class="body">Действует в B2BPlatform</text><text x="1030" y="502" text-anchor="middle" class="body">от имени организации-Клиента.</text>
-</g>
-<!-- System -->
-<rect x="1170" y="270" width="350" height="260" rx="24" fill="#174b7a" stroke="#5c9dd3" stroke-width="3"/>
-<text x="1345" y="345" text-anchor="middle" class="sysTitle">B2BPlatform</text>
-<rect x="1245" y="365" width="200" height="34" rx="17" fill="#4b83b4"/><text x="1345" y="388" text-anchor="middle" class="sysBody">Software System</text>
-<text x="1345" y="445" text-anchor="middle" class="sysBody">B2B-платформа для</text><text x="1345" y="474" text-anchor="middle" class="sysBody">взаимодействия</text><text x="1345" y="503" text-anchor="middle" class="sysBody">организаций.</text>
-<!-- External IdP -->
-<rect x="80" y="650" width="390" height="190" rx="22" fill="#edf0f3" stroke="#9aa6b2" stroke-width="3"/>
-<text x="275" y="710" text-anchor="middle" class="personTitle">Keycloak</text>
-<rect x="190" y="728" width="170" height="32" rx="16" fill="#fff" stroke="#8b98a5" stroke-width="2"/><text x="275" y="750" text-anchor="middle" class="tag">Software System</text>
-<text x="275" y="790" text-anchor="middle" class="body">Внешняя система</text><text x="275" y="815" text-anchor="middle" class="body">аутентификации (IdP).</text>
-<!-- Legend -->
-<rect x="1050" y="690" width="470" height="150" rx="18" fill="#fff" stroke="#c8d3de" stroke-width="2"/>
-<text x="1080" y="725" class="personTitle" style="font-size:20px">Обозначения</text>
-<circle cx="1095" cy="765" r="12" fill="#174b7a"/><text x="1125" y="771" class="body">Person — пользователь системы</text>
-<rect x="1082" y="790" width="26" height="20" rx="4" fill="#174b7a"/><text x="1125" y="807" class="body">Software System — программная система</text>
-<path d="M1082 824 H1110" stroke="#174b7a" stroke-width="3" marker-end="url(#arrow)"/><text x="1125" y="830" class="body">Взаимодействие</text>
+<marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L11 6L1 11Z" fill="#28577f"/></marker>
+<style>
+text{font-family:Arial,sans-serif;fill:#18344e}.h{font-size:38px;font-weight:700}.sub{font-size:22px;fill:#58718a}.pt{font-size:23px;font-weight:700}.body{font-size:19px}.tag{font-size:17px;font-weight:700;fill:#28577f}.st{font-size:34px;font-weight:700;fill:#fff}.sb{font-size:21px;fill:#fff}.rel{font-size:18px;font-weight:600;fill:#28577f}
+</style></defs>
+<rect width="1800" height="1050" fill="#fff"/>
+<text x="900" y="60" text-anchor="middle" class="h">B2BPlatform — контекст системы (Этап 0)</text>
+<text x="900" y="98" text-anchor="middle" class="sub">C4 · System Context (L1)</text>
+<!-- relations: routed in the upper corridor, not across the people cards -->
+<path d="M235 335V190H1200V390H1250" fill="none" stroke="#28577f" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M625 335V225H1215V465H1250" fill="none" stroke="#28577f" stroke-width="3" marker-end="url(#arr)"/>
+<path d="M1015 335V260H1230V540H1250" fill="none" stroke="#28577f" stroke-width="3" marker-end="url(#arr)"/>
+<text x="1100" y="178" class="rel">Использует</text><text x="1100" y="213" class="rel">Использует</text><text x="1100" y="248" class="rel">Использует</text>
+<!-- people cards -->
+<g><rect x="60" y="335" width="350" height="260" rx="22" fill="#edf5fc" stroke="#8bb8dc" stroke-width="3"/>
+<circle cx="115" cy="395" r="25" fill="#28577f"/><path d="M78 452Q80 420 115 420Q150 420 152 452Z" fill="#28577f"/>
+<text x="175" y="390" class="pt">Пользователь платформы</text><text x="175" y="422" class="pt">— Владелец</text>
+<rect x="175" y="442" width="105" height="30" rx="15" fill="#fff" stroke="#28577f" stroke-width="2"/><text x="227" y="463" text-anchor="middle" class="tag">Person</text>
+<text x="90" y="520" class="body">Действует от имени</text><text x="90" y="550" class="body">организации-Владельца.</text></g>
+<g><rect x="450" y="335" width="350" height="260" rx="22" fill="#edf5fc" stroke="#8bb8dc" stroke-width="3"/>
+<circle cx="505" cy="395" r="25" fill="#28577f"/><path d="M468 452Q470 420 505 420Q540 420 542 452Z" fill="#28577f"/>
+<text x="565" y="390" class="pt">Пользователь платформы</text><text x="565" y="422" class="pt">— Пользователь</text>
+<rect x="565" y="442" width="105" height="30" rx="15" fill="#fff" stroke="#28577f" stroke-width="2"/><text x="617" y="463" text-anchor="middle" class="tag">Person</text>
+<text x="480" y="520" class="body">Действует от имени</text><text x="480" y="550" class="body">организации-Пользователя.</text></g>
+<g><rect x="840" y="335" width="350" height="260" rx="22" fill="#edf5fc" stroke="#8bb8dc" stroke-width="3"/>
+<circle cx="895" cy="395" r="25" fill="#28577f"/><path d="M858 452Q860 420 895 420Q930 420 932 452Z" fill="#28577f"/>
+<text x="955" y="390" class="pt">Пользователь платформы</text><text x="955" y="422" class="pt">— Клиент</text>
+<rect x="955" y="442" width="105" height="30" rx="15" fill="#fff" stroke="#28577f" stroke-width="2"/><text x="1007" y="463" text-anchor="middle" class="tag">Person</text>
+<text x="870" y="520" class="body">Действует от имени</text><text x="870" y="550" class="body">организации-Клиента.</text></g>
+<!-- system -->
+<rect x="1250" y="335" width="480" height="330" rx="26" fill="#174b7a" stroke="#6ea5d2" stroke-width="4"/>
+<text x="1490" y="425" text-anchor="middle" class="st">B2BPlatform</text>
+<rect x="1365" y="450" width="250" height="38" rx="19" fill="#4c83b3"/><text x="1490" y="476" text-anchor="middle" class="sb">Software System</text>
+<text x="1490" y="545" text-anchor="middle" class="sb">B2B-платформа для</text><text x="1490" y="577" text-anchor="middle" class="sb">взаимодействия организаций.</text>
+<!-- outside-platform business contract note -->
+<rect x="450" y="700" width="740" height="110" rx="18" fill="#fff8e8" stroke="#d7a84d" stroke-width="2.5" stroke-dasharray="9 7"/>
+<text x="820" y="745" text-anchor="middle" class="pt">Хозяйственные договоры заключаются вне B2BPlatform</text>
+<text x="820" y="778" text-anchor="middle" class="body">Платформа не выполняет внешнее подписание и ЭДО.</text>
+<!-- external IdP -->
+<path d="M1490 665V825" fill="none" stroke="#28577f" stroke-width="3" marker-end="url(#arr)"/>
+<text x="1515" y="750" class="rel">OIDC-аутентификация</text>
+<rect x="1250" y="825" width="480" height="175" rx="22" fill="#f0f2f5" stroke="#a7b1bc" stroke-width="3"/>
+<text x="1490" y="880" text-anchor="middle" class="pt">Keycloak</text>
+<rect x="1375" y="895" width="230" height="32" rx="16" fill="#fff" stroke="#8996a4" stroke-width="2"/><text x="1490" y="917" text-anchor="middle" class="tag">Software System</text>
+<text x="1490" y="963" text-anchor="middle" class="body">Внешняя система аутентификации (IdP).</text>
 </svg>
