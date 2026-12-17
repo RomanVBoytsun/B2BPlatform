@@ -67,4 +67,4 @@
 - [ADR-135. PgBouncer как пулер подключений PostgreSQL](ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)
 - [ADR-138. pgBackRest для резервирования и восстановления](ADR-138-pgbackrest-backup-and-restore-for-prototype.md)
 - [T-01. Изоляция данных по модели Б3](../10-architecture-work/09-t01-storage-isolation-analysis.md)
-- [Архитектурная основа прототипа](../10-architecture-work/08-prototype-architecture-baseline.md)
+- [Архитектурная основа прототипа](../../03-architecture/prototype-baseline.md)
