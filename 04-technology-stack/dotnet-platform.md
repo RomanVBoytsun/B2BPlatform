@@ -8,7 +8,11 @@
 
 ## IDE и SDK разработчиков
 
-Для Visual Studio требуется версия 2026 18.12 или выше для официально поддерживаемой разработки с .NET 11. Visual Studio 2026 18.0+ поддерживает .NET 10, но не является минимально поддерживаемой версией для target framework net11.0. При выборе Visual Studio для всех четырёх рабочих станций это требование должно быть проверено. Visual Studio Code с C# Dev Kit может использовать установленный .NET SDK; этот вариант также требует общего закрепления версии SDK.
+Среда разработки проекта — Visual Studio Code, не Visual Studio. Для C# устанавливаются официальные расширения Microsoft C# и C# Dev Kit. VS Code работает как редактор и оболочка разработки; компиляцию, restore, тестирование и запуск выполняет .NET SDK через CLI/MSBuild. C# Dev Kit обеспечивает поддержку проектов и решений, IntelliSense, навигацию, обнаружение/запуск тестов и отладку. Требование Visual Studio 2026 18.12+ к проекту не относится: оно действует для полноценной IDE Visual Studio, которую команда не выбирает.
+
+Рекомендуемая схема на Windows с Docker Desktop/WSL 2: VS Code устанавливается в Windows; исходники находятся в файловой системе Ubuntu WSL 2; проект открывается через Remote - WSL (`code .` из каталога проекта в WSL). Расширения C# и C# Dev Kit устанавливаются/запускаются в WSL-контексте. В WSL должен быть доступен закреплённый .NET SDK 11.0.101 для IntelliSense, design-time build, тестового обнаружения и отладки. Для полностью воспроизводимых сборок и CI дополнительно используется тот же закреплённый SDK container image. Не следует полагаться только на SDK внутри Docker image для работы C# Dev Kit: редактору нужен доступный в его remote environment dotnet CLI.
+
+Для всех четырёх разработчиков фиксируется единый набор расширений и рекомендуемых настроек workspace; версии расширений и SDK проверяются при подготовке рабочей станции. C# Dev Kit требует входа в учётную запись Microsoft/Visual Studio; до стандартизации проверить применимые условия использования и доступность необходимых функций для каждого участника.
 
 Закреплённая версия SDK — 11.0.101. Для Windows доступен официальный установщик. Для воспроизводимой командной сборки и CI использовать SDK container image mcr.microsoft.com/dotnet/sdk:11.0.101-resolute, закрепляя digest в манифесте после проверки. Официальные теги существуют для Linux AMD64 и ARM64 на базе Ubuntu 26.04.
 
@@ -46,7 +50,11 @@
 
 - [Политика поддержки .NET](https://dotnet.microsoft.com/en-us/platform/support/policy)
 - [Выпуск .NET 11.0.1](https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.1/11.0.1.md)
-- [Установка .NET на Windows и матрица Visual Studio](https://learn.microsoft.com/en-us/dotnet/core/install/windows)
+- [Установка .NET и использование VS Code](https://learn.microsoft.com/en-us/dotnet/core/install/windows)
+- [Работа с C# в VS Code](https://code.visualstudio.com/docs/languages/csharp)
+- [Использование .NET в VS Code](https://code.visualstudio.com/docs/languages/dotnet)
+- [Remote Development using WSL](https://code.visualstudio.com/docs/remote/wsl)
+- [C# Dev Kit в Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit)
 - [Официальные теги .NET SDK images](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)
 - [Официальные теги ASP.NET runtime images](https://github.com/dotnet/dotnet-docker/blob/main/README.aspnet.md)
 - [Npgsql EF Core 11 release notes](https://www.npgsql.org/efcore/release-notes/11.0.html)
