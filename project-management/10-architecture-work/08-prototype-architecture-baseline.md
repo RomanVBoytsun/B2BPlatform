@@ -69,9 +69,11 @@ flowchart LR
   X --- C
 ```
 
-## 4. C4 L2 — контейнеры и микросервисы
+## 4. C4 L2 — контейнеры, микросервисы и доступ к хранилищам
 
-Веб-клиент обращается через Caddy. Caddy — reverse proxy, не отдельный API Gateway. Каждый микросервис имеет собственный процесс/контейнер, API, конфигурацию, права и независимый жизненный цикл. Несколько контейнеров могут размещаться на одном узле.
+Веб-клиент обращается через Caddy. Caddy — внешний reverse proxy, не отдельный API Gateway. Каждый микросервис имеет собственный процесс/контейнер, API, конфигурацию, права и независимый жизненный цикл. Несколько контейнеров могут размещаться на одном узле.
+
+Прикладной доступ микросервисов к PostgreSQL выполняется через SQL-прокси в соответствии с уточнённой моделью ADR-127 и анализом T-01. Микросервисы не имеют прямого сетевого доступа к PostgreSQL и не получают PostgreSQL credentials. SQL-прокси проверяет доверенную сервисную идентичность, организационный контекст и актуальность разрешения, после чего маршрутизирует соединение в БД соответствующего storage scope. Каталог размещения управляется Tenant Lifecycle Service и хранится в Central Owner DB.
 
 ```mermaid
 flowchart TB
@@ -89,25 +91,40 @@ flowchart TB
   Caddy --> Comm["Communication"]
   Caddy --> Audit["Independent Audit"]
   Caddy <--> KC["Keycloak"]
-  Org --> OrgDB[("Organization DBs")]
-  Part --> PartDB[("Participation DBs")]
-  Tenant --> TenantDB[("Tenant Lifecycle DBs")]
-  Workforce --> WorkforceDB[("Workforce DBs")]
-  Access --> AccessDB[("Access DBs")]
-  Counter --> CounterDB[("Counterparty DBs")]
-  Contract --> ContractDB[("Contract DBs")]
-  Docs --> DocsDB[("Document Registry DBs")]
-  Flow --> FlowDB[("Workflow & Approval DBs")]
-  Workspace --> WorkspaceDB[("Workspace DBs")]
-  Comm --> CommDB[("Communication DBs")]
-  Audit --> AuditDB[("Independent Audit DB")]
+
+  Org --> SQLProxy["SQL Proxy"]
+  Part --> SQLProxy
+  Tenant --> SQLProxy
+  Workforce --> SQLProxy
+  Access --> SQLProxy
+  Counter --> SQLProxy
+  Contract --> SQLProxy
+  Docs --> SQLProxy
+  Flow --> SQLProxy
+  Workspace --> SQLProxy
+  Comm --> SQLProxy
+  Audit --> SQLProxy
+
+  SQLProxy --> OrgDB[("Organization DBs")]
+  SQLProxy --> PartDB[("Participation DBs")]
+  SQLProxy --> TenantDB[("Tenant Lifecycle DBs")]
+  SQLProxy --> WorkforceDB[("Workforce DBs")]
+  SQLProxy --> AccessDB[("Access DBs")]
+  SQLProxy --> CounterDB[("Counterparty DBs")]
+  SQLProxy --> ContractDB[("Contract DBs")]
+  SQLProxy --> DocsDB[("Document Registry DBs")]
+  SQLProxy --> FlowDB[("Workflow & Approval DBs")]
+  SQLProxy --> WorkspaceDB[("Workspace DBs")]
+  SQLProxy --> CommDB[("Communication DBs")]
+  SQLProxy --> AuditDB[("Independent Audit DB")]
+  SQLProxy --> OwnerAdmin[("Central Owner DB")]
+  SQLProxy --> OwnerBusiness[("Owner Business storage scopes")]
   KC --> KCDB[("Keycloak DB")]
-  OwnerAdmin[("Central Owner DB")] --- Part
-  OwnerBusiness[("Owner Business DB scope")] --- Contract
-  TenantStores[("Tenant DB scope")] --- Contract
 ```
 
-Диаграмма показывает логические связи, а не утверждает конкретное физическое число экземпляров PostgreSQL. Для каждого предметного сервиса и каждой организации, чьи хозяйственные данные он хранит, создаётся отдельная БД по ADR-127. Owner Business DB — логический хозяйственный контур, состоящий из отдельных БД соответствующих предметных сервисов Владельца; он отделён от Central Owner DB.
+Диаграмма показывает логические связи, а не утверждает конкретное физическое число экземпляров PostgreSQL или окончательную топологию SQL-прокси. Для каждого предметного сервиса и каждой организации, чьи хозяйственные данные он хранит, создаётся отдельная БД по ADR-127. Owner Business DB — логический хозяйственный контур, состоящий из отдельных БД соответствующих предметных сервисов Владельца; он отделён от Central Owner DB. В прототипе допускается один PostgreSQL-кластер и два экземпляра SQL-прокси; промышленное распределение по кластерам определяется отдельно.
+
+Путь доступа SQL-прокси к авторитетному каталогу размещения и собственному управляющему состоянию Tenant Lifecycle Service должен быть спроектирован без обхода общего запрета прямых прикладных подключений к PostgreSQL. Конкретный механизм чтения каталога/служебного metadata scope остаётся технической детализацией.
 
 ## 5. Владение данными и изоляция
 
