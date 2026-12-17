@@ -32,6 +32,8 @@ Service account Tenant Lifecycle Service используется для зап�
 - Keycloak не публикует HTTP listener в сетях приложения. Порт HTTPS доступен только Caddy и тем внутренним сервисам, которым необходимы OIDC endpoints. Прямой доступ к административным маршрутам и realm `master` из публичной сети закрыт.
 - Сервисные учётные данные Client Credentials хранятся вне Git и образов, передаются в контейнер при запуске из защищённого хранилища окружения и не попадают в журналы.
 
+- [Keycloak 26.8.3 — reverse proxy](https://www.keycloak.org/server/reverseproxy), [hostname](https://www.keycloak.org/server/hostname) и [Keycloak JS 26.2.5 release notes](https://www.keycloak.org/docs/26.2.5/release_notes/).
+
 ## 3. Проверка токена получателем
 
 Каждый внутренний API доступен по HTTPS во внутренней сети и проверяет access token через ASP.NET Core JWT Bearer:
