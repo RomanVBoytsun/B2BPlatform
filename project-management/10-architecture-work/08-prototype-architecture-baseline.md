@@ -170,8 +170,7 @@ C4Container
 
     Rel(org, pgbouncer, "Подключается к выбранной БД")
     Rel(part, pgbouncer, "Подключается к выбранной БД")
-    Rel(tenant, pgbouncer, "Подключается к выбранной БД")
-    Rel(tenant, pgbouncer, "Подключается к каталогу размещения")
+    Rel(tenant, pgbouncer, "Подключается к каталогу и собственной БД")
     Rel(workforce, pgbouncer, "Подключается к выбранной БД")
     Rel(access, pgbouncer, "Подключается к выбранной БД")
     Rel(counter, pgbouncer, "Подключается к выбранной БД")
@@ -180,7 +179,7 @@ C4Container
     Rel(workflow, pgbouncer, "Подключается к выбранной БД")
     Rel(workspace, pgbouncer, "Подключается к выбранной БД")
     Rel(comm, pgbouncer, "Подключается к выбранной БД")
-    Rel(audit, auditDb, "Записывает и предоставляет аудит")
+    Rel(audit, pgbouncer, "Подключается к БД аудита")
     Rel(counter, pgbouncer, "Подключается к хозяйственной БД Владельца")
     Rel(contract, pgbouncer, "Подключается к хозяйственной БД Владельца")
     Rel(docs, pgbouncer, "Подключается к хозяйственной БД Владельца")
