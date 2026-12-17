@@ -1,161 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1392" height="912" viewBox="0 0 696 456" role="img" aria-labelledby="title desc">
 <title id="title">B2BPlatform — Технологический стек</title>
-<desc id="desc">Векторная перерисовка исходной инфографики согласованного технологического стека B2BPlatform: среда разработки, архитектура прототипа, backend, frontend, тестирование, наблюдаемость, аудит, безопасность и ключевые характеристики.</desc>
+<desc id="desc">Векторная перерисовка исходной инфографики: среда разработки, архитектура прототипа, backend, frontend, тестирование и качество, наблюдаемость и аудит, безопасность и поставка, ключевые характеристики.</desc>
 <defs>
  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4f8fd"/><stop offset="1" stop-color="#eaf1f8"/></linearGradient>
  <linearGradient id="nav" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#103d69"/><stop offset="1" stop-color="#07517d"/></linearGradient>
  <linearGradient id="green" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#17a85b"/><stop offset="1" stop-color="#0a9c50"/></linearGradient>
- <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#1b4167" flood-opacity=".16"/></filter>
+ <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.7" flood-color="#1b4167" flood-opacity=".15"/></filter>
  <style>
- .title{font:700 18px Arial,sans-serif;fill:#fff}.head{font:700 10px Arial,sans-serif;fill:#fff}.txt{font:600 8.3px Arial,sans-serif;fill:#172b40}.small{font:400 6.4px Arial,sans-serif;fill:#5b6d80}.tiny{font:400 5.7px Arial,sans-serif;fill:#64778b}.center{ text-anchor:middle}.panel{fill:#fff;stroke:#d2deea;stroke-width:.8}.card{fill:#f7faff;stroke:#cbd9e9;stroke-width:.8}.soft{fill:#f4f1ff;stroke:#c7bdf0;stroke-width:.8}.mint{fill:#eaf8f0;stroke:#9bd9b7;stroke-width:.8}.bar{fill:url(#nav)}.line{fill:none;stroke:#254f77;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}.label{font:700 7.4px Arial,sans-serif;fill:#172b40}.check{fill:none;stroke:#19ae69;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .title{font:700 18px Arial,sans-serif;fill:#fff}.head{font:700 10px Arial,sans-serif;fill:#fff}.txt{font:600 8px Arial,sans-serif;fill:#172b40}.small{font:400 6.2px Arial,sans-serif;fill:#5b6d80}.tiny{font:400 5.5px Arial,sans-serif;fill:#64778b}.label{font:700 7.2px Arial,sans-serif;fill:#172b40}.center{text-anchor:middle}.panel{fill:#fff;stroke:#d2deea;stroke-width:.8}.card{fill:#f7faff;stroke:#cbd9e9;stroke-width:.8}.soft{fill:#f4f1ff;stroke:#c7bdf0;stroke-width:.8}.mint{fill:#eaf8f0;stroke:#9bd9b7;stroke-width:.8}.bar{fill:url(#nav)}.line{fill:none;stroke:#254f77;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.check{fill:none;stroke:#19ae69;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
  </style>
 </defs>
 <rect width="696" height="456" fill="url(#bg)"/>
-<!-- header -->
+<!-- top title -->
 <rect x="8" y="6" width="680" height="40" rx="2" fill="url(#nav)"/>
-<g transform="translate(18 12)">
- <path d="M0 6 L10 0 L20 6 L10 12 Z" fill="#26c5f4"/><path d="M0 6 V19 L10 25 V12 Z" fill="#0b9bd2"/><path d="M20 6 V19 L10 25 V12 Z" fill="#0879b6"/>
-</g>
+<g transform="translate(18 12)"><path d="M0 6 L10 0 L20 6 L10 12 Z" fill="#26c5f4"/><path d="M0 6 V19 L10 25 V12 Z" fill="#0b9bd2"/><path d="M20 6 V19 L10 25 V12 Z" fill="#0879b6"/></g>
 <text x="45" y="29" class="title">B2BPlatform — Технологический стек</text>
 <rect x="458" y="15" width="110" height="18" rx="9" fill="url(#green)"/>
 <path d="M469 24 l3 3 6 -7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="519" y="27" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.2" font-weight="700" fill="#fff">Согласован (этап 4)</text>
 <text x="678" y="28" text-anchor="end" font-family="Arial,sans-serif" font-size="6.3" fill="#fff">19 января 2026</text>
 
-<!-- left development -->
-<g filter="url(#shadow)">
- <rect x="12" y="58" width="136" height="158" rx="7" class="panel"/>
- <rect x="12" y="58" width="136" height="26" rx="7" class="bar"/>
- <rect x="12" y="77" width="136" height="7" fill="#103d69"/>
-</g>
+<!-- development -->
+<g filter="url(#shadow)"><rect x="12" y="58" width="136" height="149" rx="7" class="panel"/><rect x="12" y="58" width="136" height="26" rx="7" class="bar"/><rect x="12" y="77" width="136" height="7" fill="#103d69"/></g>
 <text x="21" y="75" class="head">▣  Среда разработки</text>
-<g class="txt">
- <text x="25" y="99">Windows 11 x64</text>
- <text x="25" y="119">Ubuntu (WSL 2)</text>
- <text x="25" y="139">VS Code</text>
- <text x="25" y="159">C# + C# Dev Kit</text>
- <text x="25" y="179">Remote - WSL</text>
- <text x="25" y="199">Docker Desktop 4.103.0*</text>
-</g>
-<text x="25" y="209" class="tiny">* условно: требуется подтвердить</text>
+<g class="txt"><text x="25" y="99">Windows 11 x64</text><text x="25" y="119">Ubuntu (WSL 2)</text><text x="25" y="139">VS Code</text><text x="25" y="159">C# + C# Dev Kit</text><text x="25" y="179">Remote - WSL</text><text x="25" y="199">Docker Desktop 4.103.0*</text></g>
+<text x="25" y="205" class="tiny">* условно: требуется подтвердить</text>
 
-<!-- left deployment -->
-<g filter="url(#shadow)">
- <rect x="12" y="220" width="136" height="132" rx="7" class="panel"/>
- <rect x="12" y="220" width="136" height="26" rx="7" class="bar"/>
- <rect x="12" y="239" width="136" height="7" fill="#103d69"/>
-</g>
-<text x="21" y="237" class="head">▤  Среда развёртывания</text>
-<g class="txt">
- <text x="25" y="263">Ubuntu Server 26.04 LTS</text>
- <text x="25" y="285">Docker Engine 29.10.2</text>
- <text x="25" y="307">Docker Compose 5.8.1</text>
- <text x="25" y="329">Docker Buildx 0.39.1</text>
-</g>
+<!-- deployment -->
+<g filter="url(#shadow)"><rect x="12" y="214" width="136" height="162" rx="7" class="panel"/><rect x="12" y="214" width="136" height="26" rx="7" class="bar"/><rect x="12" y="233" width="136" height="7" fill="#103d69"/></g>
+<text x="21" y="231" class="head">▤  Среда развёртывания</text>
+<g class="txt"><text x="25" y="260">Ubuntu Server 26.04 LTS</text><text x="25" y="286">Docker Engine 29.10.2</text><text x="25" y="312">Docker Compose 5.8.1</text><text x="25" y="338">Docker Buildx 0.39.1</text></g>
 
-<!-- central architecture -->
-<g filter="url(#shadow)">
- <rect x="156" y="58" width="348" height="294" rx="7" class="panel"/>
- <rect x="156" y="58" width="348" height="26" rx="7" class="bar"/>
- <rect x="156" y="77" width="348" height="7" fill="#103d69"/>
-</g>
+<!-- architecture -->
+<g filter="url(#shadow)"><rect x="156" y="58" width="348" height="230" rx="7" class="panel"/><rect x="156" y="58" width="348" height="26" rx="7" class="bar"/><rect x="156" y="77" width="348" height="7" fill="#103d69"/></g>
 <text x="166" y="75" class="head">⌘  Архитектура прототипа</text>
-<rect x="174" y="94" width="312" height="43" rx="6" class="card"/>
-<text x="330" y="111" class="label center">Пользовательский веб-клиент</text>
-<text x="330" y="126" class="tiny center">React 19.3.1 · TypeScript 7.0.2 · Ant Design 6.7.4</text>
-<path d="M330 137 V151" class="line"/><path d="M327 147 l3 4 3 -4" class="line"/>
-<rect x="174" y="153" width="312" height="38" rx="6" class="mint"/>
-<text x="330" y="169" class="label center">Caddy 2.11.9 — внешний Reverse Proxy</text>
-<text x="330" y="181" class="tiny center">HTTPS / TLS · маршрутизация к публичным API</text>
-<path d="M330 191 V205" class="line"/><path d="M327 201 l3 4 3 -4" class="line"/>
-<rect x="174" y="207" width="312" height="51" rx="6" class="soft"/>
-<text x="330" y="224" class="label center">12 логических микросервисов</text>
-<text x="330" y="238" class="tiny center">C# · .NET / ASP.NET Core 11.0.1 · SDK 11.0.101</text>
-<text x="330" y="249" class="tiny center">Отдельные границы владения, данных и релизов</text>
-<path d="M330 258 V272 H221 V283 M330 272 V283 M330 272 H439 V283" class="line"/>
-<rect x="174" y="283" width="94" height="75" rx="6" class="card"/>
-<rect x="281" y="283" width="94" height="75" rx="6" class="card"/>
-<rect x="388" y="283" width="98" height="75" rx="6" class="card"/>
-<!-- simple vector symbols -->
-<g transform="translate(213 291)"><path d="M0 7 L8 0 L16 7 L8 14 Z" fill="#1687b9"/><path d="M0 7 V17 L8 22 V14 Z" fill="#0e659c"/><path d="M16 7 V17 L8 22 V14 Z" fill="#42b4d8"/></g>
-<g transform="translate(316 290)"><ellipse cx="8" cy="5" rx="8" ry="3" fill="#3979a8"/><path d="M0 5 V17 C0 21 16 21 16 17 V5 M0 11 C0 15 16 15 16 11" fill="none" stroke="#3979a8" stroke-width="2"/></g>
-<g transform="translate(427 291)"><circle cx="9" cy="10" r="8" fill="none" stroke="#2878a9" stroke-width="2"/><path d="M9 2 V10 L15 14" fill="none" stroke="#2878a9" stroke-width="2"/></g>
-<text x="221" y="326" class="label center">Keycloak</text><text x="221" y="338" class="small center">26.8.3</text><text x="221" y="350" class="tiny center">OpenID Connect</text>
-<text x="328" y="326" class="label center">PostgreSQL</text><text x="328" y="338" class="small center">18.7 · модель Б3</text><text x="328" y="350" class="tiny center">БД организация × сервис</text>
-<text x="437" y="326" class="label center">PgBouncer</text><text x="437" y="338" class="small center">1.26.2 · session</text><text x="437" y="350" class="tiny center">Npgsql Pooling=false</text>
-<text x="330" y="365" class="tiny center">pgBackRest 2.60.1 · full backup + WAL / PITR</text>
+<rect x="174" y="94" width="312" height="39" rx="6" class="card"/>
+<text x="330" y="110" class="label center">Пользовательский веб-клиент</text><text x="330" y="124" class="tiny center">React 19.3.1 · TypeScript 7.0.2 · Ant Design 6.7.4</text>
+<path d="M330 133 V144" class="line"/><path d="M327 140 l3 4 3 -4" class="line"/>
+<rect x="174" y="146" width="312" height="34" rx="6" class="mint"/>
+<text x="330" y="160" class="label center">Caddy 2.11.9 — внешний Reverse Proxy</text><text x="330" y="172" class="tiny center">HTTPS / TLS · маршрутизация к публичным API</text>
+<path d="M330 180 V190" class="line"/><path d="M327 186 l3 4 3 -4" class="line"/>
+<rect x="174" y="192" width="312" height="41" rx="6" class="soft"/>
+<text x="330" y="207" class="label center">12 логических микросервисов</text><text x="330" y="219" class="tiny center">C# · .NET / ASP.NET Core 11.0.1 · SDK 11.0.101</text><text x="330" y="229" class="tiny center">Отдельные границы владения, данных и релизов</text>
+<path d="M330 233 V241 H221 V247 M330 241 V247 M330 241 H439 V247" class="line"/>
+<rect x="174" y="248" width="94" height="39" rx="6" class="card"/><rect x="281" y="248" width="94" height="39" rx="6" class="card"/><rect x="388" y="248" width="98" height="39" rx="6" class="card"/>
+<g transform="translate(213 251)"><path d="M0 5 L8 0 L16 5 L8 10 Z" fill="#1687b9"/><path d="M0 5 V13 L8 18 V10 Z" fill="#0e659c"/><path d="M16 5 V13 L8 18 V10 Z" fill="#42b4d8"/></g>
+<g transform="translate(320 251)"><ellipse cx="8" cy="4" rx="8" ry="3" fill="#3979a8"/><path d="M0 4 V13 C0 17 16 17 16 13 V4 M0 8 C0 12 16 12 16 8" fill="none" stroke="#3979a8" stroke-width="1.5"/></g>
+<g transform="translate(429 251)"><circle cx="9" cy="9" r="8" fill="none" stroke="#2878a9" stroke-width="2"/><path d="M9 2 V9 L14 13" fill="none" stroke="#2878a9" stroke-width="1.5"/></g>
+<text x="221" y="275" class="label center">Keycloak 26.8.3</text><text x="328" y="275" class="label center">PostgreSQL 18.7</text><text x="437" y="275" class="label center">PgBouncer 1.26.2</text>
+<text x="330" y="285" class="tiny center">pgBackRest 2.60.1 · full backup + WAL / PITR</text>
 
-<!-- right backend -->
-<g filter="url(#shadow)">
- <rect x="512" y="58" width="172" height="120" rx="7" class="panel"/>
- <rect x="512" y="58" width="172" height="26" rx="7" class="bar"/><rect x="512" y="77" width="172" height="7" fill="#103d69"/>
-</g>
+<!-- backend -->
+<g filter="url(#shadow)"><rect x="512" y="58" width="172" height="119" rx="7" class="panel"/><rect x="512" y="58" width="172" height="26" rx="7" class="bar"/><rect x="512" y="77" width="172" height="7" fill="#103d69"/></g>
 <text x="522" y="75" class="head">▣  Backend</text>
-<g class="txt">
- <text x="524" y="99">C# / .NET 11 (SDK 11.0.101)</text>
- <text x="524" y="115">ASP.NET Core 11.0.1</text>
- <text x="524" y="131">EF Core 11.0.1</text>
- <text x="524" y="147">Npgsql 11.0.0</text>
- <text x="524" y="163">OpenAPI 3.1</text>
- <text x="524" y="175">JSON Schema 2020-12</text>
-</g>
-<!-- right frontend -->
-<g filter="url(#shadow)">
- <rect x="512" y="184" width="172" height="168" rx="7" class="panel"/>
- <rect x="512" y="184" width="172" height="26" rx="7" class="bar"/><rect x="512" y="203" width="172" height="7" fill="#103d69"/>
-</g>
+<g class="txt"><text x="524" y="99">C# / .NET 11 (SDK 11.0.101)</text><text x="524" y="115">ASP.NET Core 11.0.1</text><text x="524" y="131">EF Core 11.0.1</text><text x="524" y="147">Npgsql 11.0.0</text><text x="524" y="163">OpenAPI 3.1</text><text x="524" y="175">JSON Schema 2020-12</text></g>
+
+<!-- frontend -->
+<g filter="url(#shadow)"><rect x="512" y="184" width="172" height="192" rx="7" class="panel"/><rect x="512" y="184" width="172" height="26" rx="7" class="bar"/><rect x="512" y="203" width="172" height="7" fill="#103d69"/></g>
 <text x="522" y="201" class="head">✿  Frontend</text>
-<g class="txt">
- <text x="524" y="225">Node.js 26.15.1 LTS</text>
- <text x="524" y="243">npm 11.21.3</text>
- <text x="524" y="261">React 19.3.1</text>
- <text x="524" y="279">TypeScript 7.0.2</text>
- <text x="524" y="297">Ant Design 6.7.4</text>
- <text x="524" y="315">React Router 8.5.5</text>
- <text x="524" y="333">Vite 8.4.4</text>
- <text x="524" y="349">keycloak-js 26.2.5</text>
-</g>
+<g class="txt"><text x="524" y="225">Node.js 26.15.1 LTS</text><text x="524" y="245">npm 11.21.3</text><text x="524" y="265">React 19.3.1</text><text x="524" y="285">TypeScript 7.0.2</text><text x="524" y="305">Ant Design 6.7.4</text><text x="524" y="325">React Router 8.5.5</text><text x="524" y="345">Vite 8.4.4</text><text x="524" y="365">keycloak-js 26.2.5</text></g>
 
-<!-- bottom panels -->
-<g filter="url(#shadow)">
- <rect x="12" y="360" width="250" height="110" rx="7" class="panel"/>
- <rect x="12" y="360" width="250" height="26" rx="7" class="bar"/><rect x="12" y="379" width="250" height="7" fill="#103d69"/>
-</g>
-<text x="22" y="377" class="head">⚒  Тестирование и качество</text>
-<g class="txt"><text x="24" y="401">xUnit v3 4.0.4 · VSTest</text><text x="24" y="420">Testcontainers 4.17.0</text><text x="24" y="439">Playwright .NET 1.66.0 · k6 2.4.0</text></g>
+<!-- lower row: testing -->
+<g filter="url(#shadow)"><rect x="156" y="296" width="138" height="80" rx="7" class="panel"/><rect x="156" y="296" width="138" height="25" rx="7" class="bar"/><rect x="156" y="314" width="138" height="7" fill="#103d69"/></g>
+<text x="164" y="313" class="head">⚒ Тестирование и качество</text>
+<g class="txt"><text x="164" y="337">xUnit v3 4.0.4 · VSTest</text><text x="164" y="352">Testcontainers 4.17.0</text><text x="164" y="367">Playwright .NET 1.66.0 · k6 2.4.0</text></g>
+<!-- observability -->
+<g filter="url(#shadow)"><rect x="302" y="296" width="235" height="80" rx="7" class="panel"/><rect x="302" y="296" width="235" height="25" rx="7" class="bar"/><rect x="302" y="314" width="235" height="7" fill="#103d69"/></g>
+<text x="312" y="313" class="head">◉ Наблюдаемость и аудит</text>
+<g class="txt"><text x="312" y="337">OpenTelemetry 1.22.0</text><text x="312" y="352">Jaeger 2.23.0 · диагностика</text><text x="312" y="367">Independent Audit Service · отдельная БД</text></g>
+<!-- security -->
+<g filter="url(#shadow)"><rect x="545" y="296" width="139" height="80" rx="7" class="panel"/><rect x="545" y="296" width="139" height="25" rx="7" class="bar"/><rect x="545" y="314" width="139" height="7" fill="#103d69"/></g>
+<text x="553" y="313" class="head">♢ Безопасность и поставка</text>
+<g class="txt"><text x="553" y="337">Trivy 0.77.0 · SPDX SBOM</text><text x="553" y="352">HTTPS / TLS 1.2+ · SHA-256 digest</text><text x="553" y="367">Подписи / provenance · lock-файлы</text></g>
 
-<g filter="url(#shadow)">
- <rect x="274" y="360" width="250" height="110" rx="7" class="panel"/>
- <rect x="274" y="360" width="250" height="26" rx="7" class="bar"/><rect x="274" y="379" width="250" height="7" fill="#103d69"/>
-</g>
-<text x="284" y="377" class="head">◉  Наблюдаемость и аудит</text>
-<g class="txt"><text x="286" y="401">OpenTelemetry 1.22.0</text><text x="286" y="420">Jaeger 2.23.0 · диагностика</text><text x="286" y="439">Independent Audit Service · отдельная БД</text></g>
-
-<g filter="url(#shadow)">
- <rect x="536" y="360" width="148" height="110" rx="7" class="panel"/>
- <rect x="536" y="360" width="148" height="26" rx="7" class="bar"/><rect x="536" y="379" width="148" height="7" fill="#103d69"/>
-</g>
-<text x="546" y="377" class="head">♢  Безопасность и поставка</text>
-<g class="txt"><text x="547" y="401">Trivy 0.77.0 · SPDX SBOM</text><text x="547" y="420">HTTPS / TLS 1.2+ · SHA-256 digest</text><text x="547" y="439">Подписи / provenance · lock-файлы</text></g>
-
-<!-- footer key characteristics -->
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<!-- compact bottom ribbon positioned within 456 canvas -->
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="476" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<rect x="12" y="476" width="672" height="0" fill="none"/>
-<rect x="12" y="478" width="672" height="0" fill="none"/>
-<!-- footer is laid over lower strip, matching source canvas -->
-<rect x="12" y="474" width="672" height="0" fill="none"/>
-<rect x="12" y="474" width="672" height="0" fill="none"/>
-<rect x="12" y="474" width="672" height="0" fill="none"/>
-<!-- footer fits original 456 high -->
-<rect x="12" y="474" width="672" height="0" fill="none"/>
+<!-- bottom key features -->
+<g filter="url(#shadow)"><rect x="12" y="392" width="672" height="52" rx="7" class="panel"/></g>
+<rect x="12" y="392" width="120" height="52" rx="7" class="bar"/>
+<text x="22" y="412" class="head">☷ Ключевые</text><text x="22" y="426" class="head">характеристики</text>
+<g class="check"><path d="M140 405 l3 3 6 -7"/><path d="M140 425 l3 3 6 -7"/><path d="M140 437 l3 3 6 -7"/><path d="M290 405 l3 3 6 -7"/><path d="M290 425 l3 3 6 -7"/></g>
+<g class="txt"><text x="152" y="410">12 микросервисов</text><text x="152" y="430">Базы данных по модели Б3</text><text x="152" y="442">Outbox / Inbox (PostgreSQL)</text><text x="302" y="410">Раздельные роли PostgreSQL</text><text x="302" y="430">Без YARP, RabbitMQ и Temporal</text><text x="302" y="442">Резервирование: full backup + WAL/PITR</text></g>
+<rect x="535" y="400" width="140" height="36" rx="6" fill="#e5f9ed" stroke="#9cddb4" stroke-width=".8"/>
+<circle cx="550" cy="418" r="7" fill="#16a45b"/><path d="M546 418 l3 3 5 -6" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
+<text x="611" y="415" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.7" font-weight="700" fill="#173d2a">Стек согласован и принят</text>
+<text x="611" y="425" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.7" font-weight="700" fill="#173d2a">к реализации прототипа</text>
 </svg>
