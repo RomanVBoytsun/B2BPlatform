@@ -1,34 +1,29 @@
 # Среда разработки и перенос на Linux
 
+Подробности настройки рабочей станции и переноса контейнерной среды. Состав технологий и их версии приведены в [каталоге технологического стека](README.md).
+
 ## Рабочая станция
 
-- ОС: Windows 11 x64.
-- Linux-среда: Ubuntu в WSL 2.
-- IDE: Visual Studio Code с расширениями C# и C# Dev Kit через Remote - WSL.
-- Исходники и рабочий каталог репозитория размещаются в Linux-файловой системе WSL 2.
-- Проектный минимум: 16 ГБ RAM, 4 логических CPU и 100 ГБ свободного SSD; рекомендуется 32 ГБ RAM, 8+ CPU и 200 ГБ SSD.
-- Docker Desktop 4.103.0 работает с Linux containers, WSL 2 backend и WSL integration.
+- Проект открывается в Visual Studio Code из Ubuntu WSL 2 через Remote - WSL.
+- Исходники, репозиторий и bind-mounted файлы размещаются в Linux-файловой системе WSL 2, не в /mnt/c.
+- Для полноценной работы Testcontainers из WSL требуется WSL integration и доступ к Docker Engine API.
+- Используются Linux containers. Windows containers не требуются.
+- Проектный профиль: минимум 16 ГБ RAM, 4 логических CPU и 100 ГБ свободного SSD; рекомендуется 32 ГБ RAM, 8+ CPU и 200 ГБ SSD.
 
 ## Локальная контейнерная среда
 
-Docker Desktop используется только на Windows-рабочих станциях. Для Testcontainers необходим доступ из WSL к Docker Engine API. Docker VMM не является основным backend для проекта без отдельного подтверждения совместимости.
+Docker Desktop используется только на Windows-рабочих станциях, не на сервере. Для проекта применяется WSL 2 backend. Docker VMM не используется как основной backend Testcontainers без отдельного подтверждения совместимости.
 
-**Условие:** Docker Desktop допускается к использованию только после подтверждения бесплатного Educational Use для каждого участника. Если условия не выполняются, разработчик использует Docker Engine в Linux-среде.
-
-## Целевая серверная среда
-
-- Ubuntu Server 26.04 LTS.
-- Docker Engine 29.10.2.
-- Docker Compose plugin 5.8.1.
-- Docker Buildx 0.39.1.
-
-Docker Desktop на сервер не устанавливается.
+**Условие лицензирования:** Docker Desktop допускается к использованию только после подтверждения бесплатного Educational Use для каждого участника. Если условие не выполняется, локальная разработка выполняется в Linux-среде с Docker Engine.
 
 ## Единая конфигурация
 
 Для разработки и Linux-развёртывания используется один проект Docker Compose и общие Dockerfile. Конфигурация и секреты передаются через окружение и защищённые файлы; секреты не встраиваются в образы и не хранятся в Git. Различия между хостами допускаются только через override-файлы при необходимости.
 
+## Целевая серверная среда
+
+Целевая платформа — Ubuntu Server LTS с Docker Engine и Compose plugin. Docker Desktop на сервер не устанавливается.
+
 ## Перенос
 
-Контейнеры и образы на Linux пересоздаются из Dockerfile и Compose. Данные PostgreSQL переносятся через pgBackRest backup/restore по ADR-138. Копирование работающего PGDATA, внутреннего хранилища Docker Desktop или виртуального диска WSL 2 не используется.
-
+Контейнеры и образы на Linux пересоздаются из Dockerfile и Compose. Данные PostgreSQL переносятся через pgBackRest backup/restore по [ADR-138](../project-management/06-decision-log/ADR-138-pgbackrest-backup-and-restore-for-prototype.md). Копирование работающего PGDATA, внутреннего хранилища Docker Desktop или виртуального диска WSL 2 не используется.
