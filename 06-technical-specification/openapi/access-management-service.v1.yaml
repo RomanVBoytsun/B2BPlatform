@@ -1,0 +1,356 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Access Management Service API
+  version: 1.0.0-draft
+  description: Проект API для согласования. Permission matrix должна быть утверждена отдельно.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/roles:
+    get:
+      operationId: listFixedRoles
+      summary: Получить фиксированный каталог ролей
+      tags: [Roles]
+      responses:
+        '200':
+          description: Фиксированные роли
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Role'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /api/v1/users/{userId}/role-assignments:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: listUserRoleAssignments
+      summary: Получить назначения ролей пользователя в своей организации
+      tags: [Roles]
+      responses:
+        '200':
+          description: Назначения ролей
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/RoleAssignment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      operationId: assignUserRole
+      summary: Назначить фиксированную роль
+      tags: [Roles]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [roleCode]
+              properties:
+                roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+      responses:
+        '201':
+          description: Роль назначена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignment'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/role-assignments/{assignmentId}/revoke:
+    parameters:
+      - name: assignmentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: revokeRoleAssignment
+      summary: Отозвать назначение роли
+      tags: [Roles]
+      responses:
+        '200':
+          description: Назначение отозвано
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignment'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/client-grants:
+    post:
+      operationId: grantClientAccess
+      summary: Предоставить доступ организации-Клиенту
+      description: Только уполномоченный Исполнитель. Требуется заключённый договор. Клиент не выдаёт доступ самому себе.
+      tags: [ClientAccess]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClientGrantCreate'
+      responses:
+        '201':
+          description: Доступ предоставлен
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrant'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /api/v1/client-grants/{grantId}:
+    parameters:
+      - name: grantId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getClientGrant
+      summary: Получить состояние выдачи доступа
+      tags: [ClientAccess]
+      responses:
+        '200':
+          description: ClientGrant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/client-grants/{grantId}/revocation:
+    parameters:
+      - name: grantId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: beginClientGrantRevocation
+      summary: Начать отзыв клиентского доступа
+      tags: [ClientAccess]
+      responses:
+        '202':
+          description: Отзыв начат; Grant находится в Revoking
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/client-grants/{grantId}/permits:
+    parameters:
+      - name: grantId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: acquireOperationPermit
+      summary: Получить permit для защищённой операции
+      description: Только аутентифицированный сервис-исполнитель. Выдача возможна только при Active и актуальной access_version.
+      tags: [OperationPermit]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OperationPermitRequest'
+      responses:
+        '201':
+          description: Permit выдан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationPermit'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/operation-permits/{operationId}/release:
+    parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: releaseOperationPermit
+      summary: Освободить permit после завершения операции
+      tags: [OperationPermit]
+      responses:
+        '200':
+          description: Permit освобождён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationPermit'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16 }
+  schemas:
+    Role:
+      type: object
+      additionalProperties: false
+      required: [roleCode]
+      properties:
+        roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+        displayName: { type: string, readOnly: true }
+    RoleAssignment:
+      type: object
+      additionalProperties: false
+      required: [assignmentId, userId, roleCode, state]
+      properties:
+        assignmentId: { type: string, format: uuid, readOnly: true }
+        userId: { type: string, format: uuid, readOnly: true }
+        roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+        state: { type: string, enum: [ACTIVE, REVOKED] }
+        assignedAt: { type: string, format: date-time, readOnly: true }
+        revokedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+    ClientGrantCreate:
+      type: object
+      additionalProperties: false
+      required: [clientOrganizationId, contractBasisReference]
+      properties:
+        clientOrganizationId: { type: string, format: uuid }
+        contractBasisReference:
+          type: object
+          additionalProperties: false
+          required: [contractId, contractType]
+          properties:
+            contractId: { type: string, format: uuid }
+            contractType: { type: string, const: TRANSPORT_ORGANIZATION }
+    ClientGrant:
+      type: object
+      additionalProperties: false
+      required: [grantId, executorOrganizationId, clientOrganizationId, state, accessVersion]
+      properties:
+        grantId: { type: string, format: uuid, readOnly: true }
+        executorOrganizationId: { type: string, format: uuid, readOnly: true }
+        clientOrganizationId: { type: string, format: uuid }
+        state: { type: string, enum: [ACTIVE, REVOKING, REVOKED] }
+        accessVersion: { type: integer, minimum: 1, readOnly: true }
+        grantedAt: { type: string, format: date-time, readOnly: true }
+        revokedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+    OperationPermitRequest:
+      type: object
+      additionalProperties: false
+      required: [operationId, callerServiceId, operationKind]
+      properties:
+        operationId: { type: string, format: uuid }
+        callerServiceId: { type: string }
+        operationKind: { type: string }
+    OperationPermit:
+      type: object
+      additionalProperties: false
+      required: [operationId, grantId, accessVersion, state]
+      properties:
+        operationId: { type: string, format: uuid }
+        grantId: { type: string, format: uuid }
+        accessVersion: { type: integer, minimum: 1 }
+        state: { type: string, enum: [ACQUIRED, RELEASED] }
+        acquiredAt: { type: string, format: date-time }
+        releasedAt: { type: [string, 'null'], format: date-time }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка запроса
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Объект отсутствует или недоступен
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт состояния/версии/уникальности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
