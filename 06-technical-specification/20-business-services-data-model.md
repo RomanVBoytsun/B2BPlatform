@@ -1,0 +1,53 @@
+# 06.20. Детализированная модель данных хозяйственных и коммуникационных сервисов
+
+## 1. Contract Service
+
+Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); number; internal_number; name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; executor_organization_id; customer_organization_id; created_at; updated_at.
+
+Дополнительно обязательны договорные роли сторон Заказчик/Исполнитель, представители, подписанты, снимки реквизитов обеих сторон на момент подписания, предмет и основные условия, основной ответственный сотрудник каждой стороны (FR-044). Вложенные группы данных моделируются структурированными объектами; не сохранять их как произвольный JSON без отдельного обоснования.
+
+ContractPartySnapshot хранит реквизиты стороны, отражённые в договоре на момент подписания; после подписания неизменяем. ContractResponsible связывает сторону договора с employee_id ответственного сотрудника этой стороны. Нельзя назначить сотрудника другой стороны без её полномочий.
+
+## 2. Document Registry Service
+
+DocumentCard содержит: document_id; document_type; number; document_date; author_sender; owner_organization_id; status; responsible_employee_id; nullable contract_id; nullable internal_number; nullable external_number; nullable external_number_source; nullable external_number_date.
+
+Внутренние номера выдаются для договоров организации перевозок и договоров присоединения по фиксированным правилам этапа 0. Универсальная настройка нумераторов относится к P2. Внешний номер регистрируется вручную с источником и датой; базовая уникальность действует в пределах организации и вида документа (FR-047–049). Параллельная выдача защищается атомарной последовательностью и уникальным ограничением.
+
+Файлы, сканы, содержание, версии и вложения не входят в прототип.
+
+## 3. Workflow & Approval
+
+ProcessInstance содержит process_instance_id, contract_id, contract_version, process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome.
+
+ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута и route_state. У сторон независимые маршруты.
+
+ProcessStep содержит step_id, route_id, sequence или parallel_group, step_definition_code, назначенного пользователя/роль в пределах предусмотренной модели, state, opened_at, closed_at. Назначение не может пересекать границу стороны.
+
+ApprovalDecision содержит decision_id, step_id, process_instance_id, contract_id, decision_type (согласование/утверждение/отказ), participant_user_id, comment, decided_at. Отказ окончательно закрывает текущий цикл; повторное решение по закрытому шагу запрещено.
+
+Точные состояния процесса/шага и фиксированные маршруты требуют утверждения; пользовательский конструктор не создаётся.
+
+## 4. Workspace
+
+TaskProjection содержит устойчивый task_id, source_step_id, process_instance_id, contract_id, organization_id, assigned_user_id/role reference, task_state, created_at, updated_at. Workspace не владеет решением: authoritative state принадлежит Workflow.
+
+Dashboard хранит только настройки, прямо предусмотренные FR-052; произвольный конструктор и виджеты не вводятся.
+
+## 5. Communication
+
+Chat: chat_id, chat_type (internal/interorganization), organizational scope или pair scope, created_at, state, basis_reference.
+
+ChatParticipant: chat_id, organization_id, user_id, membership_state, joined_at, left_at. Каждая организация управляет только собственными участниками.
+
+Message: message_id, chat_id, sender_user_id, sender_organization_id, text, created_at. Только текст; вложения не входят. Порядок сообщений детерминирован серверной последовательностью внутри чата; клиент не задаёт sender identity.
+
+Notification: notification_id, recipient_user_id, event_category W190–W197, source_reference, occurred_at, importance, relevance, delivery_state, read_at, processed_state. Состояние прочтения персонально адресату; доставка и прочтение раздельны.
+
+## 6. Independent Audit
+
+AuditEvent содержит audit_event_id, event_id, producer_service_id, category, actor_reference, organization_id, object_type, object_id, occurred_at, operation_id/correlation_id, result. FR-030 требует категорию, субъекта, организацию, объект, время и результат. Дополнительные поля нужны для аутентификации источника и дедупликации. Пароли, токены, секреты и полное содержимое чатов не включаются.
+
+## 7. Нерешённые детали
+
+Q-010 уточняет локальные хозяйственные сведения и контактные данные контрагента. Состояния ProcessInstance/Route/Step и фиксированные маршруты должны быть утверждены до выпуска миграций Workflow. Лимиты текста и сроки хранения сообщений/уведомлений требуют решения.
