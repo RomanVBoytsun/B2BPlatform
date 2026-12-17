@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="582pt" height="608pt"
+ viewBox="0.00 0.00 582.00 608.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 590)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-590 564,-590 564,18 -18,18"/>
+<text text-anchor="middle" x="273" y="-553.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;048 — Автоматическая выдача внутреннего номера</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M336.5,-544C336.5,-544 205.5,-544 205.5,-544 199.5,-544 193.5,-538 193.5,-532 193.5,-532 193.5,-520 193.5,-520 193.5,-514 199.5,-508 205.5,-508 205.5,-508 336.5,-508 336.5,-508 342.5,-508 348.5,-514 348.5,-520 348.5,-520 348.5,-532 348.5,-532 348.5,-538 342.5,-544 336.5,-544"/>
+<text text-anchor="middle" x="271" y="-523.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Регистрация договора</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="271,-467 168,-439 271,-411 374,-439 271,-467"/>
+<text text-anchor="middle" x="271" y="-436.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Вид договора</text>
+</g>
+<!-- A&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M271,-507.8C271,-498.25 271,-486.02 271,-474.58"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="273.52,-474.42 271,-467.22 268.48,-474.42 273.52,-474.42"/>
+</g>
+<!-- T -->
+<g id="node3" class="node">
+<title>T</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M249,-360C249,-360 57,-360 57,-360 51,-360 45,-354 45,-348 45,-348 45,-336 45,-336 45,-330 51,-324 57,-324 57,-324 249,-324 249,-324 255,-324 261,-330 261,-336 261,-336 261,-348 261,-348 261,-354 255,-360 249,-360"/>
+<text text-anchor="middle" x="153" y="-339.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Хозяйственный договор (FR&#45;044)</text>
+</g>
+<!-- Q&#45;&gt;T -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;T</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M245.69,-417.62C226.33,-402.04 199.71,-380.6 179.96,-364.7"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="181.51,-362.72 174.32,-360.17 178.35,-366.64 181.51,-362.72"/>
+<text text-anchor="middle" x="275.5" y="-383" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Организация перевозок</text>
+</g>
+<!-- P -->
+<g id="node4" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M486.5,-360C486.5,-360 293.5,-360 293.5,-360 287.5,-360 281.5,-354 281.5,-348 281.5,-348 281.5,-336 281.5,-336 281.5,-330 287.5,-324 293.5,-324 293.5,-324 486.5,-324 486.5,-324 492.5,-324 498.5,-330 498.5,-336 498.5,-336 498.5,-348 498.5,-348 498.5,-354 492.5,-360 486.5,-360"/>
+<text text-anchor="middle" x="390" y="-339.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор присоединения (FR&#45;018)</text>
+</g>
+<!-- Q&#45;&gt;P -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M300.69,-418.88C320.9,-405.87 344,-391 344,-391 344,-391 356.58,-377.87 368.58,-365.35"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="370.49,-367 373.65,-360.06 366.85,-363.51 370.49,-367"/>
+<text text-anchor="middle" x="395" y="-383" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Присоединение</text>
+</g>
+<!-- N -->
+<g id="node5" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M359,-283C359,-283 183,-283 183,-283 177,-283 171,-277 171,-271 171,-271 171,-255 171,-255 171,-249 177,-243 183,-243 183,-243 359,-243 359,-243 365,-243 371,-249 371,-255 371,-255 371,-271 371,-271 371,-277 365,-283 359,-283"/>
+<text text-anchor="middle" x="271" y="-266.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Фиксированное правило для</text>
+<text text-anchor="middle" x="271" y="-254.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">организации и вида договора</text>
+</g>
+<!-- T&#45;&gt;N -->
+<g id="edge4" class="edge">
+<title>T&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M179.19,-323.91C195.64,-313.18 217.07,-299.19 235.1,-287.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="236.91,-289.25 241.57,-283.21 234.16,-285.03 236.91,-289.25"/>
+</g>
+<!-- P&#45;&gt;N -->
+<g id="edge5" class="edge">
+<title>P&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M363.59,-323.91C346.86,-313.08 325,-298.94 306.73,-287.12"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="308.1,-285 300.68,-283.21 305.36,-289.23 308.1,-285"/>
+</g>
+<!-- E -->
+<g id="node6" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M247,-202C247,-202 25,-202 25,-202 19,-202 13,-196 13,-190 13,-190 13,-174 13,-174 13,-168 19,-162 25,-162 25,-162 247,-162 247,-162 253,-162 259,-168 259,-174 259,-174 259,-190 259,-190 259,-196 253,-202 247,-202"/>
+<text text-anchor="middle" x="136" y="-185.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Автоматическая выдача внутреннего</text>
+<text text-anchor="middle" x="136" y="-173.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">номера</text>
+</g>
+<!-- N&#45;&gt;E -->
+<g id="edge6" class="edge">
+<title>N&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M238.32,-242.88C219.31,-231.75 195.22,-217.66 175.19,-205.94"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="176.33,-203.68 168.85,-202.22 173.79,-208.03 176.33,-203.68"/>
+</g>
+<!-- X -->
+<g id="node9" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M521,-202C521,-202 291,-202 291,-202 285,-202 279,-196 279,-190 279,-190 279,-174 279,-174 279,-168 285,-162 291,-162 291,-162 521,-162 521,-162 527,-162 533,-168 533,-174 533,-174 533,-190 533,-190 533,-196 527,-202 521,-202"/>
+<text text-anchor="middle" x="406" y="-185.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Настройка нумераторов</text>
+<text text-anchor="middle" x="406" y="-173.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">пользователями не входит в прототип</text>
+</g>
+<!-- N&#45;&gt;X -->
+<g id="edge9" class="edge">
+<title>N&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M303.68,-242.88C322.69,-231.75 346.78,-217.66 366.81,-205.94"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="368.21,-208.03 373.15,-202.22 365.67,-203.68 368.21,-208.03"/>
+</g>
+<!-- R -->
+<g id="node7" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M234.5,-121C234.5,-121 37.5,-121 37.5,-121 31.5,-121 25.5,-115 25.5,-109 25.5,-109 25.5,-93 25.5,-93 25.5,-87 31.5,-81 37.5,-81 37.5,-81 234.5,-81 234.5,-81 240.5,-81 246.5,-87 246.5,-93 246.5,-93 246.5,-109 246.5,-109 246.5,-115 240.5,-121 234.5,-121"/>
+<text text-anchor="middle" x="136" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Номер закреплён за экземпляром</text>
+<text text-anchor="middle" x="136" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">договора</text>
+</g>
+<!-- E&#45;&gt;R -->
+<g id="edge7" class="edge">
+<title>E&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M136,-161.88C136,-151.86 136,-139.43 136,-128.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="138.52,-128.42 136,-121.22 133.48,-128.42 138.52,-128.42"/>
+</g>
+<!-- U -->
+<g id="node8" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M246,-40C246,-40 26,-40 26,-40 20,-40 14,-34 14,-28 14,-28 14,-12 14,-12 14,-6 20,0 26,0 26,0 246,0 246,0 252,0 258,-6 258,-12 258,-12 258,-28 258,-28 258,-34 252,-40 246,-40"/>
+<text text-anchor="middle" x="136" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">В той же области номер не выдаётся</text>
+<text text-anchor="middle" x="136" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">другому договору</text>
+</g>
+<!-- R&#45;&gt;U -->
+<g id="edge8" class="edge">
+<title>R&#45;&gt;U</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M136,-80.88C136,-70.86 136,-58.43 136,-47.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="138.52,-47.42 136,-40.22 133.48,-47.42 138.52,-47.42"/>
+</g>
+</g>
+</svg>
