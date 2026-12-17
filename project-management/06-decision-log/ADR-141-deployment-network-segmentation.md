@@ -39,7 +39,7 @@
 
 - [Модель развёртывания](../../05-deployment/README.md)
 - [ADR-126 — совместное размещение микросервисов](ADR-126-co-located-independent-microservices.md)
-- [ADR-077 — Caddy без API Gateway](ADR-077-caddy-reverse-proxy-without-api-gateway.md)
+- [ADR-077 — технологический baseline и маршрутизация Caddy](ADR-077-prototype-technology-baseline.md)
 - [ADR-133 — межсервисные контракты](ADR-133-minimal-interservice-contracts-for-prototype.md)
 - [ADR-135 — PgBouncer](ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)
 - [Технологический стек](../../04-technology-stack/README.md)
