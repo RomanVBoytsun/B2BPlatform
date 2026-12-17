@@ -1,0 +1,141 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Independent Audit Service API
+  version: 1.0.0-draft
+  description: Закрытый API приёма аудита и ограниченного чтения. Изменение/удаление принятой записи не предусмотрено.
+paths:
+  /internal/api/v1/audit-events:
+    post:
+      operationId: acceptAuditEvent
+      summary: Принять событие от доверенного producer
+      security:
+        - serviceBearer: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AuditEventEnvelope' }
+      responses:
+        '202':
+          description: Событие устойчиво принято
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuditReceipt' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/audit-events:
+    get:
+      operationId: queryAuditEvents
+      summary: Поиск аудиторских событий с отдельным разрешением
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: organizationId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - name: objectId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - name: from
+          in: query
+          required: false
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          required: false
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Разрешённые записи аудита
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/AuditEvent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16 }
+  schemas:
+    AuditEventEnvelope:
+      type: object
+      additionalProperties: false
+      required: [eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, result]
+      properties:
+        eventId: { type: string, format: uuid }
+        producerServiceId: { type: string }
+        category: { type: string }
+        actorReference: { type: string }
+        organizationId: { type: string, format: uuid }
+        objectType: { type: string }
+        objectId: { type: string, format: uuid }
+        occurredAt: { type: string, format: date-time }
+        operationId: { type: [string, 'null'], format: uuid }
+        correlationId: { type: string, format: uuid }
+        result: { type: string }
+    AuditReceipt:
+      type: object
+      required: [eventId, accepted, acceptedAt]
+      properties:
+        eventId: { type: string, format: uuid }
+        accepted: { type: boolean, const: true }
+        acceptedAt: { type: string, format: date-time }
+        duplicate: { type: boolean }
+    AuditEvent:
+      allOf:
+        - $ref: '#/components/schemas/AuditEventEnvelope'
+        - type: object
+          properties:
+            auditEventId: { type: string, format: uuid, readOnly: true }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт идемпотентности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
