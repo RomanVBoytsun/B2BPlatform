@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="823pt" height="514pt"
+ viewBox="0.00 0.00 823.00 514.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 496)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-496 805,-496 805,18 -18,18"/>
+<text text-anchor="middle" x="393.5" y="-459.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;049 — Регистрация внешнего юридического номера</text>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M498.5,-450C498.5,-450 282.5,-450 282.5,-450 276.5,-450 270.5,-444 270.5,-438 270.5,-438 270.5,-422 270.5,-422 270.5,-416 276.5,-410 282.5,-410 282.5,-410 498.5,-410 498.5,-410 504.5,-410 510.5,-416 510.5,-422 510.5,-422 510.5,-438 510.5,-438 510.5,-444 504.5,-450 498.5,-450"/>
+<text text-anchor="middle" x="390.5" y="-433.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Внутренний договор: перевозки или</text>
+<text text-anchor="middle" x="390.5" y="-421.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">присоединение</text>
+</g>
+<!-- I -->
+<g id="node2" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M505,-369C505,-369 276,-369 276,-369 270,-369 264,-363 264,-357 264,-357 264,-341 264,-341 264,-335 270,-329 276,-329 276,-329 505,-329 505,-329 511,-329 517,-335 517,-341 517,-341 517,-357 517,-357 517,-363 511,-369 505,-369"/>
+<text text-anchor="middle" x="390.5" y="-352.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сотрудник указывает внешний номер,</text>
+<text text-anchor="middle" x="390.5" y="-340.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">источник и дату</text>
+</g>
+<!-- C&#45;&gt;I -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M390.5,-409.88C390.5,-399.86 390.5,-387.43 390.5,-376.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="393.02,-376.42 390.5,-369.22 387.98,-376.42 393.02,-376.42"/>
+</g>
+<!-- Q -->
+<g id="node3" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="390.5,-288 169.5,-236 390.5,-184 611.5,-236 390.5,-288"/>
+<text text-anchor="middle" x="390.5" y="-245.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Номер уже закреплён за другим</text>
+<text text-anchor="middle" x="390.5" y="-233.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">договором той же организации и</text>
+<text text-anchor="middle" x="390.5" y="-221.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">вида?</text>
+</g>
+<!-- I&#45;&gt;Q -->
+<g id="edge2" class="edge">
+<title>I&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M390.5,-328.92C390.5,-319.58 390.5,-307.77 390.5,-295.76"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="393.02,-295.47 390.5,-288.27 387.98,-295.47 393.02,-295.47"/>
+</g>
+<!-- S -->
+<g id="node4" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M237,-127C237,-127 12,-127 12,-127 6,-127 0,-121 0,-115 0,-115 0,-99 0,-99 0,-93 6,-87 12,-87 12,-87 237,-87 237,-87 243,-87 249,-93 249,-99 249,-99 249,-115 249,-115 249,-121 243,-127 237,-127"/>
+<text text-anchor="middle" x="124.5" y="-110.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сохранить внешний номер, источник,</text>
+<text text-anchor="middle" x="124.5" y="-98.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">дату и связь с договором</text>
+</g>
+<!-- Q&#45;&gt;S -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;S</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M318.87,-200.8C271.93,-178.39 211.94,-149.75 171.1,-130.25"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="172.05,-127.91 164.46,-127.08 169.88,-132.46 172.05,-127.91"/>
+<text text-anchor="middle" x="252.5" y="-156" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- R -->
+<g id="node5" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M499.5,-125C499.5,-125 281.5,-125 281.5,-125 275.5,-125 269.5,-119 269.5,-113 269.5,-113 269.5,-101 269.5,-101 269.5,-95 275.5,-89 281.5,-89 281.5,-89 499.5,-89 499.5,-89 505.5,-89 511.5,-95 511.5,-101 511.5,-101 511.5,-113 511.5,-113 511.5,-119 505.5,-125 499.5,-125"/>
+<text text-anchor="middle" x="390.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Регистрация дубликата отклоняется</text>
+</g>
+<!-- Q&#45;&gt;R -->
+<g id="edge4" class="edge">
+<title>Q&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M390.5,-183.71C390.5,-166.17 390.5,-147.33 390.5,-132.84"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="393.02,-132.47 390.5,-125.27 387.98,-132.47 393.02,-132.47"/>
+<text text-anchor="middle" x="397.5" y="-156" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node7" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M775,-133C775,-133 544,-133 544,-133 538,-133 532,-127 532,-121 532,-121 532,-93 532,-93 532,-87 538,-81 544,-81 544,-81 775,-81 775,-81 781,-81 787,-87 787,-93 787,-93 787,-121 787,-121 787,-127 781,-133 775,-133"/>
+<text text-anchor="middle" x="659.5" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Совпадение в другой организации или</text>
+<text text-anchor="middle" x="659.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">другом виде само по себе не</text>
+<text text-anchor="middle" x="659.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">конфликт</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge7" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M462.94,-200.8C505.6,-180.66 558.93,-155.48 599.27,-136.44"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="600.7,-138.55 606.14,-133.19 598.55,-133.99 600.7,-138.55"/>
+</g>
+<!-- E -->
+<g id="node6" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M370,-40C370,-40 143,-40 143,-40 137,-40 131,-34 131,-28 131,-28 131,-12 131,-12 131,-6 137,0 143,0 143,0 370,0 370,0 376,0 382,-6 382,-12 382,-12 382,-28 382,-28 382,-34 376,-40 370,-40"/>
+<text text-anchor="middle" x="256.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Внутренний номер договора сохранён</text>
+<text text-anchor="middle" x="256.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">(FR&#45;048)</text>
+</g>
+<!-- S&#45;&gt;E -->
+<g id="edge5" class="edge">
+<title>S&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M154.12,-86.92C173.82,-74.24 199.81,-57.5 220.68,-44.07"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="222.29,-46.03 226.98,-40.01 219.56,-41.79 222.29,-46.03"/>
+</g>
+<!-- R&#45;&gt;E -->
+<g id="edge6" class="edge">
+<title>R&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M363.38,-88.8C343.11,-75.94 315.18,-58.22 292.96,-44.12"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="294.28,-41.98 286.85,-40.25 291.58,-46.24 294.28,-41.98"/>
+</g>
+</g>
+</svg>
