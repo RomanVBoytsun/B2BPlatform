@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1023pt" height="397pt"
+ viewBox="0.00 0.00 1022.50 397.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 379)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-379 1004.5,-379 1004.5,18 -18,18"/>
+<text text-anchor="middle" x="493.25" y="-342.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;045 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M290,-331C290,-331 177,-331 177,-331 171,-331 165,-325 165,-319 165,-319 165,-307 165,-307 165,-301 171,-295 177,-295 177,-295 290,-295 290,-295 296,-295 302,-301 302,-307 302,-307 302,-319 302,-319 302,-325 296,-331 290,-331"/>
+<text text-anchor="middle" x="233.5" y="-310.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор №1: А и К1</text>
+</g>
+<!-- V -->
+<g id="node2" class="node">
+<title>V</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="233.5,-252 26.5,-212 233.5,-172 440.5,-212 233.5,-252"/>
+<text text-anchor="middle" x="233.5" y="-215.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор и карточка документа</text>
+<text text-anchor="middle" x="233.5" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">доступны?</text>
+</g>
+<!-- A&#45;&gt;V -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;V</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M233.5,-294.76C233.5,-284.94 233.5,-272.12 233.5,-259.56"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="236.02,-259.42 233.5,-252.22 230.98,-259.42 236.02,-259.42"/>
+</g>
+<!-- D -->
+<g id="node3" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M217.5,-121C217.5,-121 29.5,-121 29.5,-121 23.5,-121 17.5,-115 17.5,-109 17.5,-109 17.5,-93 17.5,-93 17.5,-87 23.5,-81 29.5,-81 29.5,-81 217.5,-81 217.5,-81 223.5,-81 229.5,-87 229.5,-93 229.5,-93 229.5,-109 229.5,-109 229.5,-115 223.5,-121 217.5,-121"/>
+<text text-anchor="middle" x="123.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Связь с существующей учётной</text>
+<text text-anchor="middle" x="123.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">карточкой документа FR&#45;047</text>
+</g>
+<!-- V&#45;&gt;D -->
+<g id="edge2" class="edge">
+<title>V&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M200.5,-178.3C183.7,-161.65 163.63,-141.76 148.19,-126.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="149.61,-124.33 142.73,-121.05 146.07,-127.91 149.61,-124.33"/>
+<text text-anchor="middle" x="179.5" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node5" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M427.5,-119C427.5,-119 261.5,-119 261.5,-119 255.5,-119 249.5,-113 249.5,-107 249.5,-107 249.5,-95 249.5,-95 249.5,-89 255.5,-83 261.5,-83 261.5,-83 427.5,-83 427.5,-83 433.5,-83 439.5,-89 439.5,-95 439.5,-95 439.5,-107 439.5,-107 439.5,-113 433.5,-119 427.5,-119"/>
+<text text-anchor="middle" x="344.5" y="-98.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Связывание не допускается</text>
+</g>
+<!-- V&#45;&gt;N -->
+<g id="edge4" class="edge">
+<title>V&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M266.8,-178.3C284.59,-160.83 306.02,-139.79 321.86,-124.23"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="323.63,-126.02 327.01,-119.18 320.1,-122.43 323.63,-126.02"/>
+<text text-anchor="middle" x="312.5" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- R -->
+<g id="node4" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M235,-40C235,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 235,0 235,0 241,0 247,-6 247,-12 247,-12 247,-28 247,-28 247,-34 241,-40 235,-40"/>
+<text text-anchor="middle" x="123.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Документ доступен из договора №1 в</text>
+<text text-anchor="middle" x="123.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">пределах прав</text>
+</g>
+<!-- D&#45;&gt;R -->
+<g id="edge3" class="edge">
+<title>D&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M123.5,-80.88C123.5,-70.86 123.5,-58.43 123.5,-47.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="126.02,-47.42 123.5,-40.22 120.98,-47.42 126.02,-47.42"/>
+</g>
+<!-- B -->
+<g id="node6" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M666,-331C666,-331 503,-331 503,-331 497,-331 491,-325 491,-319 491,-319 491,-307 491,-307 491,-301 497,-295 503,-295 503,-295 666,-295 666,-295 672,-295 678,-301 678,-307 678,-307 678,-319 678,-319 678,-325 672,-331 666,-331"/>
+<text text-anchor="middle" x="584.5" y="-310.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор №2: те же стороны</text>
+</g>
+<!-- X -->
+<g id="node7" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M696.5,-232C696.5,-232 472.5,-232 472.5,-232 466.5,-232 460.5,-226 460.5,-220 460.5,-220 460.5,-204 460.5,-204 460.5,-198 466.5,-192 472.5,-192 472.5,-192 696.5,-192 696.5,-192 702.5,-192 708.5,-198 708.5,-204 708.5,-204 708.5,-220 708.5,-220 708.5,-226 702.5,-232 696.5,-232"/>
+<text text-anchor="middle" x="584.5" y="-215.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Без связи документ в договоре №2 не</text>
+<text text-anchor="middle" x="584.5" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">появляется</text>
+</g>
+<!-- B&#45;&gt;X -->
+<g id="edge5" class="edge">
+<title>B&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M584.5,-294.76C584.5,-279.57 584.5,-257.22 584.5,-239.73"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="587.02,-239.27 584.5,-232.07 581.98,-239.27 587.02,-239.27"/>
+</g>
+<!-- P -->
+<g id="node8" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M947,-333C947,-333 768,-333 768,-333 762,-333 756,-327 756,-321 756,-321 756,-305 756,-305 756,-299 762,-293 768,-293 768,-293 947,-293 947,-293 953,-293 959,-299 959,-305 959,-305 959,-321 959,-321 959,-327 953,-333 947,-333"/>
+<text text-anchor="middle" x="857.5" y="-316.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Повторное связывание тех же</text>
+<text text-anchor="middle" x="857.5" y="-304.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">объектов</text>
+</g>
+<!-- E -->
+<g id="node9" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M974.5,-232C974.5,-232 740.5,-232 740.5,-232 734.5,-232 728.5,-226 728.5,-220 728.5,-220 728.5,-204 728.5,-204 728.5,-198 734.5,-192 740.5,-192 740.5,-192 974.5,-192 974.5,-192 980.5,-192 986.5,-198 986.5,-204 986.5,-204 986.5,-220 986.5,-220 986.5,-226 980.5,-232 974.5,-232"/>
+<text text-anchor="middle" x="857.5" y="-215.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Используется существующая карточка;</text>
+<text text-anchor="middle" x="857.5" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">копия не создаётся</text>
+</g>
+<!-- P&#45;&gt;E -->
+<g id="edge6" class="edge">
+<title>P&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M857.5,-292.91C857.5,-277.71 857.5,-256.26 857.5,-239.41"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="860.02,-239.23 857.5,-232.03 854.98,-239.23 860.02,-239.23"/>
+</g>
+</g>
+</svg>
