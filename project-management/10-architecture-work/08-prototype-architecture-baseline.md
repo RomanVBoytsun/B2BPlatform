@@ -283,8 +283,8 @@ Person, Employee, Employment, User и Account остаются раздельн�
 1. Стендовая настройка PgBouncer session pooling, Npgsql `Pooling=false` и минимального серверного механизма маршрутизации по доверенному storage scope.
 2. Конкретные PostgreSQL grants, default privileges и настройки PgBouncer по ADR-135/136.
 3. Реализация provisioning-операций микросервисов и безопасная передача запросов от Tenant Lifecycle Service.
-4. Связь operation permit ADR-131 с защищённой операцией доступа к данным.
-5. Системное подключение Tenant Lifecycle Service к собственному каталогу.
+4. Реализация и стендовая проверка operation permit по ADR-131.
+5. Реализация внутреннего интерфейса Tenant Lifecycle Service и подключения к отдельной схеме каталога в Central Owner DB.
 6. Настройки резервирования, восстановления и проверка изоляции на стенде.
 7. Выбор инструмента миграций, формат учёта версии схемы и порядок запуска миграций при релизе.
 
