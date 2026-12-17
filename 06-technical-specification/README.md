@@ -66,6 +66,18 @@
 | [15. Каталог API-операций](15-api-operation-inventory.md) | Трассировка FR к операциям каждого сервиса |
 | [16. Матрица проверки NFR](16-nfr-verification-matrix.md) | Методы и доказательства проверки безопасности, надёжности, производительности и эксплуатации |
 
+## Детализация моделей, API и испытаний
+
+| Документ | Содержание |
+|---|---|
+| [17. Модель данных базовых сервисов](17-core-services-data-model.md) | Поля и правила Organization, Participation, Tenant, Workforce и Access Management |
+| [18. API-контракты базовых сервисов](18-core-services-api-contracts.md) | Проект REST API для первых пяти сервисов |
+| [19. Тесты базовых сервисов](19-core-service-test-cases.md) | Проверяемые сценарии Organization, Participation, Tenant, Workforce и Access |
+| [20. Модель данных хозяйственных сервисов](20-business-services-data-model.md) | Contract, Document Registry, Workflow, Workspace, Communication и Audit |
+| [21. API-контракты хозяйственных сервисов](21-business-services-api-contracts.md) | Проект REST API остальных семи сервисов |
+| [22. Матрица межсервисных контрактов](22-cross-service-contract-matrix.md) | Взаимодействия, владельцы и открытые контрактные блокеры |
+| [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Проверяемые сценарии Counterparty, Contract, Document, Workflow, Workspace, Communication и Audit |
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
