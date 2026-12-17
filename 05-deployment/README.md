@@ -66,13 +66,13 @@
 2. **Application Network** — внутренние HTTPS-вызовы между микросервисами.
 3. **Data Access Network** — runtime-подключения микросервисов к PgBouncer.
 4. **Database Network** — соединения PgBouncer и Keycloak с PostgreSQL, а также ограниченные подключения для миграций, provisioning и администрирования.
-5. **Management / Backup Network** — SSH-обслуживание узла и административное сопровождение резервирования/восстановления. pgBackRest работает внутри контейнера PostgreSQL и обращается к PGDATA/WAL локально по ADR-138.
+5. **Management / Backup Zone** — административное обслуживание Linux-хоста, ограничение SSH и сопровождение резервирования/восстановления. pgBackRest работает внутри контейнера PostgreSQL и обращается к PGDATA/WAL локально по ADR-138; отдельная Docker-сеть для него не требуется.
 
 Из внешней сети публикуется TCP 443 на Caddy. SSH (TCP 22) разрешается только с утверждённых административных адресов. TCP 80 не открывается; выпуск сертификатов выполняется через TLS-ALPN-01 на TCP 443. Порты микросервисов, PgBouncer и PostgreSQL не публикуются на внешних интерфейсах. Административная консоль Keycloak не доступна из общего интернета.
 
 Обычные runtime-подключения микросервисов проходят через PgBouncer. Прямые подключения к PostgreSQL ограничены отдельными provisioning-, migration- и administrative-операциями с соответствующими ролями. Keycloak подключается непосредственно к собственной Keycloak DB; использование PgBouncer для Keycloak не устанавливается.
 
-Все синхронные соединения используют HTTPS либо PostgreSQL TLS с TLS 1.2/1.3 и обязательной проверкой сертификатов. Сетевые ограничения не заменяют аутентификацию вызывающего сервиса, проверку организационного контекста, бизнес-полномочий и operation permit. Сегменты являются логическими Docker-сетями; конкретные имена сетей, адреса, firewall rules и настройки портов определяются при технической реализации. Отдельные API Gateway, service mesh и брокер сообщений не вводятся.
+Все синхронные соединения используют HTTPS либо PostgreSQL TLS с TLS 1.2/1.3 и обязательной проверкой сертификатов. Сетевые ограничения не заменяют аутентификацию вызывающего сервиса, проверку организационного контекста, бизнес-полномочий и operation permit. Это логические сегменты и зоны доступа, а не требование к пяти Docker-сетям или физическим интерфейсам. Caddy подключается к Edge Network и Application Network для маршрутизации к публичным API и Keycloak; Keycloak — к Application Network и Database Network; микросервисы с доступом к данным — к Application Network и Data Access Network; PgBouncer — к Data Access Network и Database Network. Management / Backup Zone обеспечивается средствами управления Linux-хостом и не обязана быть отдельной Docker-сетью. Конкретные имена сетей, адреса, firewall rules и настройки портов определяются при технической реализации. Отдельные API Gateway, service mesh и брокер сообщений не вводятся.
 
 ## 5. Базы данных и инфраструктурные компоненты
 
@@ -205,4 +205,19 @@ GitHub Actions может использоваться только в пред�
 Технической реализации и последующей проверке подлежат Docker Compose, Dockerfile и digest образов, точные сетевые имена и правила firewall, конфигурации TLS и доверенных CA, readiness conditions, параметры volumes и файловых прав, способ предоставления секретов, миграционные задания, команды запуска pgBackRest, systemd timer, CI/CD automation, мониторинг и стендовые проверки обновления/отката/восстановления.
 
 Эти детали не считаются выполненными или испытанными только на основании согласования модели развёртывания. Новые инфраструктурные компоненты не добавляются без подтверждённой необходимости и согласования.
+
+## Связанные решения
+
+- [ADR-126 — совместное размещение микросервисов](../project-management/06-decision-log/ADR-126-co-located-independent-microservices.md)
+- [ADR-127 — отдельная БД на организацию и микросервис](../project-management/06-decision-log/ADR-127-database-per-organization-and-microservice.md)
+- [ADR-134 — релиз микросервиса после миграций](../project-management/06-decision-log/ADR-134-single-microservice-release-after-database-migrations.md)
+- [ADR-135 — PgBouncer](../project-management/06-decision-log/ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)
+- [ADR-136 — роли PostgreSQL](../project-management/06-decision-log/ADR-136-postgresql-roles-for-prototype.md)
+- [ADR-137 — EF Core migration bundles](../project-management/06-decision-log/ADR-137-ef-core-migration-bundles-for-prototype.md)
+- [ADR-138 — pgBackRest](../project-management/06-decision-log/ADR-138-pgbackrest-backup-and-restore-for-prototype.md)
+- [ADR-139 — согласование технологического стека](../project-management/06-decision-log/ADR-139-technology-stack-approval.md)
+- [ADR-140 — состав окружений](../project-management/06-decision-log/ADR-140-deployment-environments.md)
+- [ADR-141 — сетевая сегментация](../project-management/06-decision-log/ADR-141-deployment-network-segmentation.md)
+- [ADR-142 — размещение инфраструктурных компонентов](../project-management/06-decision-log/ADR-142-infrastructure-component-placement.md)
+- [ADR-143 — порядок развёртывания и обновления](../project-management/06-decision-log/ADR-143-deployment-and-release-sequence.md)
 
