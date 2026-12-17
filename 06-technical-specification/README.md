@@ -49,3 +49,4 @@
 - [05. EF Core migration bundle: сборка и выполнение](05-ef-core-migration-bundle-execution.md) — подготовка артефакта, прямое подключение Migrator, обход обязательных БД и единый релиз.
 - [06. pgBackRest: резервирование и восстановление](06-pgbackrest-backup-and-restore.md) — WAL/PITR, Backup Agent, POSIX repository, восстановление выбранной БД и согласованного набора БД.
 - [07. Аутентификация межсервисных вызовов](07-service-to-service-authentication.md) — Keycloak service accounts, Client Credentials, проверка issuer/audience/client identity и связь с operation permit.
+- [08. Последовательность технической проверки прототипа](08-technical-verification-sequence.md) — порядок запуска тестов PG/PB/PR/OP/MIG/BK/S2S и сквозные сценарии без дублирования критериев.
