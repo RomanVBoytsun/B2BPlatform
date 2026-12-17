@@ -78,6 +78,20 @@
 | [22. Матрица межсервисных контрактов](22-cross-service-contract-matrix.md) | Взаимодействия, владельцы и открытые контрактные блокеры |
 | [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Проверяемые сценарии Counterparty, Contract, Document, Workflow, Workspace, Communication и Audit |
 
+## Контракты событий, физическая модель и права
+
+| Документ | Содержание |
+|---|---|
+| [25. Каталог межсервисных событий](25-event-catalog-and-schemas.md) | Event envelope, каталог событий, правила доставки и дедупликации |
+| [26. Стандарт физической модели PostgreSQL](26-postgresql-physical-model-standard.md) | Типы, ограничения, индексы, транзакции, миграции и пример DDL |
+| [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Коды разрешений и вопросы распределения по трём фиксированным ролям |
+| [28. Предложения по Q-003 и Q-010](28-q003-q010-proposals.md) | Минимальные справочники и предлагаемая детализация локальной карточки контрагента |
+
+## Машинно-читаемые контракты
+
+- [JSON Schema: Event Envelope v1](schemas/event-envelope-v1.schema.json) — общий envelope для событий Outbox/Inbox.
+- [OpenAPI: Organization Service v1 (draft)](openapi/organization-service.v1.yaml) — первый машинно-читаемый API-контракт для согласования. Это проект, не утверждённый действующий endpoint.
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
