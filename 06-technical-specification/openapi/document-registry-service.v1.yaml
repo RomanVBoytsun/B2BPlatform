@@ -1,0 +1,229 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Document Registry Service API
+  version: 1.0.0-draft
+  description: Учётные карточки и номера без файлов, сканов, версий и ЭДО.
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/documents:
+    get:
+      operationId: listDocumentCards
+      summary: Реестр учётных карточек документов
+      parameters:
+        - name: contractId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - name: documentType
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: Реестр
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/DocumentCard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: createDocumentCard
+      summary: Создать учётную карточку документа
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DocumentCardCreate' }
+      responses:
+        '201':
+          description: Карточка создана
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/documents/{documentId}:
+    parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getDocumentCard
+      summary: Получить учётную карточку
+      responses:
+        '200':
+          description: Карточка
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/documents/{documentId}/internal-number:
+    parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: assignInternalDocumentNumber
+      summary: Выдать внутренний регистрационный номер
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '200':
+          description: Номер назначен
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/documents/{documentId}/external-number:
+    parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: registerExternalLegalNumber
+      summary: Зарегистрировать внешний юридический номер
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [externalNumber, source, registeredAt]
+              properties:
+                externalNumber: { type: string, minLength: 1 }
+                source: { type: string, minLength: 1 }
+                registeredAt: { type: string, format: date }
+      responses:
+        '200':
+          description: Внешний номер зарегистрирован
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/documents/{documentId}/contract-link:
+    parameters:
+      - name: documentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: linkDocumentToContract
+      summary: Связать карточку с договором
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [contractId]
+              properties:
+                contractId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Связь установлена
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16 }
+  schemas:
+    DocumentCardCreate:
+      type: object
+      additionalProperties: false
+      required: [documentType, documentDate, status]
+      properties:
+        documentType: { type: string }
+        number: { type: [string, 'null'] }
+        documentDate: { type: string, format: date }
+        authorSender: { type: [string, 'null'] }
+        status: { type: string }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+        contractId: { type: [string, 'null'], format: uuid }
+    DocumentCard:
+      type: object
+      additionalProperties: false
+      required: [documentId, documentType, documentDate, ownerOrganizationId, status]
+      properties:
+        documentId: { type: string, format: uuid, readOnly: true }
+        documentType: { type: string }
+        number: { type: [string, 'null'] }
+        documentDate: { type: string, format: date }
+        authorSender: { type: [string, 'null'] }
+        ownerOrganizationId: { type: string, format: uuid, readOnly: true }
+        status: { type: string }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+        contractId: { type: [string, 'null'], format: uuid }
+        internalNumber: { type: [string, 'null'], readOnly: true }
+        externalNumber: { type: [string, 'null'] }
+        externalNumberSource: { type: [string, 'null'] }
+        externalNumberDate: { type: [string, 'null'], format: date }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Объект отсутствует или недоступен
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт состояния или уникальности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
