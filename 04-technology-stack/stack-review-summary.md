@@ -13,7 +13,7 @@
 | Backend | .NET/ASP.NET Core 11.0.1; SDK 11.0.101; EF Core 11.0.1; Npgsql 11.0.0 | Совместимость диапазонов пакетов подтверждена; сборка/restore/test не выполнены |
 | Testing | xUnit v3 4.0.4; VSTest adapter 4.0.2; Microsoft.NET.Test.Sdk 18.13.0; Testcontainers 4.17.0; Playwright .NET 1.66.0 | NuGet metadata и release notes совместимы с net11; выбрать только VSTest, не смешивать с MTP без отдельной настройки |
 | Observability | OpenTelemetry 1.22.0; instrumentation 1.21.0; Jaeger 2.23.0 | Hosting package имеет net11 asset; instrumentation packages требуют locked restore; Jaeger только диагностический, без роли аудита |
-| Frontend | Node.js 26.15.1 LTS/npm 11.21.3; React 19.3.1; TypeScript 7.0.2; Ant Design 6.7.4; Vite 8.4.4/plugin-react 6.3.1; React Router 8.5.5; keycloak-js 26.2.5 | Peer ranges удовлетворены; нужен production build/type-check/OIDC test. Node 26.15.1 official Docker image ещё не опубликован, build image требуется синхронизировать |
+| Frontend | Node.js 26.15.1 LTS/npm 11.21.3; React 19.3.1; TypeScript 7.0.2; Ant Design 6.7.4; Vite 8.4.4/plugin-react 6.3.1; React Router 8.5.5; keycloak-js 26.2.5 | Peer ranges удовлетворены; лицензии прямых пакетов сверены. Официального Docker tag 26.15.1 нет; принято собрать свой build image на digest-pinned Debian Bookworm Slim из подписанного Node archive; build image, SBOM и scan ещё предстоят. |
 | Data / Identity | PostgreSQL 18.7; Keycloak 26.8.3 | PostgreSQL 19.0 не выбран до официального подтверждения совместимости Keycloak; Keycloak 26.8.3 актуален |
 | Database services | PgBouncer 1.26.2; pgBackRest 2.60.1 | PgBouncer 1.26.2 — security release от 15.12.2026; pgBackRest сохраняет ADR-138 |
 | Edge / security | Caddy 2.11.9; HTTPS/TLS на всех предусмотренных сетевых участках | Кандидаты сохранены; TLS/CA/SAN и отказ при неверном сертификате не испытаны |
@@ -22,7 +22,7 @@
 ## 2. Условия до окончательного согласования
 
 1. Подтвердить образовательное право использования Docker Desktop для каждого из четырёх участников. Если оно не подтверждено, заменить Docker Desktop на бесплатную Linux-среду разработчика; целевой Linux Engine не меняется.
-2. Синхронизировать Node.js 26.15.1 между WSL и frontend build image: дождаться официального multi-arch образа либо создать собственный из подписанного Node archive на закреплённом Debian base.
+2. Создать и проверить собственный frontend build image с Node.js 26.15.1: digest-pinned Debian Bookworm Slim, подписанный официальный Node archive, проверка подписи SHASUMS/SHA-256, multi-arch build, SBOM и Trivy scan.
 3. Получить фактические `.sln`, `.csproj`, `package.json`, lock-файлы, Dockerfile и Compose; выполнить locked restore, build, type-check, tests и Trivy scans.
 4. Выполнить T13/T18: один Compose-проект и Testcontainers на Docker Desktop WSL 2 и Linux Engine; проверить перенос PostgreSQL через pgBackRest.
 5. Проверить фактические digest, platform manifests, SBOM и лицензии всех прямых, транзитивных и dev dependencies. Неизвестные лицензии разобрать вручную.
