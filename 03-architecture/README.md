@@ -4,6 +4,10 @@
 
 [Согласованная архитектурная основа прототипа](../project-management/10-architecture-work/08-prototype-architecture-baseline.md).
 
+<p align="center"><img src="../project-management/10-architecture-work/images/c4-context-stage-0.svg" alt="C4 L1 — контекст системы" width="1100" /></p>
+
+<p align="center"><img src="../project-management/10-architecture-work/images/c4-container-stage-0.svg" alt="C4 L2 — контейнеры и хранилища" width="1200" /></p>
+
 ## 2. Подготовка к техническому проектированию
 
 [Реестр задач T-00: перечень, последовательность, результаты и статусы](../project-management/10-architecture-work/T-00-architecture-preparation-register.md).
