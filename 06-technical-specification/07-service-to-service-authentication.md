@@ -23,6 +23,15 @@ Client Credentials подтверждает идентичность вызыв�
 
 Service account Tenant Lifecycle Service используется для запросов к provisioning operations микросервисов. Provisioning operation принимает запрос только от доверенного client_id Tenant Lifecycle Service. Для lookup каталога каждый микросервис обращается к Tenant Lifecycle Service под собственной сервисной идентичностью.
 
+
+## 2.1. Защищённое соединение с Keycloak и reverse proxy
+
+- Все обращения приложений к OIDC discovery, token endpoint и JWKS Keycloak выполняются по HTTPS с проверкой цепочки доверия и имени сервера. Отключение проверки сертификата не допускается.
+- Публичный hostname Keycloak задаётся полным HTTPS URL. При работе за Caddy применяется `proxy-headers=xforwarded`; `proxy-trusted-addresses` ограничивается адресом или CIDR внутренней сети Caddy. Keycloak не должен доверять forwarded headers от произвольных контейнеров.
+- Caddy проксирует запросы к HTTPS listener Keycloak (TLS re-encryption). Сертификат Keycloak содержит DNS SAN, совпадающий с именем upstream; Caddy доверяет CA, выпустившему этот сертификат. HTTP upstream и `tls_insecure_skip_verify` запрещены.
+- Keycloak не публикует HTTP listener в сетях приложения. Порт HTTPS доступен только Caddy и тем внутренним сервисам, которым необходимы OIDC endpoints. Прямой доступ к административным маршрутам и realm `master` из публичной сети закрыт.
+- Сервисные учётные данные Client Credentials хранятся вне Git и образов, передаются в контейнер при запуске из защищённого хранилища окружения и не попадают в журналы.
+
 ## 3. Проверка токена получателем
 
 Каждый внутренний API доступен по HTTPS во внутренней сети и проверяет access token через ASP.NET Core JWT Bearer:
