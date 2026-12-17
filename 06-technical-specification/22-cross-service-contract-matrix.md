@@ -1,0 +1,44 @@
+# 06.22. Матрица межсервисных контрактов
+
+## Взаимодействия и владельцы
+
+| Источник | Получатель | Назначение | Контракт | FR/ADR |
+|---|---|---|---|---|
+| Participation & Accession | Organization | Найти/подтвердить global identity | HTTPS API | FR-001–004, 018 |
+| Participation & Accession | Tenant Lifecycle | Подготовить/активировать тенант по основанию | HTTPS command + result | FR-020–023 |
+| Tenant Lifecycle | Provisioner | Создать БД/роли/размещение | Закрытый внутренний API | ADR-127, PR |
+| Tenant Lifecycle | Workforce | Проверить/назначить первого администратора | HTTPS API | FR-022 |
+| Workforce | Keycloak | Создать/связать/блокировать внешнюю учётную запись в разрешённом объёме | Admin API / OIDC | FR-009–012, 016–017 |
+| Backend services | Access Management | Проверить разрешение и получить operation permit | HTTPS internal API | FR-013–016, 026–028, ADR-131 |
+| Access Management | Independent Audit | Критическое событие доступа | Outbox → internal API | FR-030, ADR-132 |
+| Counterparty | Organization | Читать глобальные реквизиты и подтвердить ссылку | HTTPS API | FR-002–004, 033–034 |
+| Access Management | Counterparty | Согласовать отображаемый признак Клиент с ClientGrant | Command/event; схема подлежит утверждению | FR-026–027 |
+| Contract | Workflow & Approval | Запустить процесс и получить итог | Command + result event | FR-046, 050–051 |
+| Workflow & Approval | Workspace | Создать/обновить/закрыть задачи | Outbox event | FR-040, 052–055 |
+| Workflow & Approval | Contract | Передать итог независимого маршрута | Internal command/event | FR-046, 050–051 |
+| Contract | Document Registry | Создать/связать учётную карточку | HTTPS API | FR-045, 047–049 |
+| Business services | Communication | События для уведомлений | Outbox events | FR-058–061 |
+| Communication | Access Management | Проверить актуальность доступа к чату/уведомлению | HTTPS internal API | FR-027, 057, 060 |
+| All services | Independent Audit | Значимые действия | Outbox → Audit API | FR-030, ADR-128/129/132 |
+
+## Обязательные свойства
+
+1. Producer владеет семантикой события и версией схемы.
+2. Consumer не изменяет данные producer напрямую.
+3. Синхронная команда применяется только там, где нужен немедленный результат; длительные операции имеют operation ID и состояние.
+4. Событие публикуется после фиксации локальной транзакции через Outbox.
+5. Consumer дедуплицирует event_id и фиксирует Inbox вместе с локальным эффектом.
+6. Порядок событий определяется aggregate/entity ID и sequence/version; запоздалое событие не перезаписывает более новое состояние.
+7. Таймаут не доказывает неуспех команды; результат запрашивается по operation ID.
+8. Access Management — авторитетный владелец ClientGrant и permit.
+9. Contract — владелец статуса договора; Workflow — владелец процесса/шагов; Workspace — только проекция задач.
+10. Communication проверяет доступ на чтение/отправку, а не доверяет факту доставки уведомления.
+
+## Контрактные блокеры
+
+- Точные JSON Schema событий.
+- DTO и правила повторов для Participation↔Tenant.
+- Согласование признака «Клиент» между локальной карточкой и ClientGrant без двух источников истины.
+- Контракт Contract↔Workflow для результатов независимых маршрутов.
+- События задач и восстановление TaskProjection.
+- Каталог AuditEvent и классификация критических операций.
