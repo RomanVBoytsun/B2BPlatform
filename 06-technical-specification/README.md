@@ -48,3 +48,4 @@
 - [04. Operation permit и отзыв клиентского доступа](04-operation-permit-and-access-revocation.md) — сериализация выдачи permit и отзыва ClientGrant, идемпотентное освобождение и сверка после сбоя.
 - [05. EF Core migration bundle: сборка и выполнение](05-ef-core-migration-bundle-execution.md) — подготовка артефакта, прямое подключение Migrator, обход обязательных БД и единый релиз.
 - [06. pgBackRest: резервирование и восстановление](06-pgbackrest-backup-and-restore.md) — WAL/PITR, Backup Agent, POSIX repository, восстановление выбранной БД и согласованного набора БД.
+- [07. Аутентификация межсервисных вызовов](07-service-to-service-authentication.md) — Keycloak service accounts, Client Credentials, проверка issuer/audience/client identity и связь с operation permit.
