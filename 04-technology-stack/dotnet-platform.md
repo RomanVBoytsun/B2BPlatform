@@ -41,3 +41,14 @@
 ## Открытые проверки
 
 Совместимость Testcontainers 4.17.0, xUnit v3 4.0.4, Playwright .NET 1.66.0, OpenTelemetry .NET 1.22.0 и остальных тестовых/диагностических пакетов с net11.0 должна подтверждаться фактическим locked restore, build и test. Совместимость по нижнему target framework или NuGet metadata сама по себе не является результатом испытания.
+
+## Официальные источники
+
+- [Политика поддержки .NET](https://dotnet.microsoft.com/en-us/platform/support/policy)
+- [Выпуск .NET 11.0.1](https://github.com/dotnet/core/blob/main/release-notes/11.0/11.0.1/11.0.1.md)
+- [Установка .NET на Windows и матрица Visual Studio](https://learn.microsoft.com/en-us/dotnet/core/install/windows)
+- [Официальные теги .NET SDK images](https://github.com/dotnet/dotnet-docker/blob/main/README.sdk.md)
+- [Официальные теги ASP.NET runtime images](https://github.com/dotnet/dotnet-docker/blob/main/README.aspnet.md)
+- [Npgsql EF Core 11 release notes](https://www.npgsql.org/efcore/release-notes/11.0.html)
+- [Npgsql EF Core provider 11.0.0 и зависимости](https://www.nuget.org/packages/Npgsql.EntityFrameworkCore.PostgreSQL/11.0.0)
+- [Testcontainers 4.17.0](https://www.nuget.org/packages/Testcontainers/4.17.0)
