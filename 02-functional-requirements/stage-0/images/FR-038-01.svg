@@ -1,85 +1,102 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="728pt" height="344pt"
- viewBox="0.00 0.00 727.50 344.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 326)">
+<svg width="801pt" height="421pt"
+ viewBox="0.00 0.00 800.50 421.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 403)">
 <title>G</title>
-<polygon fill="white" stroke="transparent" points="-18,18 -18,-326 709.5,-326 709.5,18 -18,18"/>
-<text text-anchor="middle" x="345.75" y="-289.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;038 — Функциональная схема</text>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-403 782.5,-403 782.5,18 -18,18"/>
+<text text-anchor="middle" x="382.25" y="-366.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;038 — Функциональная схема</text>
 <!-- A -->
 <g id="node1" class="node">
 <title>A</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M203,-280C203,-280 12,-280 12,-280 6,-280 0,-274 0,-268 0,-268 0,-252 0,-252 0,-246 6,-240 12,-240 12,-240 203,-240 203,-240 209,-240 215,-246 215,-252 215,-252 215,-268 215,-268 215,-274 209,-280 203,-280"/>
-<text text-anchor="middle" x="107.5" y="-263.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Ручной запуск уполномоченным</text>
-<text text-anchor="middle" x="107.5" y="-251.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">инициатором</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M242.5,-357C242.5,-357 51.5,-357 51.5,-357 45.5,-357 39.5,-351 39.5,-345 39.5,-345 39.5,-329 39.5,-329 39.5,-323 45.5,-317 51.5,-317 51.5,-317 242.5,-317 242.5,-317 248.5,-317 254.5,-323 254.5,-329 254.5,-329 254.5,-345 254.5,-345 254.5,-351 248.5,-357 242.5,-357"/>
+<text text-anchor="middle" x="147" y="-340.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Ручной запуск уполномоченным</text>
+<text text-anchor="middle" x="147" y="-328.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">инициатором</text>
 </g>
 <!-- V -->
 <g id="node2" class="node">
 <title>V</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M315,-200C315,-200 120,-200 120,-200 114,-200 108,-194 108,-188 108,-188 108,-172 108,-172 108,-166 114,-160 120,-160 120,-160 315,-160 315,-160 321,-160 327,-166 327,-172 327,-172 327,-188 327,-188 327,-194 321,-200 315,-200"/>
-<text text-anchor="middle" x="217.5" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Проверка готовности карточки и</text>
-<text text-anchor="middle" x="217.5" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">источника запуска</text>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="235,-276 25,-224 235,-172 445,-224 235,-276"/>
+<text text-anchor="middle" x="235" y="-233.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка готова: Проект, поля</text>
+<text text-anchor="middle" x="235" y="-221.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">заполнены, обе стороны имеют</text>
+<text text-anchor="middle" x="235" y="-209.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">доступ, источник допустим?</text>
 </g>
 <!-- A&#45;&gt;V -->
 <g id="edge1" class="edge">
 <title>A&#45;&gt;V</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M134.41,-239.92C149.46,-229.25 168.34,-215.86 184.3,-204.54"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="186.07,-206.37 190.49,-200.15 183.16,-202.26 186.07,-206.37"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M162.13,-316.92C171.59,-304.99 184.23,-289.04 196.33,-273.78"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="198.61,-274.96 201.11,-267.75 194.66,-271.83 198.61,-274.96"/>
 </g>
 <!-- C -->
 <g id="node4" class="node">
 <title>C</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M309.5,-120C309.5,-120 125.5,-120 125.5,-120 119.5,-120 113.5,-114 113.5,-108 113.5,-108 113.5,-92 113.5,-92 113.5,-86 119.5,-80 125.5,-80 125.5,-80 309.5,-80 309.5,-80 315.5,-80 321.5,-86 321.5,-92 321.5,-92 321.5,-108 321.5,-108 321.5,-114 315.5,-120 309.5,-120"/>
-<text text-anchor="middle" x="217.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Экземпляр предопределённого</text>
-<text text-anchor="middle" x="217.5" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">процесса</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M213,-121C213,-121 29,-121 29,-121 23,-121 17,-115 17,-109 17,-109 17,-93 17,-93 17,-87 23,-81 29,-81 29,-81 213,-81 213,-81 219,-81 225,-87 225,-93 225,-93 225,-109 225,-109 225,-115 219,-121 213,-121"/>
+<text text-anchor="middle" x="121" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Экземпляр предопределённого</text>
+<text text-anchor="middle" x="121" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">процесса</text>
 </g>
 <!-- V&#45;&gt;C -->
 <g id="edge3" class="edge">
 <title>V&#45;&gt;C</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M217.5,-159.72C217.5,-149.99 217.5,-138.04 217.5,-127.46"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="220.02,-127.26 217.5,-120.06 214.98,-127.26 220.02,-127.26"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M195.77,-181.36C178.56,-163.09 158.95,-142.28 144.13,-126.55"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="145.67,-124.51 138.9,-121 142.01,-127.97 145.67,-124.51"/>
+<text text-anchor="middle" x="175" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node5" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M441,-121C441,-121 257,-121 257,-121 251,-121 245,-115 245,-109 245,-109 245,-93 245,-93 245,-87 251,-81 257,-81 257,-81 441,-81 441,-81 447,-81 453,-87 453,-93 453,-93 453,-109 453,-109 453,-115 447,-121 441,-121"/>
+<text text-anchor="middle" x="349" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Двустороннее согласование не</text>
+<text text-anchor="middle" x="349" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">запускается</text>
+</g>
+<!-- V&#45;&gt;N -->
+<g id="edge4" class="edge">
+<title>V&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M274.23,-181.36C291.44,-163.09 311.05,-142.28 325.87,-126.55"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="327.99,-127.97 331.1,-121 324.33,-124.51 327.99,-127.97"/>
+<text text-anchor="middle" x="323" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
 </g>
 <!-- B -->
 <g id="node3" class="node">
 <title>B</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M405.5,-278C405.5,-278 247.5,-278 247.5,-278 241.5,-278 235.5,-272 235.5,-266 235.5,-266 235.5,-254 235.5,-254 235.5,-248 241.5,-242 247.5,-242 247.5,-242 405.5,-242 405.5,-242 411.5,-242 417.5,-248 417.5,-254 417.5,-254 417.5,-266 417.5,-266 417.5,-272 411.5,-278 405.5,-278"/>
-<text text-anchor="middle" x="326.5" y="-257.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Предусмотренное событие</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M445,-355C445,-355 287,-355 287,-355 281,-355 275,-349 275,-343 275,-343 275,-331 275,-331 275,-325 281,-319 287,-319 287,-319 445,-319 445,-319 451,-319 457,-325 457,-331 457,-331 457,-343 457,-343 457,-349 451,-355 445,-355"/>
+<text text-anchor="middle" x="366" y="-334.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Предусмотренное событие</text>
 </g>
 <!-- B&#45;&gt;V -->
 <g id="edge2" class="edge">
 <title>B&#45;&gt;V</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M302.58,-241.88C287.29,-230.94 267.24,-216.6 250.45,-204.58"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="251.75,-202.41 244.43,-200.27 248.82,-206.51 251.75,-202.41"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M345.82,-318.9C330.27,-305.73 308.04,-286.89 287.57,-269.54"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="288.97,-267.43 281.85,-264.69 285.71,-271.27 288.97,-267.43"/>
 </g>
 <!-- D -->
-<g id="node5" class="node">
+<g id="node6" class="node">
 <title>D</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M326.5,-40C326.5,-40 108.5,-40 108.5,-40 102.5,-40 96.5,-34 96.5,-28 96.5,-28 96.5,-12 96.5,-12 96.5,-6 102.5,0 108.5,0 108.5,0 326.5,0 326.5,0 332.5,0 338.5,-6 338.5,-12 338.5,-12 338.5,-28 338.5,-28 338.5,-34 332.5,-40 326.5,-40"/>
-<text text-anchor="middle" x="217.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Зафиксированы инициатор и связь с</text>
-<text text-anchor="middle" x="217.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">карточкой договора</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M230,-40C230,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 230,0 230,0 236,0 242,-6 242,-12 242,-12 242,-28 242,-28 242,-34 236,-40 230,-40"/>
+<text text-anchor="middle" x="121" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Зафиксированы инициатор и связь с</text>
+<text text-anchor="middle" x="121" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">карточкой договора</text>
 </g>
 <!-- C&#45;&gt;D -->
-<g id="edge4" class="edge">
+<g id="edge5" class="edge">
 <title>C&#45;&gt;D</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M217.5,-79.72C217.5,-69.99 217.5,-58.04 217.5,-47.46"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="220.02,-47.26 217.5,-40.06 214.98,-47.26 220.02,-47.26"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M121,-80.88C121,-70.86 121,-58.43 121,-47.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="123.52,-47.42 121,-40.22 118.48,-47.42 123.52,-47.42"/>
 </g>
 <!-- E -->
-<g id="node6" class="node">
+<g id="node7" class="node">
 <title>E</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M679.5,-278C679.5,-278 449.5,-278 449.5,-278 443.5,-278 437.5,-272 437.5,-266 437.5,-266 437.5,-254 437.5,-254 437.5,-248 443.5,-242 449.5,-242 449.5,-242 679.5,-242 679.5,-242 685.5,-242 691.5,-248 691.5,-254 691.5,-254 691.5,-266 691.5,-266 691.5,-272 685.5,-278 679.5,-278"/>
-<text text-anchor="middle" x="564.5" y="-257.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Повторная обработка того же события</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M752.5,-357C752.5,-357 531.5,-357 531.5,-357 525.5,-357 519.5,-351 519.5,-345 519.5,-345 519.5,-329 519.5,-329 519.5,-323 525.5,-317 531.5,-317 531.5,-317 752.5,-317 752.5,-317 758.5,-317 764.5,-323 764.5,-329 764.5,-329 764.5,-345 764.5,-345 764.5,-351 758.5,-357 752.5,-357"/>
+<text text-anchor="middle" x="642" y="-340.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Повтор события или повторный цикл</text>
+<text text-anchor="middle" x="642" y="-328.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">той же карточки</text>
 </g>
 <!-- F -->
-<g id="node7" class="node">
+<g id="node8" class="node">
 <title>F</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M641.5,-198C641.5,-198 487.5,-198 487.5,-198 481.5,-198 475.5,-192 475.5,-186 475.5,-186 475.5,-174 475.5,-174 475.5,-168 481.5,-162 487.5,-162 487.5,-162 641.5,-162 641.5,-162 647.5,-162 653.5,-168 653.5,-174 653.5,-174 653.5,-186 653.5,-186 653.5,-192 647.5,-198 641.5,-198"/>
-<text text-anchor="middle" x="564.5" y="-177.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Второй цикл не создаётся</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M719,-242C719,-242 565,-242 565,-242 559,-242 553,-236 553,-230 553,-230 553,-218 553,-218 553,-212 559,-206 565,-206 565,-206 719,-206 719,-206 725,-206 731,-212 731,-218 731,-218 731,-230 731,-230 731,-236 725,-242 719,-242"/>
+<text text-anchor="middle" x="642" y="-221.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Второй цикл не создаётся</text>
 </g>
 <!-- E&#45;&gt;F -->
-<g id="edge5" class="edge">
+<g id="edge6" class="edge">
 <title>E&#45;&gt;F</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M564.5,-241.69C564.5,-231.09 564.5,-217.35 564.5,-205.62"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="567.02,-205.46 564.5,-198.26 561.98,-205.46 567.02,-205.46"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M642,-316.92C642,-298.23 642,-269.68 642,-249.36"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="644.52,-249.22 642,-242.02 639.48,-249.22 644.52,-249.22"/>
 </g>
 </g>
 </svg>
