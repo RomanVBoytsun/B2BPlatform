@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 665" width="850" height="665" role="img" aria-labelledby="title desc">
+<title id="title">FR-060-01 — Просмотр и обработка персональных уведомлений</title>
+<desc id="desc">Адресат просматривает доступные уведомления. Отметка прочтения изменяет статус только текущего адресата. Переход к исходному объекту возможен при действующем праве доступа.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect width="850" height="665" rx="14" fill="#fff"/>
+<g text-anchor="middle" font-family="Arial,sans-serif" fill="#172b42" font-size="18">
+<text x="425" y="33" font-size="23" font-weight="bold">Просмотр и обработка персональных уведомлений</text>
+<rect x="240" y="57" width="370" height="65" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="425" y="83" font-weight="bold">FR-060</text><text x="425" y="107">Персональный центр уведомлений</text>
+<rect x="75" y="151" width="700" height="105" rx="9" fill="#eff6ff" stroke="#4682bf" stroke-width="2"/>
+<text x="425" y="179" font-weight="bold">Просмотр доступных уведомлений</text><text x="425" y="207">Прочитанные и непрочитанные</text><text x="425" y="234" font-size="16">Источник, время, тип, важность, актуальность</text>
+<rect x="35" y="311" width="300" height="75" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="185" y="340">Отметить</text><text x="185" y="365">прочитанным</text>
+<rect x="465" y="311" width="350" height="75" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="640" y="340">Переход к исходному</text><text x="640" y="365">объекту</text>
+<rect x="35" y="429" width="300" height="80" rx="9" fill="#ecfdf5" stroke="#198754" stroke-width="2"/>
+<text x="185" y="462">Обновлён статус</text><text x="185" y="487">только у адресата</text>
+<path d="M640 409L825 469L640 529L455 469Z" fill="#fff7ed" stroke="#c77b20" stroke-width="2"/>
+<text x="640" y="462">Право доступа</text><text x="640" y="485">действует?</text>
+<rect x="390" y="580" width="205" height="60" rx="9" fill="#fff1f2" stroke="#b45309" stroke-width="2"/>
+<text x="492.5" y="616">Доступ запрещён</text>
+<rect x="615" y="580" width="210" height="60" rx="9" fill="#ecfdf5" stroke="#198754" stroke-width="2"/>
+<text x="720" y="616">Объект открыт</text>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)">
+<path d="M425 122V151"/><path d="M425 256V281H185V311"/><path d="M425 256V281H640V311"/><path d="M185 386V429"/><path d="M640 386V409"/><path d="M455 469H415V552H492.5V580"/><path d="M640 529V552H720V580"/>
+</g><text x="424" y="455" fill="#9a3412" font-size="15" font-weight="bold">Нет</text><text x="670" y="543" fill="#15803d" font-size="15" font-weight="bold">Да</text>
+</g></svg>
