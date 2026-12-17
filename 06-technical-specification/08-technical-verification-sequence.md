@@ -60,7 +60,7 @@
 
 ## 5. Связанные материалы
 
-- [Согласованная архитектурная основа и AT-01–AT-21](../project-management/10-architecture-work/08-prototype-architecture-baseline.md)
+- [Архитектурная основа прототипа](../03-architecture/prototype-baseline.md)
 - [Реестр архитектурных задач T-00](../project-management/10-architecture-work/T-00-architecture-preparation-register.md)
 - [Технические материалы прототипа](README.md)
 
