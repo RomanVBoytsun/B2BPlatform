@@ -49,6 +49,8 @@
 
 Для PostgreSQL и PgBouncer включается TLS на каждом сетевом участке с проверкой сертификата сервера. Это PostgreSQL/TLS, а не HTTPS. TLS между Caddy и upstream-приложениями и TLS между самими микросервисами не заменяются внешним TLS termination.
 
+Для PgBouncer явно задаются `client_tls_sslmode=require`, `client_tls_protocols=secure`, `client_tls_cert_file` и `client_tls_key_file`; Npgsql проверяет сертификат PgBouncer через `SSL Mode=VerifyFull`. На исходящем участке задаются `server_tls_sslmode=verify-full`, `server_tls_protocols=secure` и `server_tls_ca_file`; PostgreSQL — `ssl=on`, `ssl_min_protocol_version=TLSv1.2`. Значение `secure` в PgBouncer означает TLS 1.2 и TLS 1.3. `require` шифрует клиентское соединение, но не проверяет клиентский сертификат; mTLS не вводится без отдельного решения.
+
 
 
 ### Уточнения совместимости и платформы
