@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="460pt" height="498pt"
+ viewBox="0.00 0.00 460.00 498.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 480)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-480 442,-480 442,18 -18,18"/>
+<text text-anchor="middle" x="212" y="-443.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;028 — Разграничение ответственности</text>
+<g id="clust1" class="cluster">
+<title>cluster_T</title>
+<path fill="#f5f7fa" stroke="#a5b7c9" d="M44,-8C44,-8 294,-8 294,-8 300,-8 306,-14 306,-20 306,-20 306,-336 306,-336 306,-342 300,-348 294,-348 294,-348 44,-348 44,-348 38,-348 32,-342 32,-336 32,-336 32,-20 32,-20 32,-14 38,-8 44,-8"/>
+<text text-anchor="middle" x="169" y="-334.4" font-family="DejaVu Sans" font-size="12.00">Тенант Клиента</text>
+</g>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M258,-434C258,-434 182,-434 182,-434 176,-434 170,-428 170,-422 170,-422 170,-410 170,-410 170,-404 176,-398 182,-398 182,-398 258,-398 258,-398 264,-398 270,-404 270,-410 270,-410 270,-422 270,-422 270,-428 264,-434 258,-434"/>
+<text text-anchor="middle" x="220" y="-413.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исполнитель</text>
+</g>
+<!-- K -->
+<g id="node2" class="node">
+<title>K</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M201.5,-313C201.5,-313 78.5,-313 78.5,-313 72.5,-313 66.5,-307 66.5,-301 66.5,-301 66.5,-289 66.5,-289 66.5,-283 72.5,-277 78.5,-277 78.5,-277 201.5,-277 201.5,-277 207.5,-277 213.5,-283 213.5,-289 213.5,-289 213.5,-301 213.5,-301 213.5,-307 207.5,-313 201.5,-313"/>
+<text text-anchor="middle" x="140" y="-292.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Организация&#45;Клиент</text>
+</g>
+<!-- A&#45;&gt;K -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;K</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M183.28,-397.8C162.64,-388.14 141,-378 141,-378 141,-378 140.6,-344.99 140.3,-320.86"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="142.82,-320.56 140.21,-313.39 137.78,-320.62 142.82,-320.56"/>
+<text text-anchor="middle" x="212.5" y="-370" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Предоставляет и отзывает</text>
+<text text-anchor="middle" x="212.5" y="-359" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">доступ FR&#45;026 / FR&#45;027</text>
+</g>
+<!-- U -->
+<g id="node4" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M236,-139C236,-139 102,-139 102,-139 96,-139 90,-133 90,-127 90,-127 90,-115 90,-115 90,-109 96,-103 102,-103 102,-103 236,-103 236,-103 242,-103 248,-109 248,-115 248,-115 248,-127 248,-127 248,-133 242,-139 236,-139"/>
+<text text-anchor="middle" x="169" y="-118.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пользователи Клиента</text>
+</g>
+<!-- A&#45;&gt;U -->
+<g id="edge5" class="edge">
+<title>A&#45;&gt;U</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M250.22,-397.8C267.19,-388.14 285,-378 285,-378 285,-378 285,-159 285,-159 285,-159 252.98,-148.79 222.59,-139.09"/>
+<text text-anchor="middle" x="342.5" y="-249" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Не управляет ролями</text>
+</g>
+<!-- B -->
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M210,-226C210,-226 66,-226 66,-226 60,-226 54,-220 54,-214 54,-214 54,-202 54,-202 54,-196 60,-190 66,-190 66,-190 210,-190 210,-190 216,-190 222,-196 222,-202 222,-202 222,-214 222,-214 222,-220 216,-226 210,-226"/>
+<text text-anchor="middle" x="138" y="-205.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор Клиента</text>
+</g>
+<!-- K&#45;&gt;B -->
+<g id="edge2" class="edge">
+<title>K&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M139.6,-276.8C139.3,-264.36 138.9,-247.36 138.58,-233.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="141.09,-233.31 138.4,-226.18 136.05,-233.43 141.09,-233.31"/>
+</g>
+<!-- B&#45;&gt;U -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;U</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M137.54,-189.8C137.27,-180.14 137,-170 137,-170 137,-170 137,-159 137,-159 137,-159 142.57,-152.56 149.06,-145.06"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="151.32,-146.29 154.12,-139.2 147.51,-143 151.32,-146.29"/>
+<text text-anchor="middle" x="210.5" y="-162" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Назначает и отзывает роли</text>
+</g>
+<!-- P -->
+<g id="node5" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M279.5,-62C279.5,-62 58.5,-62 58.5,-62 52.5,-62 46.5,-56 46.5,-50 46.5,-50 46.5,-34 46.5,-34 46.5,-28 52.5,-22 58.5,-22 58.5,-22 279.5,-22 279.5,-22 285.5,-22 291.5,-28 291.5,-34 291.5,-34 291.5,-50 291.5,-50 291.5,-56 285.5,-62 279.5,-62"/>
+<text text-anchor="middle" x="169" y="-45.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Операции в пределах ролей,</text>
+<text text-anchor="middle" x="169" y="-33.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">клиентского доступа и типа тенанта</text>
+</g>
+<!-- U&#45;&gt;P -->
+<g id="edge4" class="edge">
+<title>U&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M169,-102.91C169,-93.12 169,-80.62 169,-69.57"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="171.52,-69.41 169,-62.21 166.48,-69.41 171.52,-69.41"/>
+</g>
+</g>
+</svg>

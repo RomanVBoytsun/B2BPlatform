@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="787pt" height="369pt"
+ viewBox="0.00 0.00 786.50 369.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 351)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-351 768.5,-351 768.5,18 -18,18"/>
+<text text-anchor="middle" x="375.25" y="-314.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;021 — Функциональная схема</text>
+<!-- O -->
+<g id="node1" class="node">
+<title>O</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M236,-303C236,-303 12,-303 12,-303 6,-303 0,-297 0,-291 0,-291 0,-279 0,-279 0,-273 6,-267 12,-267 12,-267 236,-267 236,-267 242,-267 248,-273 248,-279 248,-279 248,-291 248,-291 248,-297 242,-303 236,-303"/>
+<text text-anchor="middle" x="124" y="-282.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Владелец: первоначальная настройка</text>
+</g>
+<!-- I -->
+<g id="node2" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M477,-224C477,-224 305,-224 305,-224 299,-224 293,-218 293,-212 293,-212 293,-196 293,-196 293,-190 299,-184 305,-184 305,-184 477,-184 477,-184 483,-184 489,-190 489,-196 489,-196 489,-212 489,-212 489,-218 483,-224 477,-224"/>
+<text text-anchor="middle" x="391" y="-207.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подтверждённая глобальная</text>
+<text text-anchor="middle" x="391" y="-195.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">идентичность</text>
+</g>
+<!-- O&#45;&gt;I -->
+<g id="edge1" class="edge">
+<title>O&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M181.61,-266.96C221.98,-255.01 276.21,-238.96 319.37,-226.19"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="320.28,-228.55 326.47,-224.09 318.85,-223.72 320.28,-228.55"/>
+</g>
+<!-- Q -->
+<g id="node5" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="391,-143 247,-115 391,-87 535,-115 391,-143"/>
+<text text-anchor="middle" x="391" y="-112.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Тенант существует?</text>
+</g>
+<!-- I&#45;&gt;Q -->
+<g id="edge4" class="edge">
+<title>I&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M391,-183.69C391,-173.92 391,-161.76 391,-150.45"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="393.52,-150.37 391,-143.17 388.48,-150.37 393.52,-150.37"/>
+</g>
+<!-- U -->
+<g id="node3" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M501.5,-305C501.5,-305 280.5,-305 280.5,-305 274.5,-305 268.5,-299 268.5,-293 268.5,-293 268.5,-277 268.5,-277 268.5,-271 274.5,-265 280.5,-265 280.5,-265 501.5,-265 501.5,-265 507.5,-265 513.5,-271 513.5,-277 513.5,-277 513.5,-293 513.5,-293 513.5,-299 507.5,-305 501.5,-305"/>
+<text text-anchor="middle" x="391" y="-288.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пользователь: действующий договор</text>
+<text text-anchor="middle" x="391" y="-276.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">присоединения</text>
+</g>
+<!-- U&#45;&gt;I -->
+<g id="edge2" class="edge">
+<title>U&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M391,-264.88C391,-254.86 391,-242.43 391,-231.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="393.52,-231.42 391,-224.22 388.48,-231.42 393.52,-231.42"/>
+</g>
+<!-- C -->
+<g id="node4" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M738.5,-305C738.5,-305 545.5,-305 545.5,-305 539.5,-305 533.5,-299 533.5,-293 533.5,-293 533.5,-277 533.5,-277 533.5,-271 539.5,-265 545.5,-265 545.5,-265 738.5,-265 738.5,-265 744.5,-265 750.5,-271 750.5,-277 750.5,-277 750.5,-293 750.5,-293 750.5,-299 744.5,-305 738.5,-305"/>
+<text text-anchor="middle" x="642" y="-288.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Клиент: решение Исполнителя и</text>
+<text text-anchor="middle" x="642" y="-276.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">заключённый договор</text>
+</g>
+<!-- C&#45;&gt;I -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M581.56,-264.98C544.55,-253.33 497.11,-238.4 458.82,-226.35"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="459.41,-223.89 451.79,-224.13 457.9,-228.7 459.41,-223.89"/>
+</g>
+<!-- E -->
+<g id="node6" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M372.5,-36C372.5,-36 197.5,-36 197.5,-36 191.5,-36 185.5,-30 185.5,-24 185.5,-24 185.5,-12 185.5,-12 185.5,-6 191.5,0 197.5,0 197.5,0 372.5,0 372.5,0 378.5,0 384.5,-6 384.5,-12 384.5,-12 384.5,-24 384.5,-24 384.5,-30 378.5,-36 372.5,-36"/>
+<text text-anchor="middle" x="285" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Использовать существующий</text>
+</g>
+<!-- Q&#45;&gt;E -->
+<g id="edge5" class="edge">
+<title>Q&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M366.15,-91.73C349.1,-76.45 326.59,-56.28 309.6,-41.05"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="311.11,-39.02 304.07,-36.09 307.75,-42.77 311.11,-39.02"/>
+<text text-anchor="middle" x="345" y="-59" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node7" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M577.5,-36C577.5,-36 416.5,-36 416.5,-36 410.5,-36 404.5,-30 404.5,-24 404.5,-24 404.5,-12 404.5,-12 404.5,-6 410.5,0 416.5,0 416.5,0 577.5,0 577.5,0 583.5,0 589.5,-6 589.5,-12 589.5,-12 589.5,-24 589.5,-24 589.5,-30 583.5,-36 577.5,-36"/>
+<text text-anchor="middle" x="497" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Создать отдельный тенант</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge6" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M415.85,-91.73C432.9,-76.45 455.41,-56.28 472.4,-41.05"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="474.25,-42.77 477.93,-36.09 470.89,-39.02 474.25,-42.77"/>
+<text text-anchor="middle" x="464" y="-59" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+</g>
+</svg>

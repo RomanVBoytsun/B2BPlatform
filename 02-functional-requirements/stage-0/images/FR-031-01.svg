@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="626pt" height="272pt"
+ viewBox="0.00 0.00 625.50 272.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 254)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-254 607.5,-254 607.5,18 -18,18"/>
+<text text-anchor="middle" x="294.75" y="-217.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;031 — Функциональная модель НСИ</text>
+<!-- P -->
+<g id="node1" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M312.5,-208C312.5,-208 124.5,-208 124.5,-208 118.5,-208 112.5,-202 112.5,-196 112.5,-196 112.5,-180 112.5,-180 112.5,-174 118.5,-168 124.5,-168 124.5,-168 312.5,-168 312.5,-168 318.5,-168 324.5,-174 324.5,-180 324.5,-180 324.5,-196 324.5,-196 324.5,-202 318.5,-208 312.5,-208"/>
+<text text-anchor="middle" x="218.5" y="-191.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Платформа: типы организаций,</text>
+<text text-anchor="middle" x="218.5" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">договоров, документов</text>
+</g>
+<!-- N -->
+<g id="node2" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M311,-117C311,-117 126,-117 126,-117 120,-117 114,-111 114,-105 114,-105 114,-93 114,-93 114,-87 120,-81 126,-81 126,-81 311,-81 311,-81 317,-81 323,-87 323,-93 323,-93 323,-105 323,-105 323,-111 317,-117 311,-117"/>
+<text text-anchor="middle" x="218.5" y="-96.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">НСИ: фиксированные значения</text>
+</g>
+<!-- P&#45;&gt;N -->
+<g id="edge1" class="edge">
+<title>P&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M218.5,-167.69C218.5,-154.94 218.5,-138.11 218.5,-124.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="221.02,-124.39 218.5,-117.19 215.98,-124.39 221.02,-124.39"/>
+</g>
+<!-- A -->
+<g id="node5" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M197,-40C197,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 197,0 197,0 203,0 209,-6 209,-12 209,-12 209,-28 209,-28 209,-34 203,-40 197,-40"/>
+<text text-anchor="middle" x="104.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Организация А: использование</text>
+<text text-anchor="middle" x="104.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">значений</text>
+</g>
+<!-- N&#45;&gt;A -->
+<g id="edge4" class="edge">
+<title>N&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M193.2,-80.91C177.31,-70.18 156.6,-56.19 139.19,-44.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="140.31,-42.15 132.94,-40.21 137.49,-46.33 140.31,-42.15"/>
+</g>
+<!-- B -->
+<g id="node6" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M426,-40C426,-40 241,-40 241,-40 235,-40 229,-34 229,-28 229,-28 229,-12 229,-12 229,-6 235,0 241,0 241,0 426,0 426,0 432,0 438,-6 438,-12 438,-12 438,-28 438,-28 438,-34 432,-40 426,-40"/>
+<text text-anchor="middle" x="333.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Организация Б: использование</text>
+<text text-anchor="middle" x="333.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">значений</text>
+</g>
+<!-- N&#45;&gt;B -->
+<g id="edge5" class="edge">
+<title>N&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M244.02,-80.91C260.05,-70.18 280.94,-56.19 298.51,-44.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="300.23,-46.31 304.81,-40.21 297.43,-42.12 300.23,-46.31"/>
+</g>
+<!-- F -->
+<g id="node3" class="node">
+<title>F</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M509.5,-206C509.5,-206 379.5,-206 379.5,-206 373.5,-206 367.5,-200 367.5,-194 367.5,-194 367.5,-182 367.5,-182 367.5,-176 373.5,-170 379.5,-170 379.5,-170 509.5,-170 509.5,-170 515.5,-170 521.5,-176 521.5,-182 521.5,-182 521.5,-194 521.5,-194 521.5,-200 515.5,-206 509.5,-206"/>
+<text text-anchor="middle" x="444.5" y="-185.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Предметные функции</text>
+</g>
+<!-- F&#45;&gt;N -->
+<g id="edge2" class="edge">
+<title>F&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M400.12,-169.92C362.73,-155.52 309.2,-134.91 269.94,-119.8"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="270.4,-117.28 262.78,-117.05 268.59,-121.98 270.4,-117.28"/>
+<text text-anchor="middle" x="389" y="-140" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Значения статусов</text>
+</g>
+<!-- L -->
+<g id="node4" class="node">
+<title>L</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M577.5,-117C577.5,-117 355.5,-117 355.5,-117 349.5,-117 343.5,-111 343.5,-105 343.5,-105 343.5,-93 343.5,-93 343.5,-87 349.5,-81 355.5,-81 355.5,-81 577.5,-81 577.5,-81 583.5,-81 589.5,-87 589.5,-93 589.5,-93 589.5,-105 589.5,-105 589.5,-111 583.5,-117 577.5,-117"/>
+<text text-anchor="middle" x="466.5" y="-96.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Смысл статусов и правила переходов</text>
+</g>
+<!-- F&#45;&gt;L -->
+<g id="edge3" class="edge">
+<title>F&#45;&gt;L</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M448.85,-169.81C452.13,-156.82 456.68,-138.82 460.34,-124.35"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="462.84,-124.75 462.16,-117.15 457.95,-123.52 462.84,-124.75"/>
+</g>
+</g>
+</svg>

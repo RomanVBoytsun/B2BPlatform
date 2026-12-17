@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="534pt" height="288pt"
+ viewBox="0.00 0.00 534.00 288.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 270)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-270 516,-270 516,18 -18,18"/>
+<text text-anchor="middle" x="249" y="-233.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;020 — Функциональная схема</text>
+<!-- D -->
+<g id="node1" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M415,-224C415,-224 275,-224 275,-224 269,-224 263,-218 263,-212 263,-212 263,-200 263,-200 263,-194 269,-188 275,-188 275,-188 415,-188 415,-188 421,-188 427,-194 427,-200 427,-200 427,-212 427,-212 427,-218 421,-224 415,-224"/>
+<text text-anchor="middle" x="345" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор вступил в силу</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="345,-147 238,-119 345,-91 452,-119 345,-147"/>
+<text text-anchor="middle" x="345" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Тенант готов?</text>
+</g>
+<!-- D&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>D&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M345,-187.8C345,-178.25 345,-166.02 345,-154.58"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="347.52,-154.42 345,-147.22 342.48,-154.42 347.52,-154.42"/>
+</g>
+<!-- A -->
+<g id="node3" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M232,-40C232,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 232,0 232,0 238,0 244,-6 244,-12 244,-12 244,-28 244,-28 244,-34 238,-40 232,-40"/>
+<text text-anchor="middle" x="122" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Активация участия уполномоченным</text>
+<text text-anchor="middle" x="122" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сотрудником Владельца</text>
+</g>
+<!-- Q&#45;&gt;A -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M306.16,-101.1C269.04,-84.96 212.9,-60.54 172.36,-42.91"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="173.35,-40.59 165.74,-40.03 171.34,-45.21 173.35,-40.59"/>
+<text text-anchor="middle" x="241" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- P -->
+<g id="node4" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M486,-38C486,-38 276,-38 276,-38 270,-38 264,-32 264,-26 264,-26 264,-14 264,-14 264,-8 270,-2 276,-2 276,-2 486,-2 486,-2 492,-2 498,-8 498,-14 498,-14 498,-26 498,-26 498,-32 492,-38 486,-38"/>
+<text text-anchor="middle" x="381" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подготовка тенанта FR&#45;021 / FR&#45;022</text>
+</g>
+<!-- Q&#45;&gt;P -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M345,-90.7C345,-75.65 345,-60 345,-60 345,-60 352.17,-52.23 360.12,-43.62"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="362.07,-45.22 365.11,-38.22 358.37,-41.8 362.07,-45.22"/>
+<text text-anchor="middle" x="355" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- P&#45;&gt;Q -->
+<g id="edge4" class="edge">
+<title>P&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M375.84,-38.21C371.5,-52.67 366,-71 366,-71 366,-71 362.76,-78.26 358.82,-87.07"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="356.51,-86.07 355.87,-93.67 361.11,-88.13 356.51,-86.07"/>
+</g>
+</g>
+</svg>

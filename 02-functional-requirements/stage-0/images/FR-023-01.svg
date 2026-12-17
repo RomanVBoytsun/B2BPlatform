@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="476pt" height="305pt"
+ viewBox="0.00 0.00 475.50 305.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 287)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-287 457.5,-287 457.5,18 -18,18"/>
+<text text-anchor="middle" x="219.75" y="-250.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;023 — Функциональная схема</text>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M144.5,-233C144.5,-233 85.5,-233 85.5,-233 79.5,-233 73.5,-227 73.5,-221 73.5,-221 73.5,-209 73.5,-209 73.5,-203 79.5,-197 85.5,-197 85.5,-197 144.5,-197 144.5,-197 150.5,-197 156.5,-203 156.5,-209 156.5,-209 156.5,-221 156.5,-221 156.5,-227 150.5,-233 144.5,-233"/>
+<text text-anchor="middle" x="115" y="-212.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Создаётся</text>
+</g>
+<!-- A -->
+<g id="node2" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M139,-138C139,-138 91,-138 91,-138 85,-138 79,-132 79,-126 79,-126 79,-114 79,-114 79,-108 85,-102 91,-102 91,-102 139,-102 139,-102 145,-102 151,-108 151,-114 151,-114 151,-126 151,-126 151,-132 145,-138 139,-138"/>
+<text text-anchor="middle" x="115" y="-117.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Активно</text>
+</g>
+<!-- C&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M115,-196.94C115,-182.61 115,-161.94 115,-145.79"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="117.52,-145.46 115,-138.26 112.48,-145.46 117.52,-145.46"/>
+<text text-anchor="middle" x="186" y="-161" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Готовность подтверждена</text>
+</g>
+<!-- P -->
+<g id="node3" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M218,-40C218,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 218,0 218,0 224,0 230,-6 230,-12 230,-12 230,-28 230,-28 230,-34 224,-40 218,-40"/>
+<text text-anchor="middle" x="115" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Прекращено: вход закрыт, данные</text>
+<text text-anchor="middle" x="115" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сохранены</text>
+</g>
+<!-- A&#45;&gt;P -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M115,-101.93C115,-87 115,-65.06 115,-47.79"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="117.52,-47.42 115,-40.22 112.48,-47.42 117.52,-47.42"/>
+<text text-anchor="middle" x="192" y="-74" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Все основания утрачены;</text>
+<text text-anchor="middle" x="192" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">прекращение подтверждено</text>
+</g>
+<!-- X -->
+<g id="node4" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M427.5,-241C427.5,-241 188.5,-241 188.5,-241 182.5,-241 176.5,-235 176.5,-229 176.5,-229 176.5,-201 176.5,-201 176.5,-195 182.5,-189 188.5,-189 188.5,-189 427.5,-189 427.5,-189 433.5,-189 439.5,-195 439.5,-201 439.5,-201 439.5,-229 439.5,-229 439.5,-235 433.5,-241 427.5,-241"/>
+<text text-anchor="middle" x="308" y="-224.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Выведено из эксплуатации:</text>
+<text text-anchor="middle" x="308" y="-212.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">окончательный вывод из действующего</text>
+<text text-anchor="middle" x="308" y="-200.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">состава</text>
+</g>
+</g>
+</svg>

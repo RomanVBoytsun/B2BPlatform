@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="660pt" height="272pt"
+ viewBox="0.00 0.00 659.50 272.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 254)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-254 641.5,-254 641.5,18 -18,18"/>
+<text text-anchor="middle" x="311.75" y="-217.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;032 — Пример результата поиска в доступном реестре</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M464.5,-208C464.5,-208 238.5,-208 238.5,-208 232.5,-208 226.5,-202 226.5,-196 226.5,-196 226.5,-180 226.5,-180 226.5,-174 232.5,-168 238.5,-168 238.5,-168 464.5,-168 464.5,-168 470.5,-168 476.5,-174 476.5,-180 476.5,-180 476.5,-196 476.5,-196 476.5,-202 470.5,-208 464.5,-208"/>
+<text text-anchor="middle" x="351.5" y="-191.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сотрудник Исполнителя А ищет К1 по</text>
+<text text-anchor="middle" x="351.5" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">реквизитам</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M460.5,-127C460.5,-127 242.5,-127 242.5,-127 236.5,-127 230.5,-121 230.5,-115 230.5,-115 230.5,-103 230.5,-103 230.5,-97 236.5,-91 242.5,-91 242.5,-91 460.5,-91 460.5,-91 466.5,-91 472.5,-97 472.5,-103 472.5,-103 472.5,-115 472.5,-115 472.5,-121 466.5,-127 460.5,-127"/>
+<text text-anchor="middle" x="351.5" y="-106.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Отбор только в локальном реестре А</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M351.5,-167.97C351.5,-157.93 351.5,-145.5 351.5,-134.73"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="354.02,-134.44 351.5,-127.24 348.98,-134.44 354.02,-134.44"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M195,-40C195,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 195,0 195,0 201,0 207,-6 207,-12 207,-12 207,-28 207,-28 207,-34 201,-40 195,-40"/>
+<text text-anchor="middle" x="103.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка К1 в А соответствует</text>
+<text text-anchor="middle" x="103.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">критериям и доступна</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M302.8,-90.92C263.25,-77.04 207.24,-57.39 164.67,-42.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="165.32,-40.02 157.69,-40.01 163.65,-44.77 165.32,-40.02"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M463.5,-40C463.5,-40 239.5,-40 239.5,-40 233.5,-40 227.5,-34 227.5,-28 227.5,-28 227.5,-12 227.5,-12 227.5,-6 233.5,0 239.5,0 239.5,0 463.5,0 463.5,0 469.5,0 475.5,-6 475.5,-12 475.5,-12 475.5,-28 475.5,-28 475.5,-34 469.5,-40 463.5,-40"/>
+<text text-anchor="middle" x="351.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточки К1 других Исполнителей не</text>
+<text text-anchor="middle" x="351.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">показываются</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M351.5,-90.81C351.5,-78.53 351.5,-61.76 351.5,-47.74"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="354.02,-47.47 351.5,-40.27 348.98,-47.47 354.02,-47.47"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M611.5,-38C611.5,-38 507.5,-38 507.5,-38 501.5,-38 495.5,-32 495.5,-26 495.5,-26 495.5,-14 495.5,-14 495.5,-8 501.5,-2 507.5,-2 507.5,-2 611.5,-2 611.5,-2 617.5,-2 623.5,-8 623.5,-14 623.5,-14 623.5,-26 623.5,-26 623.5,-32 617.5,-38 611.5,-38"/>
+<text text-anchor="middle" x="559.5" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пустой результат</text>
+</g>
+<!-- B&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>B&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M392.59,-90.81C426.89,-76.47 475.81,-56.01 511.82,-40.94"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="513.18,-43.11 518.85,-38 511.23,-38.46 513.18,-43.11"/>
+<text text-anchor="middle" x="505.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет совпадений</text>
+</g>
+</g>
+</svg>

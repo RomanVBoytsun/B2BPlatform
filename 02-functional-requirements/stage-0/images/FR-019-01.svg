@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="740pt" height="264pt"
+ viewBox="0.00 0.00 739.50 264.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 246)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-246 721.5,-246 721.5,18 -18,18"/>
+<text text-anchor="middle" x="351.75" y="-209.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;019 — Функциональная схема</text>
+<!-- D -->
+<g id="node1" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M461.5,-200C461.5,-200 228.5,-200 228.5,-200 222.5,-200 216.5,-194 216.5,-188 216.5,-188 216.5,-172 216.5,-172 216.5,-166 222.5,-160 228.5,-160 228.5,-160 461.5,-160 461.5,-160 467.5,-160 473.5,-166 473.5,-172 473.5,-172 473.5,-188 473.5,-188 473.5,-194 467.5,-200 461.5,-200"/>
+<text text-anchor="middle" x="345" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Прекращение договора присоединения</text>
+<text text-anchor="middle" x="345" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Б</text>
+</g>
+<!-- U -->
+<g id="node2" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M204,-118C204,-118 12,-118 12,-118 6,-118 0,-112 0,-106 0,-106 0,-94 0,-94 0,-88 6,-82 12,-82 12,-82 204,-82 204,-82 210,-82 216,-88 216,-94 216,-94 216,-106 216,-106 216,-112 210,-118 204,-118"/>
+<text text-anchor="middle" x="108" y="-97.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Функции Пользователя закрыты</text>
+</g>
+<!-- D&#45;&gt;U -->
+<g id="edge1" class="edge">
+<title>D&#45;&gt;U</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M287.02,-159.92C250.54,-147.91 203.59,-132.46 166.92,-120.39"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="167.36,-117.88 159.73,-118.03 165.78,-122.67 167.36,-117.88"/>
+</g>
+<!-- O -->
+<g id="node3" class="node">
+<title>O</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M442,-120C442,-120 248,-120 248,-120 242,-120 236,-114 236,-108 236,-108 236,-92 236,-92 236,-86 242,-80 248,-80 248,-80 442,-80 442,-80 448,-80 454,-86 454,-92 454,-92 454,-108 454,-108 454,-114 448,-120 442,-120"/>
+<text text-anchor="middle" x="345" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Все предоставленные Б доступы</text>
+<text text-anchor="middle" x="345" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">отозваны</text>
+</g>
+<!-- D&#45;&gt;O -->
+<g id="edge2" class="edge">
+<title>D&#45;&gt;O</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M345,-159.72C345,-149.99 345,-138.04 345,-127.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="347.52,-127.26 345,-120.06 342.48,-127.26 347.52,-127.26"/>
+</g>
+<!-- I -->
+<g id="node4" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M690,-118C690,-118 486,-118 486,-118 480,-118 474,-112 474,-106 474,-106 474,-94 474,-94 474,-88 480,-82 486,-82 486,-82 690,-82 690,-82 696,-82 702,-88 702,-94 702,-94 702,-106 702,-106 702,-112 696,-118 690,-118"/>
+<text text-anchor="middle" x="588" y="-97.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Полученные Б доступы сохранены</text>
+</g>
+<!-- D&#45;&gt;I -->
+<g id="edge3" class="edge">
+<title>D&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M404.44,-159.92C442.01,-147.86 490.4,-132.33 528.06,-120.24"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="528.87,-122.63 534.96,-118.03 527.33,-117.83 528.87,-122.63"/>
+</g>
+<!-- T -->
+<g id="node5" class="node">
+<title>T</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M691.5,-40C691.5,-40 484.5,-40 484.5,-40 478.5,-40 472.5,-34 472.5,-28 472.5,-28 472.5,-12 472.5,-12 472.5,-6 478.5,0 484.5,0 484.5,0 691.5,0 691.5,0 697.5,0 703.5,-6 703.5,-12 703.5,-12 703.5,-28 703.5,-28 703.5,-34 697.5,-40 691.5,-40"/>
+<text text-anchor="middle" x="588" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Последствия для типа и состояния</text>
+<text text-anchor="middle" x="588" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">тенанта: FR&#45;025 / FR&#45;023</text>
+</g>
+<!-- I&#45;&gt;T -->
+<g id="edge4" class="edge">
+<title>I&#45;&gt;T</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M588,-81.69C588,-71.7 588,-58.92 588,-47.67"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="590.52,-47.38 588,-40.18 585.48,-47.38 590.52,-47.38"/>
+</g>
+</g>
+</svg>

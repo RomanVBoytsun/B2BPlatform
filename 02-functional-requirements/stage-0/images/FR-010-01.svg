@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="742pt" height="349pt"
+ viewBox="0.00 0.00 742.00 349.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 331)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-331 724,-331 724,18 -18,18"/>
+<text text-anchor="middle" x="353" y="-294.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;010 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M359,-285C359,-285 252,-285 252,-285 246,-285 240,-279 240,-273 240,-273 240,-261 240,-261 240,-255 246,-249 252,-249 252,-249 359,-249 359,-249 365,-249 371,-255 371,-261 371,-261 371,-273 371,-273 371,-279 365,-285 359,-285"/>
+<text text-anchor="middle" x="305.5" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Активация записи</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M368,-208C368,-208 243,-208 243,-208 237,-208 231,-202 231,-196 231,-196 231,-184 231,-184 231,-178 237,-172 243,-172 243,-172 368,-172 368,-172 374,-172 380,-178 380,-184 380,-184 380,-196 380,-196 380,-202 374,-208 368,-208"/>
+<text text-anchor="middle" x="305.5" y="-187.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Действующая запись</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M305.5,-248.98C305.5,-239.08 305.5,-226.43 305.5,-215.47"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="308.02,-215.41 305.5,-208.21 302.98,-215.41 308.02,-215.41"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M242.5,-119C242.5,-119 16.5,-119 16.5,-119 10.5,-119 4.5,-113 4.5,-107 4.5,-107 4.5,-95 4.5,-95 4.5,-89 10.5,-83 16.5,-83 16.5,-83 242.5,-83 242.5,-83 248.5,-83 254.5,-89 254.5,-95 254.5,-95 254.5,-107 254.5,-107 254.5,-113 248.5,-119 242.5,-119"/>
+<text text-anchor="middle" x="129.5" y="-98.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Заблокирована: сессии прекращаются</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M240.83,-171.91C204.14,-162.21 165.5,-152 165.5,-152 165.5,-152 155.58,-138.22 146.15,-125.12"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="148.14,-123.58 141.89,-119.21 144.05,-126.52 148.14,-123.58"/>
+<text text-anchor="middle" x="197" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Блокировка</text>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M452.5,-121C452.5,-121 286.5,-121 286.5,-121 280.5,-121 274.5,-115 274.5,-109 274.5,-109 274.5,-93 274.5,-93 274.5,-87 280.5,-81 286.5,-81 286.5,-81 452.5,-81 452.5,-81 458.5,-81 464.5,-87 464.5,-93 464.5,-93 464.5,-109 464.5,-109 464.5,-115 458.5,-121 452.5,-121"/>
+<text text-anchor="middle" x="369.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Прекращённая запись: вход</text>
+<text text-anchor="middle" x="369.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">невозможен</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge4" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M320.38,-171.8C328.73,-162.14 337.5,-152 337.5,-152 337.5,-152 345.26,-139.88 353.13,-127.58"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="355.46,-128.61 357.22,-121.19 351.22,-125.89 355.46,-128.61"/>
+<text text-anchor="middle" x="381" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Прекращение</text>
+</g>
+<!-- R -->
+<g id="node5" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M694,-121C694,-121 497,-121 497,-121 491,-121 485,-115 485,-109 485,-109 485,-93 485,-93 485,-87 491,-81 497,-81 497,-81 694,-81 694,-81 700,-81 706,-87 706,-93 706,-93 706,-109 706,-109 706,-115 700,-121 694,-121"/>
+<text text-anchor="middle" x="595.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Прежняя прекращена; действует</text>
+<text text-anchor="middle" x="595.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">только новая</text>
+</g>
+<!-- B&#45;&gt;R -->
+<g id="edge5" class="edge">
+<title>B&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M362.45,-171.92C409.08,-157.93 475.27,-138.07 525.2,-123.09"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="525.96,-125.49 532.13,-121.01 524.51,-120.67 525.96,-125.49"/>
+<text text-anchor="middle" x="512" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Допустимая замена</text>
+</g>
+<!-- C&#45;&gt;B -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M173.36,-119.11C200.23,-129.58 229.5,-141 229.5,-141 229.5,-141 251.8,-155.08 272.23,-167.99"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="271.06,-170.23 278.49,-171.94 273.75,-165.97 271.06,-170.23"/>
+<text text-anchor="middle" x="286" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Разблокировка</text>
+</g>
+<!-- X -->
+<g id="node6" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M247,-40C247,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 247,0 247,0 253,0 259,-6 259,-12 259,-12 259,-28 259,-28 259,-34 253,-40 247,-40"/>
+<text text-anchor="middle" x="129.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Разблокировка не возвращает</text>
+<text text-anchor="middle" x="129.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">утраченную трудовую принадлежность</text>
+</g>
+<!-- C&#45;&gt;X -->
+<g id="edge6" class="edge">
+<title>C&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M129.5,-82.86C129.5,-72.51 129.5,-59.11 129.5,-47.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="132.02,-47.25 129.5,-40.05 126.98,-47.25 132.02,-47.25"/>
+</g>
+</g>
+</svg>

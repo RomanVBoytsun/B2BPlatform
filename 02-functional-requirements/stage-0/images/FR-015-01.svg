@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="454pt" height="332pt"
+ viewBox="0.00 0.00 453.50 332.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 314)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-314 435.5,-314 435.5,18 -18,18"/>
+<text text-anchor="middle" x="208.75" y="-277.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;015 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M281.5,-268C281.5,-268 152.5,-268 152.5,-268 146.5,-268 140.5,-262 140.5,-256 140.5,-256 140.5,-244 140.5,-244 140.5,-238 146.5,-232 152.5,-232 152.5,-232 281.5,-232 281.5,-232 287.5,-232 293.5,-238 293.5,-244 293.5,-244 293.5,-256 293.5,-256 293.5,-262 287.5,-268 281.5,-268"/>
+<text text-anchor="middle" x="217" y="-247.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Назначены роли А и Б</text>
+</g>
+<!-- P -->
+<g id="node2" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M290,-192C290,-192 144,-192 144,-192 138,-192 132,-186 132,-180 132,-180 132,-168 132,-168 132,-162 138,-156 144,-156 144,-156 290,-156 290,-156 296,-156 302,-162 302,-168 302,-168 302,-180 302,-180 302,-186 296,-192 290,-192"/>
+<text text-anchor="middle" x="217" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Разрешения обеих ролей</text>
+</g>
+<!-- A&#45;&gt;P -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M217,-231.84C217,-222.22 217,-210.06 217,-199.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="219.52,-199.27 217,-192.07 214.48,-199.27 219.52,-199.27"/>
+</g>
+<!-- R -->
+<g id="node3" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M256.5,-116C256.5,-116 177.5,-116 177.5,-116 171.5,-116 165.5,-110 165.5,-104 165.5,-104 165.5,-92 165.5,-92 165.5,-86 171.5,-80 177.5,-80 177.5,-80 256.5,-80 256.5,-80 262.5,-80 268.5,-86 268.5,-92 268.5,-92 268.5,-104 268.5,-104 268.5,-110 262.5,-116 256.5,-116"/>
+<text text-anchor="middle" x="217" y="-95.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Отзыв роли А</text>
+</g>
+<!-- P&#45;&gt;R -->
+<g id="edge2" class="edge">
+<title>P&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M217,-155.84C217,-146.22 217,-134.06 217,-123.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="219.52,-123.27 217,-116.07 214.48,-123.27 219.52,-123.27"/>
+</g>
+<!-- B -->
+<g id="node4" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M204,-38C204,-38 12,-38 12,-38 6,-38 0,-32 0,-26 0,-26 0,-14 0,-14 0,-8 6,-2 12,-2 12,-2 204,-2 204,-2 210,-2 216,-8 216,-14 216,-14 216,-26 216,-26 216,-32 210,-38 204,-38"/>
+<text text-anchor="middle" x="108" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Разрешения роли Б сохраняются</text>
+</g>
+<!-- R&#45;&gt;B -->
+<g id="edge3" class="edge">
+<title>R&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M192.54,-79.94C176.66,-68.87 155.84,-54.36 138.83,-42.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="140.1,-40.31 132.76,-38.26 137.22,-44.45 140.1,-40.31"/>
+</g>
+<!-- X -->
+<g id="node5" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M405.5,-40C405.5,-40 248.5,-40 248.5,-40 242.5,-40 236.5,-34 236.5,-28 236.5,-28 236.5,-12 236.5,-12 236.5,-6 242.5,0 248.5,0 248.5,0 405.5,0 405.5,0 411.5,0 417.5,-6 417.5,-12 417.5,-12 417.5,-28 417.5,-28 417.5,-34 411.5,-40 405.5,-40"/>
+<text text-anchor="middle" x="327" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Разрешения только роли А</text>
+<text text-anchor="middle" x="327" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">прекращаются</text>
+</g>
+<!-- R&#45;&gt;X -->
+<g id="edge4" class="edge">
+<title>R&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M241.69,-79.94C256.92,-69.42 276.66,-55.78 293.32,-44.27"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="294.81,-46.3 299.3,-40.14 291.95,-42.16 294.81,-46.3"/>
+</g>
+</g>
+</svg>

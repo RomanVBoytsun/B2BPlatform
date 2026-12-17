@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="678pt" height="369pt"
+ viewBox="0.00 0.00 678.00 369.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 351)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-351 660,-351 660,18 -18,18"/>
+<text text-anchor="middle" x="321" y="-314.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;003 — Функциональная схема</text>
+<!-- I -->
+<g id="node1" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M388.5,-305C388.5,-305 181.5,-305 181.5,-305 175.5,-305 169.5,-299 169.5,-293 169.5,-293 169.5,-281 169.5,-281 169.5,-275 175.5,-269 181.5,-269 181.5,-269 388.5,-269 388.5,-269 394.5,-269 400.5,-275 400.5,-281 400.5,-281 400.5,-293 400.5,-293 400.5,-299 394.5,-305 388.5,-305"/>
+<text text-anchor="middle" x="285" y="-284.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Поиск по регистрационному ключу</text>
+</g>
+<!-- O -->
+<g id="node2" class="node">
+<title>O</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M401.5,-228C401.5,-228 168.5,-228 168.5,-228 162.5,-228 156.5,-222 156.5,-216 156.5,-216 156.5,-200 156.5,-200 156.5,-194 162.5,-188 168.5,-188 168.5,-188 401.5,-188 401.5,-188 407.5,-188 413.5,-194 413.5,-200 413.5,-200 413.5,-216 413.5,-216 413.5,-222 407.5,-228 401.5,-228"/>
+<text text-anchor="middle" x="285" y="-211.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Уполномоченный сотрудник Владельца</text>
+<text text-anchor="middle" x="285" y="-199.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">проверяет идентичность</text>
+</g>
+<!-- I&#45;&gt;O -->
+<g id="edge1" class="edge">
+<title>I&#45;&gt;O</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M285,-268.91C285,-259.12 285,-246.62 285,-235.57"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="287.52,-235.41 285,-228.21 282.48,-235.41 287.52,-235.41"/>
+</g>
+<!-- Q -->
+<g id="node3" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="285,-147 113,-119 285,-91 457,-119 285,-147"/>
+<text text-anchor="middle" x="285" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подтверждено решение?</text>
+</g>
+<!-- O&#45;&gt;Q -->
+<g id="edge2" class="edge">
+<title>O&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M285,-187.69C285,-177.92 285,-165.76 285,-154.45"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="287.52,-154.37 285,-147.17 282.48,-154.37 287.52,-154.37"/>
+</g>
+<!-- E -->
+<g id="node4" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M144,-38C144,-38 12,-38 12,-38 6,-38 0,-32 0,-26 0,-26 0,-14 0,-14 0,-8 6,-2 12,-2 12,-2 144,-2 144,-2 150,-2 156,-8 156,-14 156,-14 156,-26 156,-26 156,-32 150,-38 144,-38"/>
+<text text-anchor="middle" x="78" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Ручное сопоставление</text>
+</g>
+<!-- Q&#45;&gt;E -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M234.48,-99.15C199.42,-86.08 159,-71 159,-71 159,-71 134.19,-55.69 112.03,-42.01"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="113.33,-39.84 105.88,-38.21 110.68,-44.13 113.33,-39.84"/>
+<text text-anchor="middle" x="219.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Существующая запись</text>
+</g>
+<!-- N -->
+<g id="node5" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M382,-38C382,-38 188,-38 188,-38 182,-38 176,-32 176,-26 176,-26 176,-14 176,-14 176,-8 182,-2 188,-2 188,-2 382,-2 382,-2 388,-2 394,-8 394,-14 394,-14 394,-26 394,-26 394,-32 388,-38 382,-38"/>
+<text text-anchor="middle" x="285" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Решение о регистрации → FR&#45;001</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge4" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M285,-90.98C285,-76.7 285,-59.3 285,-45.42"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="287.52,-45.32 285,-38.12 282.48,-45.32 287.52,-45.32"/>
+<text text-anchor="middle" x="336.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Новая организация</text>
+</g>
+<!-- X -->
+<g id="node6" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M630,-40C630,-40 426,-40 426,-40 420,-40 414,-34 414,-28 414,-28 414,-12 414,-12 414,-6 420,0 426,0 426,0 630,0 630,0 636,0 642,-6 642,-12 642,-12 642,-28 642,-28 642,-34 636,-40 630,-40"/>
+<text text-anchor="middle" x="528" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Без автоматической привязки или</text>
+<text text-anchor="middle" x="528" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">объединения</text>
+</g>
+<!-- Q&#45;&gt;X -->
+<g id="edge5" class="edge">
+<title>Q&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M333.3,-98.72C373.68,-82.6 431.26,-59.61 473.33,-42.82"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="474.45,-45.09 480.21,-40.08 472.59,-40.41 474.45,-45.09"/>
+<text text-anchor="middle" x="475" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Неоднозначность</text>
+</g>
+</g>
+</svg>

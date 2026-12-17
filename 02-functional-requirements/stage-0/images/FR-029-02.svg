@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="622pt" height="264pt"
+ viewBox="0.00 0.00 621.50 264.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 246)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-246 603.5,-246 603.5,18 -18,18"/>
+<text text-anchor="middle" x="292.75" y="-209.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;029 — Пример изолированного изменения настройки</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M352,-200C352,-200 164,-200 164,-200 158,-200 152,-194 152,-188 152,-188 152,-172 152,-172 152,-166 158,-160 164,-160 164,-160 352,-160 352,-160 358,-160 364,-166 364,-172 364,-172 364,-188 364,-188 364,-194 358,-200 352,-200"/>
+<text text-anchor="middle" x="258" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">До: локальные параметры А и Б</text>
+<text text-anchor="middle" x="258" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">независимы</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M366.5,-120C366.5,-120 149.5,-120 149.5,-120 143.5,-120 137.5,-114 137.5,-108 137.5,-108 137.5,-92 137.5,-92 137.5,-86 143.5,-80 149.5,-80 149.5,-80 366.5,-80 366.5,-80 372.5,-80 378.5,-86 378.5,-92 378.5,-92 378.5,-108 378.5,-108 378.5,-114 372.5,-120 366.5,-120"/>
+<text text-anchor="middle" x="258" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор А меняет локальный</text>
+<text text-anchor="middle" x="258" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">параметр А</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M258,-159.72C258,-149.99 258,-138.04 258,-127.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="260.52,-127.26 258,-120.06 255.48,-127.26 260.52,-127.26"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M138,-38C138,-38 12,-38 12,-38 6,-38 0,-32 0,-26 0,-26 0,-14 0,-14 0,-8 6,-2 12,-2 12,-2 138,-2 138,-2 144,-2 150,-8 150,-14 150,-14 150,-26 150,-26 150,-32 144,-38 138,-38"/>
+<text text-anchor="middle" x="75" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Параметр А обновлён</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M213.23,-79.92C185.53,-68.11 150.01,-52.97 121.92,-41"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="122.56,-38.53 114.94,-38.03 120.58,-43.17 122.56,-38.53"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M334,-38C334,-38 182,-38 182,-38 176,-38 170,-32 170,-26 170,-26 170,-14 170,-14 170,-8 176,-2 182,-2 182,-2 334,-2 334,-2 340,-2 346,-8 346,-14 346,-14 346,-26 346,-26 346,-32 340,-38 334,-38"/>
+<text text-anchor="middle" x="258" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Параметр Б не изменился</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M258,-79.72C258,-69.38 258,-56.54 258,-45.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="260.52,-45.4 258,-38.2 255.48,-45.4 260.52,-45.4"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M573.5,-40C573.5,-40 378.5,-40 378.5,-40 372.5,-40 366.5,-34 366.5,-28 366.5,-28 366.5,-12 366.5,-12 366.5,-6 372.5,0 378.5,0 378.5,0 573.5,0 573.5,0 579.5,0 585.5,-6 585.5,-12 585.5,-12 585.5,-28 585.5,-28 585.5,-34 579.5,-40 573.5,-40"/>
+<text text-anchor="middle" x="476" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Общие настройки платформы не</text>
+<text text-anchor="middle" x="476" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">изменились</text>
+</g>
+<!-- B&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>B&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M311.33,-79.92C342.99,-68.59 383.2,-54.2 415.97,-42.48"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="416.91,-44.82 422.84,-40.02 415.22,-40.07 416.91,-44.82"/>
+</g>
+</g>
+</svg>

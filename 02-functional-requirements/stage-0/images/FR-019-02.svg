@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="689pt" height="432pt"
+ viewBox="0.00 0.00 689.00 432.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 414)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-414 671,-414 671,18 -18,18"/>
+<text text-anchor="middle" x="326.5" y="-377.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;019 — Пример прекращения и восстановления присоединения</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M428,-368C428,-368 225,-368 225,-368 219,-368 213,-362 213,-356 213,-356 213,-340 213,-340 213,-334 219,-328 225,-328 225,-328 428,-328 428,-328 434,-328 440,-334 440,-340 440,-340 440,-356 440,-356 440,-362 434,-368 428,-368"/>
+<text text-anchor="middle" x="326.5" y="-351.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">До прекращения: А предоставил Б</text>
+<text text-anchor="middle" x="326.5" y="-339.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">доступ; Б предоставил К1 доступ</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M416,-288C416,-288 237,-288 237,-288 231,-288 225,-282 225,-276 225,-276 225,-264 225,-264 225,-258 231,-252 237,-252 237,-252 416,-252 416,-252 422,-252 428,-258 428,-264 428,-264 428,-276 428,-276 428,-282 422,-288 416,-288"/>
+<text text-anchor="middle" x="326.5" y="-267.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Присоединение Б прекращено</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M326.5,-327.82C326.5,-317.99 326.5,-305.9 326.5,-295.4"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="329.02,-295.3 326.5,-288.1 323.98,-295.3 329.02,-295.3"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M441,-212C441,-212 212,-212 212,-212 206,-212 200,-206 200,-200 200,-200 200,-184 200,-184 200,-178 206,-172 212,-172 212,-172 441,-172 441,-172 447,-172 453,-178 453,-184 453,-184 453,-200 453,-200 453,-206 447,-212 441,-212"/>
+<text text-anchor="middle" x="326.5" y="-195.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Связь А → Б сохранена; связь Б → К1</text>
+<text text-anchor="middle" x="326.5" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">отозвана; прежний тенант Б сохранён</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M326.5,-251.75C326.5,-242.24 326.5,-230.22 326.5,-219.53"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="329.02,-219.24 326.5,-212.04 323.98,-219.24 329.02,-219.24"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M432.5,-132C432.5,-132 220.5,-132 220.5,-132 214.5,-132 208.5,-126 208.5,-120 208.5,-120 208.5,-92 208.5,-92 208.5,-86 214.5,-80 220.5,-80 220.5,-80 432.5,-80 432.5,-80 438.5,-80 444.5,-86 444.5,-92 444.5,-92 444.5,-120 444.5,-120 444.5,-126 438.5,-132 432.5,-132"/>
+<text text-anchor="middle" x="326.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Повторная активация Б: функции</text>
+<text text-anchor="middle" x="326.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пользователя доступны в пределах</text>
+<text text-anchor="middle" x="326.5" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">прав</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M326.5,-171.94C326.5,-162.34 326.5,-150.44 326.5,-139.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="329.02,-139.24 326.5,-132.04 323.98,-139.24 329.02,-139.24"/>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M437,-40C437,-40 216,-40 216,-40 210,-40 204,-34 204,-28 204,-28 204,-12 204,-12 204,-6 210,0 216,0 216,0 437,0 437,0 443,0 449,-6 449,-12 449,-12 449,-28 449,-28 449,-34 443,-40 437,-40"/>
+<text text-anchor="middle" x="326.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Связь Б → К1 остаётся отозванной до</text>
+<text text-anchor="middle" x="326.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">нового предоставления</text>
+</g>
+<!-- D&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M326.5,-79.8C326.5,-69.53 326.5,-57.66 326.5,-47.29"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="329.02,-47.24 326.5,-40.04 323.98,-47.24 329.02,-47.24"/>
+</g>
+</g>
+</svg>

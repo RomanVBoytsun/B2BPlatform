@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1224pt" height="352pt"
+ viewBox="0.00 0.00 1224.00 352.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 334)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-334 1206,-334 1206,18 -18,18"/>
+<text text-anchor="middle" x="594" y="-297.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;030 — Функциональная схема независимого аудита</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M177,-288C177,-288 12,-288 12,-288 6,-288 0,-282 0,-276 0,-276 0,-260 0,-260 0,-254 6,-248 12,-248 12,-248 177,-248 177,-248 183,-248 189,-254 189,-260 189,-260 189,-276 189,-276 189,-282 183,-288 177,-288"/>
+<text text-anchor="middle" x="94.5" y="-271.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подключение и отключение</text>
+<text text-anchor="middle" x="94.5" y="-259.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">организаций</text>
+</g>
+<!-- F -->
+<g id="node2" class="node">
+<title>F</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M616.5,-208C616.5,-208 528.5,-208 528.5,-208 522.5,-208 516.5,-202 516.5,-196 516.5,-196 516.5,-184 516.5,-184 516.5,-178 522.5,-172 528.5,-172 528.5,-172 616.5,-172 616.5,-172 622.5,-172 628.5,-178 628.5,-184 628.5,-184 628.5,-196 628.5,-196 628.5,-202 622.5,-208 616.5,-208"/>
+<text text-anchor="middle" x="572.5" y="-187.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Факт действия</text>
+</g>
+<!-- A&#45;&gt;F -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M189.05,-249.89C195.49,-248.72 199.5,-248 199.5,-248 199.5,-248 402.61,-216.96 509.07,-200.69"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="509.52,-203.17 516.25,-199.6 508.76,-198.19 509.52,-203.17"/>
+</g>
+<!-- G -->
+<g id="node7" class="node">
+<title>G</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M667.5,-132C667.5,-132 477.5,-132 477.5,-132 471.5,-132 465.5,-126 465.5,-120 465.5,-120 465.5,-92 465.5,-92 465.5,-86 471.5,-80 477.5,-80 477.5,-80 667.5,-80 667.5,-80 673.5,-80 679.5,-86 679.5,-92 679.5,-92 679.5,-120 679.5,-120 679.5,-126 673.5,-132 667.5,-132"/>
+<text text-anchor="middle" x="572.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Независимый аудит: категория,</text>
+<text text-anchor="middle" x="572.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">субъект, организация, объект,</text>
+<text text-anchor="middle" x="572.5" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">время, результат</text>
+</g>
+<!-- F&#45;&gt;G -->
+<g id="edge6" class="edge">
+<title>F&#45;&gt;G</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M572.5,-171.61C572.5,-162.29 572.5,-150.5 572.5,-139.55"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="575.02,-139.35 572.5,-132.15 569.98,-139.35 575.02,-139.35"/>
+</g>
+<!-- B -->
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M445.5,-288C445.5,-288 221.5,-288 221.5,-288 215.5,-288 209.5,-282 209.5,-276 209.5,-276 209.5,-260 209.5,-260 209.5,-254 215.5,-248 221.5,-248 221.5,-248 445.5,-248 445.5,-248 451.5,-248 457.5,-254 457.5,-260 457.5,-260 457.5,-276 457.5,-276 457.5,-282 451.5,-288 445.5,-288"/>
+<text text-anchor="middle" x="333.5" y="-271.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Предоставление и отзыв клиентского</text>
+<text text-anchor="middle" x="333.5" y="-259.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">доступа</text>
+</g>
+<!-- B&#45;&gt;F -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M393.5,-247.92C429.67,-236.42 475.6,-221.81 511.88,-210.28"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="512.9,-212.6 519,-208.01 511.37,-207.79 512.9,-212.6"/>
+</g>
+<!-- C -->
+<g id="node4" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M655.5,-286C655.5,-286 489.5,-286 489.5,-286 483.5,-286 477.5,-280 477.5,-274 477.5,-274 477.5,-262 477.5,-262 477.5,-256 483.5,-250 489.5,-250 489.5,-250 655.5,-250 655.5,-250 661.5,-250 667.5,-256 667.5,-262 667.5,-262 667.5,-274 667.5,-274 667.5,-280 661.5,-286 655.5,-286"/>
+<text text-anchor="middle" x="572.5" y="-265.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пользователи, роли и права</text>
+</g>
+<!-- C&#45;&gt;F -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M572.5,-249.75C572.5,-239.65 572.5,-226.72 572.5,-215.56"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="575.02,-215.38 572.5,-208.18 569.98,-215.38 575.02,-215.38"/>
+</g>
+<!-- D -->
+<g id="node5" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M899,-286C899,-286 700,-286 700,-286 694,-286 688,-280 688,-274 688,-274 688,-262 688,-262 688,-256 694,-250 700,-250 700,-250 899,-250 899,-250 905,-250 911,-256 911,-262 911,-262 911,-274 911,-274 911,-280 905,-286 899,-286"/>
+<text text-anchor="middle" x="799.5" y="-265.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Создание и изменение договоров</text>
+</g>
+<!-- D&#45;&gt;F -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M748.56,-249.94C713.63,-238.25 667.21,-222.71 630.81,-210.52"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="631.29,-208.03 623.67,-208.13 629.69,-212.81 631.29,-208.03"/>
+</g>
+<!-- E -->
+<g id="node6" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M1176,-286C1176,-286 943,-286 943,-286 937,-286 931,-280 931,-274 931,-274 931,-262 931,-262 931,-256 937,-250 943,-250 943,-250 1176,-250 1176,-250 1182,-250 1188,-256 1188,-262 1188,-262 1188,-274 1188,-274 1188,-280 1182,-286 1176,-286"/>
+<text text-anchor="middle" x="1059.5" y="-265.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Согласование и утверждение карточек</text>
+</g>
+<!-- E&#45;&gt;F -->
+<g id="edge5" class="edge">
+<title>E&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M950.51,-249.99C853.81,-234.9 715.87,-213.37 636.13,-200.93"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="636.1,-198.37 628.59,-199.75 635.32,-203.35 636.1,-198.37"/>
+</g>
+<!-- H -->
+<g id="node8" class="node">
+<title>H</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M672.5,-40C672.5,-40 472.5,-40 472.5,-40 466.5,-40 460.5,-34 460.5,-28 460.5,-28 460.5,-12 460.5,-12 460.5,-6 466.5,0 472.5,0 472.5,0 672.5,0 672.5,0 678.5,0 684.5,-6 684.5,-12 684.5,-12 684.5,-28 684.5,-28 684.5,-34 678.5,-40 672.5,-40"/>
+<text text-anchor="middle" x="572.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сохранение факта независимо от</text>
+<text text-anchor="middle" x="572.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">состояния объекта</text>
+</g>
+<!-- G&#45;&gt;H -->
+<g id="edge7" class="edge">
+<title>G&#45;&gt;H</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M572.5,-79.8C572.5,-69.53 572.5,-57.66 572.5,-47.29"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="575.02,-47.24 572.5,-40.04 569.98,-47.24 575.02,-47.24"/>
+</g>
+</g>
+</svg>

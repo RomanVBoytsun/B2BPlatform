@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="530pt" height="348pt"
+ viewBox="0.00 0.00 529.50 348.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 330)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-330 511.5,-330 511.5,18 -18,18"/>
+<text text-anchor="middle" x="246.75" y="-293.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;024 — Схема перехода</text>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M296,-284C296,-284 202,-284 202,-284 196,-284 190,-278 190,-272 190,-272 190,-260 190,-260 190,-254 196,-248 202,-248 202,-248 296,-248 296,-248 302,-248 308,-254 308,-260 308,-260 308,-272 308,-272 308,-278 302,-284 296,-284"/>
+<text text-anchor="middle" x="249" y="-263.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Тенант Клиента</text>
+</g>
+<!-- A -->
+<g id="node2" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M354,-208C354,-208 144,-208 144,-208 138,-208 132,-202 132,-196 132,-196 132,-180 132,-180 132,-174 138,-168 144,-168 144,-168 354,-168 354,-168 360,-168 366,-174 366,-180 366,-180 366,-196 366,-196 366,-202 360,-208 354,-208"/>
+<text text-anchor="middle" x="249" y="-191.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор вступил в силу; активация</text>
+<text text-anchor="middle" x="249" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">FR&#45;020</text>
+</g>
+<!-- C&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M249,-247.75C249,-238.24 249,-226.22 249,-215.53"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="251.52,-215.24 249,-208.04 246.48,-215.24 251.52,-215.24"/>
+</g>
+<!-- U -->
+<g id="node3" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M350.5,-128C350.5,-128 147.5,-128 147.5,-128 141.5,-128 135.5,-122 135.5,-116 135.5,-116 135.5,-104 135.5,-104 135.5,-98 141.5,-92 147.5,-92 147.5,-92 350.5,-92 350.5,-92 356.5,-92 362.5,-98 362.5,-104 362.5,-104 362.5,-116 362.5,-116 362.5,-122 356.5,-128 350.5,-128"/>
+<text text-anchor="middle" x="249" y="-107.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Тот же тенант типа Пользователь</text>
+</g>
+<!-- A&#45;&gt;U -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;U</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M249,-167.82C249,-157.99 249,-145.9 249,-135.4"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="251.52,-135.3 249,-128.1 246.48,-135.3 251.52,-135.3"/>
+</g>
+<!-- S -->
+<g id="node4" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M230,-52C230,-52 12,-52 12,-52 6,-52 0,-46 0,-40 0,-40 0,-12 0,-12 0,-6 6,0 12,0 12,0 230,0 230,0 236,0 242,-6 242,-12 242,-12 242,-40 242,-40 242,-46 236,-52 230,-52"/>
+<text text-anchor="middle" x="121" y="-35.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сохранены идентификаторы,</text>
+<text text-anchor="middle" x="121" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сотрудники, учётные записи, роли и</text>
+<text text-anchor="middle" x="121" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">полученные доступы</text>
+</g>
+<!-- U&#45;&gt;S -->
+<g id="edge3" class="edge">
+<title>U&#45;&gt;S</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M222.17,-91.81C206.1,-81.51 185.24,-68.15 166.64,-56.24"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="167.86,-54.03 160.44,-52.26 165.14,-58.27 167.86,-54.03"/>
+</g>
+<!-- F -->
+<g id="node5" class="node">
+<title>F</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M481.5,-46C481.5,-46 274.5,-46 274.5,-46 268.5,-46 262.5,-40 262.5,-34 262.5,-34 262.5,-18 262.5,-18 262.5,-12 268.5,-6 274.5,-6 274.5,-6 481.5,-6 481.5,-6 487.5,-6 493.5,-12 493.5,-18 493.5,-18 493.5,-34 493.5,-34 493.5,-40 487.5,-46 481.5,-46"/>
+<text text-anchor="middle" x="378" y="-29.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Функции Пользователя в пределах</text>
+<text text-anchor="middle" x="378" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">прав</text>
+</g>
+<!-- U&#45;&gt;F -->
+<g id="edge4" class="edge">
+<title>U&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M276.04,-91.81C295.06,-79.72 320.72,-63.41 341.54,-50.18"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="343.11,-52.16 347.83,-46.18 340.41,-47.91 343.11,-52.16"/>
+</g>
+</g>
+</svg>

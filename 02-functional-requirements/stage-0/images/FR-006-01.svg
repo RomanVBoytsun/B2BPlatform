@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="516pt" height="412pt"
+ viewBox="0.00 0.00 515.50 412.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 394)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-394 497.5,-394 497.5,18 -18,18"/>
+<text text-anchor="middle" x="239.75" y="-357.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;006 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M367.5,-348C367.5,-348 139.5,-348 139.5,-348 133.5,-348 127.5,-342 127.5,-336 127.5,-336 127.5,-324 127.5,-324 127.5,-318 133.5,-312 139.5,-312 139.5,-312 367.5,-312 367.5,-312 373.5,-312 379.5,-318 379.5,-324 379.5,-324 379.5,-336 379.5,-336 379.5,-342 373.5,-348 367.5,-348"/>
+<text text-anchor="middle" x="253.5" y="-327.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Уполномоченный кадровый сотрудник</text>
+</g>
+<!-- C -->
+<g id="node2" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M245,-270C245,-270 12,-270 12,-270 6,-270 0,-264 0,-258 0,-258 0,-246 0,-246 0,-240 6,-234 12,-234 12,-234 245,-234 245,-234 251,-234 257,-240 257,-246 257,-246 257,-258 257,-258 257,-264 251,-270 245,-270"/>
+<text text-anchor="middle" x="128.5" y="-249.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Создать должность своей организации</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M225.45,-311.94C207,-300.73 182.73,-285.97 163.09,-274.03"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="164.35,-271.85 156.89,-270.26 161.73,-276.16 164.35,-271.85"/>
+</g>
+<!-- X -->
+<g id="node6" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M467.5,-272C467.5,-272 289.5,-272 289.5,-272 283.5,-272 277.5,-266 277.5,-260 277.5,-260 277.5,-244 277.5,-244 277.5,-238 283.5,-232 289.5,-232 289.5,-232 467.5,-232 467.5,-232 473.5,-232 479.5,-238 479.5,-244 479.5,-244 479.5,-260 479.5,-260 479.5,-266 473.5,-272 467.5,-272"/>
+<text text-anchor="middle" x="378.5" y="-255.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Изменение должности другой</text>
+<text text-anchor="middle" x="378.5" y="-243.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">организации отклоняется</text>
+</g>
+<!-- A&#45;&gt;X -->
+<g id="edge5" class="edge">
+<title>A&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M281.55,-311.94C299.01,-301.33 321.69,-287.54 340.72,-275.97"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="342.18,-278.03 347.02,-272.14 339.56,-273.72 342.18,-278.03"/>
+</g>
+<!-- L -->
+<g id="node3" class="node">
+<title>L</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M239,-192C239,-192 18,-192 18,-192 12,-192 6,-186 6,-180 6,-180 6,-168 6,-168 6,-162 12,-156 18,-156 18,-156 239,-156 239,-156 245,-156 251,-162 251,-168 251,-168 251,-180 251,-180 251,-186 245,-192 239,-192"/>
+<text text-anchor="middle" x="128.5" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Должность доступна для назначения</text>
+</g>
+<!-- C&#45;&gt;L -->
+<g id="edge2" class="edge">
+<title>C&#45;&gt;L</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M128.5,-233.75C128.5,-223.65 128.5,-210.72 128.5,-199.56"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="131.02,-199.38 128.5,-192.18 125.98,-199.38 131.02,-199.38"/>
+</g>
+<!-- R -->
+<g id="node4" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M235,-116C235,-116 22,-116 22,-116 16,-116 10,-110 10,-104 10,-104 10,-92 10,-92 10,-86 16,-80 22,-80 22,-80 235,-80 235,-80 241,-80 247,-86 247,-92 247,-92 247,-104 247,-104 247,-110 241,-116 235,-116"/>
+<text text-anchor="middle" x="128.5" y="-95.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Переименование той же должности</text>
+</g>
+<!-- L&#45;&gt;R -->
+<g id="edge3" class="edge">
+<title>L&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M128.5,-155.84C128.5,-146.22 128.5,-134.06 128.5,-123.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="131.02,-123.27 128.5,-116.07 125.98,-123.27 131.02,-123.27"/>
+</g>
+<!-- S -->
+<g id="node5" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M244.5,-40C244.5,-40 12.5,-40 12.5,-40 6.5,-40 0.5,-34 0.5,-28 0.5,-28 0.5,-12 0.5,-12 0.5,-6 6.5,0 12.5,0 12.5,0 244.5,0 244.5,0 250.5,0 256.5,-6 256.5,-12 256.5,-12 256.5,-28 256.5,-28 256.5,-34 250.5,-40 244.5,-40"/>
+<text text-anchor="middle" x="128.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Назначения сотрудников не создаются</text>
+<text text-anchor="middle" x="128.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">заново</text>
+</g>
+<!-- R&#45;&gt;S -->
+<g id="edge4" class="edge">
+<title>R&#45;&gt;S</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M128.5,-79.75C128.5,-70.24 128.5,-58.22 128.5,-47.53"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="131.02,-47.24 128.5,-40.04 125.98,-47.24 131.02,-47.24"/>
+</g>
+</g>
+</svg>

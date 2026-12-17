@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="708pt" height="317pt"
+ viewBox="0.00 0.00 708.00 317.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 299)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-299 690,-299 690,18 -18,18"/>
+<text text-anchor="middle" x="336" y="-262.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;032 — Функциональная модель локальных реестров</text>
+<g id="clust1" class="cluster">
+<title>cluster_O</title>
+<path fill="#f5f7fa" stroke="#a5b7c9" d="M20,-84C20,-84 156,-84 156,-84 162,-84 168,-90 168,-96 168,-96 168,-233 168,-233 168,-239 162,-245 156,-245 156,-245 20,-245 20,-245 14,-245 8,-239 8,-233 8,-233 8,-96 8,-96 8,-90 14,-84 20,-84"/>
+<text text-anchor="middle" x="88" y="-231.4" font-family="DejaVu Sans" font-size="12.00">Owner Business</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_A</title>
+<path fill="#f5f7fa" stroke="#a5b7c9" d="M188,-8C188,-8 430,-8 430,-8 436,-8 442,-14 442,-20 442,-20 442,-233 442,-233 442,-239 436,-245 430,-245 430,-245 188,-245 188,-245 182,-245 176,-239 176,-233 176,-233 176,-20 176,-20 176,-14 182,-8 188,-8"/>
+<text text-anchor="middle" x="309" y="-231.4" font-family="DejaVu Sans" font-size="12.00">Пользователь А</text>
+</g>
+<g id="clust3" class="cluster">
+<title>cluster_B</title>
+<path fill="#f5f7fa" stroke="#a5b7c9" d="M462,-84C462,-84 652,-84 652,-84 658,-84 664,-90 664,-96 664,-96 664,-233 664,-233 664,-239 658,-245 652,-245 652,-245 462,-245 462,-245 456,-245 450,-239 450,-233 450,-233 450,-96 450,-96 450,-90 456,-84 462,-84"/>
+<text text-anchor="middle" x="557" y="-231.4" font-family="DejaVu Sans" font-size="12.00">Пользователь Б</text>
+</g>
+<!-- R0 -->
+<g id="node1" class="node">
+<title>R0</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M142,-210C142,-210 34,-210 34,-210 28,-210 22,-204 22,-198 22,-198 22,-186 22,-186 22,-180 28,-174 34,-174 34,-174 142,-174 142,-174 148,-174 154,-180 154,-186 154,-186 154,-198 154,-198 154,-204 148,-210 142,-210"/>
+<text text-anchor="middle" x="88" y="-189.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальный реестр</text>
+</g>
+<!-- K0 -->
+<g id="node2" class="node">
+<title>K0</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M123.5,-134C123.5,-134 52.5,-134 52.5,-134 46.5,-134 40.5,-128 40.5,-122 40.5,-122 40.5,-110 40.5,-110 40.5,-104 46.5,-98 52.5,-98 52.5,-98 123.5,-98 123.5,-98 129.5,-98 135.5,-104 135.5,-110 135.5,-110 135.5,-122 135.5,-122 135.5,-128 129.5,-134 123.5,-134"/>
+<text text-anchor="middle" x="88" y="-113.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка К1</text>
+</g>
+<!-- R0&#45;&gt;K0 -->
+<g id="edge1" class="edge">
+<title>R0&#45;&gt;K0</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M88,-173.84C88,-164.22 88,-152.06 88,-141.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="90.52,-141.27 88,-134.07 85.48,-141.27 90.52,-141.27"/>
+</g>
+<!-- S -->
+<g id="node3" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M416,-210C416,-210 202,-210 202,-210 196,-210 190,-204 190,-198 190,-198 190,-186 190,-186 190,-180 196,-174 202,-174 202,-174 416,-174 416,-174 422,-174 428,-180 428,-186 428,-186 428,-198 428,-198 428,-204 422,-210 416,-210"/>
+<text text-anchor="middle" x="309" y="-189.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Поиск и фильтрация сотрудником А</text>
+</g>
+<!-- R1 -->
+<g id="node4" class="node">
+<title>R1</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M368.5,-134C368.5,-134 249.5,-134 249.5,-134 243.5,-134 237.5,-128 237.5,-122 237.5,-122 237.5,-110 237.5,-110 237.5,-104 243.5,-98 249.5,-98 249.5,-98 368.5,-98 368.5,-98 374.5,-98 380.5,-104 380.5,-110 380.5,-110 380.5,-122 380.5,-122 380.5,-128 374.5,-134 368.5,-134"/>
+<text text-anchor="middle" x="309" y="-113.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальный реестр А</text>
+</g>
+<!-- S&#45;&gt;R1 -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;R1</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M309,-173.84C309,-164.22 309,-152.06 309,-141.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="311.52,-141.27 309,-134.07 306.48,-141.27 311.52,-141.27"/>
+</g>
+<!-- K1 -->
+<g id="node5" class="node">
+<title>K1</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M390.5,-58C390.5,-58 227.5,-58 227.5,-58 221.5,-58 215.5,-52 215.5,-46 215.5,-46 215.5,-34 215.5,-34 215.5,-28 221.5,-22 227.5,-22 227.5,-22 390.5,-22 390.5,-22 396.5,-22 402.5,-28 402.5,-34 402.5,-34 402.5,-46 402.5,-46 402.5,-52 396.5,-58 390.5,-58"/>
+<text text-anchor="middle" x="309" y="-37.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка К1 организации А</text>
+</g>
+<!-- R1&#45;&gt;K1 -->
+<g id="edge3" class="edge">
+<title>R1&#45;&gt;K1</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M309,-97.84C309,-88.22 309,-76.06 309,-65.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="311.52,-65.27 309,-58.07 306.48,-65.27 311.52,-65.27"/>
+</g>
+<!-- R2 -->
+<g id="node6" class="node">
+<title>R2</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M616.5,-210C616.5,-210 497.5,-210 497.5,-210 491.5,-210 485.5,-204 485.5,-198 485.5,-198 485.5,-186 485.5,-186 485.5,-180 491.5,-174 497.5,-174 497.5,-174 616.5,-174 616.5,-174 622.5,-174 628.5,-180 628.5,-186 628.5,-186 628.5,-198 628.5,-198 628.5,-204 622.5,-210 616.5,-210"/>
+<text text-anchor="middle" x="557" y="-189.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальный реестр Б</text>
+</g>
+<!-- K2 -->
+<g id="node7" class="node">
+<title>K2</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M638.5,-134C638.5,-134 475.5,-134 475.5,-134 469.5,-134 463.5,-128 463.5,-122 463.5,-122 463.5,-110 463.5,-110 463.5,-104 469.5,-98 475.5,-98 475.5,-98 638.5,-98 638.5,-98 644.5,-98 650.5,-104 650.5,-110 650.5,-110 650.5,-122 650.5,-122 650.5,-128 644.5,-134 638.5,-134"/>
+<text text-anchor="middle" x="557" y="-113.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка К1 организации Б</text>
+</g>
+<!-- R2&#45;&gt;K2 -->
+<g id="edge4" class="edge">
+<title>R2&#45;&gt;K2</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M557,-173.84C557,-164.22 557,-152.06 557,-141.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="559.52,-141.27 557,-134.07 554.48,-141.27 559.52,-141.27"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="536pt" height="395pt"
+ viewBox="0.00 0.00 536.00 395.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 377)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-377 518,-377 518,18 -18,18"/>
+<text text-anchor="middle" x="250" y="-340.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;012 — Функциональная схема</text>
+<!-- I -->
+<g id="node1" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M400,-331C400,-331 310,-331 310,-331 304,-331 298,-325 298,-319 298,-319 298,-307 298,-307 298,-301 304,-295 310,-295 310,-295 400,-295 400,-295 406,-295 412,-301 412,-307 412,-307 412,-319 412,-319 412,-325 406,-331 400,-331"/>
+<text text-anchor="middle" x="355" y="-310.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Почта и пароль</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="160,-244 0,-204 160,-164 320,-204 160,-244"/>
+<text text-anchor="middle" x="160" y="-207.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Данные и ограничения</text>
+<text text-anchor="middle" x="160" y="-195.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">проверены?</text>
+</g>
+<!-- I&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>I&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M323.67,-294.81C294.58,-278.85 250.62,-254.72 215.58,-235.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="216.67,-233.22 209.14,-231.96 214.24,-237.64 216.67,-233.22"/>
+</g>
+<!-- R -->
+<g id="node6" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M488,-222C488,-222 352,-222 352,-222 346,-222 340,-216 340,-210 340,-210 340,-198 340,-198 340,-192 346,-186 352,-186 352,-186 488,-186 488,-186 494,-186 500,-192 500,-198 500,-198 500,-210 500,-210 500,-216 494,-222 488,-222"/>
+<text text-anchor="middle" x="420" y="-201.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Восстановление FR&#45;017</text>
+</g>
+<!-- I&#45;&gt;R -->
+<g id="edge5" class="edge">
+<title>I&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M365.44,-294.81C376.39,-276.79 393.65,-248.37 405.82,-228.34"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="408,-229.61 409.58,-222.15 403.69,-226.99 408,-229.61"/>
+<text text-anchor="middle" x="425" y="-267" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Утрата доступа</text>
+</g>
+<!-- S -->
+<g id="node3" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M140,-113C140,-113 48,-113 48,-113 42,-113 36,-107 36,-101 36,-101 36,-89 36,-89 36,-83 42,-77 48,-77 48,-77 140,-77 140,-77 146,-77 152,-83 152,-89 152,-89 152,-101 152,-101 152,-107 146,-113 140,-113"/>
+<text text-anchor="middle" x="94" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сессия открыта</text>
+</g>
+<!-- Q&#45;&gt;S -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;S</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M139.12,-169.14C129.16,-153 117.5,-134.09 108.52,-119.54"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="110.53,-118 104.6,-113.19 106.24,-120.64 110.53,-118"/>
+<text text-anchor="middle" x="131" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node4" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M270,-113C270,-113 184,-113 184,-113 178,-113 172,-107 172,-101 172,-101 172,-89 172,-89 172,-83 178,-77 184,-77 184,-77 270,-77 270,-77 276,-77 282,-83 282,-89 282,-89 282,-101 282,-101 282,-107 276,-113 270,-113"/>
+<text text-anchor="middle" x="227" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Вход отклонён</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M181.2,-169.14C191.31,-153 203.15,-134.09 212.26,-119.54"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="214.55,-120.63 216.24,-113.19 210.28,-117.96 214.55,-120.63"/>
+<text text-anchor="middle" x="214" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- E -->
+<g id="node5" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M161.5,-36C161.5,-36 26.5,-36 26.5,-36 20.5,-36 14.5,-30 14.5,-24 14.5,-24 14.5,-12 14.5,-12 14.5,-6 20.5,0 26.5,0 26.5,0 161.5,0 161.5,0 167.5,0 173.5,-6 173.5,-12 173.5,-12 173.5,-24 173.5,-24 173.5,-30 167.5,-36 161.5,-36"/>
+<text text-anchor="middle" x="94" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Выход: сессия закрыта</text>
+</g>
+<!-- S&#45;&gt;E -->
+<g id="edge4" class="edge">
+<title>S&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M94,-76.98C94,-67.08 94,-54.43 94,-43.47"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="96.52,-43.41 94,-36.21 91.48,-43.41 96.52,-43.41"/>
+</g>
+</g>
+</svg>

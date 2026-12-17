@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="416pt" height="365pt"
+ viewBox="0.00 0.00 416.00 365.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 347)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-347 398,-347 398,18 -18,18"/>
+<text text-anchor="middle" x="190" y="-310.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;007 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M277.5,-301C277.5,-301 98.5,-301 98.5,-301 92.5,-301 86.5,-295 86.5,-289 86.5,-289 86.5,-273 86.5,-273 86.5,-267 92.5,-261 98.5,-261 98.5,-261 277.5,-261 277.5,-261 283.5,-261 289.5,-267 289.5,-273 289.5,-273 289.5,-289 289.5,-289 289.5,-295 283.5,-301 277.5,-301"/>
+<text text-anchor="middle" x="188" y="-284.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сотрудник и должность своей</text>
+<text text-anchor="middle" x="188" y="-272.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">организации</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M298.5,-220C298.5,-220 77.5,-220 77.5,-220 71.5,-220 65.5,-214 65.5,-208 65.5,-208 65.5,-196 65.5,-196 65.5,-190 71.5,-184 77.5,-184 77.5,-184 298.5,-184 298.5,-184 304.5,-184 310.5,-190 310.5,-196 310.5,-196 310.5,-208 310.5,-208 310.5,-214 304.5,-220 298.5,-220"/>
+<text text-anchor="middle" x="188" y="-199.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Фиксация трудовой принадлежности</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M188,-260.97C188,-250.93 188,-238.5 188,-227.73"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="190.52,-227.44 188,-220.24 185.48,-227.44 190.52,-227.44"/>
+</g>
+<!-- Q -->
+<g id="node3" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="188,-143 0,-115 188,-87 376,-115 188,-143"/>
+<text text-anchor="middle" x="188" y="-112.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Есть действующий период?</text>
+</g>
+<!-- B&#45;&gt;Q -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M188,-183.8C188,-174.25 188,-162.02 188,-150.58"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="190.52,-150.42 188,-143.22 185.48,-150.42 190.52,-150.42"/>
+</g>
+<!-- W -->
+<g id="node4" class="node">
+<title>W</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M215,-36C215,-36 105,-36 105,-36 99,-36 93,-30 93,-24 93,-24 93,-12 93,-12 93,-6 99,0 105,0 105,0 215,0 215,0 221,0 227,-6 227,-12 227,-12 227,-24 227,-24 227,-30 221,-36 215,-36"/>
+<text text-anchor="middle" x="160" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Статус «Работает»</text>
+</g>
+<!-- Q&#45;&gt;W -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;W</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M168.04,-89.95C158.45,-78.39 149,-67 149,-67 149,-67 149,-56 149,-56 149,-56 150.7,-50.3 152.75,-43.37"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="155.25,-43.82 154.89,-36.2 150.42,-42.38 155.25,-43.82"/>
+<text text-anchor="middle" x="156" y="-59" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node5" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M368,-36C368,-36 270,-36 270,-36 264,-36 258,-30 258,-24 258,-24 258,-12 258,-12 258,-6 264,0 270,0 270,0 368,0 368,0 374,0 380,-6 380,-12 380,-12 380,-24 380,-24 380,-30 374,-36 368,-36"/>
+<text text-anchor="middle" x="319" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Статус «Уволен»</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge4" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M230.83,-93.25C256.81,-80.66 285,-67 285,-67 285,-67 293.97,-54.34 302.69,-42.02"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="304.81,-43.39 306.92,-36.06 300.7,-40.48 304.81,-43.39"/>
+<text text-anchor="middle" x="302" y="-59" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- W&#45;&gt;Q -->
+<g id="edge5" class="edge">
+<title>W&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M165.08,-36.23C168.74,-48.66 173.8,-65.82 178.23,-80.86"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="175.9,-81.85 180.35,-88.04 180.73,-80.42 175.9,-81.85"/>
+<text text-anchor="middle" x="227" y="-59" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Окончание периода</text>
+</g>
+</g>
+</svg>

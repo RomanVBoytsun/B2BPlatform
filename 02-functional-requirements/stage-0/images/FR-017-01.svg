@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="500pt" height="369pt"
+ viewBox="0.00 0.00 500.00 369.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 351)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-351 482,-351 482,18 -18,18"/>
+<text text-anchor="middle" x="232" y="-314.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;017 — Функциональная схема</text>
+<!-- R -->
+<g id="node1" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M251.5,-305C251.5,-305 105.5,-305 105.5,-305 99.5,-305 93.5,-299 93.5,-293 93.5,-293 93.5,-281 93.5,-281 93.5,-275 99.5,-269 105.5,-269 105.5,-269 251.5,-269 251.5,-269 257.5,-269 263.5,-275 263.5,-281 263.5,-281 263.5,-293 263.5,-293 263.5,-299 257.5,-305 251.5,-305"/>
+<text text-anchor="middle" x="178.5" y="-284.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Восстановление доступа</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="178.5,-228 2.5,-200 178.5,-172 354.5,-200 178.5,-228"/>
+<text text-anchor="middle" x="178.5" y="-197.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Личность подтверждена?</text>
+</g>
+<!-- R&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>R&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M178.5,-268.8C178.5,-259.25 178.5,-247.02 178.5,-235.58"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="181.02,-235.42 178.5,-228.22 175.98,-235.42 181.02,-235.42"/>
+</g>
+<!-- N -->
+<g id="node3" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M203,-119C203,-119 12,-119 12,-119 6,-119 0,-113 0,-107 0,-107 0,-95 0,-95 0,-89 6,-83 12,-83 12,-83 203,-83 203,-83 209,-83 215,-89 215,-95 215,-95 215,-107 215,-107 215,-113 209,-119 203,-119"/>
+<text text-anchor="middle" x="107.5" y="-98.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Восстановление не допускается</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M160.58,-174.52C149.51,-159.4 135.39,-140.1 124.49,-125.22"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="126.33,-123.45 120.04,-119.13 122.26,-126.43 126.33,-123.45"/>
+<text text-anchor="middle" x="152.5" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- A -->
+<g id="node4" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M452,-121C452,-121 247,-121 247,-121 241,-121 235,-115 235,-109 235,-109 235,-93 235,-93 235,-87 241,-81 247,-81 247,-81 452,-81 452,-81 458,-81 464,-87 464,-93 464,-93 464,-109 464,-109 464,-115 458,-121 452,-121"/>
+<text text-anchor="middle" x="349.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Восстановление соответствующей</text>
+<text text-anchor="middle" x="349.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">учётной записи</text>
+</g>
+<!-- Q&#45;&gt;A -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M216.03,-177.71C243.6,-162.07 281.03,-140.84 309.23,-124.84"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="310.81,-126.85 315.83,-121.1 308.32,-122.46 310.81,-126.85"/>
+<text text-anchor="middle" x="285.5" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- I -->
+<g id="node5" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M441,-40C441,-40 258,-40 258,-40 252,-40 246,-34 246,-28 246,-28 246,-12 246,-12 246,-6 252,0 258,0 258,0 441,0 441,0 447,0 453,-6 453,-12 453,-12 453,-28 453,-28 453,-34 447,-40 441,-40"/>
+<text text-anchor="middle" x="349.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Штатный вход при отсутствии</text>
+<text text-anchor="middle" x="349.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ограничений</text>
+</g>
+<!-- A&#45;&gt;I -->
+<g id="edge4" class="edge">
+<title>A&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M349.5,-80.88C349.5,-70.86 349.5,-58.43 349.5,-47.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="352.02,-47.42 349.5,-40.22 346.98,-47.42 352.02,-47.42"/>
+</g>
+</g>
+</svg>

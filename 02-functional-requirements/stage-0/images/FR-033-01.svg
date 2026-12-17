@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="728pt" height="357pt"
+ viewBox="0.00 0.00 728.00 357.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 339)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-339 710,-339 710,18 -18,18"/>
+<text text-anchor="middle" x="346" y="-302.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;033 — Функциональная модель глобальных и локальных сведений</text>
+<g id="clust1" class="cluster">
+<title>cluster_TA</title>
+<path fill="#f5f7fa" stroke="#a5b7c9" d="M78,-8C78,-8 330,-8 330,-8 336,-8 342,-14 342,-20 342,-20 342,-190 342,-190 342,-196 336,-202 330,-202 330,-202 78,-202 78,-202 72,-202 66,-196 66,-190 66,-190 66,-20 66,-20 66,-14 72,-8 78,-8"/>
+<text text-anchor="middle" x="204" y="-188.4" font-family="DejaVu Sans" font-size="12.00">Исполнитель А</text>
+</g>
+<g id="clust2" class="cluster">
+<title>cluster_TB</title>
+<path fill="#f5f7fa" stroke="#a5b7c9" d="M362,-8C362,-8 614,-8 614,-8 620,-8 626,-14 626,-20 626,-20 626,-190 626,-190 626,-196 620,-202 614,-202 614,-202 362,-202 362,-202 356,-202 350,-196 350,-190 350,-190 350,-20 350,-20 350,-14 356,-8 362,-8"/>
+<text text-anchor="middle" x="488" y="-188.4" font-family="DejaVu Sans" font-size="12.00">Исполнитель Б</text>
+</g>
+<!-- G -->
+<g id="node1" class="node">
+<title>G</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M447.5,-293C447.5,-293 242.5,-293 242.5,-293 236.5,-293 230.5,-287 230.5,-281 230.5,-281 230.5,-253 230.5,-253 230.5,-247 236.5,-241 242.5,-241 242.5,-241 447.5,-241 447.5,-241 453.5,-241 459.5,-247 459.5,-253 459.5,-253 459.5,-281 459.5,-281 459.5,-287 453.5,-293 447.5,-293"/>
+<text text-anchor="middle" x="345" y="-276.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Глобальная запись К1:</text>
+<text text-anchor="middle" x="345" y="-264.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">подтверждённые юридические и</text>
+<text text-anchor="middle" x="345" y="-252.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">регистрационные сведения FR&#45;002</text>
+</g>
+<!-- A -->
+<g id="node2" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M316,-167C316,-167 92,-167 92,-167 86,-167 80,-161 80,-155 80,-155 80,-139 80,-139 80,-133 86,-127 92,-127 92,-127 316,-127 316,-127 322,-127 328,-133 328,-139 328,-139 328,-155 328,-155 328,-161 322,-167 316,-167"/>
+<text text-anchor="middle" x="204" y="-150.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальная карточка К1: отображение</text>
+<text text-anchor="middle" x="204" y="-138.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">глобальных реквизитов</text>
+</g>
+<!-- G&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>G&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M315.1,-240.98C290.7,-220.56 256.46,-191.91 232.46,-171.82"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="234.04,-169.85 226.9,-167.16 230.8,-173.72 234.04,-169.85"/>
+<text text-anchor="middle" x="326" y="-213" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">organization_id</text>
+</g>
+<!-- B -->
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M600,-167C600,-167 376,-167 376,-167 370,-167 364,-161 364,-155 364,-155 364,-139 364,-139 364,-133 370,-127 376,-127 376,-127 600,-127 600,-127 606,-127 612,-133 612,-139 612,-139 612,-155 612,-155 612,-161 606,-167 600,-167"/>
+<text text-anchor="middle" x="488" y="-150.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальная карточка К1: отображение</text>
+<text text-anchor="middle" x="488" y="-138.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">глобальных реквизитов</text>
+</g>
+<!-- G&#45;&gt;B -->
+<g id="edge2" class="edge">
+<title>G&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M375.33,-240.98C400.07,-220.56 434.79,-191.91 459.13,-171.82"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="460.83,-173.69 464.78,-167.16 457.62,-169.8 460.83,-173.69"/>
+<text text-anchor="middle" x="450" y="-213" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">organization_id</text>
+</g>
+<!-- LA -->
+<g id="node4" class="node">
+<title>LA</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M313.5,-86C313.5,-86 94.5,-86 94.5,-86 88.5,-86 82.5,-80 82.5,-74 82.5,-74 82.5,-34 82.5,-34 82.5,-28 88.5,-22 94.5,-22 94.5,-22 313.5,-22 313.5,-22 319.5,-22 325.5,-28 325.5,-34 325.5,-34 325.5,-74 325.5,-74 325.5,-80 319.5,-86 313.5,-86"/>
+<text text-anchor="middle" x="204" y="-69.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Свои контакты, хозяйственные</text>
+<text text-anchor="middle" x="204" y="-57.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сведения, ответственный,</text>
+<text text-anchor="middle" x="204" y="-45.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">комментарии, договоры, документы,</text>
+<text text-anchor="middle" x="204" y="-33.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">признак Клиент</text>
+</g>
+<!-- A&#45;&gt;LA -->
+<g id="edge3" class="edge">
+<title>A&#45;&gt;LA</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M204,-126.7C204,-117.03 204,-104.96 204,-93.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="206.52,-93.29 204,-86.09 201.48,-93.29 206.52,-93.29"/>
+</g>
+<!-- LB -->
+<g id="node5" class="node">
+<title>LB</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M597.5,-86C597.5,-86 378.5,-86 378.5,-86 372.5,-86 366.5,-80 366.5,-74 366.5,-74 366.5,-34 366.5,-34 366.5,-28 372.5,-22 378.5,-22 378.5,-22 597.5,-22 597.5,-22 603.5,-22 609.5,-28 609.5,-34 609.5,-34 609.5,-74 609.5,-74 609.5,-80 603.5,-86 597.5,-86"/>
+<text text-anchor="middle" x="488" y="-69.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Свои контакты, хозяйственные</text>
+<text text-anchor="middle" x="488" y="-57.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сведения, ответственный,</text>
+<text text-anchor="middle" x="488" y="-45.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">комментарии, договоры, документы,</text>
+<text text-anchor="middle" x="488" y="-33.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">признак Клиент</text>
+</g>
+<!-- B&#45;&gt;LB -->
+<g id="edge4" class="edge">
+<title>B&#45;&gt;LB</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M488,-126.7C488,-117.03 488,-104.96 488,-93.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="490.52,-93.29 488,-86.09 485.48,-93.29 490.52,-93.29"/>
+</g>
+</g>
+</svg>

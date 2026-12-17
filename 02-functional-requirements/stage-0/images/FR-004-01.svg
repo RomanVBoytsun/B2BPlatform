@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="582pt" height="409pt"
+ viewBox="0.00 0.00 582.00 409.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 391)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-391 564,-391 564,18 -18,18"/>
+<text text-anchor="middle" x="273" y="-354.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;004 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M457,-345C457,-345 227,-345 227,-345 221,-345 215,-339 215,-333 215,-333 215,-317 215,-317 215,-311 221,-305 227,-305 227,-305 457,-305 457,-305 463,-305 469,-311 469,-317 469,-317 469,-333 469,-333 469,-339 463,-345 457,-345"/>
+<text text-anchor="middle" x="342" y="-328.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Первичная проверка регистрационных</text>
+<text text-anchor="middle" x="342" y="-316.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">реквизитов</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="342,-264 175,-224 342,-184 509,-224 342,-264"/>
+<text text-anchor="middle" x="342" y="-227.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Обязательные сведения</text>
+<text text-anchor="middle" x="342" y="-215.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">присутствуют?</text>
+</g>
+<!-- A&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M342,-304.91C342,-295.33 342,-283.26 342,-271.42"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="344.52,-271.31 342,-264.11 339.48,-271.31 344.52,-271.31"/>
+</g>
+<!-- R -->
+<g id="node3" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M248,-133C248,-133 12,-133 12,-133 6,-133 0,-127 0,-121 0,-121 0,-105 0,-105 0,-99 6,-93 12,-93 12,-93 248,-93 248,-93 254,-93 260,-99 260,-105 260,-105 260,-121 260,-121 260,-127 254,-133 248,-133"/>
+<text text-anchor="middle" x="130" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Ответственный фиксирует результат и</text>
+<text text-anchor="middle" x="130" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">своё участие</text>
+</g>
+<!-- Q&#45;&gt;R -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M290.14,-196.34C254.4,-177.96 207.43,-153.81 173.62,-136.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="174.59,-134.09 167.04,-133.04 172.29,-138.58 174.59,-134.09"/>
+<text text-anchor="middle" x="231" y="-156" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- X -->
+<g id="node4" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M534,-133C534,-133 292,-133 292,-133 286,-133 280,-127 280,-121 280,-121 280,-105 280,-105 280,-99 286,-93 292,-93 292,-93 534,-93 534,-93 540,-93 546,-99 546,-105 546,-105 546,-121 546,-121 546,-127 540,-133 534,-133"/>
+<text text-anchor="middle" x="413" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Недостающий реквизит; подтверждение</text>
+<text text-anchor="middle" x="413" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">и сопоставление заблокированы</text>
+</g>
+<!-- Q&#45;&gt;X -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M364.08,-189.11C374.55,-173.03 386.85,-154.15 396.49,-139.34"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="398.64,-140.67 400.45,-133.26 394.41,-137.92 398.64,-140.67"/>
+<text text-anchor="middle" x="395" y="-156" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- Y -->
+<g id="node5" class="node">
+<title>Y</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M246.5,-52C246.5,-52 13.5,-52 13.5,-52 7.5,-52 1.5,-46 1.5,-40 1.5,-40 1.5,-12 1.5,-12 1.5,-6 7.5,0 13.5,0 13.5,0 246.5,0 246.5,0 252.5,0 258.5,-6 258.5,-12 258.5,-12 258.5,-40 258.5,-40 258.5,-46 252.5,-52 246.5,-52"/>
+<text text-anchor="middle" x="130" y="-35.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Проверка не создаёт глобальную</text>
+<text text-anchor="middle" x="130" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">запись и не подтверждает полномочия</text>
+<text text-anchor="middle" x="130" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">подписанта</text>
+</g>
+<!-- R&#45;&gt;Y -->
+<g id="edge4" class="edge">
+<title>R&#45;&gt;Y</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M130,-92.71C130,-82.83 130,-70.53 130,-59.25"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="132.52,-59.22 130,-52.02 127.48,-59.22 132.52,-59.22"/>
+</g>
+</g>
+</svg>

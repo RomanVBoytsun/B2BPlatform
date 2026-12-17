@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="637pt" height="332pt"
+ viewBox="0.00 0.00 637.00 332.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 314)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-314 619,-314 619,18 -18,18"/>
+<text text-anchor="middle" x="300.5" y="-277.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;008 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M462,-268C462,-268 226,-268 226,-268 220,-268 214,-262 214,-256 214,-256 214,-244 214,-244 214,-238 220,-232 226,-232 226,-232 462,-232 462,-232 468,-232 474,-238 474,-244 474,-244 474,-256 474,-256 474,-262 468,-268 462,-268"/>
+<text text-anchor="middle" x="344" y="-247.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор в пределах полномочий</text>
+</g>
+<!-- S -->
+<g id="node2" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M321,-192C321,-192 103,-192 103,-192 97,-192 91,-186 91,-180 91,-180 91,-164 91,-164 91,-158 97,-152 103,-152 103,-152 321,-152 321,-152 327,-152 333,-158 333,-164 333,-164 333,-180 333,-180 333,-186 327,-192 321,-192"/>
+<text text-anchor="middle" x="212" y="-175.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Реестр и поиск пользователей своей</text>
+<text text-anchor="middle" x="212" y="-163.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">организации</text>
+</g>
+<!-- A&#45;&gt;S -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;S</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M314.38,-231.94C295.86,-221.28 271.78,-207.42 251.63,-195.82"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="252.74,-193.55 245.24,-192.14 250.22,-197.91 252.74,-193.55"/>
+</g>
+<!-- X -->
+<g id="node6" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M589,-192C589,-192 365,-192 365,-192 359,-192 353,-186 353,-180 353,-180 353,-164 353,-164 353,-158 359,-152 365,-152 365,-152 589,-152 589,-152 595,-152 601,-158 601,-164 601,-164 601,-180 601,-180 601,-186 595,-192 589,-192"/>
+<text text-anchor="middle" x="477" y="-175.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Чужие карточки недоступны даже по</text>
+<text text-anchor="middle" x="477" y="-163.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">прямой ссылке</text>
+</g>
+<!-- A&#45;&gt;X -->
+<g id="edge5" class="edge">
+<title>A&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M373.85,-231.94C392.51,-221.28 416.77,-207.42 437.07,-195.82"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="438.51,-197.9 443.51,-192.14 436.01,-193.52 438.51,-197.9"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M281,-112C281,-112 143,-112 143,-112 137,-112 131,-106 131,-100 131,-100 131,-88 131,-88 131,-82 137,-76 143,-76 143,-76 281,-76 281,-76 287,-76 293,-82 293,-88 293,-88 293,-100 293,-100 293,-106 287,-112 281,-112"/>
+<text text-anchor="middle" x="212" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка пользователя</text>
+</g>
+<!-- S&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>S&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M212,-151.82C212,-141.99 212,-129.9 212,-119.4"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="214.52,-119.3 212,-112.1 209.48,-119.3 214.52,-119.3"/>
+</g>
+<!-- R -->
+<g id="node4" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M180,-36C180,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 180,0 180,0 186,0 192,-6 192,-12 192,-12 192,-24 192,-24 192,-30 186,-36 180,-36"/>
+<text text-anchor="middle" x="96" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Текущие роли и разрешения</text>
+</g>
+<!-- C&#45;&gt;R -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M185.1,-75.84C168.41,-65.19 146.84,-51.43 129.1,-40.12"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="130.18,-37.82 122.76,-36.07 127.47,-42.07 130.18,-37.82"/>
+</g>
+<!-- N -->
+<g id="node5" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M434,-36C434,-36 224,-36 224,-36 218,-36 212,-30 212,-24 212,-24 212,-12 212,-12 212,-6 218,0 224,0 224,0 434,0 434,0 440,0 446,-6 446,-12 446,-12 446,-24 446,-24 446,-30 440,-36 434,-36"/>
+<text text-anchor="middle" x="329" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Без назначений: список ролей пуст</text>
+</g>
+<!-- C&#45;&gt;N -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M239.14,-75.84C255.97,-65.19 277.72,-51.43 295.61,-40.12"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="297.27,-42.05 302.01,-36.07 294.58,-37.79 297.27,-42.05"/>
+</g>
+</g>
+</svg>

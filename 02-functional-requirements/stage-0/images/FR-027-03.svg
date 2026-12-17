@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="559pt" height="356pt"
+ viewBox="0.00 0.00 559.00 356.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 338)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-338 541,-338 541,18 -18,18"/>
+<text text-anchor="middle" x="261.5" y="-301.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;027 — Пример трёх состояний клиентских связей</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M366.5,-292C366.5,-292 156.5,-292 156.5,-292 150.5,-292 144.5,-286 144.5,-280 144.5,-280 144.5,-264 144.5,-264 144.5,-258 150.5,-252 156.5,-252 156.5,-252 366.5,-252 366.5,-252 372.5,-252 378.5,-258 378.5,-264 378.5,-264 378.5,-280 378.5,-280 378.5,-286 372.5,-292 366.5,-292"/>
+<text text-anchor="middle" x="261.5" y="-275.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">До отзыва: связь А → К1 действует;</text>
+<text text-anchor="middle" x="261.5" y="-263.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">связь Б → К1 действует</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M375,-212C375,-212 148,-212 148,-212 142,-212 136,-206 136,-200 136,-200 136,-184 136,-184 136,-178 142,-172 148,-172 148,-172 375,-172 375,-172 381,-172 387,-178 387,-184 387,-184 387,-200 387,-200 387,-206 381,-212 375,-212"/>
+<text text-anchor="middle" x="261.5" y="-195.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">После отзыва А: отношения с А</text>
+<text text-anchor="middle" x="261.5" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">недоступны; Б по&#45;прежнему доступен</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M261.5,-251.72C261.5,-241.99 261.5,-230.04 261.5,-219.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="264.02,-219.26 261.5,-212.06 258.98,-219.26 264.02,-219.26"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M360,-132C360,-132 163,-132 163,-132 157,-132 151,-126 151,-120 151,-120 151,-92 151,-92 151,-86 157,-80 163,-80 163,-80 360,-80 360,-80 366,-80 372,-86 372,-92 372,-92 372,-120 372,-120 372,-126 366,-132 360,-132"/>
+<text text-anchor="middle" x="261.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">После нового предоставления А:</text>
+<text text-anchor="middle" x="261.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">новый период А действует, Б без</text>
+<text text-anchor="middle" x="261.5" y="-91.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">изменений</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M261.5,-171.94C261.5,-162.34 261.5,-150.44 261.5,-139.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="264.02,-139.24 261.5,-132.04 258.98,-139.24 264.02,-139.24"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M374,-40C374,-40 149,-40 149,-40 143,-40 137,-34 137,-28 137,-28 137,-12 137,-12 137,-6 143,0 149,0 149,0 374,0 374,0 380,0 386,-6 386,-12 386,-12 386,-28 386,-28 386,-34 380,-40 374,-40"/>
+<text text-anchor="middle" x="261.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Старый период А отозван; документы</text>
+<text text-anchor="middle" x="261.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">и факты аудита сохранены</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M261.5,-79.8C261.5,-69.53 261.5,-57.66 261.5,-47.29"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="264.02,-47.24 261.5,-40.04 258.98,-47.24 264.02,-47.24"/>
+</g>
+</g>
+</svg>

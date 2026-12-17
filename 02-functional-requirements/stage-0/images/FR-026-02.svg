@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="466pt" height="264pt"
+ viewBox="0.00 0.00 466.00 264.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 246)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-246 448,-246 448,18 -18,18"/>
+<text text-anchor="middle" x="215" y="-209.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;026 — Область доступа</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M149.5,-200C149.5,-200 62.5,-200 62.5,-200 56.5,-200 50.5,-194 50.5,-188 50.5,-188 50.5,-176 50.5,-176 50.5,-170 56.5,-164 62.5,-164 62.5,-164 149.5,-164 149.5,-164 155.5,-164 161.5,-170 161.5,-176 161.5,-176 161.5,-188 161.5,-188 161.5,-194 155.5,-200 149.5,-200"/>
+<text text-anchor="middle" x="106" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исполнитель А</text>
+</g>
+<!-- K -->
+<g id="node2" class="node">
+<title>K</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M202.5,-113C202.5,-113 143.5,-113 143.5,-113 137.5,-113 131.5,-107 131.5,-101 131.5,-101 131.5,-89 131.5,-89 131.5,-83 137.5,-77 143.5,-77 143.5,-77 202.5,-77 202.5,-77 208.5,-77 214.5,-83 214.5,-89 214.5,-89 214.5,-101 214.5,-101 214.5,-107 208.5,-113 202.5,-113"/>
+<text text-anchor="middle" x="173" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Клиент К1</text>
+</g>
+<!-- A&#45;&gt;K -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;K</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M106,-163.94C106,-150.15 106,-133 106,-133 106,-133 120.05,-125.24 135.29,-116.83"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="136.77,-118.89 141.85,-113.2 134.33,-114.47 136.77,-118.89"/>
+<text text-anchor="middle" x="160.5" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Предоставил доступ</text>
+</g>
+<!-- D1 -->
+<g id="node4" class="node">
+<title>D1</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M90,-36C90,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 90,0 90,0 96,0 102,-6 102,-12 102,-12 102,-24 102,-24 102,-30 96,-36 90,-36"/>
+<text text-anchor="middle" x="51" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор 1 с А</text>
+</g>
+<!-- K&#45;&gt;D1 -->
+<g id="edge3" class="edge">
+<title>K&#45;&gt;D1</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M145.32,-76.98C127.5,-66.03 104.23,-51.72 85.25,-40.06"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="86.45,-37.83 79,-36.21 83.81,-42.13 86.45,-37.83"/>
+</g>
+<!-- D2 -->
+<g id="node5" class="node">
+<title>D2</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M212,-36C212,-36 134,-36 134,-36 128,-36 122,-30 122,-24 122,-24 122,-12 122,-12 122,-6 128,0 134,0 134,0 212,0 212,0 218,0 224,-6 224,-12 224,-12 224,-24 224,-24 224,-30 218,-36 212,-36"/>
+<text text-anchor="middle" x="173" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор 2 с А</text>
+</g>
+<!-- K&#45;&gt;D2 -->
+<g id="edge4" class="edge">
+<title>K&#45;&gt;D2</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M173,-76.98C173,-67.08 173,-54.43 173,-43.47"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="175.52,-43.41 173,-36.21 170.48,-43.41 175.52,-43.41"/>
+</g>
+<!-- D3 -->
+<g id="node6" class="node">
+<title>D3</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M418,-36C418,-36 256,-36 256,-36 250,-36 244,-30 244,-24 244,-24 244,-12 244,-12 244,-6 250,0 256,0 256,0 418,0 418,0 424,0 430,-6 430,-12 430,-12 430,-24 430,-24 430,-30 424,-36 418,-36"/>
+<text text-anchor="middle" x="337" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Последующие договоры с А</text>
+</g>
+<!-- K&#45;&gt;D3 -->
+<g id="edge5" class="edge">
+<title>K&#45;&gt;D3</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M210.21,-76.98C234.77,-65.75 267.04,-50.99 292.89,-39.17"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="294.15,-41.37 299.65,-36.08 292.05,-36.78 294.15,-41.37"/>
+</g>
+<!-- B -->
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M283.5,-200C283.5,-200 196.5,-200 196.5,-200 190.5,-200 184.5,-194 184.5,-188 184.5,-188 184.5,-176 184.5,-176 184.5,-170 190.5,-164 196.5,-164 196.5,-164 283.5,-164 283.5,-164 289.5,-164 295.5,-170 295.5,-176 295.5,-176 295.5,-188 295.5,-188 295.5,-194 289.5,-200 283.5,-200"/>
+<text text-anchor="middle" x="240" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исполнитель Б</text>
+</g>
+<!-- B&#45;&gt;K -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;K</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M231.47,-163.94C224.57,-150.15 216,-133 216,-133 216,-133 204.22,-122.86 192.99,-113.2"/>
+<text text-anchor="middle" x="254" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет доступа</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="496pt" height="393pt"
+ viewBox="0.00 0.00 495.50 393.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 375)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-375 477.5,-375 477.5,18 -18,18"/>
+<text text-anchor="middle" x="229.75" y="-338.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;009 — Функциональная схема</text>
+<!-- P -->
+<g id="node1" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M269.5,-329C269.5,-329 168.5,-329 168.5,-329 162.5,-329 156.5,-323 156.5,-317 156.5,-317 156.5,-305 156.5,-305 156.5,-299 162.5,-293 168.5,-293 168.5,-293 269.5,-293 269.5,-293 275.5,-293 281.5,-299 281.5,-305 281.5,-305 281.5,-317 281.5,-317 281.5,-323 275.5,-329 269.5,-329"/>
+<text text-anchor="middle" x="219" y="-308.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Физическое лицо</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="219,-252 34,-212 219,-172 404,-212 219,-252"/>
+<text text-anchor="middle" x="219" y="-215.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Есть действующая учётная</text>
+<text text-anchor="middle" x="219" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">запись?</text>
+</g>
+<!-- P&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>P&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M219,-292.66C219,-283.36 219,-271.42 219,-259.62"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="221.52,-259.52 219,-252.32 216.48,-259.52 221.52,-259.52"/>
+</g>
+<!-- E -->
+<g id="node3" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M188,-119C188,-119 12,-119 12,-119 6,-119 0,-113 0,-107 0,-107 0,-95 0,-95 0,-89 6,-83 12,-83 12,-83 188,-83 188,-83 194,-83 200,-89 200,-95 200,-95 200,-107 200,-107 200,-113 194,-119 188,-119"/>
+<text text-anchor="middle" x="100" y="-98.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Использовать существующую</text>
+</g>
+<!-- Q&#45;&gt;E -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M184.26,-179.18C165.03,-161.57 141.6,-140.1 124.33,-124.29"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="125.74,-122.16 118.73,-119.15 122.34,-125.88 125.74,-122.16"/>
+<text text-anchor="middle" x="160" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- C -->
+<g id="node4" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M447.5,-121C447.5,-121 232.5,-121 232.5,-121 226.5,-121 220.5,-115 220.5,-109 220.5,-109 220.5,-93 220.5,-93 220.5,-87 226.5,-81 232.5,-81 232.5,-81 447.5,-81 447.5,-81 453.5,-81 459.5,-87 459.5,-93 459.5,-93 459.5,-109 459.5,-109 459.5,-115 453.5,-121 447.5,-121"/>
+<text text-anchor="middle" x="340" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Создать учётную запись и связать с</text>
+<text text-anchor="middle" x="340" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">лицом</text>
+</g>
+<!-- Q&#45;&gt;C -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M254,-179.47C272.81,-162.53 295.65,-141.95 313.06,-126.27"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="315.08,-127.84 318.75,-121.15 311.71,-124.09 315.08,-127.84"/>
+<text text-anchor="middle" x="303" y="-144" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- R -->
+<g id="node5" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M335,-40C335,-40 103,-40 103,-40 97,-40 91,-34 91,-28 91,-28 91,-12 91,-12 91,-6 97,0 103,0 103,0 335,0 335,0 341,0 347,-6 347,-12 347,-12 347,-28 347,-28 347,-34 341,-40 335,-40"/>
+<text text-anchor="middle" x="219" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Не более одной действующей записи у</text>
+<text text-anchor="middle" x="219" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">лица</text>
+</g>
+<!-- E&#45;&gt;R -->
+<g id="edge4" class="edge">
+<title>E&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M125.82,-82.86C142.89,-71.52 165.48,-56.53 184.15,-44.14"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="185.7,-46.13 190.31,-40.05 182.92,-41.93 185.7,-46.13"/>
+</g>
+<!-- C&#45;&gt;R -->
+<g id="edge5" class="edge">
+<title>C&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M310.71,-80.88C293.89,-69.9 272.64,-56.02 254.83,-44.39"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="255.85,-42.05 248.44,-40.22 253.09,-46.27 255.85,-42.05"/>
+</g>
+</g>
+</svg>
