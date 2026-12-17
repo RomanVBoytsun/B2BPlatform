@@ -15,6 +15,7 @@
 - PostgreSQL 19.0 не выбран несмотря на статус стабильного релиза: Keycloak 26.8.3 официально подтверждает PostgreSQL 18.x, но не 19.x. Общая БД закреплена на PostgreSQL 18.7 как последнем patch выбранной совместимой ветки; добавлена повторная проверка матрицы T33.
 - Основная серверная линия: .NET/ASP.NET Core 11.0.1, SDK 11.0.101, EF Core 11.0.1, Npgsql 11.0.0; PostgreSQL 18.7, PgBouncer 1.26.2, Keycloak 26.8.3, Caddy 2.11.9, pgBackRest 2.60.1.
 - Клиентская линия: Node.js 26.15.0 LTS/npm 11.21.3, React/React DOM 19.3.1, TypeScript 7.0.2 (основной кандидат до type-check; 6.0.3 — fallback), Ant Design 6.7.4, Vite 8.4.4, React Router 8.5.5, keycloak-js 26.2.5.
+- Для Windows-рабочих станций уточнены prerequisites Docker Desktop: поддерживаемая 64-bit Windows, аппаратная виртуализация и WSL 2 не ниже 2.1.5; Linux Containers являются единственной моделью контейнеров разработки. Добавлена проверка T35.
 - Контейнерная модель: Docker Desktop 4.103.0 для образовательной разработки; Docker Engine 29.10.2, Compose 5.8.1 и Buildx 0.39.1 для Linux; целевая ОС — Ubuntu Server 26.04.1 LTS. Обязательна переносимость Linux/AMD64 и Linux/ARM64.
 - Дополнена проверка TLS для Keycloak → PostgreSQL: официальный Keycloak поддерживает `db-tls-mode=verify-server` и `db-tls-trust-store-file` для проверки CA/идентичности БД. Добавлена отдельная проверка T34; не подменять проверку сертификата простым требованием шифрования.
 - Синхронные API используют HTTPS; TLS обязателен на сетевых соединениях PgBouncer/PostgreSQL и Jaeger. Для Keycloak за Caddy предусмотрен TLS re-encryption с проверкой CA/SAN и ограничением доверенных proxy headers.
@@ -24,7 +25,7 @@
 - Текущие релизы ключевых upstream-проектов повторно проверены 17.12.2026: Trivy 0.77.0, Buildx 0.39.1, Compose 5.8.1, PgBouncer 1.26.2, pgBackRest 2.60.1, Caddy 2.11.9, Keycloak 26.8.3, Jaeger 2.23.0, Testcontainers 4.17.0, Playwright .NET 1.66.0, VSTest 18.13.0, xUnit v3 4.0.4, OpenTelemetry .NET 1.22.0, Vite 8.4.4, React plugin 6.3.1, React Router 8.5.5, Ant Design 6.7.4 и TypeScript 7.0.2.
 - Для образов введены требования: официальные источники, полные SHA-256 digest, multi-arch manifests, SPDX SBOM, provenance, Trivy scan; неисправленные Critical CVE не допускаются, High устраняются либо оформляются как ограниченное исключение.
 - Полный лицензионный аудит пока не завершён: в репозитории отсутствуют solution/project files, npm manifests/lock-файлы, Dockerfile/Compose и SBOM. Без них нельзя подтвердить фактический состав прямых, транзитивных и dev-зависимостей.
-- Фактические сборки и испытания ещё не выполнялись: .NET restore/build/test, npm ci/type-check/build, OIDC login/refresh/logout, TLS verification, backup/PITR/restore, multi-arch image build и перенос Docker Desktop → Linux остаются открытыми проверками T01–T34.
+- Фактические сборки и испытания ещё не выполнялись: .NET restore/build/test, npm ci/type-check/build, OIDC login/refresh/logout, TLS verification, backup/PITR/restore, multi-arch image build и перенос Docker Desktop → Linux остаются открытыми проверками T01–T35.
 - GitHub Actions остаётся необязательным и используется только в пределах включённого бесплатного объёма; обязательные сборки и тесты должны быть воспроизводимы локально.
 
 Этап 4 остаётся в работе. Раздел 01 «Постановка задачи» не изменялся.
