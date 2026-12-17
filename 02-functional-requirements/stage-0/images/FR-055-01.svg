@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="701pt" height="434pt"
+ viewBox="0.00 0.00 701.00 434.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 416)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-416 683,-416 683,18 -18,18"/>
+<text text-anchor="middle" x="332.5" y="-379.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;055 — Связь задачи с конкретным договором</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M383,-370C383,-370 210,-370 210,-370 204,-370 198,-364 198,-358 198,-358 198,-342 198,-342 198,-336 204,-330 210,-330 210,-330 383,-330 383,-330 389,-330 395,-336 395,-342 395,-342 395,-358 395,-358 395,-364 389,-370 383,-370"/>
+<text text-anchor="middle" x="296.5" y="-353.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Два договора с одинаковыми</text>
+<text text-anchor="middle" x="296.5" y="-341.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сторонами: А и К1</text>
+</g>
+<!-- T1 -->
+<g id="node2" class="node">
+<title>T1</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M275,-289C275,-289 72,-289 72,-289 66,-289 60,-283 60,-277 60,-277 60,-265 60,-265 60,-259 66,-253 72,-253 72,-253 275,-253 275,-253 281,-253 287,-259 287,-265 287,-265 287,-277 287,-277 287,-283 281,-289 275,-289"/>
+<text text-anchor="middle" x="173.5" y="-268.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Задача согласования договора №1</text>
+</g>
+<!-- A&#45;&gt;T1 -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;T1</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M266.1,-329.97C248.35,-318.86 225.93,-304.82 207.59,-293.34"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="208.48,-290.92 201.04,-289.24 205.8,-295.19 208.48,-290.92"/>
+</g>
+<!-- T2 -->
+<g id="node3" class="node">
+<title>T2</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M522,-289C522,-289 319,-289 319,-289 313,-289 307,-283 307,-277 307,-277 307,-265 307,-265 307,-259 313,-253 319,-253 319,-253 522,-253 522,-253 528,-253 534,-259 534,-265 534,-265 534,-277 534,-277 534,-283 528,-289 522,-289"/>
+<text text-anchor="middle" x="420.5" y="-268.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Задача согласования договора №2</text>
+</g>
+<!-- A&#45;&gt;T2 -->
+<g id="edge2" class="edge">
+<title>A&#45;&gt;T2</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M327.15,-329.97C345.19,-318.76 368.04,-304.58 386.62,-293.04"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="387.95,-295.18 392.74,-289.24 385.29,-290.9 387.95,-295.18"/>
+</g>
+<!-- C1 -->
+<g id="node4" class="node">
+<title>C1</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M193,-200C193,-200 12,-200 12,-200 6,-200 0,-194 0,-188 0,-188 0,-176 0,-176 0,-170 6,-164 12,-164 12,-164 193,-164 193,-164 199,-164 205,-170 205,-176 205,-176 205,-188 205,-188 205,-194 199,-200 193,-200"/>
+<text text-anchor="middle" x="102.5" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка именно договора №1</text>
+</g>
+<!-- T1&#45;&gt;C1 -->
+<g id="edge3" class="edge">
+<title>T1&#45;&gt;C1</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M159.47,-252.81C148.48,-239.35 133.1,-220.49 121.09,-205.77"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="123,-204.14 116.5,-200.15 119.1,-207.32 123,-204.14"/>
+<text text-anchor="middle" x="190.5" y="-225" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Доступ действует</text>
+</g>
+<!-- X -->
+<g id="node9" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M428,-202C428,-202 237,-202 237,-202 231,-202 225,-196 225,-190 225,-190 225,-174 225,-174 225,-168 231,-162 237,-162 237,-162 428,-162 428,-162 434,-162 440,-168 440,-174 440,-174 440,-190 440,-190 440,-196 434,-202 428,-202"/>
+<text text-anchor="middle" x="332.5" y="-185.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">При отзыве доступа переход и</text>
+<text text-anchor="middle" x="332.5" y="-173.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">раскрытие карточки запрещены</text>
+</g>
+<!-- T1&#45;&gt;X -->
+<g id="edge9" class="edge">
+<title>T1&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M206.04,-252.8C224.32,-243.14 243.5,-233 243.5,-233 243.5,-233 268.52,-218.94 292.03,-205.74"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="293.56,-207.77 298.6,-202.05 291.09,-203.38 293.56,-207.77"/>
+</g>
+<!-- C2 -->
+<g id="node5" class="node">
+<title>C2</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M653,-200C653,-200 472,-200 472,-200 466,-200 460,-194 460,-188 460,-188 460,-176 460,-176 460,-170 466,-164 472,-164 472,-164 653,-164 653,-164 659,-164 665,-170 665,-176 665,-176 665,-188 665,-188 665,-194 659,-200 653,-200"/>
+<text text-anchor="middle" x="562.5" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Карточка именно договора №2</text>
+</g>
+<!-- T2&#45;&gt;C2 -->
+<g id="edge4" class="edge">
+<title>T2&#45;&gt;C2</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M448.55,-252.81C471.41,-238.81 503.77,-218.98 528.17,-204.04"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="529.68,-206.06 534.5,-200.15 527.05,-201.77 529.68,-206.06"/>
+<text text-anchor="middle" x="543.5" y="-225" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Доступ действует</text>
+</g>
+<!-- T2&#45;&gt;X -->
+<g id="edge10" class="edge">
+<title>T2&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M403.11,-252.81C390,-239.84 371.83,-221.88 357.21,-207.42"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="358.89,-205.54 351.99,-202.27 355.34,-209.13 358.89,-205.54"/>
+</g>
+<!-- P -->
+<g id="node6" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M424.5,-121C424.5,-121 238.5,-121 238.5,-121 232.5,-121 226.5,-115 226.5,-109 226.5,-109 226.5,-93 226.5,-93 226.5,-87 232.5,-81 238.5,-81 238.5,-81 424.5,-81 424.5,-81 430.5,-81 436.5,-87 436.5,-93 436.5,-93 436.5,-109 436.5,-109 436.5,-115 430.5,-121 424.5,-121"/>
+<text text-anchor="middle" x="331.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Реквизиты, условия и контекст</text>
+<text text-anchor="middle" x="331.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">связанного согласования</text>
+</g>
+<!-- C1&#45;&gt;P -->
+<g id="edge5" class="edge">
+<title>C1&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M151.91,-163.96C186.18,-152.13 232.09,-136.29 268.92,-123.59"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="270.17,-125.82 276.16,-121.09 268.53,-121.06 270.17,-125.82"/>
+</g>
+<!-- C2&#45;&gt;P -->
+<g id="edge6" class="edge">
+<title>C2&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M512.66,-163.96C477.95,-152.08 431.39,-136.16 394.16,-123.43"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="394.96,-121.04 387.33,-121.09 393.32,-125.81 394.96,-121.04"/>
+</g>
+<!-- R -->
+<g id="node7" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M309,-40C309,-40 118,-40 118,-40 112,-40 106,-34 106,-28 106,-28 106,-12 106,-12 106,-6 112,0 118,0 118,0 309,0 309,0 315,0 321,-6 321,-12 321,-12 321,-28 321,-28 321,-34 315,-40 309,-40"/>
+<text text-anchor="middle" x="213.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Возврат в очередь без решения:</text>
+<text text-anchor="middle" x="213.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">назначение сохраняется</text>
+</g>
+<!-- P&#45;&gt;R -->
+<g id="edge7" class="edge">
+<title>P&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M302.94,-80.88C286.53,-69.9 265.81,-56.02 248.44,-44.39"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="249.6,-42.13 242.21,-40.22 246.79,-46.32 249.6,-42.13"/>
+</g>
+<!-- D -->
+<g id="node8" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M546,-40C546,-40 353,-40 353,-40 347,-40 341,-34 341,-28 341,-28 341,-12 341,-12 341,-6 347,0 353,0 353,0 546,0 546,0 552,0 558,-6 558,-12 558,-12 558,-28 558,-28 558,-34 552,-40 546,-40"/>
+<text text-anchor="middle" x="449.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Принятие решения — отдельное</text>
+<text text-anchor="middle" x="449.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">действие (FR&#45;051, FR&#45;054)</text>
+</g>
+<!-- P&#45;&gt;D -->
+<g id="edge8" class="edge">
+<title>P&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M360.06,-80.88C376.47,-69.9 397.19,-56.02 414.56,-44.39"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="416.21,-46.32 420.79,-40.22 413.4,-42.13 416.21,-46.32"/>
+</g>
+</g>
+</svg>
