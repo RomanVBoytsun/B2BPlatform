@@ -21,5 +21,6 @@ jobs:
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2
         with:
           args: --verbose --no-progress --offline --include-fragments './**/*.md'
+          lycheeVersion: v0.24.2
           fail: true
           jobSummary: true
