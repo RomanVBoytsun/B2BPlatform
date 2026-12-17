@@ -1,0 +1,33 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"https://b2bplatform.local/schemas/contract-status-changed-v1.schema.json",
+  "title":"ContractStatusChanged v1",
+  "type":"object",
+  "additionalProperties":false,
+  "required":["eventId","eventType","schemaVersion","occurredAt","producerService","aggregateType","aggregateId","aggregateVersion","operationId","correlationId","payload"],
+  "properties":{
+    "eventId":{"type":"string","format":"uuid"},
+    "eventType":{"const":"contract.status-changed.v1"},
+    "schemaVersion":{"const":1},
+    "occurredAt":{"type":"string","format":"date-time"},
+    "producerService":{"const":"contract-service"},
+    "aggregateType":{"const":"Contract"},
+    "aggregateId":{"type":"string","format":"uuid"},
+    "aggregateVersion":{"type":"integer","minimum":1},
+    "operationId":{"type":"string","format":"uuid"},
+    "correlationId":{"type":"string","format":"uuid"},
+    "causationId":{"type":["string","null"],"format":"uuid"},
+    "organizationId":{"type":"string","format":"uuid"},
+    "tenantId":{"type":["string","null"],"format":"uuid"},
+    "payload":{
+      "type":"object","additionalProperties":false,
+      "required":["contractId","previousStatus","currentStatus"],
+      "properties":{
+        "contractId":{"type":"string","format":"uuid"},
+        "previousStatus":{"type":"string","enum":["DRAFT","ON_APPROVAL","APPROVED","SIGNED","COMPLETED","CANCELLED"]},
+        "currentStatus":{"type":"string","enum":["DRAFT","ON_APPROVAL","APPROVED","SIGNED","COMPLETED","CANCELLED"]},
+        "actualTerminationDate":{"type":["string","null"],"format":"date"}
+      }
+    }
+  }
+}
