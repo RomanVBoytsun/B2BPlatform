@@ -68,23 +68,7 @@ Keycloak, Caddy, PostgreSQL и .NET Background Workers — инфраструк�
 Хозяйственные договоры заключаются сторонами вне B2BPlatform. Это ограничение области системы, а не отдельная программная система на диаграмме.
 
 <p align="center"><img src="images/c4-context-stage-0.svg" alt="C4 L1 — контекст системы" width="1200" /></p>
-```text
-C4Context
-    title B2BPlatform — контекст системы (Этап 0)
-
-    Person(ownerUser, "Пользователь платформы — Владелец", "Действует в B2BPlatform от имени организации-Владельца.")
-    Person(userUser, "Пользователь платформы — Пользователь", "Действует в B2BPlatform от имени организации-Пользователя.")
-    Person(clientUser, "Пользователь платформы — Клиент", "Действует в B2BPlatform от имени организации-Клиента.")
-
-    System(b2b, "B2BPlatform", "B2B-платформа для взаимодействия организаций.")
-
-    System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2BPlatform система аутентификации (Identity Provider).")
-
-    Rel(ownerUser, b2b, "Использует")
-    Rel(userUser, b2b, "Использует")
-    Rel(clientUser, b2b, "Использует")
-    Rel(b2b, keycloak, "Передаёт пользователя на аутентификацию и проверяет результат")
-```
+[Исходный код диаграммы: `images/c4-context-stage-0.mmd`](images/c4-context-stage-0.mmd).
 
 ## 4. C4 L2 — контейнеры, микросервисы и доступ к хранилищам
 
@@ -93,137 +77,7 @@ C4Context
 Для прототипа используется PgBouncer как общий пулер подключений PostgreSQL в режиме session pooling. Внутренний пул Npgsql для подключений через PgBouncer отключается (`Pooling=false`), чтобы серверное соединение возвращалось в пул при закрытии соединения приложения. Каждый микросервис сначала определяет разрешённый storage scope по доверенному организационному контексту и каталогу Tenant Lifecycle Service, затем подключается к уже выбранной БД через PgBouncer. PgBouncer управляет пулами соединений, но не выбирает организационный контекст и не заменяет бизнес-авторизацию. Provisioning, миграционные и административные подключения выполняются напрямую к PostgreSQL с отдельными ролями (ADR-135/136). Для каждого микросервиса используется отдельная runtime-учётная запись PostgreSQL с минимальными DML-правами только на его реально используемые организационные БД. Service Owner (NOLOGIN), Service Migrator, Provisioner и Cluster Admin отделены от runtime по ADR-136. Tenant Lifecycle Service координирует provisioning, но не хранит кластерные учётные данные. Runtime не имеет DDL, прав владения объектами, CREATEDB, CREATEROLE, SUPERUSER или BYPASSRLS. Осознанное ограничение прототипа: одна runtime-учётная запись может иметь права на несколько БД одного микросервиса, но не на БД других сервисов или административный контур. Access Management Service остаётся единственным владельцем бизнес-политики доступа, ClientGrant, access_version и operation permit по ADR-131. Каталог размещения управляется Tenant Lifecycle Service и хранится в Central Owner DB.
 
 <p align="center"><img src="images/c4-container-stage-0.svg" alt="C4 L2 — контейнеры, микросервисы и хранилища" width="1400" /></p>
-```text
-C4Container
-    title B2BPlatform — контейнеры и хранилища (Этап 0)
-
-    System_Boundary(b2b, "B2BPlatform") {
-        Container(web, "Web Client", "React", "Пользовательский интерфейс.")
-        Container(proxy, "Reverse Proxy", "Caddy", "Раздаёт веб-клиент и маршрутизирует входящие запросы.")
-        Container(pgbouncer, "PostgreSQL Connection Pooler", "PgBouncer", "Управляет пулами соединений; не выбирает организационный scope и не проверяет бизнес-полномочия.")
-
-        Container(org, "Organization Service", ".NET", "Глобальная идентичность и сопоставление организаций.")
-        Container(part, "Participation & Accession Service", ".NET", "Участие организаций и присоединение к платформе.")
-        Container(tenant, "Tenant Lifecycle Service", ".NET", "Подготовка тенантов и каталог размещения БД.")
-        Container(workforce, "Workforce & Identity Link Service", ".NET", "Person, Employee, Employment, User и связь с Keycloak.")
-        Container(access, "Access Management Service", ".NET", "Роли, ClientGrant и проверка полномочий.")
-        Container(counter, "Counterparty Service", ".NET", "Локальные карточки контрагентов.")
-        Container(contract, "Contract Service", ".NET", "Карточки договоров и их жизненный цикл.")
-        Container(docs, "Document Registry Service", ".NET", "Карточки документов и регистрационные номера.")
-        Container(workflow, "Workflow & Approval Service", ".NET", "Предопределённые маршруты и согласование.")
-        Container(workspace, "Workspace Service", ".NET", "Персональное рабочее пространство и задачи.")
-        Container(comm, "Communication Service", ".NET", "Чаты и уведомления.")
-        Container(audit, "Independent Audit Service", ".NET", "Приём и хранение независимых аудиторских событий.")
-
-        ContainerDb(orgDb, "Organization DBs", "PostgreSQL", "Отдельные БД Organization Service по модели Б3.")
-        ContainerDb(partDb, "Participation DBs", "PostgreSQL", "Отдельные БД Participation & Accession Service по модели Б3.")
-        ContainerDb(tenantDb, "Tenant Lifecycle DBs", "PostgreSQL", "Отдельные БД Tenant Lifecycle Service по модели Б3.")
-        ContainerDb(workforceDb, "Workforce DBs", "PostgreSQL", "Отдельные БД Workforce & Identity Link Service по модели Б3.")
-        ContainerDb(accessDb, "Access DBs", "PostgreSQL", "Отдельные БД Access Management Service по модели Б3.")
-        ContainerDb(counterDb, "Counterparty DBs", "PostgreSQL", "Отдельные БД Counterparty Service по модели Б3.")
-        ContainerDb(contractDb, "Contract DBs", "PostgreSQL", "Отдельные БД Contract Service по модели Б3.")
-        ContainerDb(docsDb, "Document Registry DBs", "PostgreSQL", "Отдельные БД Document Registry Service по модели Б3.")
-        ContainerDb(workflowDb, "Workflow & Approval DBs", "PostgreSQL", "Отдельные БД Workflow & Approval Service по модели Б3.")
-        ContainerDb(workspaceDb, "Workspace DBs", "PostgreSQL", "Отдельные БД Workspace Service по модели Б3.")
-        ContainerDb(commDb, "Communication DBs", "PostgreSQL", "Отдельные БД Communication Service по модели Б3.")
-        ContainerDb(auditDb, "Independent Audit DB", "PostgreSQL", "Отдельная база независимого аудита.")
-        ContainerDb(ownerDb, "Central Owner DB", "PostgreSQL", "Административные данные платформы; каталог размещений в отдельной схеме Tenant Lifecycle Service.")
-        ContainerDb(ownerCounterDb, "Owner Counterparty DBs", "PostgreSQL", "Хозяйственная БД Владельца для Counterparty Service.")
-        ContainerDb(ownerContractDb, "Owner Contract DBs", "PostgreSQL", "Хозяйственная БД Владельца для Contract Service.")
-        ContainerDb(ownerDocsDb, "Owner Document Registry DBs", "PostgreSQL", "Хозяйственная БД Владельца для Document Registry Service.")
-        ContainerDb(ownerWorkflowDb, "Owner Workflow & Approval DBs", "PostgreSQL", "Хозяйственная БД Владельца для Workflow & Approval Service.")
-        ContainerDb(ownerWorkspaceDb, "Owner Workspace DBs", "PostgreSQL", "Хозяйственная БД Владельца для Workspace Service.")
-        ContainerDb(ownerCommDb, "Owner Communication DBs", "PostgreSQL", "Хозяйственная БД Владельца для Communication Service.")
-    }
-
-    System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2BPlatform система аутентификации.")
-
-    Rel(web, proxy, "HTTPS")
-    Rel(proxy, org, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, part, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, workforce, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, access, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, counter, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, contract, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, docs, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, workflow, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, workspace, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(proxy, comm, "Маршрутизирует пользовательские запросы к публичному API")
-    Rel(web, keycloak, "Выполняет вход по OIDC")
-    Rel(workforce, keycloak, "Связывает локальную учётную запись с внешним субъектом")
-    Rel(part, org, "Проверяет глобальную идентичность организации по внутреннему API")
-    Rel(part, tenant, "Инициирует подготовку тенанта и получает размещение по внутреннему API")
-    Rel(contract, counter, "Получает сведения о контрагентах по внутреннему API")
-    Rel(contract, workflow, "Запускает согласование карточки договора по внутреннему API")
-    Rel(workflow, contract, "Передаёт результат согласования владельцу договора")
-    Rel(workflow, workspace, "Передаёт задачи согласования")
-    Rel(contract, comm, "Передаёт события для внутренних уведомлений")
-    Rel(workspace, comm, "Передаёт события для внутренних уведомлений")
-    Rel(counter, access, "Запрашивает operation permit")
-    Rel(contract, access, "Запрашивает operation permit")
-    Rel(docs, access, "Запрашивает operation permit")
-    Rel(workflow, access, "Запрашивает operation permit")
-    Rel(workspace, access, "Запрашивает operation permit")
-    Rel(comm, access, "Запрашивает operation permit")
-    Rel(org, tenant, "Запрашивает сведения о собственном размещении")
-
-    Rel(workforce, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(access, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(counter, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(contract, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(docs, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(workflow, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(workspace, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(comm, tenant, "Запрашивает сведения о собственном размещении")
-    Rel(tenant, org, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, part, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, workforce, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, access, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, counter, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, contract, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, docs, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, workflow, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, workspace, "Инициирует provisioning БД по внутреннему API")
-    Rel(tenant, comm, "Инициирует provisioning БД по внутреннему API")
-    Rel(pgbouncer, orgDb, "Управляет пулом подключений")
-    Rel(pgbouncer, partDb, "Управляет пулом подключений")
-    Rel(pgbouncer, tenantDb, "Управляет пулом подключений")
-    Rel(pgbouncer, workforceDb, "Управляет пулом подключений")
-    Rel(pgbouncer, accessDb, "Управляет пулом подключений")
-    Rel(pgbouncer, counterDb, "Управляет пулом подключений")
-    Rel(pgbouncer, contractDb, "Управляет пулом подключений")
-    Rel(pgbouncer, docsDb, "Управляет пулом подключений")
-    Rel(pgbouncer, workflowDb, "Управляет пулом подключений")
-    Rel(pgbouncer, workspaceDb, "Управляет пулом подключений")
-    Rel(pgbouncer, commDb, "Управляет пулом подключений")
-    Rel(pgbouncer, auditDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerCounterDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerContractDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerDocsDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerWorkflowDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerWorkspaceDb, "Управляет пулом подключений")
-    Rel(pgbouncer, ownerCommDb, "Управляет пулом подключений")
-    Rel(org, audit, "Передаёт обязательные аудиторские события через Outbox/Inbox")
-    Rel(part, audit, "Передаёт обязательные аудиторские события через Outbox/Inbox")
-    Rel(workforce, audit, "Передаёт обязательные аудиторские события через Outbox/Inbox")
-    Rel(access, audit, "Передаёт обязательные аудиторские события через Outbox/Inbox")
-    Rel(contract, audit, "Передаёт обязательные аудиторские события через Outbox/Inbox")
-    Rel(workflow, audit, "Передаёт обязательные аудиторские события через Outbox/Inbox")
-
-    Rel(org, pgbouncer, "Подключается к выбранной БД")
-    Rel(part, pgbouncer, "Подключается к выбранной БД")
-    Rel(tenant, pgbouncer, "Подключается к каталогу и собственной БД")
-    Rel(workforce, pgbouncer, "Подключается к выбранной БД")
-    Rel(access, pgbouncer, "Подключается к выбранной БД")
-                            Rel(audit, pgbouncer, "Подключается к БД аудита")
-    Rel(counter, pgbouncer, "Подключается к собственной БД тенанта или Владельца")
-    Rel(contract, pgbouncer, "Подключается к собственной БД тенанта или Владельца")
-    Rel(docs, pgbouncer, "Подключается к собственной БД тенанта или Владельца")
-    Rel(workflow, pgbouncer, "Подключается к собственной БД тенанта или Владельца")
-    Rel(workspace, pgbouncer, "Подключается к собственной БД тенанта или Владельца")
-    Rel(comm, pgbouncer, "Подключается к собственной БД тенанта или Владельца")
-```
+[Исходный код диаграммы: `images/c4-container-stage-0.mmd`](images/c4-container-stage-0.mmd).
 
 Диаграмма показывает основные пользовательские и внутренние связи контейнеров, включая provisioning, получение storage placement, operation permit, Outbox/Inbox и общий PgBouncer. Она не утверждает конкретное физическое число экземпляров PostgreSQL или окончательную топологию размещения. Для каждого предметного сервиса и каждой организации, чьи хозяйственные данные он хранит, создаётся отдельная БД по ADR-127. Owner Business DB — логический хозяйственный контур, состоящий из отдельных БД соответствующих предметных сервисов Владельца; он отделён от Central Owner DB. В прототипе допускается один PostgreSQL-кластер. Конкретная реализация и количество экземпляров слоя доступа к БД определяются техническим проектированием; промышленное распределение по кластерам не входит в текущий объём.
 
@@ -241,6 +95,8 @@ C4Container
 
 <p align="center"><img src="images/per-organization-per-microservice-storage.svg" alt="Изоляция хранения по модели Б3" width="1200" /></p>
 
+
+Подробная проработка изоляции данных и границ доступа приведена в [T-01 — анализ изоляции хранилищ по модели Б3](09-t01-storage-isolation-analysis.md).
 ## 6. Взаимодействие и надёжность
 
 - Синхронные команды: HTTP/JSON, контракты OpenAPI 3.1 (ADR-133).
@@ -340,21 +196,3 @@ Person, Employee, Employment, User и Account остаются раздельн�
 Согласованная архитектурная основа прототипа определена: 12 логических микросервисов, отдельные БД по паре организация × микросервис, PostgreSQL Outbox/Inbox, отдельный Independent Audit Service/DB, версионированный сериализованный отзыв доступа, HTTP/JSON + OpenAPI 3.1 и JSON Schema.
 
 Архитектурные решения DEC-ARCH-01–10 согласованы и отражены в ADR и настоящем baseline. T-01–T-05 завершены на архитектурном уровне: определены модель Б3, организационный контекст, владелец каталога, минимальные границы PostgreSQL-доступа, provisioning, PgBouncer, operation permit, миграции и восстановление. Технические спецификации 06.1–06.8 служат материалами последующей проработки и не означают, что реализация или испытания выполнены. Проверки AT-01–AT-21 остаются невыполненными до фактической технической верификации. Прототипный объём FR-001–FR-062 не расширяется.
-
-
-## 14. Иллюстрации и архитектурные схемы
-
-- [C4 L1 — контекст системы, Этап 0 (SVG)](images/c4-context-stage-0.svg).
-- [C4 L2 — контейнеры, микросервисы и хранилища, Этап 0 (SVG)](images/c4-container-stage-0.svg).
-
-- [Ландшафт 12 микросервисов (SVG)](images/hybrid-microservices-landscape.svg).
-- [Взаимодействие, Outbox/Inbox, аудит и отзыв доступа (SVG)](images/microservice-interaction-model.svg).
-- [Совместное размещение независимых микросервисов (SVG)](images/co-located-microservices-deployment.svg).
-- [Хранение Б3: организация × микросервис (SVG)](images/per-organization-per-microservice-storage.svg).
-
-Схемы показывают логические границы и принятые принципы. Они не задают неутверждённые физические топологии или детали API.
-
-
-## 15. Детализация T-01
-
-Подготовлен [анализ изоляции хранилищ по модели Б3](09-t01-storage-isolation-analysis.md), включая минимальный серверный механизм доступа к БД, каталог Tenant Lifecycle Service, организационный контекст, разделение прототипа и промышленной реализации, восстановление отдельной БД и проверки T01-01–T01-10. Статус T-01: архитектурная консолидация подготовлена; стендовые испытания не выполнены. Модель Б3 по ADR-127 не пересматривается.
