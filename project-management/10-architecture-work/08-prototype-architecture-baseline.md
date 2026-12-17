@@ -55,24 +55,32 @@ Keycloak, Caddy, PostgreSQL и .NET Background Workers — инфраструк�
 
 ## 3. C4 L1 — контекст
 
-Внешние пользователи системы — физические лица, которые входят в B2BPlatform и действуют от имени соответствующей организации на подтверждённом основании:
+В C4 L1 показаны люди, использующие систему, сама B2BPlatform и внешняя по отношению к ней система аутентификации Keycloak.
 
-- пользователь платформы от имени Владельца;
-- пользователь платформы от имени Пользователя;
-- пользователь платформы от имени Клиента.
+- **Пользователь платформы — Владелец** действует в системе от имени организации-Владельца.
+- **Пользователь платформы — Пользователь** действует от имени организации-Пользователя.
+- **Пользователь платформы — Клиент** действует от имени организации-Клиента.
 
-Это обозначения участников взаимодействия с системой, а не должностей. Для пользователя Клиента не требуется создавать фиктивную кадровую запись: основание его доступа определяется по правилам ADR-130. Keycloak обеспечивает аутентификацию пользователей. Хозяйственные договоры стороны заключают вне B2BPlatform; платформа не выполняет внешнее подписание и не интегрируется с ЭДО на этапе 0.
+Это роли участников взаимодействия с платформой, а не названия должностей. Основание доступа проверяется платформой. Для пользователя Клиента не требуется создавать фиктивную кадровую запись (ADR-130).
+
+Хозяйственные договоры заключаются сторонами вне B2BPlatform. Это ограничение области системы, а не отдельная программная система на диаграмме.
 
 ```mermaid
-flowchart LR
-  O["Пользователь платформы от имени Владельца"] --> P["B2BPlatform"]
-  U["Пользователь платформы от имени Пользователя / Исполнителя"] --> P
-  C["Пользователь платформы от имени Клиента / Заказчика"] --> P
-  P <--> K["Keycloak (внешний IdP)"]
-  O <-->|"Договор присоединения вне платформы"| U
-  U <-->|"Хозяйственный договор вне платформы"| C
-  X["Внешняя договорная среда"] --- U
-  X --- C
+C4Context
+    title B2BPlatform — контекст системы (Этап 0)
+
+    Person(ownerUser, "Пользователь платформы — Владелец", "Действует в B2BPlatform от имени организации-Владельца.")
+    Person(userUser, "Пользователь платформы — Пользователь", "Действует в B2BPlatform от имени организации-Пользователя.")
+    Person(clientUser, "Пользователь платформы — Клиент", "Действует в B2BPlatform от имени организации-Клиента.")
+
+    System(b2b, "B2BPlatform", "B2B-платформа для взаимодействия организаций.")
+
+    System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2BPlatform система аутентификации (Identity Provider).")
+
+    Rel(ownerUser, b2b, "Использует")
+    Rel(userUser, b2b, "Использует")
+    Rel(clientUser, b2b, "Использует")
+    Rel(b2b, keycloak, "Передаёт пользователя на аутентификацию и проверяет результат")
 ```
 
 ## 4. C4 L2 — контейнеры, микросервисы и доступ к хранилищам
@@ -82,50 +90,73 @@ flowchart LR
 Для прототипа используется минимальный серверный механизм доступа к PostgreSQL с выбором БД по доверенному storage scope. Готовый connection pooler (например, PgBouncer) предпочтительнее разработки собственного SQL-прокси, если обеспечивает требуемую изоляцию. Для каждого микросервиса используется одна runtime-учётная запись PostgreSQL с правами только на БД этого микросервиса для реально используемых организаций. Компрометация такой учётной записи может затронуть все организационные БД данного микросервиса; доступ к БД других микросервисов и административному контуру запрещён. Административные и миграционные учётные записи отделены. Access Management Service остаётся единственным владельцем бизнес-политики доступа, ClientGrant, access_version и operation permit по ADR-131. Каталог размещения управляется Tenant Lifecycle Service и хранится в Central Owner DB.
 
 ```mermaid
-flowchart TB
-  UI["React Web Client"] --> Caddy["Caddy Reverse Proxy"]
-  Caddy --> Org["Organization"]
-  Caddy --> Part["Participation & Accession"]
-  Caddy --> Tenant["Tenant Lifecycle"]
-  Caddy --> Workforce["Workforce & Identity Link"]
-  Caddy --> Access["Access Management"]
-  Caddy --> Counter["Counterparty"]
-  Caddy --> Contract["Contract"]
-  Caddy --> Docs["Document Registry"]
-  Caddy --> Flow["Workflow & Approval"]
-  Caddy --> Workspace["Workspace"]
-  Caddy --> Comm["Communication"]
-  Caddy --> Audit["Independent Audit"]
-  Caddy <--> KC["Keycloak"]
+C4Container
+    title B2BPlatform — контейнеры и хранилища (Этап 0)
 
-  Org --> SQLProxy["DB Access Layer / PgBouncer"]
-  Part --> SQLProxy
-  Tenant --> SQLProxy
-  Workforce --> SQLProxy
-  Access --> SQLProxy
-  Counter --> SQLProxy
-  Contract --> SQLProxy
-  Docs --> SQLProxy
-  Flow --> SQLProxy
-  Workspace --> SQLProxy
-  Comm --> SQLProxy
-  Audit --> SQLProxy
+    System_Boundary(b2b, "B2BPlatform") {
+        Container(web, "Web Client", "React", "Пользовательский интерфейс.")
+        Container(proxy, "Reverse Proxy", "Caddy", "Раздаёт веб-клиент и маршрутизирует входящие запросы.")
 
-  SQLProxy --> OrgDB[("Organization DBs")]
-  SQLProxy --> PartDB[("Participation DBs")]
-  SQLProxy --> TenantDB[("Tenant Lifecycle DBs")]
-  SQLProxy --> WorkforceDB[("Workforce DBs")]
-  SQLProxy --> AccessDB[("Access DBs")]
-  SQLProxy --> CounterDB[("Counterparty DBs")]
-  SQLProxy --> ContractDB[("Contract DBs")]
-  SQLProxy --> DocsDB[("Document Registry DBs")]
-  SQLProxy --> FlowDB[("Workflow & Approval DBs")]
-  SQLProxy --> WorkspaceDB[("Workspace DBs")]
-  SQLProxy --> CommDB[("Communication DBs")]
-  SQLProxy --> AuditDB[("Independent Audit DB")]
-  SQLProxy -. "placement lookup via Tenant Lifecycle API" .-> OwnerAdmin[("Central Owner DB")]
-  SQLProxy --> OwnerBusiness[("Owner Business storage scopes")]
-  KC --> KCDB[("Keycloak DB")]
+        Container(org, "Organization Service", ".NET", "Глобальная идентичность и сопоставление организаций.")
+        Container(part, "Participation & Accession Service", ".NET", "Участие организаций и присоединение к платформе.")
+        Container(tenant, "Tenant Lifecycle Service", ".NET", "Подготовка тенантов и каталог размещения БД.")
+        Container(workforce, "Workforce & Identity Link Service", ".NET", "Person, Employee, Employment, User и связь с Keycloak.")
+        Container(access, "Access Management Service", ".NET", "Роли, ClientGrant и проверка полномочий.")
+        Container(counter, "Counterparty Service", ".NET", "Локальные карточки контрагентов.")
+        Container(contract, "Contract Service", ".NET", "Карточки договоров и их жизненный цикл.")
+        Container(docs, "Document Registry Service", ".NET", "Карточки документов и регистрационные номера.")
+        Container(workflow, "Workflow & Approval Service", ".NET", "Предопределённые маршруты и согласование.")
+        Container(workspace, "Workspace Service", ".NET", "Персональное рабочее пространство и задачи.")
+        Container(comm, "Communication Service", ".NET", "Чаты и уведомления.")
+        Container(audit, "Independent Audit Service", ".NET", "Приём и хранение независимых аудиторских событий.")
+
+        ContainerDb(orgDb, "Organization DBs", "PostgreSQL", "Отдельные БД Organization Service по модели Б3.")
+        ContainerDb(partDb, "Participation DBs", "PostgreSQL", "Отдельные БД Participation & Accession Service по модели Б3.")
+        ContainerDb(tenantDb, "Tenant Lifecycle DBs", "PostgreSQL", "Каталог и отдельные БД Tenant Lifecycle Service.")
+        ContainerDb(workforceDb, "Workforce DBs", "PostgreSQL", "Отдельные БД Workforce & Identity Link Service по модели Б3.")
+        ContainerDb(accessDb, "Access DBs", "PostgreSQL", "Отдельные БД Access Management Service по модели Б3.")
+        ContainerDb(counterDb, "Counterparty DBs", "PostgreSQL", "Отдельные БД Counterparty Service по модели Б3.")
+        ContainerDb(contractDb, "Contract DBs", "PostgreSQL", "Отдельные БД Contract Service по модели Б3.")
+        ContainerDb(docsDb, "Document Registry DBs", "PostgreSQL", "Отдельные БД Document Registry Service по модели Б3.")
+        ContainerDb(workflowDb, "Workflow & Approval DBs", "PostgreSQL", "Отдельные БД Workflow & Approval Service по модели Б3.")
+        ContainerDb(workspaceDb, "Workspace DBs", "PostgreSQL", "Отдельные БД Workspace Service по модели Б3.")
+        ContainerDb(commDb, "Communication DBs", "PostgreSQL", "Отдельные БД Communication Service по модели Б3.")
+        ContainerDb(auditDb, "Independent Audit DB", "PostgreSQL", "Отдельная база независимого аудита.")
+        ContainerDb(ownerDb, "Central Owner DB", "PostgreSQL", "Управляющие данные платформы и каталог размещений.")
+        ContainerDb(ownerBusinessDb, "Owner Business DBs", "PostgreSQL", "Хозяйственные БД Владельца, отдельно по модели Б3.")
+    }
+
+    System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2BPlatform система аутентификации.")
+
+    Rel(web, proxy, "HTTPS")
+    Rel(proxy, org, "Маршрутизирует запросы")
+    Rel(proxy, part, "Маршрутизирует запросы")
+    Rel(proxy, tenant, "Маршрутизирует запросы")
+    Rel(proxy, workforce, "Маршрутизирует запросы")
+    Rel(proxy, access, "Маршрутизирует запросы")
+    Rel(proxy, counter, "Маршрутизирует запросы")
+    Rel(proxy, contract, "Маршрутизирует запросы")
+    Rel(proxy, docs, "Маршрутизирует запросы")
+    Rel(proxy, workflow, "Маршрутизирует запросы")
+    Rel(proxy, workspace, "Маршрутизирует запросы")
+    Rel(proxy, comm, "Маршрутизирует запросы")
+    Rel(proxy, audit, "Маршрутизирует запросы")
+    Rel(proxy, keycloak, "Перенаправляет на вход / получает результат аутентификации")
+
+    Rel(org, orgDb, "Читает и записывает")
+    Rel(part, partDb, "Читает и записывает")
+    Rel(tenant, tenantDb, "Читает и записывает")
+    Rel(tenant, ownerDb, "Управляет каталогом размещения")
+    Rel(workforce, workforceDb, "Читает и записывает")
+    Rel(access, accessDb, "Читает и записывает")
+    Rel(counter, counterDb, "Читает и записывает")
+    Rel(contract, contractDb, "Читает и записывает")
+    Rel(docs, docsDb, "Читает и записывает")
+    Rel(workflow, workflowDb, "Читает и записывает")
+    Rel(workspace, workspaceDb, "Читает и записывает")
+    Rel(comm, commDb, "Читает и записывает")
+    Rel(audit, auditDb, "Записывает и предоставляет аудит")
+    Rel(org, ownerBusinessDb, "Работает с данными Владельца в пределах своей предметной области")
 ```
 
 Диаграмма показывает логические связи, а не утверждает конкретное физическое число экземпляров PostgreSQL или окончательную топологию SQL-прокси. Для каждого предметного сервиса и каждой организации, чьи хозяйственные данные он хранит, создаётся отдельная БД по ADR-127. Owner Business DB — логический хозяйственный контур, состоящий из отдельных БД соответствующих предметных сервисов Владельца; он отделён от Central Owner DB. В прототипе допускается один PostgreSQL-кластер. Конкретная реализация и количество экземпляров слоя доступа к БД определяются техническим проектированием; промышленное распределение по кластерам не входит в текущий объём.
