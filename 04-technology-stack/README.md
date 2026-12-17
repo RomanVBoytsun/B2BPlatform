@@ -2,7 +2,7 @@
 
 Раздел ведётся нарастающим итогом. На каждом этапе обновляется единое описание платформы с учётом действующих решений предыдущих этапов.
 
-**Этап 0 · проект выбора на 16.12.2026.** Основания — [технологические ориентиры](../01-task-statement/07-technology-baseline.md), [ADR-077](../project-management/06-decision-log/ADR-077-prototype-technology-baseline.md), [требования](../02-functional-requirements/README.md) и [архитектура](../03-architecture/README.md).
+**Этап 0 · проект выбора на 17.12.2026.** Основания — [технологические ориентиры](../01-task-statement/07-technology-baseline.md), [ADR-077](../project-management/06-decision-log/ADR-077-prototype-technology-baseline.md), [требования](../02-functional-requirements/README.md) и [архитектура](../03-architecture/README.md).
 
 Приняты основные ограничения проекта. Конкретные сборки ниже предлагаются для первой совместной проверки. Сверены публикации поставщиков и зависимости пакетов. Сборка приложений, испытания совместимости и оценка эксплуатационной готовности не выполнялись.
 
@@ -38,7 +38,7 @@
 | Внутренние интерфейсы | HTTPS, JSON, OpenAPI 3.1, JSON Schema для событий | Предлагается | Контракты команд, ошибок и идемпотентности. Внешних бизнес-интеграций нет |
 | Процессы и доставка | PostgreSQL Outbox/Inbox и фоновые обработчики .NET; доставка at-least-once с идемпотентным бизнес-эффектом | Принято для этапа 0 по ADR-128 | FR-030, FR-035–FR-042, FR-050–FR-061. Фиксированные переходы, повтор после сбоя и обработка дубликатов без обязательного брокера |
 | Аудит | Отдельная PostgreSQL Independent Audit DB и Independent Audit Service с отдельной ролью приёмника | Принято для этапа 0 по ADR-129 | FR-030. Прикладным ролям запрещены замена и удаление событий. Защита от привилегированного администратора требует отдельного решения |
-| Контроль качества | GitHub Actions (optional, within included free allowance); Microsoft.NET.Test.Sdk 18.13.0; xUnit v3 4.0.4 + xunit.runner.visualstudio 4.0.2; Testcontainers core 4.17.0 + Testcontainers.PostgreSql 4.17.0 + Testcontainers.Keycloak 4.17.0; Playwright for .NET 1.66.0; k6 2.4.0; Trivy 0.77.0 | Предварительно выбраны; проверить совместимость с .NET 11 и Docker Engine 29.10.2 | Проверка инвариантов, реальных транзакций, двух сторон в браузере и нагрузки. Точные версии в манифесте сборки |
+| Контроль качества | GitHub Actions (необязательно, только в пределах включённого бесплатного объёма); Microsoft.NET.Test.Sdk 18.13.0; xUnit v3 4.0.4 + xunit.runner.visualstudio 4.0.2; Testcontainers core 4.17.0 + Testcontainers.PostgreSql 4.17.0 + Testcontainers.Keycloak 4.17.0; Playwright for .NET 1.66.0; k6 2.4.0; Trivy 0.77.0 | Предварительно выбраны; проверить совместимость с .NET 11 и Docker Engine 29.10.2 | Проверка инвариантов, реальных транзакций, двух сторон в браузере и нагрузки. Точные версии в манифесте сборки |
 | Наблюдаемость | Структурированные журналы; OpenTelemetry.Extensions.Hosting и OTLP Exporter 1.22.0 (есть asset net11.0); OpenTelemetry.Instrumentation.AspNetCore, Http и Runtime 1.21.0 (совместимость с net11.0); Jaeger 2.23.0 (`cr.jaegertracing.io/jaegertracing/jaeger:2.23.0`) на диагностическом стенде | Предварительно выбраны; подтвердить совместимость и OTLP-интеграцию | Трассировка входящих/исходящих запросов и runtime-метрики. Npgsql ActivitySource подключается без отдельного instrumentation-пакета. Jaeger all-in-one с in-memory storage — только диагностика, не хранилище аудита или долговременных трасс. |
 
 ## Защищённый сетевой транспорт
