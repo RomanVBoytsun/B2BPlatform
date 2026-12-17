@@ -15,15 +15,16 @@
 Пример команды сборки (параметры runtime и RID закрепляются в манифесте стенда):
 
 ```bash
-ASPNETCORE_ENVIRONMENT=Production \
-  dotnet ef migrations bundle --output artifacts/efbundle
+dotnet ef migrations bundle --output artifacts/efbundle
 ```
+
+`ASPNETCORE_ENVIRONMENT=Production` задаётся при запуске bundle, а не при его сборке. Строка подключения передаётся в процесс из secret store через конфигурацию окружения; пароль не указывается в аргументах командной строки и не записывается в лог.
 
 ## 2. Подготовка подключения
 
 Для каждой БД release job получает от Tenant Lifecycle Service логическое имя БД и состояние размещения. Обрабатываются только записи `ready` для целевого `service_id` и согласованного набора организаций.
 
-Подключение:
+Подключение (значения подставляются из secret store при запуске bundle):
 
 ```text
 Host=<postgres-host>;Port=5432;Database=<database-name>;
