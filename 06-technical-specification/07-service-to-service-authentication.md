@@ -17,7 +17,7 @@ Client Credentials подтверждает идентичность вызыв�
 1. Создаётся отдельный OIDC client с уникальным `client_id`.
 2. Включается `Client authentication` и `Service accounts roles`.
 3. Выдаётся только минимальная роль/permission, необходимая для конкретных внутренних API получателей.
-4. `Full Scope Allowed` не включается; разрешённые scope/roles задаются явно.
+4. `Full Scope Allowed` не включается; разрешённые scope/roles задаются явно. Для каждого внутреннего API настраивается явный audience mapper, чтобы токен предназначался конкретному получателю.
 5. Client secret хранится в secret store и не включается в Git, appsettings или журналы.
 6. Access token запрашивается через token endpoint realm с `grant_type=client_credentials`.
 
@@ -25,7 +25,7 @@ Service account Tenant Lifecycle Service используется для зап�
 
 ## 3. Проверка токена получателем
 
-Каждый внутренний API проверяет access token через ASP.NET Core JWT Bearer:
+Каждый внутренний API доступен по HTTPS во внутренней сети и проверяет access token через ASP.NET Core JWT Bearer:
 
 - подпись по ключам доверенного issuer/realm;
 - точный `iss`;
@@ -39,9 +39,9 @@ Service account Tenant Lifecycle Service используется для зап�
 ## 4. Пользовательский контекст и operation permit
 
 1. Входящий пользовательский запрос аутентифицируется отдельно по пользовательскому OIDC access token.
-2. Сервис формирует внутренний контекст `actor_id`, `organization_id`, `correlation_id` и `causation_id` из проверенного пользовательского запроса и собственных серверных данных.
+2. Сервис формирует внутренний контекст `actor_id`, `organization_id`, `correlation_id` и `causation_id` из проверенного пользовательского запроса и собственных серверных данных. `actor_id` — внутренний идентификатор User, разрешённый через Workforce & Identity Link Service по проверенному субъекту Keycloak; он не берётся из произвольного поля клиента.
 3. При внутреннем HTTP-вызове сервис передаёт собственный service access token и минимальный контекст операции. Получатель доверяет `actor_id` только как утверждению аутентифицированного вызывающего сервиса, но не трактует его как готовое разрешение.
-4. Для защищённого чтения/изменения получатель самостоятельно проверяет необходимые основания через Access Management Service и получает permit для собственного `service_id` и типа операции.
+4. Для защищённого чтения/изменения получатель самостоятельно проверяет необходимые основания через Access Management Service и получает permit для собственного `service_id` и типа операции. Access Management дополнительно проверяет актуальность User/RoleAssignment и ClientGrant; один `actor_id` не является разрешением.
 5. Access Management Service проверяет ClientGrant, поколение `access_version`, пользователя и целевой сервис. Без permit доступ к защищённым данным не начинается.
 6. Получатель не принимает от вызывающего `organization_id`, `tenant_id`, роль или `service_id` как самостоятельное основание доступа.
 
