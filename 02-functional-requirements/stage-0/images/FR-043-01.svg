@@ -1,134 +1,135 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="619pt" height="496pt"
- viewBox="0.00 0.00 618.50 496.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 478)">
+<svg width="735pt" height="500pt"
+ viewBox="0.00 0.00 734.50 500.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 482)">
 <title>G</title>
-<polygon fill="white" stroke="transparent" points="-18,18 -18,-478 600.5,-478 600.5,18 -18,18"/>
-<text text-anchor="middle" x="291.25" y="-441.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;043 — Функциональная схема</text>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-482 716.5,-482 716.5,18 -18,18"/>
+<text text-anchor="middle" x="349.25" y="-445.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;043 — Функциональная схема</text>
 <!-- A -->
 <g id="node1" class="node">
 <title>A</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M340,-432C340,-432 135,-432 135,-432 129,-432 123,-426 123,-420 123,-420 123,-404 123,-404 123,-398 129,-392 135,-392 135,-392 340,-392 340,-392 346,-392 352,-398 352,-404 352,-404 352,-420 352,-420 352,-426 346,-432 340,-432"/>
-<text text-anchor="middle" x="237.5" y="-415.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договоры в рамках согласованных</text>
-<text text-anchor="middle" x="237.5" y="-403.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сценариев</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M456,-436C456,-436 251,-436 251,-436 245,-436 239,-430 239,-424 239,-424 239,-408 239,-408 239,-402 245,-396 251,-396 251,-396 456,-396 456,-396 462,-396 468,-402 468,-408 468,-408 468,-424 468,-424 468,-430 462,-436 456,-436"/>
+<text text-anchor="middle" x="353.5" y="-419.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договоры в рамках согласованных</text>
+<text text-anchor="middle" x="353.5" y="-407.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сценариев</text>
 </g>
 <!-- Q -->
 <g id="node2" class="node">
 <title>Q</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M333,-352C333,-352 142,-352 142,-352 136,-352 130,-346 130,-340 130,-340 130,-324 130,-324 130,-318 136,-312 142,-312 142,-312 333,-312 333,-312 339,-312 345,-318 345,-324 345,-324 345,-340 345,-340 345,-346 339,-352 333,-352"/>
-<text text-anchor="middle" x="237.5" y="-335.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Область доступа организации и</text>
-<text text-anchor="middle" x="237.5" y="-323.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сотрудника</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M449,-356C449,-356 258,-356 258,-356 252,-356 246,-350 246,-344 246,-344 246,-328 246,-328 246,-322 252,-316 258,-316 258,-316 449,-316 449,-316 455,-316 461,-322 461,-328 461,-328 461,-344 461,-344 461,-350 455,-356 449,-356"/>
+<text text-anchor="middle" x="353.5" y="-339.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Область доступа организации и</text>
+<text text-anchor="middle" x="353.5" y="-327.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сотрудника</text>
 </g>
 <!-- A&#45;&gt;Q -->
 <g id="edge1" class="edge">
 <title>A&#45;&gt;Q</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M237.5,-391.72C237.5,-381.99 237.5,-370.04 237.5,-359.46"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="240.02,-359.26 237.5,-352.06 234.98,-359.26 240.02,-359.26"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M353.5,-395.72C353.5,-385.99 353.5,-374.04 353.5,-363.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="356.02,-363.26 353.5,-356.06 350.98,-363.26 356.02,-363.26"/>
 </g>
 <!-- R -->
 <g id="node3" class="node">
 <title>R</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M347.5,-272C347.5,-272 127.5,-272 127.5,-272 121.5,-272 115.5,-266 115.5,-260 115.5,-260 115.5,-244 115.5,-244 115.5,-238 121.5,-232 127.5,-232 127.5,-232 347.5,-232 347.5,-232 353.5,-232 359.5,-238 359.5,-244 359.5,-244 359.5,-260 359.5,-260 359.5,-266 353.5,-272 347.5,-272"/>
-<text text-anchor="middle" x="237.5" y="-255.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Общий реестр доступных договоров:</text>
-<text text-anchor="middle" x="237.5" y="-243.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">все шесть состояний</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M463.5,-276C463.5,-276 243.5,-276 243.5,-276 237.5,-276 231.5,-270 231.5,-264 231.5,-264 231.5,-248 231.5,-248 231.5,-242 237.5,-236 243.5,-236 243.5,-236 463.5,-236 463.5,-236 469.5,-236 475.5,-242 475.5,-248 475.5,-248 475.5,-264 475.5,-264 475.5,-270 469.5,-276 463.5,-276"/>
+<text text-anchor="middle" x="353.5" y="-259.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Общий реестр доступных договоров:</text>
+<text text-anchor="middle" x="353.5" y="-247.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">все шесть состояний</text>
 </g>
 <!-- Q&#45;&gt;R -->
 <g id="edge2" class="edge">
 <title>Q&#45;&gt;R</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M237.5,-311.72C237.5,-301.99 237.5,-290.04 237.5,-279.46"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="240.02,-279.26 237.5,-272.06 234.98,-279.26 240.02,-279.26"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M353.5,-315.72C353.5,-305.99 353.5,-294.04 353.5,-283.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="356.02,-283.26 353.5,-276.06 350.98,-283.26 356.02,-283.26"/>
 </g>
 <!-- I -->
 <g id="node4" class="node">
 <title>I</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M131,-192C131,-192 12,-192 12,-192 6,-192 0,-186 0,-180 0,-180 0,-168 0,-168 0,-162 6,-156 12,-156 12,-156 131,-156 131,-156 137,-156 143,-162 143,-168 143,-168 143,-180 143,-180 143,-186 137,-192 131,-192"/>
-<text text-anchor="middle" x="71.5" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Входящие договоры</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M227,-194C227,-194 12,-194 12,-194 6,-194 0,-188 0,-182 0,-182 0,-170 0,-170 0,-164 6,-158 12,-158 12,-158 227,-158 227,-158 233,-158 239,-164 239,-170 239,-170 239,-182 239,-182 239,-188 233,-194 227,-194"/>
+<text text-anchor="middle" x="119.5" y="-173.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Входящие: организация — Заказчик</text>
 </g>
 <!-- R&#45;&gt;I -->
 <g id="edge3" class="edge">
 <title>R&#45;&gt;I</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M195.61,-231.82C171.2,-220.65 140.45,-206.57 115.67,-195.22"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="116.44,-192.8 108.84,-192.1 114.34,-197.39 116.44,-192.8"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M296.26,-235.92C260.23,-223.91 213.88,-208.46 177.68,-196.39"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="178.2,-193.91 170.58,-194.03 176.61,-198.69 178.2,-193.91"/>
 </g>
 <!-- O -->
 <g id="node5" class="node">
 <title>O</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M300,-192C300,-192 175,-192 175,-192 169,-192 163,-186 163,-180 163,-180 163,-168 163,-168 163,-162 169,-156 175,-156 175,-156 300,-156 300,-156 306,-156 312,-162 312,-168 312,-168 312,-180 312,-180 312,-186 306,-192 300,-192"/>
-<text text-anchor="middle" x="237.5" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исходящие договоры</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M435.5,-196C435.5,-196 271.5,-196 271.5,-196 265.5,-196 259.5,-190 259.5,-184 259.5,-184 259.5,-168 259.5,-168 259.5,-162 265.5,-156 271.5,-156 271.5,-156 435.5,-156 435.5,-156 441.5,-156 447.5,-162 447.5,-168 447.5,-168 447.5,-184 447.5,-184 447.5,-190 441.5,-196 435.5,-196"/>
+<text text-anchor="middle" x="353.5" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исходящие: организация —</text>
+<text text-anchor="middle" x="353.5" y="-167.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исполнитель</text>
 </g>
 <!-- R&#45;&gt;O -->
 <g id="edge4" class="edge">
 <title>R&#45;&gt;O</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M237.5,-231.82C237.5,-221.99 237.5,-209.9 237.5,-199.4"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="240.02,-199.3 237.5,-192.1 234.98,-199.3 240.02,-199.3"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M353.5,-235.72C353.5,-225.99 353.5,-214.04 353.5,-203.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="356.02,-203.26 353.5,-196.06 350.98,-203.26 356.02,-203.26"/>
 </g>
 <!-- S -->
 <g id="node6" class="node">
 <title>S</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M531.5,-192C531.5,-192 343.5,-192 343.5,-192 337.5,-192 331.5,-186 331.5,-180 331.5,-180 331.5,-168 331.5,-168 331.5,-162 337.5,-156 343.5,-156 343.5,-156 531.5,-156 531.5,-156 537.5,-156 543.5,-162 543.5,-168 543.5,-168 543.5,-180 543.5,-180 543.5,-186 537.5,-192 531.5,-192"/>
-<text text-anchor="middle" x="437.5" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Поиск по номеру и контрагенту</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M667.5,-194C667.5,-194 479.5,-194 479.5,-194 473.5,-194 467.5,-188 467.5,-182 467.5,-182 467.5,-170 467.5,-170 467.5,-164 473.5,-158 479.5,-158 479.5,-158 667.5,-158 667.5,-158 673.5,-158 679.5,-164 679.5,-170 679.5,-170 679.5,-182 679.5,-182 679.5,-188 673.5,-194 667.5,-194"/>
+<text text-anchor="middle" x="573.5" y="-173.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Поиск по номеру и контрагенту</text>
 </g>
 <!-- R&#45;&gt;S -->
 <g id="edge5" class="edge">
 <title>R&#45;&gt;S</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M287.71,-231.92C317.6,-220.56 355.45,-206.18 385.63,-194.71"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="386.89,-196.93 392.73,-192.01 385.1,-192.22 386.89,-196.93"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M407.32,-235.92C441.05,-223.96 484.41,-208.59 518.38,-196.54"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="519.54,-198.81 525.48,-194.03 517.85,-194.06 519.54,-198.81"/>
 </g>
 <!-- F -->
 <g id="node7" class="node">
 <title>F</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M339,-116C339,-116 136,-116 136,-116 130,-116 124,-110 124,-104 124,-104 124,-88 124,-88 124,-82 130,-76 136,-76 136,-76 339,-76 339,-76 345,-76 351,-82 351,-88 351,-88 351,-104 351,-104 351,-110 345,-116 339,-116"/>
-<text text-anchor="middle" x="237.5" y="-99.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Фильтры: вид, состояние, период,</text>
-<text text-anchor="middle" x="237.5" y="-87.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ответственный</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M455,-116C455,-116 252,-116 252,-116 246,-116 240,-110 240,-104 240,-104 240,-88 240,-88 240,-82 246,-76 252,-76 252,-76 455,-76 455,-76 461,-76 467,-82 467,-88 467,-88 467,-104 467,-104 467,-110 461,-116 455,-116"/>
+<text text-anchor="middle" x="353.5" y="-99.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Фильтры: вид, состояние, период,</text>
+<text text-anchor="middle" x="353.5" y="-87.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ответственный</text>
 </g>
 <!-- I&#45;&gt;F -->
 <g id="edge6" class="edge">
 <title>I&#45;&gt;F</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M108.75,-155.94C132.53,-145.06 163.6,-130.83 189.26,-119.09"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="190.5,-121.29 196,-116 188.4,-116.71 190.5,-121.29"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M170.56,-157.98C205.5,-146.33 252.09,-130.8 289.51,-118.33"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="290.35,-120.71 296.39,-116.04 288.76,-115.92 290.35,-120.71"/>
 </g>
 <!-- O&#45;&gt;F -->
 <g id="edge7" class="edge">
 <title>O&#45;&gt;F</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M237.5,-155.75C237.5,-146.24 237.5,-134.22 237.5,-123.53"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="240.02,-123.24 237.5,-116.04 234.98,-123.24 240.02,-123.24"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M353.5,-155.72C353.5,-145.99 353.5,-134.04 353.5,-123.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="356.02,-123.26 353.5,-116.06 350.98,-123.26 356.02,-123.26"/>
 </g>
 <!-- S&#45;&gt;F -->
 <g id="edge8" class="edge">
 <title>S&#45;&gt;F</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M392.62,-155.94C363.6,-144.92 325.58,-130.47 294.44,-118.64"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="295.13,-116.2 287.5,-116 293.34,-120.91 295.13,-116.2"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M525.49,-157.98C492.78,-146.38 449.2,-130.93 414.1,-118.49"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="414.83,-116.07 407.2,-116.04 413.14,-120.82 414.83,-116.07"/>
 </g>
 <!-- E -->
 <g id="node8" class="node">
 <title>E</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M355,-36C355,-36 120,-36 120,-36 114,-36 108,-30 108,-24 108,-24 108,-12 108,-12 108,-6 114,0 120,0 120,0 355,0 355,0 361,0 367,-6 367,-12 367,-12 367,-24 367,-24 367,-30 361,-36 355,-36"/>
-<text text-anchor="middle" x="237.5" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Соответствующие доступные договоры</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M471,-36C471,-36 236,-36 236,-36 230,-36 224,-30 224,-24 224,-24 224,-12 224,-12 224,-6 230,0 236,0 236,0 471,0 471,0 477,0 483,-6 483,-12 483,-12 483,-24 483,-24 483,-30 477,-36 471,-36"/>
+<text text-anchor="middle" x="353.5" y="-15.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Соответствующие доступные договоры</text>
 </g>
 <!-- F&#45;&gt;E -->
 <g id="edge9" class="edge">
 <title>F&#45;&gt;E</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M237.5,-75.82C237.5,-65.99 237.5,-53.9 237.5,-43.4"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="240.02,-43.3 237.5,-36.1 234.98,-43.3 240.02,-43.3"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M353.5,-75.82C353.5,-65.99 353.5,-53.9 353.5,-43.4"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="356.02,-43.3 353.5,-36.1 350.98,-43.3 356.02,-43.3"/>
 </g>
 <!-- X -->
 <g id="node9" class="node">
 <title>X</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M570.5,-432C570.5,-432 384.5,-432 384.5,-432 378.5,-432 372.5,-426 372.5,-420 372.5,-420 372.5,-404 372.5,-404 372.5,-398 378.5,-392 384.5,-392 384.5,-392 570.5,-392 570.5,-392 576.5,-392 582.5,-398 582.5,-404 582.5,-404 582.5,-420 582.5,-420 582.5,-426 576.5,-432 570.5,-432"/>
-<text text-anchor="middle" x="477.5" y="-415.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Недоступный договор, даже по</text>
-<text text-anchor="middle" x="477.5" y="-403.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">точному номеру</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M686.5,-436C686.5,-436 500.5,-436 500.5,-436 494.5,-436 488.5,-430 488.5,-424 488.5,-424 488.5,-408 488.5,-408 488.5,-402 494.5,-396 500.5,-396 500.5,-396 686.5,-396 686.5,-396 692.5,-396 698.5,-402 698.5,-408 698.5,-408 698.5,-424 698.5,-424 698.5,-430 692.5,-436 686.5,-436"/>
+<text text-anchor="middle" x="593.5" y="-419.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Недоступный договор, даже по</text>
+<text text-anchor="middle" x="593.5" y="-407.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">точному номеру</text>
 </g>
 <!-- N -->
 <g id="node10" class="node">
 <title>N</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M549.5,-350C549.5,-350 405.5,-350 405.5,-350 399.5,-350 393.5,-344 393.5,-338 393.5,-338 393.5,-326 393.5,-326 393.5,-320 399.5,-314 405.5,-314 405.5,-314 549.5,-314 549.5,-314 555.5,-314 561.5,-320 561.5,-326 561.5,-326 561.5,-338 561.5,-338 561.5,-344 555.5,-350 549.5,-350"/>
-<text text-anchor="middle" x="477.5" y="-329.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Не включается в выдачу</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M665.5,-354C665.5,-354 521.5,-354 521.5,-354 515.5,-354 509.5,-348 509.5,-342 509.5,-342 509.5,-330 509.5,-330 509.5,-324 515.5,-318 521.5,-318 521.5,-318 665.5,-318 665.5,-318 671.5,-318 677.5,-324 677.5,-330 677.5,-330 677.5,-342 677.5,-342 677.5,-348 671.5,-354 665.5,-354"/>
+<text text-anchor="middle" x="593.5" y="-333.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Не включается в выдачу</text>
 </g>
 <!-- X&#45;&gt;N -->
 <g id="edge10" class="edge">
 <title>X&#45;&gt;N</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M477.5,-391.72C477.5,-381.38 477.5,-368.54 477.5,-357.5"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="480.02,-357.4 477.5,-350.2 474.98,-357.4 480.02,-357.4"/>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M593.5,-395.72C593.5,-385.38 593.5,-372.54 593.5,-361.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="596.02,-361.4 593.5,-354.2 590.98,-361.4 596.02,-361.4"/>
 </g>
 </g>
 </svg>
