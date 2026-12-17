@@ -26,6 +26,27 @@
 
 При обнаружении противоречия между ADR и сводной архитектурой приоритет имеет ADR. Неоднозначность, не закрытая исходными решениями, фиксируется как открытый вопрос; предположение не объявляется согласованным требованием.
 
+## Стандарт и спецификации микросервисов
+
+Для всех сервисов действует единый [стандарт спецификации микросервиса](00-service-specification-standard.md). Он определяет обязательные разделы и критерии готовности спецификации к разработке.
+
+| № | Микросервис | Спецификация |
+|---:|---|---|
+| 1 | Organization Service | [06.S01](11-organization-service.md) |
+| 2 | Participation & Accession Service | [06.S02](12-participation-accession-service.md) |
+| 3 | Tenant Lifecycle Service | [06.S03](13-tenant-lifecycle-service.md) |
+| 4 | Workforce & Identity Link Service | [06.S04](14-workforce-identity-link-service.md) |
+| 5 | Access Management Service | [06.S05](15-access-management-service.md) |
+| 6 | Counterparty Service | [06.S06](16-counterparty-service.md) |
+| 7 | Contract Service | [06.S07](17-contract-service.md) |
+| 8 | Document Registry Service | [06.S08](18-document-registry-service.md) |
+| 9 | Workflow & Approval Service | [06.S09](19-workflow-approval-service.md) |
+| 10 | Workspace Service | [06.S10](20-workspace-service.md) |
+| 11 | Communication Service | [06.S11](21-communication-service.md) |
+| 12 | Independent Audit Service | [06.S12](22-independent-audit-service.md) |
+
+Все двенадцать спецификаций созданы как начальные рабочие документы. Их наличие не означает готовности сервисов к разработке: незаполненные контракты, модели данных, таблицы переходов и блокирующие вопросы явно перечислены в каждом документе.
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
