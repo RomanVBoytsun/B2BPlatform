@@ -1,0 +1,40 @@
+# 06.15. Каталог API-операций по функциональным требованиям
+
+## Назначение
+
+Каталог обеспечивает трассировку FR к необходимым операциям. Он не задаёт окончательные URL и DTO; эти элементы должны быть оформлены в OpenAPI по [общему стандарту API](07-api-contract-design.md).
+
+| Сервис | Операции, необходимые по функциональному объёму | FR |
+|---|---|---|
+| Organization | Register identity; get organization; update legal name/address; search by registration key; list match candidates; confirm match; record verification result | FR-001–004, FR-062 |
+| Participation & Accession | Register accession agreement; get agreement; confirm effective date/status; activate participation; terminate participation | FR-018–020 |
+| Tenant Lifecycle | Create-or-get tenant; get tenant; set initial administrator/readiness; change tenant type; change lifecycle state; get placement; request provisioning | FR-021–025 |
+| Workforce & Identity Link | Create/list/get/update employee; search/filter employees; manage positions; start/end employment; create user; resolve Keycloak subject; change account state; restore access | FR-005–012, FR-014, FR-017 |
+| Access Management | List fixed roles/permissions; assign role; revoke role; evaluate permission; grant client access; get grant state; begin revocation; issue permit; release permit; reconcile in-flight operations | FR-013–016, FR-026–028, FR-042 |
+| Counterparty | List/search counterparties; get local card; create; update permitted local fields; link global identity; read linked global data; list linked contracts/documents | FR-032–034, FR-062 |
+| Contract | List/search; create draft; update permitted fields; get contract; submit for approval; apply result; mark signed; complete; cancel; get history | FR-043–046 |
+| Document Registry | Create document card; get/list/search; assign internal number; register external number; link to contract | FR-045, FR-047–049 |
+| Workflow & Approval | Start process; get instance; get side-specific route/steps; submit decision; close route after refusal; publish result to Contract; publish task changes | FR-035–042, FR-050–051 |
+| Workspace | Get personal dashboard; list my tasks; get task context; refresh/read task projection | FR-052–055 |
+| Communication | Create/list/get chat; list messages; send message; create notification; list personal notifications; mark read/processed; retry failed delivery | FR-056–061 |
+| Independent Audit | Accept event; acknowledge event; search/read permitted audit events | FR-030 |
+
+## Обязательные свойства каждой операции
+
+Каждая строка должна быть развёрнута в OpenAPI с:
+- method/path/operationId;
+- входной и выходной схемой;
+- auth, permissions и scope;
+- кодами ошибок;
+- идемпотентностью и конкурентностью;
+- локальной транзакцией и Outbox-событием;
+- аудитом;
+- позитивным и негативным тестом.
+
+## Ограничения
+
+- Не создавать CRUD, не покрытый FR.
+- Не выдавать операции другого сервиса через прямой доступ к его БД.
+- Внутренние API provisioning и audit не публиковать через Caddy.
+- Операции с клиентским доступом принадлежат Access Management; локальный признак «Клиент» должен оставаться согласованным с ClientGrant и не быть самостоятельным альтернативным механизмом доступа.
+- Итоговый статус договора принадлежит Contract Service, а исполнение шагов — Workflow & Approval.
