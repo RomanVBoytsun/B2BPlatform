@@ -7,6 +7,7 @@
 - **Этапы, их статусы и критерии завершения:** [единый последовательный план работ](../02-project-plan/README.md).
 - **Функциональные требования:** [реестр FR-001–FR-062](../../02-functional-requirements/stage-0/02-register.md).
 - **Архитектура:** [согласованный baseline](../../03-architecture/prototype-baseline.md).
+- **Технологический стек:** [согласованная матрица](../../04-technology-stack/README.md) · [изображение стека](../../04-technology-stack/technology-stack-overview.svg) · [ADR-139](../06-decision-log/ADR-139-technology-stack-approval.md).
 - **Техническая верификация:** T01–T38 технологической верификации определены; фактически испытания ещё не выполнялись.
 
 ## Решение о согласовании этапа 4
