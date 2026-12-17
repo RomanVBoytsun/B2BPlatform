@@ -5,3 +5,4 @@
 ## Пакеты
 - [01. Архитектурная основа и C4](01-architecture-foundation.md)
 - [02. DDD и модель данных](02-ddd-and-data-ownership.md)
+- [03. Безопасность и изоляция](03-security-and-isolation.md)
