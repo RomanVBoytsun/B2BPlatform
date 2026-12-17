@@ -34,7 +34,7 @@
 - Уточнена защищённая схема Keycloak: Caddy → Keycloak выполняется по HTTPS (TLS re-encryption), с `proxy-headers=xforwarded`, ограничением `proxy-trusted-addresses`, фиксированным HTTPS hostname и проверкой CA/SAN. HTTP upstream и публичный доступ к административным маршрутам запрещены.
 - Уточнена TLS-конфигурация PgBouncer: TLS обязателен на клиентском участке, Npgsql проверяет сертификат PgBouncer через `SSL Mode=VerifyFull`; PgBouncer проверяет сертификат PostgreSQL через `server_tls_sslmode=verify-full`. Добавлены проверки T23–T25.
 - Устранено противоречие в описании pgBackRest: sidecar с общим PGDATA противоречил ADR-138. Для контейнерной разработки выбран собственный PostgreSQL image на базе `postgres:18.7-bookworm` с PGDG pgBackRest `2.60.1-1.pgdg12+1`; процесс выполняется в том же контейнере от пользователя `postgres`, POSIX repository — отдельный том. На Linux systemd timer хоста запускает backup через `docker exec`; в Docker Desktop команда запускается вручную/планировщиком ОС.
-- GitHub Actions отмечен как необязательный CI в пределах включённого бесплатного объёма; сборка и тестирование локальными командами не зависят от платных hosted runners.
+- GitHub Actions отмечен как необязательный CI в пределах включённого бесплатного объёма; сборка и тестирование локальными командами не зависят от платных hosted runners. Существующий workflow проверки Markdown обновлён: Actions закреплены полными commit SHA, runner зафиксирован на `ubuntu-24.04`.
 - Интеграционные сборки, проверка фактической совместимости, восстановление из резервных копий и полный аудит лицензий транзитивных зависимостей ещё не выполнены. Этап 4 остаётся в работе.
 
 ## Завершённые результаты
