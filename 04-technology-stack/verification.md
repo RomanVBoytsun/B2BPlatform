@@ -9,6 +9,9 @@
 - [Политики строк PostgreSQL](https://www.postgresql.org/docs/18/ddl-rowsecurity.html) требуют учитывать обход политик владельцем таблицы и привилегированными ролями. Рабочая роль отделяется от роли миграции. Проверки выполняются именно под рабочей ролью.
 - [Документация Caddy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy) используется для настройки адресов назначения и обработки заголовков. Разрешение предметных команд остаётся в API.
 
+
+- Для xUnit v3 4.0.4 необходимо согласованно закрепить версии runner-пакетов: `xunit.v3.runner.console` и `xunit.v3.runner.msbuild` не ниже 4.0.3, `xunit.runner.visualstudio` не ниже 4.0.2. Это предотвращает известную проблему формирования JSON-отчётов тестов.
+
 ## Минимальный протокол стенда
 
 Все пункты ниже имеют статус «Предстоит выполнить». Строка считается пройденной при наличии результата, идентификатора сборки и воспроизводимого протокола.
@@ -39,6 +42,6 @@
 
 ## Лицензии и обновления
 
-Для первичного учёта сверять лицензии на тегах поставляемых версий. Основные ориентиры — MIT для [React](https://github.com/facebook/react), [Ant Design](https://github.com/ant-design/ant-design) и [EF Core](https://github.com/dotnet/efcore), Apache-2.0 для [Keycloak](https://github.com/keycloak/keycloak), [Caddy](https://github.com/caddyserver/caddy) и [TypeScript](https://github.com/microsoft/TypeScript), PostgreSQL License для [PostgreSQL](https://www.postgresql.org/about/licence/) и [провайдера Npgsql](https://github.com/npgsql/efcore.pg). Для образов ОС, SDK, инструментов и транзитивных пакетов нужен реестр фактической поставки. Лицензия проекта не распространяется автоматически на всё содержимое образа.
+Для первичного учёта сверять лицензии на тегах поставляемых версий. Основные ориентиры: MIT — React, React DOM, Ant Design, Vite, @vitejs/plugin-react, EF Core, Testcontainers и Playwright; Apache-2.0 — Keycloak, Caddy, TypeScript, xUnit v3, OpenTelemetry .NET, Jaeger, Docker Engine и Docker Compose; PostgreSQL License — PostgreSQL и Npgsql; ISC — PgBouncer; MIT — pgBackRest; AGPL-3.0 — k6. Docker Desktop используется бесплатно в рамках образовательного сценария по условиям Docker. Для образов ОС, SDK, инструментов и транзитивных пакетов нужен реестр фактической поставки. Лицензия проекта не распространяется автоматически на всё содержимое образа. Платные SaaS-функции, облачные тарифы и платные CI runner minutes в обязательный стек не включаются.
 
 Версии latest и stable в проверяемых окружениях запрещены. Для обновления завести изменение с причиной, перечнем зависимостей, затронутыми данными и способом отката. Для PostgreSQL выбирать актуальный исправляющий релиз 18.x после проверки. Перед миграцией сохранить тестовую копию и проверить восстановление. При несовместимом изменении схемы одного отката образа недостаточно. Повторить проверки доступа, входа и процессов, затем заменить зафиксированные версии и сохранить результат.
