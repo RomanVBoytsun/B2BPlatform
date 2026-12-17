@@ -8,7 +8,7 @@
 
 - **Текущий план и критерии этапов:** [единый последовательный план работ](../02-project-plan/README.md).
 - **Функциональные требования:** [реестр FR-001–FR-062](../../02-functional-requirements/stage-0/02-register.md).
-- **Архитектура:** [согласованный baseline](../10-architecture-work/08-prototype-architecture-baseline.md).
+- **Архитектура:** [согласованный baseline](../../03-architecture/prototype-baseline.md).
 - **Техническая верификация:** AT-01–AT-21 определены, но фактически ещё не выполнялись.
 
 ## Завершённые результаты
