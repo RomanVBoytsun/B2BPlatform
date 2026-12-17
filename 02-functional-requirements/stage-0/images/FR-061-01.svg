@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 800" width="850" height="800" role="img" aria-labelledby="title desc">
+<title id="title">FR-061-01 — Повторная доставка уведомления</title>
+<desc id="desc">Временная ошибка передаётся на повторную доставку тому же адресату с проверкой действующих прав. Успешный результат не создаёт копии, неуспешный не подтверждает доставку. Ошибки, повторы и результаты фиксируются в независимом аудите.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect width="850" height="800" rx="14" fill="#fff"/>
+<g text-anchor="middle" font-family="Arial,sans-serif" fill="#172b42" font-size="18">
+<text x="425" y="33" font-size="23" font-weight="bold">Повторная доставка уведомления</text>
+<rect x="215" y="54" width="420" height="64" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="425" y="81" font-weight="bold">FR-059</text><text x="425" y="104">Временная ошибка доставки</text>
+<rect x="215" y="143" width="420" height="64" rx="9" fill="#eff6ff" stroke="#4682bf" stroke-width="2"/><text x="425" y="170" font-weight="bold">FR-061. Повторная доставка</text><text x="425" y="193">Тому же адресату</text>
+<path d="M425 232L630 290L425 348L220 290Z" fill="#fff7ed" stroke="#c77b20" stroke-width="2"/><text x="425" y="285">Доставка содержания</text><text x="425" y="306">допустима?</text>
+<rect x="25" y="377" width="300" height="73" rx="9" fill="#fff1f2" stroke="#b45309" stroke-width="2"/><text x="175" y="406">Закрытые сведения</text><text x="175" y="431">не раскрываются</text>
+<rect x="450" y="377" width="375" height="73" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="637.5" y="406">Повтор доставки</text><text x="637.5" y="431">без создания копии</text>
+<path d="M637.5 474L810 529L637.5 584L465 529Z" fill="#fff7ed" stroke="#c77b20" stroke-width="2"/><text x="637.5" y="523">Доставка</text><text x="637.5" y="545">успешна?</text>
+<rect x="25" y="612" width="300" height="74" rx="9" fill="#fff1f2" stroke="#b45309" stroke-width="2"/><text x="175" y="641">Доставка</text><text x="175" y="666">не подтверждена</text>
+<rect x="450" y="612" width="375" height="74" rx="9" fill="#ecfdf5" stroke="#198754" stroke-width="2"/><text x="637.5" y="641" font-weight="bold">Доставлено</text><text x="637.5" y="666">Одно уведомление</text>
+<rect x="25" y="725" width="800" height="50" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="425" y="756" font-weight="bold">FR-030 — аудит ошибок, повторов и результатов</text>
+<g stroke="#475569" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M425 118V143"/><path d="M425 207V232"/><path d="M220 290H175V377"/><path d="M630 290H637.5V377"/><path d="M637.5 450V474"/><path d="M465 529H175V612"/><path d="M637.5 584V612"/></g>
+<g stroke="#64748b" stroke-width="1.7" stroke-dasharray="6 5" fill="none" marker-end="url(#arrow)"><path d="M215 85H13V750H25"/><path d="M825 414H838V750H825"/><path d="M175 686V725"/><path d="M637.5 686V725"/></g>
+<text x="161" y="278" font-size="15" font-weight="bold" fill="#9a3412">Нет</text><text x="657" y="278" font-size="15" font-weight="bold" fill="#15803d">Да</text><text x="316" y="517" font-size="15" font-weight="bold" fill="#9a3412">Нет</text><text x="660" y="602" font-size="15" font-weight="bold" fill="#15803d">Да</text>
+</g></svg>
