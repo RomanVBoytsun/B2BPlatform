@@ -1,158 +1,101 @@
 # 04. Технологический стек
 
-Раздел ведётся нарастающим итогом. На каждом этапе обновляется единое описание платформы с учётом действующих решений предыдущих этапов.
+## Утверждённый baseline
 
-**Этап 0 · проект выбора на 17.12.2026.** Основания — [технологические ориентиры](../01-task-statement/07-technology-baseline.md), [ADR-077](../project-management/06-decision-log/ADR-077-prototype-technology-baseline.md), [требования](../02-functional-requirements/README.md) и [архитектура](../03-architecture/README.md).
-
-**Матрица технологического стека согласована Заказчиком 17.12.2026 (ADR-139).** Перечень ниже является утверждённым baseline для прототипа с зафиксированными условными решениями. Согласование не означает выполнения сборок и испытаний: T01–T38 остаются программой последующей технической верификации.
+Технологический стек прототипа согласован Заказчиком 17.12.2026. Основание: [ADR-139](../project-management/06-decision-log/ADR-139-technology-stack-approval.md).
 
 ![Согласованный технологический стек B2BPlatform](technology-stack-overview.webp)
 
-[PNG-версия для просмотра и публикации](technology-stack-overview.png) · [Векторная версия SVG](technology-stack-overview.svg)
-
-[Проверки, лицензии и выпуск](verification.md) · [Docker Desktop и перенос на Linux](docker-desktop-and-linux.md) · [.NET 11: разработка и runtime](dotnet-platform.md) · [Тестирование и качество](testing-toolchain.md) · [Frontend](frontend-toolchain.md) · [Инфраструктурные компоненты](platform-components-review.md) · [Итог анализа](stack-review-summary.md) · [ADR-139 — согласование Заказчика](../project-management/06-decision-log/ADR-139-technology-stack-approval.md)
-
-## Принципы выбора технологий
-
-Все компоненты прототипа должны допускать бесплатное использование в согласованном образовательном сценарии. Для каждого компонента выбирается последняя стабильная версия, совместимая с остальными компонентами и официально поддерживаемая производителем. Если самая новая версия несовместима с обязательным компонентом, выбирается последняя совместимая поддерживаемая версия. Предварительные сборки и платные обязательные функции не допускаются.
-
-У каждого обязательного компонента должен быть сценарий прототипа, ответственный модуль и проверка отказа. При равном покрытии выбираем вариант с меньшим количеством независимо обслуживаемых компонентов. Предпочтение отдаётся воспроизводимой установке, изоляции данных и проверяемому восстановлению.
+[PNG-версия](technology-stack-overview.png)
 
 ## Каталог технологий
 
-| Назначение | Версия для стенда и источник | Статус | Обоснование и связь с требованиями |
+| Область | Технология | Версия / конфигурация | Назначение |
 |---|---|---|---|
-| Серверная ОС | Ubuntu Server 26.04 LTS (актуальная point release), [установка Docker](https://docs.docker.com/engine/install/ubuntu/) | Предварительно выбрана | Поддерживаемая LTS-платформа для Linux-стенда; Docker Engine официально поддерживает Ubuntu 26.04 |
-| Контейнеры | Docker Desktop 4.103.0 + WSL 2 для локальной разработки Windows (условно, после подтверждения права образовательного использования); Docker Engine 29.10.2 + Docker Compose plugin 5.8.1 и Docker Buildx 0.39.1 для целевого Linux | Docker Desktop — условный инструмент разработки; Linux — целевая среда. Совместимость подтверждается T13/T18 | Единый Compose-проект для разработки и Linux-развёртывания; Docker Desktop не используется на сервере. См. [модель разработки и переноса](docker-desktop-and-linux.md) |
-| Входящий веб-трафик | [Caddy 2.11.9](https://github.com/caddyserver/caddy/releases/tag/v2.11.9) | Caddy принят, сборка предложена | TLS, веб-клиент и маршрутизация пользовательских запросов к публичным API логических микросервисов; внутренние API не публикуются. Отдельный YARP API Gateway исключён |
-| Идентификация | [Keycloak 26.8.3](https://www.keycloak.org/downloads), официальный контейнер с OpenJDK 21, OpenID Connect | Предварительно выбран; PostgreSQL 18.x поддерживается | FR-008–FR-017, FR-028. Вход, парольная политика и сессии. Принадлежность, договорные основания и роли организаций проверяет приложение |
-| Роли и полномочия PostgreSQL | Раздельные Cluster Admin, Provisioner, Service Owner (NOLOGIN), Service Migrator, Service Runtime и Backup Agent | Архитектурная модель принята по ADR-136; конкретные grants проверяются на стенде | Runtime имеет только необходимые DML-права; миграции, provisioning и резервирование используют отдельные полномочия |
-| Резервирование PostgreSQL | pgBackRest 2.60.1 из PGDG `2.60.1-1.pgdg12+1` внутри собственного образа PostgreSQL `postgres:18.7-bookworm`; POSIX repository на отдельном томе | Выбран для прототипа по ADR-138; образ/пакет и восстановление проверяются на стенде | Ежедневные полные копии, WAL/PITR, семь сохраняемых полных копий; без standby и объектного хранилища |
-| Пул подключений PostgreSQL | PgBouncer 1.26.2 из официального исходного выпуска; собственный multi-arch Linux-образ; режим session pooling; для подключений через него Npgsql `Pooling=false` | Выбран для прототипа по ADR-135; образ собирается из закреплённого исходного архива и проверяется на стенде | PgBouncer переиспользует серверные соединения; выбор организационной БД выполняется серверным механизмом по доверенному storage scope, не самим PgBouncer |
-| Реляционные данные | [PostgreSQL 18.7](https://www.postgresql.org/support/versioning/) | Ветка 18.x принята, исправляющий выпуск перепроверяется перед установкой | Раздельные базы и учётные записи приложений и Keycloak. Транзакции, уникальность, ограничения и фильтрация строк |
-| Серверная часть | C#, ASP.NET Core, [.NET SDK 11.0.101, Runtime и ASP.NET Core 11.0.1](https://dotnet.microsoft.com/en-us/download/dotnet/11.0) | Предварительно выбрана; .NET 11 — STS, поддержка до 14.11.2028, требуется плановое обновление | Единый стек для 12 логических микросервисов: HTTP API, фоновых обработчиков и тестовых проектов |
-| Доступ к данным и миграции | [EF Core и Relational 11.0.1](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/11.0.1), [провайдер Npgsql 11.0.0](https://www.nuget.org/packages/Npgsql.EntityFrameworkCore.PostgreSQL/11.0.0), драйвер Npgsql 11.0.0; EF Core Migrations + migration bundle | Выбрано для прототипа по ADR-137; совместимость проверяется на стенде | Миграции схемы каждого микросервиса отдельным bundle с Service Migrator; runtime не выполняет DDL. Политики изоляции и уникальные индексы проверяются в PostgreSQL |
-| Клиентская интеграция с IdP | [keycloak-js 26.2.5](https://www.npmjs.com/package/keycloak-js) | Предварительный кандидат; версия адаптера развивается отдельно от сервера | Authorization Code + PKCE, обновление сессии и выход через Keycloak; совместимость с сервером 26.8.3 проверить интеграционно |
-| Маршрутизация веб-клиента | [React Router 8.5.5](https://www.npmjs.com/package/react-router) | Предварительно выбран | Клиентская маршрутизация SPA; требования React/React DOM >=19.2.7 и Node.js >=22.22 выполняются выбранными кандидатами; пакет работает с Vite 8 через совместимую конфигурацию SPA |
-| Веб-интерфейс | [React / React DOM 19.3.1](https://react.dev/versions), [TypeScript 7.0.2](https://github.com/microsoft/TypeScript/releases/tag/v7.0.2), [Ant Design 6.7.4](https://github.com/ant-design/ant-design/releases/tag/6.7.4), @ant-design/icons 6.3.4, @types/react 19.3.4, @types/react-dom 19.3.0 | Предлагается | Формы, реестры, очереди, чат и уведомления. Состав разрешённых действий приходит с сервера |
-| Сборка веб-интерфейса | [Vite 8.4.4](https://github.com/vitejs/vite/releases/tag/v8.4.4), [@vitejs/plugin-react 6.3.1](https://github.com/vitejs/vite-plugin-react/releases/tag/plugin-react%406.3.1) | Предварительно выбраны | Vite/Rolldown формирует статические ресурсы; plugin-react обеспечивает React Fast Refresh. Совместимы с Node.js 26 LTS; проверить итоговую сборку |
-| Сборка интерфейса | [Node.js 26.15.1 LTS](https://nodejs.org/en/blog/release/v26.15.1), npm 11.21.3 и lock-файл | Предлагается для сборки | На стенде Caddy обслуживает статические ресурсы. Отдельный сервер Node.js для работы интерфейса не требуется |
-| Генерация OpenAPI | [Microsoft.AspNetCore.OpenApi 11.0.1](https://www.nuget.org/packages/Microsoft.AspNetCore.OpenApi/11.0.1) | Предварительно выбрана | Генерация OpenAPI из ASP.NET Core API; явно установить OpenAPI 3.1, поскольку .NET 11 по умолчанию генерирует 3.2 |
-| Проверка JSON Schema | [JsonSchema.Net 9.7.3](https://www.nuget.org/packages/JsonSchema.Net/9.7.3) | Предварительный кандидат | Проверка JSON Schema Draft 2020-12 для событий Outbox/Inbox; поддержка .NET 11 добавлена в ветке 9.7.x |
-| Внутренние интерфейсы | HTTPS, JSON, OpenAPI 3.1, JSON Schema для событий | Предлагается | Контракты команд, ошибок и идемпотентности. Внешних бизнес-интеграций нет |
-| Процессы и доставка | PostgreSQL Outbox/Inbox и фоновые обработчики .NET; доставка at-least-once с идемпотентным бизнес-эффектом | Принято для этапа 0 по ADR-128 | FR-030, FR-035–FR-042, FR-050–FR-061. Фиксированные переходы, повтор после сбоя и обработка дубликатов без обязательного брокера |
-| Аудит | Отдельная PostgreSQL Independent Audit DB и Independent Audit Service с отдельной ролью приёмника | Принято для этапа 0 по ADR-129 | FR-030. Прикладным ролям запрещены замена и удаление событий. Защита от привилегированного администратора требует отдельного решения |
-| Контроль качества | GitHub Actions (необязательно, только в пределах включённого бесплатного объёма); Microsoft.NET.Test.Sdk 18.13.0; xUnit v3 4.0.4 + xunit.runner.visualstudio 4.0.2; Testcontainers core 4.17.0 + Testcontainers.PostgreSql 4.17.0 + Testcontainers.Keycloak 4.17.0; Playwright for .NET 1.66.0; k6 2.4.0; [Trivy 0.77.0](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) | Предварительно выбраны; проверить совместимость с .NET 11 и Docker Engine 29.10.2 | Проверка инвариантов, реальных транзакций, двух сторон в браузере и нагрузки. Точные версии в манифесте сборки |
-| Наблюдаемость | Структурированные журналы; OpenTelemetry.Extensions.Hosting 1.22.0 и OpenTelemetry.Exporter.OpenTelemetryProtocol 1.22.0 (есть asset net11.0); OpenTelemetry.Instrumentation.AspNetCore и Http 1.21.0 (совместимость с net11.0); Jaeger 2.23.0 (`cr.jaegertracing.io/jaegertracing/jaeger:2.23.0`) на диагностическом стенде | Предварительно выбраны; подтвердить совместимость и OTLP-интеграцию | Распределённая трассировка входящих/исходящих запросов. Npgsql ActivitySource подключается без отдельного instrumentation-пакета. Jaeger используется только для traces; хранилище и backend метрик в прототип не добавляются. Jaeger all-in-one с in-memory storage — только диагностика, не хранилище аудита или долговременных трасс. OTLP и Query UI должны быть настроены с TLS; plaintext listeners отключены. |
+| Рабочая станция | Windows | Windows 11 x64 | ОС разработчика |
+| Linux-среда разработки | Ubuntu WSL 2 | WSL 2 | Единая Linux-среда инструментов и исходников |
+| IDE | Visual Studio Code | C# · C# Dev Kit · Remote - WSL | Разработка backend |
+| Локальные контейнеры | Docker Desktop | 4.103.0 + WSL 2 backend | Локальная разработка; использование условно до подтверждения образовательной лицензии |
+| Серверная ОС | Ubuntu Server | 26.04 LTS | Целевая Linux-платформа |
+| Контейнерный движок | Docker Engine | 29.10.2 | Запуск контейнеров на Linux |
+| Контейнерная конфигурация | Docker Compose | 5.8.1 plugin | Запуск приложений и инфраструктурных сервисов |
+| Сборка образов | Docker Buildx | 0.39.1 | Multi-architecture builds, SBOM и provenance |
+| Backend | C# / .NET | .NET 11.0.1 · SDK 11.0.101 | 12 логических микросервисов и фоновые обработчики |
+| Web framework | ASP.NET Core | 11.0.1 | HTTP API |
+| ORM | Entity Framework Core | 11.0.1 | Доступ к данным и миграции |
+| PostgreSQL provider | Npgsql EF Core | 11.0.0 | Интеграция EF Core с PostgreSQL |
+| PostgreSQL driver | Npgsql | 11.0.0 | Подключение к PostgreSQL |
+| Миграции | EF Core Migrations + Migration Bundle | Отдельный bundle для каждого микросервиса | Изменение схемы отдельной ролью мигратора |
+| СУБД | PostgreSQL | 18.7 | Основное реляционное хранилище; модель Б3 |
+| Пул подключений | PgBouncer | 1.26.2 · session pooling | Переиспользование серверных соединений; Npgsql pooling отключён для этого пути |
+| Идентификация | Keycloak | 26.8.3 · OpenID Connect | Аутентификация и управление сессиями |
+| Web reverse proxy | Caddy | 2.11.9 | Внешняя точка входа, TLS и маршрутизация к публичным API |
+| Резервирование | pgBackRest | 2.60.1 | Full backup, WAL archiving и PITR |
+| Frontend runtime/build | Node.js / npm | 26.15.1 LTS / 11.21.3 | Установка зависимостей и сборка frontend |
+| UI framework | React / React DOM | 19.3.1 | Одностраничный веб-клиент |
+| Язык frontend | TypeScript | 7.0.2 | Типизация frontend |
+| UI components | Ant Design / @ant-design/icons | 6.7.4 / 6.3.4 | Компоненты пользовательского интерфейса |
+| Frontend build | Vite / @vitejs/plugin-react | 8.4.4 / 6.3.1 | Сборка статических ресурсов |
+| Маршрутизация | React Router | 8.5.5 | Клиентская маршрутизация SPA |
+| Keycloak adapter | keycloak-js | 26.2.5 | OIDC-интеграция браузерного клиента |
+| OpenAPI | Microsoft.AspNetCore.OpenApi | 11.0.1 · OpenAPI 3.1 | Описание HTTP API |
+| JSON Schema | JsonSchema.Net | 9.7.3 · Draft 2020-12 | Проверка схем событий |
+| Межсервисные взаимодействия | HTTPS / JSON / OpenAPI 3.1 | Синхронные вызовы | Контракты HTTP API |
+| Асинхронные взаимодействия | PostgreSQL Outbox/Inbox + .NET Workers | At-least-once, идемпотентный эффект | Доставка событий без отдельного брокера |
+| Независимый аудит | Independent Audit Service + отдельная PostgreSQL Audit DB | Отдельная роль приёмника | Хранение прикладных аудиторских событий |
+| Тестовый фреймворк | xUnit v3 | 4.0.4 | Модульные и интеграционные тесты |
+| Test runner | VSTest | Microsoft.NET.Test.Sdk 18.13.0 · xunit.runner.visualstudio 4.0.2 | Единый запуск тестов из CLI, VS Code и CI |
+| Интеграционные тесты | Testcontainers | 4.17.0 · PostgreSql · Keycloak | Реальные контейнеры PostgreSQL и Keycloak в тестах |
+| Браузерные тесты | Playwright for .NET | 1.66.0 | Сквозные браузерные сценарии |
+| Нагрузочные тесты | k6 | 2.4.0 | Нагрузочное тестирование; отдельный инструмент, не входит в продуктовый образ |
+| Наблюдаемость | OpenTelemetry .NET | Hosting / OTLP 1.22.0; ASP.NET Core / Http instrumentation 1.21.0 | Метрики, журналы и трассировки приложений |
+| Просмотр трассировок | Jaeger | 2.23.0 | Диагностика; не заменяет аудит и долговременное хранилище |
+| Анализ поставки | Trivy | 0.77.0 | CVE, секреты, конфигурации, лицензии и SBOM |
+| Формат SBOM | SPDX | SPDX JSON | Инвентаризация состава образов и зависимостей |
 
-## Защищённый сетевой транспорт
+## Архитектурные и эксплуатационные правила
 
-Все синхронные API B2BPlatform используют HTTPS с TLS 1.2 или TLS 1.3. Это относится к соединениям браузера с Caddy, Caddy с приложениями и Keycloak, а также к внутренним вызовам между микросервисами. Незашифрованный HTTP для API-команд не используется и не допускается как fallback.
+- Для 12 логических микросервисов применяются единые технологические стандарты и независимые границы данных и релизов.
+- Для каждой пары организация × микросервис используется отдельная база данных по модели Б3.
+- PostgreSQL-роли разделены: Cluster Admin, Provisioner, Service Owner (NOLOGIN), Service Migrator, Service Runtime и Backup Agent.
+- Runtime-роли не выполняют DDL. Миграции запускаются отдельным Migration Bundle и ролью Service Migrator.
+- PgBouncer работает в режиме session pooling. Для подключений через него Npgsql pooling отключён (Pooling=false).
+- Keycloak использует PostgreSQL 18.x. Адаптер keycloak-js имеет собственную версию и не обязан совпадать с версией сервера.
+- Асинхронная доставка реализуется PostgreSQL Outbox/Inbox и .NET Workers. RabbitMQ и Temporal в прототип не входят.
+- Caddy является внешним Reverse Proxy. Отдельный YARP API Gateway не используется.
+- Jaeger применяется для диагностики трассировок и не заменяет Independent Audit Service.
+- PostgreSQL резервируется через pgBackRest: full backup + WAL/PITR. Incremental backups не используются.
 
-Сертификаты проверяются по цепочке доверия и имени сервера. Для публичных адресов применяется автоматическое управление сертификатами Caddy; для локальной разработки и внутренних сервисов допускается бесплатный доверенный внутренний CA. Отключение проверки сертификатов не допускается.
+## Защищённый транспорт
 
-Для PostgreSQL и PgBouncer включается TLS на каждом сетевом участке с проверкой сертификата сервера. Это PostgreSQL/TLS, а не HTTPS. TLS между Caddy и upstream-приложениями и TLS между самими микросервисами не заменяются внешним TLS termination.
+- Все синхронные API используют HTTPS с TLS 1.2 или TLS 1.3.
+- TLS с проверкой цепочки доверия и имени сервера применяется на каждом сетевом участке: браузер—Caddy, Caddy—upstream, межсервисные вызовы, PostgreSQL—PgBouncer и Keycloak—PostgreSQL.
+- Отключение проверки сертификатов и plaintext fallback запрещены.
+- PostgreSQL использует TLS; это PostgreSQL/TLS, а не HTTPS.
+- Keycloak работает за Caddy с TLS re-encryption. Административные интерфейсы не публикуются в открытый Интернет.
+- Секреты передаются через защищённую конфигурацию окружения и не хранятся в Git или образах.
 
-Для PgBouncer явно задаются `client_tls_sslmode=require`, `client_tls_protocols=secure`, `client_tls_cert_file` и `client_tls_key_file`; Npgsql проверяет сертификат PgBouncer через `SSL Mode=VerifyFull`. На исходящем участке задаются `server_tls_sslmode=verify-full`, `server_tls_protocols=secure` и `server_tls_ca_file`; PostgreSQL — `ssl=on`, `ssl_min_protocol_version=TLSv1.2`. Значение `secure` в PgBouncer означает TLS 1.2 и TLS 1.3. `require` шифрует клиентское соединение, но не проверяет клиентский сертификат; mTLS не вводится без отдельного решения.
+## Контейнерные образы
 
+- Для .NET: SDK image mcr.microsoft.com/dotnet/sdk:11.0.101-resolute; runtime image mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute.
+- Для frontend создаётся собственный build image на закреплённом digest Debian Bookworm Slim с установкой официального Node.js 26.15.1 и проверкой подписи и SHA-256 архива.
+- Для PostgreSQL используется postgres:18.7-bookworm; для Keycloak — quay.io/keycloak/keycloak:26.8.3; для Caddy — caddy:2.11.9-alpine; для Jaeger — cr.jaegertracing.io/jaegertracing/jaeger:2.23.0.
+- Для PgBouncer 1.26.2 и pgBackRest 2.60.1 используются собственные образы на основе официальных исходников/пакетов.
+- В манифестах фиксируются полные SHA-256 digest. Плавающие теги latest запрещены.
+- Собственные multi-arch образы собираются для linux/amd64 и linux/arm64, когда обе архитектуры нужны целевым устройствам.
 
+## Условия применения
 
-### Уточнения совместимости и платформы
-- k6 2.4.0 распространяется по AGPL-3.0: это бесплатная лицензия с copyleft-условиями, а не платная лицензия. В B2BPlatform k6 используется только как отдельный инструмент нагрузочного тестирования; его исполняемый файл не встраивается в продуктовый образ и не распространяется как часть поставки. Изменение или распространение модифицированного k6 требует соблюдения AGPL-3.0. Если потребуется включать k6 в поставку или изменять его код, лицензионный сценарий нужно пересмотреть до такого действия.
-- Trivy 0.77.0 умеет читать NuGet `packages.lock.json` с транзитивными и dev-зависимостями; `.deps.json` описывает только runtime dependencies и исключает dev dependencies. Поэтому для лицензионного аудита .NET обязательны `packages.lock.json` в каждом проекте и `RestorePackagesWithLockFile=true`; одного `.deps.json` недостаточно. Для npm обязательны `package-lock.json`, `npm ci` и `node_modules` для обнаружения лицензий; запускать Trivy с `--include-dev-deps`, поскольку по умолчанию devDependencies исключаются.
-- Trivy классифицирует неизвестные лицензии как `UNKNOWN`; они требуют ручного разбора, а не автоматического допуска. Для расширенного поиска лицензий в исходниках/образе используется `--license-full`. AGPL-3.0 k6 остаётся отдельным инструментом тестирования и не включается в продуктовые образы.
-- Генерация SBOM и vulnerability scan — разные операции: `trivy image --format spdx-json` создаёт SBOM, а для включения уязвимостей в CycloneDX необходимо явно задать `--scanners vuln`. Отчёты SBOM, CVE и лицензий сохраняются раздельно с одним image digest.
-- Для собственных multi-arch образов использовать Buildx: `docker buildx build --platform linux/amd64,linux/arm64 --sbom=true --provenance=mode=max`. BuildKit создаёт SPDX SBOM и provenance attestation. До публикации проверить наличие attestations для index и каждой platform-specific сборки; сохранить SBOM как артефакт проекта, не ограничиваться наличием ссылки в registry.
-- Trivy 0.77.0 (Apache-2.0) предварительно выбран как единый бесплатный инструмент проверки контейнерных образов и файловых систем: SBOM, уязвимости ОС/пакетов, секреты, конфигурационные ошибки и лицензии. Использовать локальный CLI без платных облачных функций; отчёты сохранять как артефакты проверки.
-- Для интеграционных тестов Testcontainers недостаточно указать только core-пакет: для PostgreSQL и Keycloak существуют отдельные официальные модули `Testcontainers.PostgreSql` 4.17.0 и `Testcontainers.Keycloak` 4.17.0 (MIT). Для PgBouncer, Caddy и pgBackRest использовать общий Generic Container API с собственными образами. Не подключать сторонние неофициальные модули без отдельного обоснования.
-- Testcontainers for .NET 4.17.0 выпущен 16.11.2026; NuGet указывает целевой TFM net8.0, совместимый с более новыми .NET, включая .NET 11. Это совместимость по правилам TFM, но не отдельная сборка net11.0; подтвердить restore/build и работу с Docker Engine 29.10.2.
+- Docker Desktop 4.103.0 используется только после подтверждения права бесплатного образовательного использования для всех участников. Если условие не выполняется, применяется Docker Engine в Linux-среде разработчика; целевая серверная платформа не меняется.
+- Node.js 26.15.1 build image должен быть собран из подписанного официального архива и проверен до использования.
+- k6 распространяется по AGPL-3.0 и остаётся отдельным инструментом тестирования, не включаемым в продуктовую поставку.
+- Полный аудит лицензий и SBOM выполняется по фактическим lock-файлам и образам.
 
-- Для автоматизированных тестов актуальные кандидаты: Microsoft.NET.Test.Sdk 18.13.0 (MIT), xUnit v3 4.0.4 и xunit.runner.visualstudio 4.0.2 (Apache-2.0), Testcontainers for .NET 4.17.0 (MIT), Microsoft.Playwright 1.66.0 (MIT), k6 2.4.0 (AGPL-3.0). k6 используется только как отдельный инструмент тестирования, не включается в поставку приложения.
-- Runtime metrics не направляются в Jaeger: Jaeger — backend трассировок, а не хранилище метрик. Отдельный Prometheus/Grafana или иной metrics backend в прототип не добавляется; runtime instrumentation package исключён до появления отдельной потребности и согласованного решения.
-- Для телеметрии актуальный стабильный OpenTelemetry .NET — 1.22.0 (Apache-2.0); для приёма и просмотра трассировок предварительно выбран Jaeger 2.23.0 (Apache-2.0). Совместимость экспортёра OTLP с выбранным Jaeger проверяется интеграционно.
-- Полный аудит транзитивных лицензий нельзя завершить по одним версиям прямых зависимостей. Для .NET в каждом проекте должны появиться `packages.lock.json` и включённый locked restore; для frontend — `package-lock.json` и `npm ci`. После появления lock-файлов Trivy сканирует файловые системы и образы, а итоговый SBOM формируется для каждой поставляемой сборки. До этого момента лицензии указаны как предварительная оценка прямых компонентов, не как полный аудит.
-- Существующий Markdown workflow использует `actions/checkout` 7.0.1 (MIT) и `lycheeverse/lychee-action` 2.9.0 (Apache-2.0). Оба GitHub Action закреплены полными commit SHA; runner закреплён на `ubuntu-24.04`, а бинарная версия lychee явно задана как `v0.24.2`, не `latest`. Workflow проверяет только локальные Markdown-ссылки и не является CI-сборкой приложения.
-- GitHub Actions для частного репозитория имеет включённый объём вычислений и хранилища, но сверх него возможна тарификация. Поэтому GitHub-hosted runners не являются обязательной частью стека: использовать Actions только в пределах включённого бесплатного объёма с настроенным запретом дополнительного расхода; локальные команды сборки и тестирования остаются достаточным обязательным путём. Self-hosted runners не тарифицируются отдельно, но требуют собственного узла.
+## Связанные документы
 
-
-- Официальный Caddy Docker Image публикует `2.11.9-alpine` как shared Linux tag; поддерживаются AMD64, ARM64 и дополнительные архитектуры. Использовать явный суффикс `-alpine`, чтобы не зависеть от выбора платформенного варианта общего тега.
-- По Docker Hub на дату проверки подтверждены точные теги `postgres:18.7-bookworm` и `node:26.15.0-bookworm-slim`; последний опубликован для `linux/amd64` и `linux/arm64`. Для PostgreSQL опубликованы архитектурные manifests, а `PGDATA` остаётся `/var/lib/postgresql/18/docker`. Keycloak 26.8.3 опубликован как multi-platform для AMD64/ARM64/ppc64le; Caddy 2.11.9 — официальный Docker image с Linux multi-arch; Jaeger 2.23.0 имеет официальный контейнерный образ.
-- Digest нельзя копировать из сокращённого отображения Docker Hub: для каждой архитектуры и для manifest index получать полные SHA-256 через `docker buildx imagetools inspect <image:tag>` непосредственно перед закреплением. В Compose фиксировать digest index либо отдельно platform-specific digest, а не короткий 12-символьный ID. Разработческие и Linux окружения используют одинаковый multi-arch index, чтобы Docker выбрал соответствующий manifest.
-- В Docker Hub для `postgres:18.7-bookworm` отображаются обнаруженные уязвимости образа. Это не повод автоматически отказываться от PostgreSQL 18.7, но образ нельзя объявлять прошедшим проверку до сканирования Trivy и анализа CVE по конкретным слоям/пакетам. Для базовых образов установить политику: нет неисправленных Critical; High — устранить либо документировать конкретное исключение с причиной, влиянием и сроком пересмотра.
-- PostgreSQL 19.0 уже является стабильной поддерживаемой major-веткой, однако Keycloak 26.8.3 в официальной матрице поддерживаемых БД указывает PostgreSQL 18.x и не подтверждает PostgreSQL 19. Поэтому для общей БД приложения и Keycloak выбирается PostgreSQL 18.7 как последний исправляющий выпуск официально совместимой ветки 18. Переход на PostgreSQL 19 рассматривается только после добавления 19.x в официальную матрицу Keycloak и повторной проверки всех драйверов/инструментов. Источники: [политика версий PostgreSQL](https://www.postgresql.org/support/versioning/), [Keycloak database configuration](https://www.keycloak.org/server/db).
-- PostgreSQL 18.7 выпущен 12.11.2026 и остаётся последним minor-релизом ветки 18 на 17.12.2026. В release notes есть предупреждение о возможной порче существующих incremental backup files; текущая стратегия B2BPlatform использует ежедневные full backups и непрерывную WAL-архивацию, поэтому incremental backups не включать. После обновления PostgreSQL minor release выполнять проверку индексов по применимым REINDEX advisories и новый full backup. PostgreSQL Project объявил о более частом графике minor updates 11.12.2026; версии СУБД нужно перепроверять перед окончательным утверждением стека.
-- Для официального PostgreSQL Docker image версии 18 и выше `PGDATA` по умолчанию равен `/var/lib/postgresql/18/docker`, а объявленный volume — `/var/lib/postgresql`. В Compose монтировать именованный том в `/var/lib/postgresql`, не в устаревший `/var/lib/postgresql/data`; это обязательное условие сохранности данных при пересоздании контейнера. Фактический `PGDATA` проверить внутри контейнера до запуска миграций.
-- Для целевого Linux выбирается Ubuntu Server 26.04.1 LTS, а не промежуточный выпуск 26.10: Docker официально поддерживает Ubuntu 26.04, а LTS предоставляет более длительный срок стандартной поддержки. Ubuntu 26.04 LTS получает стандартную поддержку до мая 2031 года; расширенный срок жизненного цикла отличается от стандартной поддержки.
-- Для рабочих станций на Windows использовать Docker Desktop с Linux containers и WSL 2 backend. Требования Docker: поддерживаемая 64-bit Windows 11 (либо поддерживаемая редакция Windows 10 22H2), аппаратная виртуализация включена в BIOS/UEFI, WSL 2 обновлён до версии не ниже 2.1.5; Docker Desktop использует WSL kernel, а не Windows containers. На macOS применяется штатная Linux VM Docker Desktop. Официальная инструкция: [WSL 2 backend](https://docs.docker.com/desktop/features/wsl/).
-- Docker Desktop не является полностью open-source продуктом. Бесплатное использование по Educational Use разрешено участникам образовательной организации, обучающимся в classroom learning environment, исключительно для академических/исследовательских целей или вклада в open-source; условия отдельно запрещают агрегирование персональных аккаунтов в координированное использование институционального масштаба. Поэтому статуса «частная группа из четырёх студентов» недостаточно для автоматического подтверждения бесплатной лицензии. До подтверждения образовательного статуса и формата проекта Docker Desktop не считается окончательно прошедшим лицензионную проверку; платную подписку не закладываем. Источник: [Docker Desktop license agreement](https://docs.docker.com/subscription-billing/desktop-license/). Docker Engine и Compose на целевом Linux — отдельные open-source компоненты. Docker Engine и Docker Compose используются на целевом Linux. Используются Linux-контейнеры; Windows-контейнеры не вводятся.
-- Официальные публикации Docker подтверждают: Docker Desktop 4.103.0 — выпуск 15.12.2026; Docker Engine 29.10.2 — выпуск 10.12.2026; Docker Compose 5.8.1 — выпуск 27.11.2026; Docker Buildx 0.39.1 — выпуск 19.11.2026. Docker официально поддерживает Ubuntu 26.04 LTS для Engine. Для целевой Ubuntu необходимо проверить наличие именно выбранных package revisions в Docker APT repository и зафиксировать фактические версии Engine/CLI/Compose/Buildx, а не устанавливать плавающий latest. Источники: [Desktop release notes](https://docs.docker.com/desktop/release-notes/), [Engine 29 release notes](https://docs.docker.com/engine/release-notes/29/), [Compose 5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1), [Buildx 0.39.1](https://github.com/docker/buildx/releases/tag/v0.39.1), [Docker Engine для Ubuntu](https://docs.docker.com/engine/install/ubuntu/).
-- Docker Buildx 0.39.1 (Apache-2.0) — инструмент воспроизводимой сборки и создания attestations; multi-platform сборка выполняется для реально используемых архитектур, без обязательного добавления ARM64 при отсутствии ARM-устройств. Docker Desktop включает Buildx; на Linux устанавливается официальный CLI plugin. Версия 0.39.1 опубликована 19.11.2026 и использует BuildKit 0.35.1. Buildx необходим для проверки manifest list, сборки двух архитектур и генерации SPDX SBOM/provenance attestation.
-- Docker Desktop 4.103.0 содержит Docker Engine 29.10.2. Для Linux предварительно закрепляются Docker Engine 29.10.2 и Docker Compose 5.8.1; фактическую версию Compose в Docker Desktop необходимо сверить командой `docker compose version` и не использовать функции, отсутствующие в целевой версии.
-- Для Caddy недостаточно включить HTTPS только на внешнем входе: Caddy по умолчанию обращается к upstream по незашифрованному HTTP. Все upstream API должны быть заданы как HTTPS-адреса с проверкой доверенного сертификата и имени сервера. `tls_insecure_skip_verify` запрещён.
-- Frontend peer-dependency checks: `@vitejs/plugin-react` 6.3.1 requires Vite `^8.0.0` and declares React/React DOM `^19.3.1`; selected Vite 8.4.4 and React 19.3.1 satisfy these ranges. Vite 8.4.4 requires Node `^20.19.0 || >=22.12.0`; plugin-react 6.3.1 has the same Node floor. React Router 8.5.5 requires React/React DOM `>=19.2.7`, `@types/react` and `@types/react-dom` `>=19.2.0`, and Node `>=22.22.0`. Node.js 26.15.1 satisfies all declared Node ranges.
-- npm 11.21.3, поставляемый вместе с Node.js 26.15.1, распространяется по Artistic License 2.0. Это бесплатная open-source лицензия, но не MIT; включить её в перечень прямых инструментов сборки и проверять фактический npm bundle по lock-файлу.
-- Проверка npm-публикаций уточнила версии типовых пакетов: актуальный `@types/react` — 19.3.4 (есть теги `ts6.0` и `ts7.0`), актуальный `@types/react-dom` — 19.3.0 (есть теги `ts6.0` и `ts7.0`). Релизы пакетов независимые, одинаковый номер не требуется.
-- TypeScript 7.0.2 — последняя стабильная версия; TypeScript 7.1.1 пока RC. TypeScript 7 — стабильный native Go compiler и не содержит прежнего Compiler API. Ant Design 6.7.4 использует TypeScript 6.0.3 в собственных dev-зависимостях, но не задаёт TypeScript как peer dependency и `@types/react`/`@types/react-dom` публикуют теги `ts7.0`; поэтому совместимость потребителя предварительно допустима, но не подтверждена тестами самого Ant Design на TS7. В текущем выбранном frontend наборе нет `ts-node`, `ts-jest` или `typescript-eslint`, которым нужен этот API; Vite использует собственный OXC/Rolldown pipeline. Поэтому 7.0.2 — основной кандидат. TypeScript 6.0.3 сохраняется только как fallback, если фактическая сборка выявит несовместимую транзитивную зависимость.
-- Keycloak JS 26.2.5 требует secure context для Web Crypto API. Локальное приложение должно открываться через доверенный HTTPS-адрес либо `localhost`; произвольный HTTP host/IP не подходит. Это согласуется с обязательным HTTPS в B2BPlatform.
-- Keycloak JS 26.2.5 — отдельный релиз от Keycloak Server 26.8.3 и последняя стабильная версия npm-пакета на дату проверки. Проект keycloak-js заявляет обратную совместимость с активно поддерживаемыми версиями Keycloak Server. Это снимает блокирующее сомнение по номеру версии, но не заменяет проверку конкретных потоков B2BPlatform: login, logout, refresh token, PKCE S256, issuer и redirect URI.
-- Для прямого подключения Keycloak 26.8.3 к PostgreSQL использовать встроенные настройки Keycloak `db-tls-mode=verify-server` и `db-tls-trust-store-file` (либо `--truststore-paths`) с PEM CA/сертификатом. Это принудительно включает TLS и проверяет идентичность сервера; одного `sslmode=require` недостаточно. Прямое подключение Keycloak к своей БД не следует автоматически направлять через PgBouncer, если это не закреплено архитектурой; выбранный путь и hostname сертификата должны быть отражены в конфигурации.
-- Официальные правила конфигурации: [Keycloak reverse proxy](https://www.keycloak.org/server/reverseproxy), [Keycloak hostname](https://www.keycloak.org/server/hostname), [Keycloak database TLS](https://www.keycloak.org/server/db#secure-the-database-connection), [Caddy reverse_proxy HTTPS upstream](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy), [PgBouncer TLS](https://www.pgbouncer.org/config.html), [PostgreSQL 18 TLS](https://www.postgresql.org/docs/18/runtime-config-connection.html).
-- Для Keycloak 26.8.3 при работе за Caddy использовать TLS re-encryption: Caddy подключается к HTTPS listener Keycloak, а не к HTTP/8080. В Keycloak закрепить полный публичный `hostname` со схемой HTTPS, `proxy-headers=xforwarded`, `proxy-trusted-addresses` только с адресом/подсетью Caddy и строгую проверку hostname. Caddy должен перезаписывать forwarded headers и доверять CA сертификата Keycloak; `tls_insecure_skip_verify` запрещён. Прямой доступ к listener Keycloak извне закрыт.
-- Для Keycloak не применять edge TLS termination с HTTP upstream: это нарушило бы принятое требование HTTPS на каждом сетевом участке. Административные маршруты и realm `master` не публиковать как общедоступные; доступ к администрированию ограничить внутренней сетью.
-- Официальный контейнер Keycloak 26.8.3 использует OpenJDK 21. Это допустимо: версия поставляется и тестируется самим проектом Keycloak. Самостоятельная замена JDK внутри официального образа не требуется.
-- SDK 11.0.101 от 08.12.2026 включает .NET Runtime и ASP.NET Core Runtime 11.0.1; отдельная установка runtime при использовании SDK не нужна. Для production-контейнеров применяется соответствующий ASP.NET runtime image 11.0.1, для сборки — SDK image 11.0.101.
-- На 17.12.2026 .NET 10 LTS и .NET 11 STS имеют одинаковую дату окончания поддержки — 14.11.2028. Поэтому аргумент «у .NET 10 существенно дольше поддержка» для текущего выбора не подтверждается; выбор .NET 11 основан на использовании нового поколения библиотек, а не на сроке поддержки.
-- В ASP.NET Core 11 встроенный генератор `Microsoft.AspNetCore.OpenApi` по умолчанию создаёт OpenAPI 3.2. Поскольку ADR-133 закрепляет OpenAPI 3.1, в каждом сервисе необходимо явно установить `options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1`; смена формата на 3.2 без пересмотра ADR не допускается.
-- Для проверки JSON Schema событий Outbox/Inbox предварительно выбран JsonSchema.Net 9.7.3: поддерживает Draft 2020-12 и .NET 11, лицензия MIT. Схемы должны явно объявлять `$schema` для Draft 2020-12. Версию и валидацию необходимо проверить на тестовых схемах проекта.
-- Npgsql 11.0.0 удаляет отдельный пакет `Npgsql.DependencyInjection`, поскольку соответствующая функциональность включена в основной пакет Npgsql; также удалён экспериментальный multiplexing. Эти изменения учитываются при формировании зависимостей новой разработки.
-
-
-
-### Контейнерные образы и переносимость
-
-Для .NET используются официальные образы Microsoft: `mcr.microsoft.com/dotnet/sdk:11.0.101-resolute` для сборки/тестов и `mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute` для runtime. Оба основаны на Ubuntu 26.04 и публикуются для `linux/amd64` и `linux/arm64`. Официальный Docker Hub multi-arch tag `node:26.15.1-bookworm-slim` отсутствует; alias `node:26.15-bookworm-slim` фактически содержит Node 26.15.0. Поэтому frontend build image собирается из закреплённого digest `debian:bookworm-slim` с установкой официального Node.js 26.15.1 из подписанного архива, проверкой подписи SHASUMS и SHA-256. Собственный образ должен иметь digest, SBOM и Trivy scan до использования.
-
-Для PostgreSQL, Keycloak, Caddy и Jaeger используются образы, публикуемые самими проектами/официальными сопровождающими. Для PostgreSQL предварительно выбран `postgres:18.7-bookworm` ([официальный выпуск 18.7](https://www.postgresql.org/docs/18/release-18-7.html)); для Keycloak — `quay.io/keycloak/keycloak:26.8.3`; для Caddy — `caddy:2.11.9-alpine`; для Jaeger — `cr.jaegertracing.io/jaegertracing/jaeger:2.23.0`. Теги закрепляются digest-значениями после фиксации архитектуры CPU и проверки SBOM.
-
-У официального PostgreSQL image 18.7 и Keycloak 26.8.3 опубликованы multi-platform образы; Caddy 2.11.9 также публикуется для нескольких архитектур. Jaeger 2.23.0 имеет официальные бинарные сборки Linux AMD64 и ARM64. Для проекта обязательны как минимум `linux/amd64` и `linux/arm64`, если рабочие станции разработчиков и целевой Linux используют разные архитектуры.
-
-- Jaeger 2.23.0 по умолчанию поднимает OTLP gRPC/HTTP и Query UI без TLS. Это не соответствует общему требованию HTTPS/TLS. В конфигурации Jaeger v2 (YAML, так как v2 не использует старую модель env-настроек) включить TLS для `receivers.otlp.protocols.http` и `receivers.otlp.protocols.grpc`, а также `extensions.jaeger_query.http.tls`; для всех listener задать `min_version: "1.2"`; plaintext listeners не публиковать. В .NET выбрать OTLP HTTP/protobuf с `https://jaeger:4318` и CA trust, чтобы не добавлять отдельный `Grpc.Net.Client`; Caddy обращается к Query UI по HTTPS и проверяет CA/SAN. UI не публикуется в открытый Интернет: доступ ограничивается локальным/внутренним контуром и встроенной авторизацией Caddy либо loopback binding. Jaeger v2 поддерживает TLS для SDK→Collector и TLS на Query HTTP listener.
-- Для Jaeger 2.23.0 использовать официальный registry `cr.jaegertracing.io/jaegertracing/jaeger:2.23.0`; all-in-one конфигурация использует временное in-memory хранилище и предназначена только для локальной диагностики. Она не заменяет независимый аудит и не является долговременным хранилищем трассировок.
-- Официальный образ Playwright for .NET 1.66.0 имеет MIT-лицензию; при построении .NET 11 test image предпочтительно устанавливать браузеры соответствующей версии в образ SDK 11, а не использовать готовый образ, построенный на SDK 10.
-
-Для PgBouncer 1.26.2 не использовать сторонний образ, отстающий по версии (проверенный edoburu tag — 1.26.1). Собрать собственный минимальный образ из официального исходного архива 1.26.2, с проверкой SHA-256 исходника и multi-arch build для целевых архитектур.
-
-ADR-138 требует запускать pgBackRest на том же узле, где расположен PostgreSQL, от OS-пользователя `postgres`, с прямым файловым доступом к PGDATA и WAL. Для контейнерной разработки это означает не sidecar, а собственный образ PostgreSQL на базе официального `postgres:18.7-bookworm` с установкой пакета pgBackRest из PGDG для Debian 12: `2.60.1-1.pgdg12+1` (пакеты опубликованы для AMD64 и ARM64). Процесс pgBackRest выполняется внутри контейнера PostgreSQL как `postgres`; POSIX repository остаётся отдельным именованным/смонтированным томом. Не монтировать PGDATA одновременно в отдельный backup-контейнер и не менять принятую модель ADR-138. На Linux systemd timer хоста запускает `docker exec --user postgres` для backup-команды; в Docker Desktop разработчик запускает ту же команду вручную или через планировщик ОС. Точная сборка образа и права томов проверяются на стенде.
-
-Playwright .NET 1.66.0 требует совпадения версии NuGet-пакета и браузерных бинарных файлов. Для тестового контейнера использовать SDK image `mcr.microsoft.com/dotnet/sdk:11.0.101-resolute` и устанавливать браузеры командой `playwright.ps1 install --with-deps`; готовый `mcr.microsoft.com/playwright/dotnet:v1.66.0-noble` основан на .NET SDK 10 и не должен автоматически считаться подходящим runner-образом для net11. Поддержку системных browser dependencies на Ubuntu 26.04 подтвердить отдельным испытанием; если официальный installer пока не поддерживает resolute, тестовый образ должен использовать поддерживаемую Playwright базовую ОС с .NET SDK 11, а не переходить на SDK 10.
-
-Образы не использовать по плавающим тегам `latest`. После проверки digest каждого образа фиксируется в манифесте поставки. Для каждой собственной сборки сохраняются исходный тег/архив, контрольная сумма, Dockerfile, базовый image digest, SBOM, лицензии и результат сканирования уязвимостей.
-
-## Сервер, браузер и защита
-
-Веб-клиент открывает вход через Keycloak по Authorization Code с PKCE. Для браузера не создаётся общий секрет. Проверяются разрешённый адрес возврата и параметры входа. API проверяет подпись, издателя, аудиторию и срок действия токена, затем запрашивает актуальные права. Долговременное хранение токенов в доступном скриптам постоянном хранилище не предусматривается. Сеанс провайдера не заменяет проверку блокировки и трудового основания.
-
-Caddy передаёт запросы только назначенным приложениям. Снаружи стенда не публикуются базы, служебные порты, диагностические интерфейсы и административные операции провайдера входа. Пароли и ключи передаются из защищённого хранилища окружения через ограниченные файлы. Ротация проверяется без включения значений в Git или журнал сборки.
-
-## Обоснование выбора и альтернативы
-
-| Выбор | Рассмотренный вариант | Условие пересмотра |
-|---|---|---|
-| 12 логических микросервисов с общими технологическими стандартами | Укрупнение в меньшее число приложений уменьшает начальные затраты, но ослабляет независимость владения, релизов и отказов | Пересматривать только при подтверждённом изменении архитектурного baseline или результатах эксплуатации |
-| React и готовые компоненты | Серверные формы уменьшили бы клиентский код | На пробной карточке проверить редактирование, доступность с клавиатуры, валидацию и обновление задач двух сторон |
-| EF Core с явными ограничениями БД | Ручной SQL для всех операций требует собственной поддержки сопоставления и миграций | Для проблемного чтения сначала измерить запрос и план выполнения, затем рассмотреть локальную оптимизацию |
-| PostgreSQL и обработчик событий | RabbitMQ, Temporal Server и .NET SDK, AsyncAPI | Вернуться при подтверждённой необходимости отдельной доставки или сложных длительных процессов. До выбора Temporal проверить именно выбранную сборку с PostgreSQL 18.x |
-| Секреты окружения | OpenBao и отдельная PKI | Централизованная выдача и отзыв при нескольких окружениях либо требования ротации, недостижимые на стенде |
-| Контейнеры Compose | Оркестрация кластера | Несколько узлов и измеримые требования отказоустойчивости за границами демонстрации |
-| Отдельная PostgreSQL DB аудита | S3 Object Lock, WORM и поисковая проекция | Потребность в аппаратно или административно независимой неизменяемости на последующих этапах. Файловые вложения и архив не входят в этап 0 |
-
-React Flow не нужен при отсутствии визуального конструктора. Zabbix можно подключить для контроля узла при наличии эксплуатационного контура. Исключение пользовательского мониторинга из прототипа не отменяет диагностику приложений.
-
-## Статус после согласования
-
-A-01–04 из [архитектуры](../03-architecture/README.md) рассматриваются с учётом принятых ADR-123–128. Для этапа 0 принято PostgreSQL Outbox/Inbox и .NET Workers (ADR-128). Проверить совместимость сборок, закрепить версии незафиксированных инструментов и образы по digest. Технологический baseline согласован по ADR-139; фактическая техническая верификация выполняется по [программе проверок](verification.md) после появления артефактов разработки. Решения по основной ветке PostgreSQL и отсутствию отдельного шлюза повторно не открываются.
-
-
-## Контракты микросервисов для прототипа
-
-По ADR-133: синхронные внутренние команды используют HTTPS/JSON с OpenAPI 3.1; асинхронные события — JSON с JSON Schema через PostgreSQL Outbox/Inbox. Отдельный API Gateway и брокер сообщений не вводятся. Caddy остаётся внешним reverse proxy. Контракты, версии и общие атрибуты запросов/событий проверяются в рамках программы испытаний.
+- [Среда разработки Docker Desktop и перенос на Linux](docker-desktop-and-linux.md)
+- [Платформа .NET 11](dotnet-platform.md)
+- [Frontend](frontend-toolchain.md)
+- [Тестирование и качество](testing-toolchain.md)
+- [Программа технической верификации T01–T38](verification.md)
+- [ADR-139 — согласование технологического стека](../project-management/06-decision-log/ADR-139-technology-stack-approval.md)
