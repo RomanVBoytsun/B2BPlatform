@@ -24,7 +24,7 @@
 - Текущие релизы ключевых upstream-проектов повторно проверены 17.12.2026: Trivy 0.77.0, Buildx 0.39.1, Compose 5.8.1, PgBouncer 1.26.2, pgBackRest 2.60.1, Caddy 2.11.9, Keycloak 26.8.3, Jaeger 2.23.0, Testcontainers 4.17.0, Playwright .NET 1.66.0, VSTest 18.13.0, xUnit v3 4.0.4, OpenTelemetry .NET 1.22.0, Vite 8.4.4, React plugin 6.3.1, React Router 8.5.5, Ant Design 6.7.4 и TypeScript 7.0.2.
 - Для образов введены требования: официальные источники, полные SHA-256 digest, multi-arch manifests, SPDX SBOM, provenance, Trivy scan; неисправленные Critical CVE не допускаются, High устраняются либо оформляются как ограниченное исключение.
 - Полный лицензионный аудит пока не завершён: в репозитории отсутствуют solution/project files, npm manifests/lock-файлы, Dockerfile/Compose и SBOM. Без них нельзя подтвердить фактический состав прямых, транзитивных и dev-зависимостей.
-- Фактические сборки и испытания ещё не выполнялись: .NET restore/build/test, npm ci/type-check/build, OIDC login/refresh/logout, TLS verification, backup/PITR/restore, multi-arch image build и перенос Docker Desktop → Linux остаются открытыми проверками T01–T31.
+- Фактические сборки и испытания ещё не выполнялись: .NET restore/build/test, npm ci/type-check/build, OIDC login/refresh/logout, TLS verification, backup/PITR/restore, multi-arch image build и перенос Docker Desktop → Linux остаются открытыми проверками T01–T34.
 - GitHub Actions остаётся необязательным и используется только в пределах включённого бесплатного объёма; обязательные сборки и тесты должны быть воспроизводимы локально.
 
 Этап 4 остаётся в работе. Раздел 01 «Постановка задачи» не изменялся.
