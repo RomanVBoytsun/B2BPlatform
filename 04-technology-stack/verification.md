@@ -32,6 +32,7 @@
 | T12 | Собрать клиент на Node.js 26.15.0/npm 11.21.3 с Vite 8.4.4, @vitejs/plugin-react 6.3.1, React 19.3.1, TypeScript 6.0.3, Ant Design 6.7.4 и React Router 8.5.5 | Установка lock-файла и production build проходят без конфликтов peer dependencies, ошибок типов и несовместимых плагинов |
 | T13 | Запустить один и тот же Compose-проект на Docker Desktop (Linux containers/WSL2) и Docker Engine на Ubuntu 26.04.1 LTS; перенести БД через pgBackRest backup/restore | Используются совместимые образы и Compose-функции; приложение запускается без Windows-зависимых путей; данные восстановлены на Linux без копирования работающего PGDATA |
 | T14 | Собрать ASP.NET Core API с Microsoft.AspNetCore.OpenApi 11.0.1 и JsonSchema.Net 9.7.3; проверить OpenAPI document и события Draft 2020-12 | OpenAPI документ имеет `openapi: 3.1.0`, а не default 3.2; корректное событие проходит JSON Schema validation, событие с неверным типом/обязательным полем/версией отклоняется до бизнес-эффекта |
+| T15 | Подключить OpenTelemetry .NET 1.22.0, ASP.NET Core/Http/Runtime instrumentation 1.21.0 и OTLP Exporter к Jaeger 2.23.0 | Трассы связывают входящий HTTPS-запрос, межсервисные вызовы и PostgreSQL; секреты, токены, персональные данные и содержимое бизнес-сообщений не попадают в spans и attributes |
 
 ## Разработка и CI/CD
 
