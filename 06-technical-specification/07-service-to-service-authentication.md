@@ -1,7 +1,7 @@
 # 06.7. Аутентификация межсервисных вызовов
 
 - **Статус:** техническая модель для прототипа; требует стендовой проверки.
-- **Основания:** ADR-133, ADR-135, ADR-136; Keycloak как принятый IdP и .NET 10 как серверный стек.
+- **Основания:** ADR-133, ADR-135, ADR-136; Keycloak как принятый IdP и .NET 11 как серверный стек.
 - **Граница:** удостоверение вызывающего микросервиса для внутренних HTTPS/JSON API. Бизнес-права пользователя по-прежнему проверяет Access Management Service.
 
 ## 1. Выбранный механизм
@@ -76,4 +76,4 @@ Service account Tenant Lifecycle Service используется для зап�
 - [06.3 — provisioning и каталог](03-tenant-database-provisioning-and-catalog.md)
 - [06.4 — operation permit](04-operation-permit-and-access-revocation.md)
 - [Keycloak 26.8 — Service Accounts](https://www.keycloak.org/docs/26.8.1/server_admin/#_service_accounts)
-- [ASP.NET Core 10 — JWT Bearer authentication](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-10.0)
+- [ASP.NET Core 11 — JWT Bearer authentication](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-11.0)
