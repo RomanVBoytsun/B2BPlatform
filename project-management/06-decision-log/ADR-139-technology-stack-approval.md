@@ -51,6 +51,7 @@
 ## Связанные материалы
 
 - [Каталог технологического стека](../../04-technology-stack/README.md)
+- [Изображение технологического стека (SVG)](../../04-technology-stack/technology-stack-overview.svg)
 - [Итоговая матрица и сквозная сверка](../../04-technology-stack/stack-review-summary.md)
 - [Программа проверок T01–T38](../../04-technology-stack/verification.md)
 - [Единый план работ](../02-project-plan/README.md)
