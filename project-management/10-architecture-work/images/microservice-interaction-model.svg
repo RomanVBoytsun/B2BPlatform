@@ -59,10 +59,10 @@ text{font-family:Arial,sans-serif;fill:#172033}
 <!-- Audit service -->
 <rect x="480" y="885" width="640" height="105" rx="16" fill="#f3e8ff" stroke="#b58add" stroke-width="2"/>
 <text x="800" y="929" text-anchor="middle" class="name">Independent Audit Service</text>
-<text x="800" y="961" text-anchor="middle" class="desc">Приём значимых аудиторских событий от сервисов</text>
+<text x="800" y="961" text-anchor="middle" class="desc">Приём через сервис • отдельная PostgreSQL Audit DB</text>
 <path d="M250 800 V865 H650 V885" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#purpleArrow)"/>
 <path d="M1350 800 V865 H950 V885" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#purpleArrow)"/>
-<text x="800" y="858" text-anchor="middle" class="label" fill="#7c3aed">Аудиторские события (асинхронная доставка)</text>
+<text x="800" y="858" text-anchor="middle" class="label" fill="#7c3aed">Outbox → .NET Worker → Audit Service</text>
 
 <!-- Prototype event delivery -->
 <rect x="55" y="1020" width="1490" height="165" rx="18" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
@@ -74,5 +74,5 @@ text{font-family:Arial,sans-serif;fill:#172033}
 <rect x="1125" y="1080" width="370" height="75" rx="11" fill="#fff" stroke="#d97706"/><text x="1310" y="1110" text-anchor="middle" class="name">Получатель: Inbox</text><text x="1310" y="1137" text-anchor="middle" class="desc">Idempotency + business effect</text>
 <!-- Infrastructure -->
 <rect x="55" y="1200" width="1490" height="58" rx="13" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="800" y="1237" text-anchor="middle" class="infra">Инфраструктура: PostgreSQL • .NET Workers • Caddy • Keycloak • Monitoring / Diagnostics</text>
+<text x="800" y="1237" text-anchor="middle" class="infra">PostgreSQL: сервисные БД + отдельная Independent Audit DB • .NET Workers • Caddy • Keycloak</text>
 </svg>
