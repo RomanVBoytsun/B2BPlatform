@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="672pt" height="682pt"
+ viewBox="0.00 0.00 672.00 682.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 664)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-664 654,-664 654,18 -18,18"/>
+<text text-anchor="middle" x="318" y="-627.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;054 — Исполнение задачи согласования</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M296,-618C296,-618 92,-618 92,-618 86,-618 80,-612 80,-606 80,-606 80,-594 80,-594 80,-588 86,-582 92,-582 92,-582 296,-582 296,-582 302,-582 308,-588 308,-594 308,-594 308,-606 308,-606 308,-612 302,-618 296,-618"/>
+<text text-anchor="middle" x="194" y="-597.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Назначенная задача согласования</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="194,-541 0,-501 194,-461 388,-501 194,-541"/>
+<text text-anchor="middle" x="194" y="-504.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пользователь назначен, шаг</text>
+<text text-anchor="middle" x="194" y="-492.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">активен и права действуют?</text>
+</g>
+<!-- A&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M194,-581.66C194,-572.36 194,-560.42 194,-548.62"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="196.52,-548.52 194,-541.32 191.48,-548.52 196.52,-548.52"/>
+</g>
+<!-- N -->
+<g id="node3" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M243.5,-408C243.5,-408 100.5,-408 100.5,-408 94.5,-408 88.5,-402 88.5,-396 88.5,-396 88.5,-384 88.5,-384 88.5,-378 94.5,-372 100.5,-372 100.5,-372 243.5,-372 243.5,-372 249.5,-372 255.5,-378 255.5,-384 255.5,-384 255.5,-396 255.5,-396 255.5,-402 249.5,-408 243.5,-408"/>
+<text text-anchor="middle" x="172" y="-387.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Исполнение недоступно</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M186.43,-462.49C183.28,-446.9 179.72,-429.25 176.92,-415.39"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="179.35,-414.68 175.45,-408.12 174.41,-415.67 179.35,-414.68"/>
+<text text-anchor="middle" x="192" y="-433" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- C -->
+<g id="node4" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M470,-410C470,-410 288,-410 288,-410 282,-410 276,-404 276,-398 276,-398 276,-382 276,-382 276,-376 282,-370 288,-370 288,-370 470,-370 470,-370 476,-370 482,-376 482,-382 482,-382 482,-398 482,-398 482,-404 476,-410 470,-410"/>
+<text text-anchor="middle" x="379" y="-393.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Открытие связанной карточки</text>
+<text text-anchor="middle" x="379" y="-381.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">договора (FR&#45;055)</text>
+</g>
+<!-- Q&#45;&gt;C -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M243.09,-471.08C273.54,-453.13 312.11,-430.41 340.38,-413.75"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="341.68,-415.91 346.61,-410.08 339.13,-411.57 341.68,-415.91"/>
+<text text-anchor="middle" x="315" y="-433" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- D -->
+<g id="node5" class="node">
+<title>D</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="379,-329 190,-289 379,-249 568,-289 379,-329"/>
+<text text-anchor="middle" x="379" y="-292.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Решение по шагу принято в</text>
+<text text-anchor="middle" x="379" y="-280.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">FR&#45;051?</text>
+</g>
+<!-- C&#45;&gt;D -->
+<g id="edge4" class="edge">
+<title>C&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M379,-369.91C379,-360.33 379,-348.26 379,-336.42"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="381.52,-336.31 379,-329.11 376.48,-336.31 381.52,-336.31"/>
+</g>
+<!-- W -->
+<g id="node6" class="node">
+<title>W</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M343,-198C343,-198 173,-198 173,-198 167,-198 161,-192 161,-186 161,-186 161,-174 161,-174 161,-168 167,-162 173,-162 173,-162 343,-162 343,-162 349,-162 355,-168 355,-174 355,-174 355,-186 355,-186 355,-192 349,-198 343,-198"/>
+<text text-anchor="middle" x="258" y="-177.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Задача ожидает исполнения</text>
+</g>
+<!-- D&#45;&gt;W -->
+<g id="edge5" class="edge">
+<title>D&#45;&gt;W</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M343.35,-256.48C323.93,-239.31 300.39,-218.48 282.95,-203.06"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="284.34,-200.93 277.28,-198.05 281.01,-204.71 284.34,-200.93"/>
+<text text-anchor="middle" x="321" y="-221" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- R -->
+<g id="node7" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M621,-198C621,-198 391,-198 391,-198 385,-198 379,-192 379,-186 379,-186 379,-174 379,-174 379,-168 385,-162 391,-162 391,-162 621,-162 621,-162 627,-162 633,-168 633,-174 633,-174 633,-186 633,-186 633,-192 627,-198 621,-198"/>
+<text text-anchor="middle" x="506" y="-177.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Согласование, утверждение или отказ</text>
+</g>
+<!-- D&#45;&gt;R -->
+<g id="edge6" class="edge">
+<title>D&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M416.08,-256.76C436.47,-239.58 461.28,-218.68 479.68,-203.18"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="481.77,-204.71 485.65,-198.14 478.52,-200.86 481.77,-204.71"/>
+<text text-anchor="middle" x="468" y="-221" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- X -->
+<g id="node10" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M354,-121C354,-121 146,-121 146,-121 140,-121 134,-115 134,-109 134,-109 134,-93 134,-93 134,-87 140,-81 146,-81 146,-81 354,-81 354,-81 360,-81 366,-87 366,-93 366,-93 366,-109 366,-109 366,-115 360,-121 354,-121"/>
+<text text-anchor="middle" x="250" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Просмотр и закрытие карточки без</text>
+<text text-anchor="middle" x="250" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">решения задачу не завершают</text>
+</g>
+<!-- W&#45;&gt;X -->
+<g id="edge9" class="edge">
+<title>W&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M256.22,-161.91C255.21,-152.12 253.91,-139.62 252.76,-128.57"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="255.25,-128.11 252,-121.21 250.23,-128.63 255.25,-128.11"/>
+</g>
+<!-- E -->
+<g id="node8" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M624,-121C624,-121 398,-121 398,-121 392,-121 386,-115 386,-109 386,-109 386,-93 386,-93 386,-87 392,-81 398,-81 398,-81 624,-81 624,-81 630,-81 636,-87 636,-93 636,-93 636,-109 636,-109 636,-115 630,-121 624,-121"/>
+<text text-anchor="middle" x="511" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Завершение соответствующей задачи</text>
+<text text-anchor="middle" x="511" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">по результату решения</text>
+</g>
+<!-- R&#45;&gt;E -->
+<g id="edge7" class="edge">
+<title>R&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M507.11,-161.91C507.75,-152.12 508.56,-139.62 509.27,-128.57"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="511.8,-128.56 509.75,-121.21 506.77,-128.23 511.8,-128.56"/>
+</g>
+<!-- U -->
+<g id="node9" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M621,-40C621,-40 401,-40 401,-40 395,-40 389,-34 389,-28 389,-28 389,-12 389,-12 389,-6 395,0 401,0 401,0 621,0 621,0 627,0 633,-6 633,-12 633,-12 633,-28 633,-28 633,-34 627,-40 621,-40"/>
+<text text-anchor="middle" x="511" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Обновление существующей задачи в</text>
+<text text-anchor="middle" x="511" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">очереди (FR&#45;040, FR&#45;053)</text>
+</g>
+<!-- E&#45;&gt;U -->
+<g id="edge8" class="edge">
+<title>E&#45;&gt;U</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M511,-80.88C511,-70.86 511,-58.43 511,-47.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="513.52,-47.42 511,-40.22 508.48,-47.42 513.52,-47.42"/>
+</g>
+</g>
+</svg>
