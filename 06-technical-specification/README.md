@@ -92,6 +92,36 @@
 - [JSON Schema: Event Envelope v1](schemas/event-envelope-v1.schema.json) — общий envelope для событий Outbox/Inbox.
 - [OpenAPI: Organization Service v1 (draft)](openapi/organization-service.v1.yaml) — первый машинно-читаемый API-контракт для согласования. Это проект, не утверждённый действующий endpoint.
 
+## Машинно-читаемые API-контракты
+
+Все файлы ниже — черновики OpenAPI 3.1 для согласования, не действующие API до утверждения. В них необходимо завершить проверки security scopes, DTO, error responses, concurrency и соответствия FR/ADR.
+
+| Сервис | OpenAPI draft |
+|---|---|
+| Organization | [organization-service.v1.yaml](openapi/organization-service.v1.yaml) |
+| Participation & Accession | [participation-accession-service.v1.yaml](openapi/participation-accession-service.v1.yaml) |
+| Tenant Lifecycle | [tenant-lifecycle-service.v1.yaml](openapi/tenant-lifecycle-service.v1.yaml) |
+| Workforce & Identity Link | [workforce-identity-link-service.v1.yaml](openapi/workforce-identity-link-service.v1.yaml) |
+| Access Management | [access-management-service.v1.yaml](openapi/access-management-service.v1.yaml) |
+| Contract | [contract-service.v1.yaml](openapi/contract-service.v1.yaml) |
+| Document Registry | [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml) |
+| Workflow & Approval | [workflow-approval-service.v1.yaml](openapi/workflow-approval-service.v1.yaml) |
+| Workspace | [workspace-service.v1.yaml](openapi/workspace-service.v1.yaml) |
+| Communication | [communication-service.v1.yaml](openapi/communication-service.v1.yaml) |
+| Independent Audit | [independent-audit-service.v1.yaml](openapi/independent-audit-service.v1.yaml) |
+
+Counterparty Service пока не имеет машинно-читаемого контракта: Q-010 оставляет неопределёнными состав локальных полей, редактирование и уникальность. Создание полного DTO до решения Заказчика было бы предположением.
+
+## Физические модели PostgreSQL (черновики)
+
+DDL-файлы предназначены для ревью и не являются миграциями:
+- [Organization и Tenant catalog](sql/core-organization-tenant-draft.sql)
+- [Workforce & Identity Link](sql/workforce-identity-link-draft.sql)
+- [Contract Service](sql/contract-service-draft.sql)
+- [Document Registry Service](sql/document-registry-service-draft.sql)
+
+Перед применением каждый DDL должен быть сверён с ADR-127, границами Б3, ролями PostgreSQL и правилами миграций. Полные DDL остальных сервисов ещё не подготовлены.
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
