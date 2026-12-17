@@ -1,0 +1,117 @@
+# 06.25. Каталог межсервисных событий и схемы сообщений
+
+- **Статус:** проект общего контракта для согласования.
+- **Формат:** JSON, JSON Schema Draft 2020-12.
+- **Доставка:** Outbox/Inbox, at-least-once.
+- **Важно:** приведённые имена — предлагаемые технические имена событий, не утверждённые публичные контракты. Смысл событий следует из FR/ADR; payload ограничен минимальным техническим и бизнес-контекстом.
+
+## 1. Общий envelope
+
+Каждое событие содержит:
+
+| Поле | Тип | Обязательность | Правило |
+|---|---|---|---|
+| eventId | UUID | Да | Уникален для события, сохраняется при повторной доставке |
+| eventType | string | Да | Имя события из каталога |
+| schemaVersion | integer | Да | Начальная версия 1 |
+| occurredAt | date-time | Да | UTC, ISO 8601 |
+| producerService | string | Да | Код сервиса-источника |
+| aggregateType | string | Да | Тип предметного агрегата |
+| aggregateId | UUID | Да | ID агрегата у владельца |
+| aggregateVersion | integer | Да | Монотонная версия изменения агрегата |
+| operationId | UUID | Да | Идентификатор бизнес-операции |
+| correlationId | UUID | Да | Сквозная корреляция |
+| causationId | UUID/null | Нет | ID команды/события-причины |
+| organizationId | UUID/null | По scope | Контекст организации, если применимо |
+| tenantId | UUID/null | По scope | Контекст тенанта, если применимо |
+| payload | object | Да | Только поля конкретного события |
+
+Событие не содержит access token, пароли, секреты, connection strings, содержимое сообщений чата, избыточные персональные данные или целые карточки объектов.
+
+## 2. Каталог событий
+
+| Event type | Producer | Consumer | Назначение |
+|---|---|---|---|
+| organization.identity-registered.v1 | Organization | Participation, Tenant Lifecycle, Counterparty | Создана глобальная идентичность |
+| organization.details-changed.v1 | Organization | Counterparty | Изменены разрешённые глобальные сведения |
+| organization.identity-match-confirmed.v1 | Organization | Counterparty | Подтверждено сопоставление |
+| organization.verification-recorded.v1 | Organization | Participation | Зафиксирована первичная проверка |
+| accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Зарегистрировано основание присоединения |
+| participation.activated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя активировано |
+| participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя прекращено |
+| tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Запущено provisioning |
+| tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Тенант готов |
+| tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Изменён тип тенанта |
+| tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Изменено состояние тенанта |
+| workforce.employee-changed.v1 | Workforce | Workspace, Audit | Изменены сведения сотрудника |
+| workforce.employment-ended.v1 | Workforce | Access Management | Прекращена трудовая принадлежность |
+| workforce.user-state-changed.v1 | Workforce | Access Management, Keycloak adapter | Изменено состояние учётной записи |
+| access.role-assigned.v1 | Access Management | Workspace, Audit | Назначена роль |
+| access.role-revoked.v1 | Access Management | Workspace, Audit | Отозвана роль |
+| access.client-granted.v1 | Access Management | Counterparty, Communication, Audit | Предоставлен доступ пары |
+| access.client-revoking.v1 | Access Management | Communication, Audit | Начат отзыв |
+| access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit | Доступ отозван |
+| contract.created.v1 | Contract | Document Registry, Communication, Audit | Создан договор |
+| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование |
+| approval.task-created.v1 | Workflow | Workspace, Communication | Назначена задача |
+| approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Зафиксировано решение шага |
+| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Завершён маршрут одной стороны |
+| contract.status-changed.v1 | Contract | Counterparty, Communication, Audit | Изменён статус договора |
+| document.registered.v1 | Document Registry | Contract, Counterparty, Audit | Зарегистрирована карточка |
+| chat.message-created.v1 | Communication | Communication Notification module | Создано сообщение |
+| notification.created.v1 | Communication | Workspace/UI delivery | Создано персональное уведомление |
+| notification.delivered.v1 | Communication | Communication | Уведомление доступно адресату |
+| audit.event-accepted.v1 | Independent Audit | Producer worker | Аудит-событие принято |
+
+До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
+
+## 3. Пример JSON Schema envelope
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/event-envelope-v1.schema.json",
+  "title": "B2BPlatform Event Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "eventId", "eventType", "schemaVersion", "occurredAt",
+    "producerService", "aggregateType", "aggregateId",
+    "aggregateVersion", "operationId", "correlationId", "payload"
+  ],
+  "properties": {
+    "eventId": { "type": "string", "format": "uuid" },
+    "eventType": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "producerService": { "type": "string", "minLength": 1 },
+    "aggregateType": { "type": "string", "minLength": 1 },
+    "aggregateId": { "type": "string", "format": "uuid" },
+    "aggregateVersion": { "type": "integer", "minimum": 1 },
+    "operationId": { "type": "string", "format": "uuid" },
+    "correlationId": { "type": "string", "format": "uuid" },
+    "causationId": { "type": ["string", "null"], "format": "uuid" },
+    "organizationId": { "type": ["string", "null"], "format": "uuid" },
+    "tenantId": { "type": ["string", "null"], "format": "uuid" },
+    "payload": { "type": "object" }
+  }
+}
+```
+
+## 4. Правила обработки
+
+1. Producer записывает событие в Outbox той же транзакцией, что и бизнес-изменение.
+2. Worker доставляет событие с тем же eventId при каждом повторе.
+3. Consumer проверяет producer identity, eventType, schemaVersion и payload.
+4. Consumer атомарно записывает eventId в Inbox и применяет локальный эффект.
+5. Дубликат eventId подтверждается без повторного эффекта.
+6. Событие с aggregateVersion ниже уже применённой версии не перезаписывает актуальное состояние.
+7. Необрабатываемая схема/версия переводится в контролируемое ошибочное состояние с диагностикой и возможностью безопасного повтора; конкретный механизм DLQ не вводится без решения по инфраструктуре.
+8. Подтверждение события означает устойчивое принятие, а не завершение всех downstream действий.
+
+## 5. Нерешённые вопросы
+
+- Утвердить точные payload каждого eventType.
+- Утвердить каталог критических audit events и синхронные ack по ADR-132.
+- Уточнить, какие события объединить/исключить после сверки с FR.
+- Зафиксировать правила обратной совместимости схем и поддержку предыдущих версий.
