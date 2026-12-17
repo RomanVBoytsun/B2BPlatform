@@ -17,3 +17,4 @@
 - [ADR-131: версия и сериализация отзыва доступа](../06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md) — принято для прототипа.
 - [ADR-132: подтверждение аудита критических операций прототипа](../06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md) — принято.
 - [ADR-133: минимальные межсервисные контракты прототипа](../06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md) — принято.
+- [08. Согласованная архитектурная основа прототипа](08-prototype-architecture-baseline.md) — свод DEC-ARCH-01–10, 12 микросервисов и проверки T-01–T-14.
