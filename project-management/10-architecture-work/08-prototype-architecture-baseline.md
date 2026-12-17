@@ -123,7 +123,12 @@ C4Container
         ContainerDb(commDb, "Communication DBs", "PostgreSQL", "Отдельные БД Communication Service по модели Б3.")
         ContainerDb(auditDb, "Independent Audit DB", "PostgreSQL", "Отдельная база независимого аудита.")
         ContainerDb(ownerDb, "Central Owner DB", "PostgreSQL", "Управляющие данные платформы и каталог размещений.")
-        ContainerDb(ownerBusinessDb, "Owner Business DBs", "PostgreSQL", "Хозяйственные БД Владельца, отдельно по модели Б3.")
+        ContainerDb(ownerCounterDb, "Owner Counterparty DBs", "PostgreSQL", "Хозяйственная БД Владельца для Counterparty Service.")
+        ContainerDb(ownerContractDb, "Owner Contract DBs", "PostgreSQL", "Хозяйственная БД Владельца для Contract Service.")
+        ContainerDb(ownerDocsDb, "Owner Document Registry DBs", "PostgreSQL", "Хозяйственная БД Владельца для Document Registry Service.")
+        ContainerDb(ownerWorkflowDb, "Owner Workflow & Approval DBs", "PostgreSQL", "Хозяйственная БД Владельца для Workflow & Approval Service.")
+        ContainerDb(ownerWorkspaceDb, "Owner Workspace DBs", "PostgreSQL", "Хозяйственная БД Владельца для Workspace Service.")
+        ContainerDb(ownerCommDb, "Owner Communication DBs", "PostgreSQL", "Хозяйственная БД Владельца для Communication Service.")
     }
 
     System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2BPlatform система аутентификации.")
@@ -156,12 +161,12 @@ C4Container
     Rel(workspace, workspaceDb, "Читает и записывает")
     Rel(comm, commDb, "Читает и записывает")
     Rel(audit, auditDb, "Записывает и предоставляет аудит")
-    Rel(counter, ownerBusinessDb, "Использует хозяйственное хранилище Владельца в своей предметной области")
-    Rel(contract, ownerBusinessDb, "Использует хозяйственное хранилище Владельца в своей предметной области")
-    Rel(docs, ownerBusinessDb, "Использует хозяйственное хранилище Владельца в своей предметной области")
-    Rel(workflow, ownerBusinessDb, "Использует хозяйственное хранилище Владельца в своей предметной области")
-    Rel(workspace, ownerBusinessDb, "Использует хозяйственное хранилище Владельца в своей предметной области")
-    Rel(comm, ownerBusinessDb, "Использует хозяйственное хранилище Владельца в своей предметной области")
+    Rel(counter, ownerCounterDb, "Читает и записывает хозяйственные данные Владельца")
+    Rel(contract, ownerContractDb, "Читает и записывает хозяйственные данные Владельца")
+    Rel(docs, ownerDocsDb, "Читает и записывает хозяйственные данные Владельца")
+    Rel(workflow, ownerWorkflowDb, "Читает и записывает хозяйственные данные Владельца")
+    Rel(workspace, ownerWorkspaceDb, "Читает и записывает хозяйственные данные Владельца")
+    Rel(comm, ownerCommDb, "Читает и записывает хозяйственные данные Владельца")
 ```
 
 Диаграмма показывает логические связи, а не утверждает конкретное физическое число экземпляров PostgreSQL или окончательную топологию SQL-прокси. Для каждого предметного сервиса и каждой организации, чьи хозяйственные данные он хранит, создаётся отдельная БД по ADR-127. Owner Business DB — логический хозяйственный контур, состоящий из отдельных БД соответствующих предметных сервисов Владельца; он отделён от Central Owner DB. В прототипе допускается один PostgreSQL-кластер. Конкретная реализация и количество экземпляров слоя доступа к БД определяются техническим проектированием; промышленное распределение по кластерам не входит в текущий объём.
