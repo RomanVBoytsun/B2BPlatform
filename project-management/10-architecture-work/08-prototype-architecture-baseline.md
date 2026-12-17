@@ -117,7 +117,7 @@ flowchart TB
   SQLProxy --> WorkspaceDB[("Workspace DBs")]
   SQLProxy --> CommDB[("Communication DBs")]
   SQLProxy --> AuditDB[("Independent Audit DB")]
-  SQLProxy --> OwnerAdmin[("Central Owner DB")]
+  SQLProxy -. "read-only placement lookup; bootstrap path TBD" .-> OwnerAdmin[("Central Owner DB")]
   SQLProxy --> OwnerBusiness[("Owner Business storage scopes")]
   KC --> KCDB[("Keycloak DB")]
 ```
