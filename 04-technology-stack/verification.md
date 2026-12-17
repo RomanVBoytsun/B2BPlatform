@@ -37,6 +37,9 @@
 | T17 | Собрать PgBouncer 1.26.2 из официального исходного архива и pgBackRest 2.60.1 из официального пакета или исходного архива; собрать multi-arch образы | Контрольные суммы источников проверены; версия бинарного файла соответствует закреплённой; `linux/amd64` и `linux/arm64` запускаются; PgBouncer проходит SCRAM/TLS и session-pooling тесты; pgBackRest проходит backup/WAL/PITR/restore тесты |
 | T18 | Выполнить интеграционные тесты Testcontainers for .NET 4.17.0 на Docker Desktop 4.103.0 и Docker Engine 29.10.2; запустить Playwright .NET 1.66.0 в .NET 11 test image с браузерами той же версии | Testcontainers корректно создаёт и удаляет тестовые контейнеры на обеих платформах; Playwright запускает Chromium/Firefox/WebKit и выполняет сквозные браузерные сценарии без несовпадения версий браузеров |
 | T19 | Создать PostgreSQL 18.7 контейнер с именованным volume, записать тестовые данные, пересоздать контейнер и проверить `SHOW data_directory` / `PGDATA` | Данные сохраняются; volume смонтирован в `/var/lib/postgresql`, фактический PGDATA соответствует `/var/lib/postgresql/18/docker`; анонимные тома и устаревший mount path не используются |
+| T21 | На SDK 11.0.101 выполнить `dotnet restore`, `dotnet build` и `dotnet test` для API, миграционных bundle и тестовых проектов с EF Core 11.0.1, Npgsql Provider/Driver 11.0.0, Testcontainers 4.17.0, xUnit v3 4.0.4, Playwright 1.66.0 и OpenTelemetry 1.22.0/Instrumentation 1.21.0 | Все пакеты разрешаются без downgrade/conflict; проекты собираются для `net11.0`; транзитивные зависимости зафиксированы; тестовый запуск и отчёты xUnit проходят; версии браузеров Playwright совпадают с NuGet-пакетом |
+| T22 | Сгенерировать OpenAPI документ из ASP.NET Core 11.0.1 с явным `options.OpenApiVersion = Microsoft.OpenApi.OpenApiSpecVersion.OpenApi3_1` | Документ содержит `openapi: 3.1.0`; CI отклоняет случайное возвращение default OpenAPI 3.2 или иную версию |
+
 
 ## Разработка и CI/CD
 
