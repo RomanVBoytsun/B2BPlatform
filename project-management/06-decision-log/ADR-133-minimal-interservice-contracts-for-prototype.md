@@ -70,3 +70,4 @@
 - [ADR-128. PostgreSQL Outbox/Inbox и .NET Workers](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
 - [ADR-127. БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
 - [ADR-132. Политика подтверждения аудита](ADR-132-audit-acknowledgement-policy-for-prototype.md)
+- [06.7 — техническая модель аутентификации межсервисных вызовов](../../06-technical-specification/07-service-to-service-authentication.md)
