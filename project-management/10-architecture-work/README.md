@@ -7,3 +7,4 @@
 - [02. DDD и модель данных](02-ddd-and-data-ownership.md)
 - [03. Безопасность и изоляция](03-security-and-isolation.md)
 - [04. Взаимодействие компонентов и надёжность](04-component-interactions-and-reliability.md)
+- [05. Сквозное согласование и перечень решений](05-architecture-consolidation-and-decisions.md)
