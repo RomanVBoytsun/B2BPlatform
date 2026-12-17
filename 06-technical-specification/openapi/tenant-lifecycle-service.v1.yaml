@@ -1,0 +1,275 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Tenant Lifecycle Service API
+  version: 1.0.0-draft
+  description: Закрытый внутренний API. Проект контракта для согласования.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+security:
+  - serviceBearer: []
+paths:
+  /internal/api/v1/tenants:
+    post:
+      operationId: createOrGetTenant
+      summary: Идемпотентно создать или получить тенант организации
+      description: Только доверенный внутренний сервис. Один tenant на organizationId. Не принимает физические имена БД или connection strings.
+      tags: [Tenant]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TenantCreate'
+      responses:
+        '200':
+          description: Существующий тенант возвращён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '201':
+          description: Тенант создан в состоянии подготовки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    get:
+      operationId: getTenant
+      summary: Получить состояние тенанта
+      tags: [Tenant]
+      responses:
+        '200':
+          description: Тенант
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /internal/api/v1/tenants/{tenantId}/initialization:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    post:
+      operationId: initializeTenant
+      summary: Запустить или продолжить первичную настройку
+      tags: [Tenant]
+      responses:
+        '202':
+          description: Операция принята
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/ready:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    post:
+      operationId: markTenantReady
+      summary: Подтвердить готовность тенанта
+      description: Только после успешного provisioning и миграций всех обязательных БД.
+      tags: [Tenant]
+      responses:
+        '200':
+          description: Тенант активирован
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/type:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    patch:
+      operationId: changeTenantType
+      summary: Изменить тип тенанта
+      description: Tenant ID и Organization ID сохраняются.
+      tags: [Tenant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [tenantType]
+              properties:
+                tenantType:
+                  type: string
+                  enum: [CLIENT, USER]
+      responses:
+        '200':
+          description: Тип изменён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/termination:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    post:
+      operationId: terminateTenant
+      summary: Прекратить тенант при отсутствии всех оснований
+      tags: [Tenant]
+      responses:
+        '200':
+          description: Тенант прекращён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/placements:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    get:
+      operationId: getTenantPlacements
+      summary: Получить каталог размещений
+      tags: [Provisioning]
+      responses:
+        '200':
+          description: Размещения сервисных БД
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Placement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    TenantId:
+      name: tenantId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16 }
+  schemas:
+    TenantCreate:
+      type: object
+      additionalProperties: false
+      required: [organizationId, tenantType, participationBasis]
+      properties:
+        organizationId: { type: string, format: uuid }
+        tenantType: { type: string, enum: [CLIENT, USER] }
+        participationBasis:
+          type: object
+          additionalProperties: false
+          required: [basisType, basisId]
+          properties:
+            basisType: { type: string, enum: [OWNER_PLATFORM, ACCESSION_AGREEMENT, CLIENT_RELATIONSHIP] }
+            basisId: { type: string, format: uuid }
+    Tenant:
+      type: object
+      additionalProperties: false
+      required: [tenantId, organizationId, tenantType, tenantState]
+      properties:
+        tenantId: { type: string, format: uuid, readOnly: true }
+        organizationId: { type: string, format: uuid, readOnly: true }
+        tenantType: { type: string, enum: [CLIENT, USER] }
+        tenantState: { type: string, enum: [CREATING, ACTIVE, TERMINATED, DECOMMISSIONED] }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        activatedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        terminatedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+    Placement:
+      type: object
+      additionalProperties: false
+      required: [organizationId, serviceId, placementState]
+      properties:
+        organizationId: { type: string, format: uuid }
+        serviceId: { type: string }
+        databaseKey: { type: string }
+        placementState: { type: string, enum: [PENDING, PROVISIONING, READY, FAILED] }
+        schemaVersion: { type: [string, 'null'] }
+    Operation:
+      type: object
+      required: [operationId, state]
+      properties:
+        operationId: { type: string, format: uuid }
+        state: { type: string, enum: [ACCEPTED, RUNNING, SUCCEEDED, FAILED] }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка запроса
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Тенант не найден
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт состояния или уникальности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
