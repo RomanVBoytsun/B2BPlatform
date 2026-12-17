@@ -57,3 +57,4 @@
 - [ADR-128. PostgreSQL Outbox/Inbox для прототипа](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
 - [ADR-129. Независимый аудит для прототипа](ADR-129-independent-audit-postgresql-database-for-prototype.md)
 - [T-01. Изоляция данных по модели Б3](../10-architecture-work/09-t01-storage-isolation-analysis.md)
+- [06.4 — техническая модель operation permit и отзыва](../../06-technical-specification/04-operation-permit-and-access-revocation.md)
