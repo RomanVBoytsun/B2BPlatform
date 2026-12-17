@@ -53,6 +53,8 @@ B2BPlatform — B2B-платформа для организаций, где:
 
 Keycloak, Caddy, PostgreSQL и .NET Background Workers — инфраструктурные/технологические компоненты, не считаются отдельными бизнес-микросервисами.
 
+<p align="center"><img src="images/hybrid-microservices-landscape.svg" alt="Ландшафт 12 логических микросервисов" width="1200" /></p>
+
 ## 3. C4 L1 — контекст
 
 В C4 L1 показаны люди, использующие систему, сама B2BPlatform и внешняя по отношению к ней система аутентификации Keycloak.
@@ -65,7 +67,8 @@ Keycloak, Caddy, PostgreSQL и .NET Background Workers — инфраструк�
 
 Хозяйственные договоры заключаются сторонами вне B2BPlatform. Это ограничение области системы, а не отдельная программная система на диаграмме.
 
-```mermaid
+<p align="center"><img src="images/c4-context-stage-0.svg" alt="C4 L1 — контекст системы" width="1200" /></p>
+```text
 C4Context
     title B2BPlatform — контекст системы (Этап 0)
 
@@ -90,7 +93,8 @@ C4Context
 
 Для прототипа используется PgBouncer как общий пулер подключений PostgreSQL в режиме session pooling. Внутренний пул Npgsql для подключений через PgBouncer отключается (`Pooling=false`), чтобы серверное соединение возвращалось в пул при закрытии соединения приложения. Каждый микросервис сначала определяет разрешённый storage scope по доверенному организационному контексту и каталогу Tenant Lifecycle Service, затем подключается к уже выбранной БД через PgBouncer. PgBouncer управляет пулами соединений, но не выбирает организационный контекст и не заменяет бизнес-авторизацию. Provisioning, миграционные и административные подключения выполняются напрямую к PostgreSQL с отдельными ролями (ADR-135/136). Для каждого микросервиса используется отдельная runtime-учётная запись PostgreSQL с минимальными DML-правами только на его реально используемые организационные БД. Service Owner (NOLOGIN), Service Migrator, Provisioner и Cluster Admin отделены от runtime по ADR-136. Tenant Lifecycle Service координирует provisioning, но не хранит кластерные учётные данные. Runtime не имеет DDL, прав владения объектами, CREATEDB, CREATEROLE, SUPERUSER или BYPASSRLS. Осознанное ограничение прототипа: одна runtime-учётная запись может иметь права на несколько БД одного микросервиса, но не на БД других сервисов или административный контур. Access Management Service остаётся единственным владельцем бизнес-политики доступа, ClientGrant, access_version и operation permit по ADR-131. Каталог размещения управляется Tenant Lifecycle Service и хранится в Central Owner DB.
 
-```mermaid
+<p align="center"><img src="images/c4-container-stage-0.svg" alt="C4 L2 — контейнеры, микросервисы и хранилища" width="1400" /></p>
+```text
 C4Container
     title B2BPlatform — контейнеры и хранилища (Этап 0)
 
@@ -236,6 +240,8 @@ C4Container
 6. Independent Audit DB отдельна от всех предметных БД и Central Owner DB (ADR-129).
 7. Keycloak DB принадлежит внешнему IdP.
 
+<p align="center"><img src="images/per-organization-per-microservice-storage.svg" alt="Изоляция хранения по модели Б3" width="1200" /></p>
+
 ## 6. Взаимодействие и надёжность
 
 - Синхронные команды: HTTP/JSON, контракты OpenAPI 3.1 (ADR-133).
@@ -244,6 +250,8 @@ C4Container
 - .NET Background Workers выполняют доставку, повторы и контроль ошибок. Отдельный брокер и Workflow Engine в прототип не вводятся.
 - Запросы/события имеют идентификаторы операции и корреляции, идемпотентность для повторяемых команд, доверенный actor и проверяемый organization scope, версии агрегатов/схем.
 - Прямой доступ к БД другого микросервиса запрещён. Распределённые ACID-транзакции не предполагаются.
+
+<p align="center"><img src="images/microservice-interaction-model.svg" alt="Взаимодействие микросервисов, Outbox/Inbox, аудит и отзыв доступа" width="1200" /></p>
 
 ## 7. Доступ и отзыв ClientGrant
 
@@ -284,6 +292,8 @@ Person, Employee, Employment, User и Account остаются раздельн�
 - Docker Engine/Compose рассматриваются для воспроизводимого стенда; оркестратор кластера не вводится без необходимости.
 - Мониторинг/диагностика — техническая capability по ADR-009; отдельный бизнес-микросервис мониторинга не создаётся.
 - Tenant Lifecycle Service управляет подготовкой и состоянием размещений БД; каждый микросервис владеет миграциями своей схемы. Для применения используется отдельный EF Core migration bundle с ролью Service Migrator; runtime-приложение миграции не запускает. Применённые миграции и версия схемы учитываются отдельно в каждой БД в `__EFMigrationsHistory`; каталог размещений не дублирует эту историю. Новая версия микросервиса включается только после успешных обязательных миграций всех используемых им БД; при ошибке хотя бы одной БД предыдущая версия продолжает работу. Успешные миграции до завершения общего релиза должны быть обратно совместимы с предыдущей версией приложения (ADR-134/137). Provisioning автоматизируется минимальными средствами прототипа. Для backup/restore выбран pgBackRest: ежедневные полные копии, непрерывный WAL и семь сохраняемых backup sets; PITR выполняется во временный кластер, выбранные БД возвращаются логическим экспортом/импортом (ADR-138).
+
+<p align="center"><img src="images/co-located-microservices-deployment.svg" alt="Совместное размещение независимых микросервисов" width="1200" /></p>
 
 ## 11. Обязательные проверки прототипа перед признанием архитектуры реализованной
 
@@ -336,6 +346,7 @@ Person, Employee, Employment, User и Account остаются раздельн�
 ## 14. Иллюстрации и архитектурные схемы
 
 - [C4 L1 — контекст системы, Этап 0 (SVG)](images/c4-context-stage-0.svg).
+- [C4 L2 — контейнеры, микросервисы и хранилища, Этап 0 (SVG)](images/c4-container-stage-0.svg).
 
 - [Ландшафт 12 микросервисов (SVG)](images/hybrid-microservices-landscape.svg).
 - [Взаимодействие, Outbox/Inbox, аудит и отзыв доступа (SVG)](images/microservice-interaction-model.svg).
