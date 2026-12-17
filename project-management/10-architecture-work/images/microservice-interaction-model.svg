@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1480" viewBox="0 0 1600 1480" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1660" viewBox="0 0 1600 1660" role="img" aria-labelledby="title desc">
 <title id="title">B2BPlatform — модель взаимодействия микросервисов</title>
 <desc id="desc">React client accesses services through Caddy. Keycloak authenticates the user directly through OIDC. Control plane and business plane services communicate by authenticated commands and asynchronous events. All relevant services publish audit events to Independent Audit Service. Services own their data.</desc>
 <defs>
@@ -81,4 +81,9 @@ text{font-family:Arial,sans-serif;fill:#172033}
 <text x="100" y="1400" class="desc">2. Ранее допущенные операции завершаются и освобождают permit</text>
 <text x="830" y="1372" class="desc">3. Нет активных permit + аудит надёжно принят → Revoked, access_version + 1</text>
 <text x="830" y="1400" class="desc">4. Историческое чтение сохраняется отдельно по ADR-035</text>
+<rect x="55" y="1470" width="1490" height="155" rx="18" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
+<text x="85" y="1507" class="group">Подтверждение аудита — ADR-132</text>
+<text x="100" y="1542" class="desc">Критические операции: grant/revoke доступа, изменение прав, участие организации, итог согласования договора — ждут ACK Audit Service.</text>
+<text x="100" y="1570" class="desc">Обычные изменения договора: завершаются после атомарного Outbox; аудит доставляется повторно асинхронно.</text>
+<text x="100" y="1598" class="desc">При отзыве/ограничении прав fail-closed действует немедленно; ожидание ACK не открывает доступ.</text>
 </svg>
