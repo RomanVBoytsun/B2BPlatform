@@ -15,3 +15,4 @@
 - [ADR-129: отдельная PostgreSQL DB независимого аудита](../06-decision-log/ADR-129-independent-audit-postgresql-database-for-prototype.md) — принято для этапа 0.
 - [ADR-130: минимальная модель Person–Employee–Employment–User–Account](../06-decision-log/ADR-130-minimal-person-user-account-model-for-prototype.md) — принято для этапа 0.
 - [ADR-131: версия и сериализация отзыва доступа](../06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md) — принято для прототипа.
+- [ADR-132: подтверждение аудита критических операций прототипа](../06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md) — принято.
