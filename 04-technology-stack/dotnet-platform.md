@@ -1,40 +1,30 @@
-# Backend: .NET 11
+# Backend: разработка и сборка .NET
 
-## Платформа
+Состав backend-технологий и закреплённые версии приведены в [каталоге технологического стека](README.md).
 
-- Язык: C#.
-- Платформа: .NET / ASP.NET Core 11.0.1.
-- SDK: 11.0.101.
-- Целевая ОС контейнеров: Linux.
-- IDE: Visual Studio Code + C# + C# Dev Kit + Remote - WSL.
+## Разработка
 
-.NET 11 — STS; поддержка заканчивается 14.11.2028. В течение жизненного цикла необходимо устанавливать актуальные исправляющие выпуски и планировать переход до окончания поддержки.
+- IDE: Visual Studio Code с расширениями C# и C# Dev Kit через Remote - WSL.
+- SDK должен быть доступен внутри Ubuntu WSL 2 для IntelliSense, design-time build, тестового обнаружения и отладки.
+- Для всех разработчиков используется единый набор расширений и настроек workspace.
 
-## Разработка и сборка
+## Сборка и runtime
 
-SDK 11.0.101 должен быть доступен в Ubuntu WSL 2 для IntelliSense, design-time build, тестового обнаружения и отладки в VS Code.
+- Сборка, restore, тестирование и создание migration bundles выполняются в SDK container image.
+- Приложения запускаются в отдельном ASP.NET runtime image.
+- Используется multi-stage build; SDK и компилятор не включаются в runtime image.
+- На целевом Linux-хосте не требуется устанавливать .NET SDK или ASP.NET Runtime вне контейнеров.
+- Для локальной сборки и Linux-развёртывания используются общие Dockerfile.
 
-Для воспроизводимой сборки и CI используется официальный SDK image:
-- сборка и тесты: mcr.microsoft.com/dotnet/sdk:11.0.101-resolute;
-- runtime: mcr.microsoft.com/dotnet/aspnet:11.0.1-resolute.
+## Доступ к данным и миграции
 
-Применяется multi-stage build. SDK и компилятор не включаются в runtime image; установка .NET SDK на целевой Linux-хост не требуется. Образы закрепляются полным digest.
-
-## Доступ к данным
-
-- Microsoft.EntityFrameworkCore: 11.0.1.
-- Microsoft.EntityFrameworkCore.Relational: 11.0.1.
-- Npgsql.EntityFrameworkCore.PostgreSQL: 11.0.0.
-- Npgsql: 11.0.0.
-
-Миграции выполняются отдельным EF Core Migration Bundle для каждого микросервиса от имени Service Migrator. Runtime-роли не выполняют DDL. Прямые подключения к PostgreSQL и подключения через PgBouncer используют согласованные настройки пула и TLS.
+- Для каждого микросервиса создаётся отдельный EF Core Migration Bundle.
+- Bundle запускается от имени Service Migrator; runtime-роли не выполняют DDL.
+- Миграции выполняются напрямую к соответствующей БД PostgreSQL, не через runtime-пул PgBouncer.
+- Версии EF Core, провайдера и драйвера определяются только каталогом стека.
 
 ## API и схемы
 
-- Microsoft.AspNetCore.OpenApi 11.0.1; формат API — OpenAPI 3.1.
-- JsonSchema.Net 9.7.3; формат событий — JSON Schema Draft 2020-12.
-- Синхронные контракты: HTTPS/JSON.
-- Асинхронная доставка: PostgreSQL Outbox/Inbox и .NET Workers.
-
-Для OpenAPI 3.1 в ASP.NET Core явно задаётся OpenApiVersion = OpenApi3_1. Переход на другую версию формата требует изменения соответствующего архитектурного решения.
-
+- Синхронные контракты: HTTPS/JSON с OpenAPI 3.1.
+- События: JSON с JSON Schema Draft 2020-12 через PostgreSQL Outbox/Inbox.
+- Для генератора ASP.NET Core явно задаётся OpenAPI 3.1; значение по умолчанию не используется.
