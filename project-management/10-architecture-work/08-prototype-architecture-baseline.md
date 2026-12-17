@@ -83,7 +83,6 @@ C4Context
     Rel(ownerUser, b2b, "Использует")
     Rel(userUser, b2b, "Использует")
     Rel(clientUser, b2b, "Использует")
-    Rel(userUser, clientUser, "Заключают хозяйственный договор вне B2BPlatform")
     Rel(b2b, keycloak, "Передаёт пользователя на аутентификацию и проверяет результат")
 ```
 
