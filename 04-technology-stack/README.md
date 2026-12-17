@@ -6,7 +6,7 @@
 
 **Матрица технологического стека согласована Заказчиком 17.12.2026 (ADR-139).** Перечень ниже является утверждённым baseline для прототипа с зафиксированными условными решениями. Согласование не означает выполнения сборок и испытаний: T01–T38 остаются программой последующей технической верификации.
 
-![Согласованный технологический стек B2BPlatform](technology-stack-overview.svg)
+![Согласованный технологический стек B2BPlatform](technology-stack-overview.webp)
 
 [Проверки, лицензии и выпуск](verification.md) · [Docker Desktop и перенос на Linux](docker-desktop-and-linux.md) · [.NET 11: разработка и runtime](dotnet-platform.md) · [Тестирование и качество](testing-toolchain.md) · [Frontend](frontend-toolchain.md) · [Инфраструктурные компоненты](platform-components-review.md) · [Итог анализа](stack-review-summary.md) · [ADR-139 — согласование Заказчика](../project-management/06-decision-log/ADR-139-technology-stack-approval.md)
 
