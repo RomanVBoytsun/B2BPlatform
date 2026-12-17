@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img" aria-labelledby="title desc">
 <title id="title">B2BPlatform hybrid microservices landscape</title><desc id="desc">Twelve proposed logical microservices grouped into Platform Control Plane, Business Plane and Platform Services. Keycloak, Caddy and PostgreSQL are infrastructure components.</desc>
 <defs><style>
 text{font-family:Arial,sans-serif;fill:#182230}.h{font-size:30px;font-weight:700}.sub{font-size:20px;fill:#526174}.group{font-size:24px;font-weight:700}.num{font-size:18px;font-weight:700;fill:#fff}.name{font-size:20px;font-weight:700}.desc{font-size:15px;fill:#526174}.infra{font-size:19px;font-weight:700}
@@ -15,5 +15,10 @@ text{font-family:Arial,sans-serif;fill:#182230}.h{font-size:30px;font-weight:700
 <rect x="55" y="880" width="1490" height="90" rx="18" fill="#f3e8ff" stroke="#b58add" stroke-width="2"/>
 <text x="85" y="915" class="group" fill="#7e22ce">3. Platform Services</text>
 <rect x="560" y="895" width="470" height="58" rx="10" fill="#fff" stroke="#b58add"/><text x="795" y="932" text-anchor="middle" class="name">12. Independent Audit Service</text>
-<rect x="55" y="988" width="1490" height="42" rx="10" fill="#e2e8f0"/><text x="800" y="1015" text-anchor="middle" class="infra">Infrastructure: Caddy • Keycloak • PostgreSQL • Monitoring / Diagnostics</text>
+<text x="64" y="1005" class="group">Разделение хранилищ данных (логические границы)</text>
+<rect x="55" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="230" y="1057" text-anchor="middle" class="name">Central Owner DB</text><text x="230" y="1086" text-anchor="middle" class="desc">Административные данные</text>
+<rect x="430" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="605" y="1057" text-anchor="middle" class="name">Owner Business DB</text><text x="605" y="1086" text-anchor="middle" class="desc">Хозяйственные данные Владельца</text>
+<rect x="805" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="980" y="1057" text-anchor="middle" class="name">Tenant Data Stores</text><text x="980" y="1086" text-anchor="middle" class="desc">Данные Пользователей и Клиентов</text>
+<rect x="1180" y="1020" width="365" height="92" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="1362" y="1057" text-anchor="middle" class="name">Independent Audit Store</text><text x="1362" y="1086" text-anchor="middle" class="desc">Отдельное хранилище аудита</text>
+<text x="800" y="1142" text-anchor="middle" class="desc">Инфраструктура: PostgreSQL • Caddy • Keycloak • Monitoring / Diagnostics</text>
 </svg>
