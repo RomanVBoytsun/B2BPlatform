@@ -12,3 +12,4 @@
 - [Схема совместного развёртывания](images/co-located-microservices-deployment.svg) — отдельные процессы/контейнеры на одном узле.
 - [07. Сравнение моделей хранения тенантов](07-tenant-storage-options-comparison.md) — безопасность, эксплуатация, резервирование и восстановление.
 - [Модель хранения Б3](images/per-organization-per-microservice-storage.svg) — отдельная БД для каждой пары «организация × микросервис».
+- [ADR-129: отдельная PostgreSQL DB независимого аудита](../06-decision-log/ADR-129-independent-audit-postgresql-database-for-prototype.md) — принято для этапа 0.
