@@ -58,4 +58,4 @@
 - [ADR-127. Отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
 - [T-01. Изоляция данных по модели Б3](../10-architecture-work/09-t01-storage-isolation-analysis.md)
 - [T-03. Управление размещением и доступностью БД](../10-architecture-work/11-t03-database-placement-management.md)
-- [Архитектурная основа прототипа](../10-architecture-work/08-prototype-architecture-baseline.md)
+- [Архитектурная основа прототипа](../../03-architecture/prototype-baseline.md)
