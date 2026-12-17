@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" width="760" height="650" role="img" aria-labelledby="title desc">
+<title id="title">FR-058-01 — Формирование персонального уведомления с учётом доступа</title>
+<desc id="desc">Для каждого возможного адресата проверяются права, организационная принадлежность и основания взаимодействия. При отсутствии доступа уведомление не формируется. Для допустимого адресата формируется персональное уведомление, передаваемое на доставку FR-059.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#475569"/></marker></defs>
+<rect x="0" y="0" width="760" height="650" rx="14" fill="#fff"/>
+<g font-family="Arial, sans-serif" font-size="18" fill="#172b42" text-anchor="middle">
+<text x="380" y="34" font-size="23" font-weight="bold">Формирование персонального уведомления</text>
+<rect x="180" y="58" width="400" height="64" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="380" y="96" font-weight="bold">Событие W190–W197</text>
+<rect x="180" y="150" width="400" height="76" rx="10" fill="#eff6ff" stroke="#4682bf" stroke-width="2"/>
+<text x="380" y="182">Определение возможных</text><text x="380" y="204">адресатов</text>
+<path d="M380 255L635 345L380 435L125 345Z" fill="#fff7ed" stroke="#c77b20" stroke-width="2"/>
+<text x="380" y="320" font-weight="bold">Адресат допустим?</text>
+<text x="380" y="346" font-size="16">Права, организация,</text><text x="380" y="368" font-size="16">основание взаимодействия</text>
+<rect x="35" y="485" width="300" height="75" rx="10" fill="#fff1f2" stroke="#b45309" stroke-width="2"/>
+<text x="185" y="516">Уведомление</text><text x="185" y="540">не формируется</text>
+<rect x="425" y="485" width="300" height="75" rx="10" fill="#ecfdf5" stroke="#198754" stroke-width="2"/>
+<text x="575" y="516">Персональное</text><text x="575" y="540">уведомление</text>
+<rect x="425" y="589" width="300" height="44" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="575" y="617">FR-059. Доставка</text>
+<g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#arrow)">
+<path d="M380 122V150"/><path d="M380 226V255"/>
+<path d="M125 345H75V460H185V485"/><path d="M635 345H685V460H575V485"/>
+<path d="M575 560V589"/>
+</g><text x="89" y="332" font-weight="bold" fill="#9a3412" font-size="16">Нет</text><text x="671" y="332" font-weight="bold" fill="#15803d" font-size="16">Да</text>
+</g></svg>
