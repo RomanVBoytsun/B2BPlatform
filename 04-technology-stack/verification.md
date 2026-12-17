@@ -12,6 +12,26 @@
 
 - Для выбранного запуска через VSTest использовать `Microsoft.NET.Test.Sdk` 18.13.0 и `xunit.runner.visualstudio` 4.0.2. xUnit v3 4.0.4 также включает MTP v2, но режим MTP не включать одновременно с VSTest без явной настройки. Если отдельно потребуются `xunit.v3.runner.console` или `xunit.v3.runner.msbuild`, закрепить версии не ниже 4.0.3: более ранние runner-пакеты могут пропускать результаты тестов в отчётах.
 
+### Команды аудита состава поставки
+
+После появления lock-файлов и образов выполнять раздельно:
+
+```bash
+# Зависимости .NET и npm, включая devDependencies и лицензии
+trivy fs --scanners vuln,secret,license --license-full --include-dev-deps .
+
+# Контейнерный образ, закреплённый полным digest
+trivy image --scanners vuln,secret,license --license-full <image@sha256:digest>
+
+# Dockerfile и Compose: ошибки конфигурации, секреты
+trivy config --scanners misconfig,secret .
+
+# Отдельный SBOM образа
+trivy image --format spdx-json --output image.sbom.spdx.json <image@sha256:digest>
+```
+
+Для npm перед `trivy fs` выполнить `npm ci`, чтобы `node_modules` присутствовал для определения лицензий, отсутствующих в `package-lock.json`. Для полного включения devDependencies задавать `--include-dev-deps`. Для .NET анализировать `packages.lock.json`; `.deps.json` не заменяет lock-файл, так как исключает dev-зависимости. Не считать один SBOM заменой vulnerability и license scans: это отдельные отчёты.
+
 ## Минимальный протокол стенда
 
 Все пункты ниже имеют статус «Предстоит выполнить». Строка считается пройденной при наличии результата, идентификатора сборки и воспроизводимого протокола.
