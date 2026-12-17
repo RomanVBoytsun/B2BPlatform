@@ -56,3 +56,4 @@
 - [ADR-127. БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
 - [ADR-128. PostgreSQL Outbox/Inbox для прототипа](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
 - [ADR-129. Независимый аудит для прототипа](ADR-129-independent-audit-postgresql-database-for-prototype.md)
+- [T-01. Изоляция данных по модели Б3](../10-architecture-work/09-t01-storage-isolation-analysis.md)
