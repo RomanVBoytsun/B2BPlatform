@@ -71,7 +71,7 @@
 
 ## Связанные решения
 
-- [ADR-077. Caddy как reverse proxy без отдельного API Gateway](ADR-077-caddy-reverse-proxy-without-api-gateway.md)
+- [ADR-077. Caddy как reverse proxy без отдельного API Gateway](ADR-077-prototype-technology-baseline.md)
 - [ADR-128. PostgreSQL Outbox/Inbox и .NET Workers](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
 - [ADR-127. БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
 - [ADR-132. Политика подтверждения аудита](ADR-132-audit-acknowledgement-policy-for-prototype.md)
