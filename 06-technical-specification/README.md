@@ -47,3 +47,4 @@
 - [03. Tenant Lifecycle: provisioning БД и каталог размещений](03-tenant-database-provisioning-and-catalog.md) — структура каталога, внутренние операции, идемпотентное создание БД, кеширование и обработка частичных сбоев.
 - [04. Operation permit и отзыв клиентского доступа](04-operation-permit-and-access-revocation.md) — сериализация выдачи permit и отзыва ClientGrant, идемпотентное освобождение и сверка после сбоя.
 - [05. EF Core migration bundle: сборка и выполнение](05-ef-core-migration-bundle-execution.md) — подготовка артефакта, прямое подключение Migrator, обход обязательных БД и единый релиз.
+- [06. pgBackRest: резервирование и восстановление](06-pgbackrest-backup-and-restore.md) — WAL/PITR, Backup Agent, POSIX repository, восстановление выбранной БД и согласованного набора БД.
