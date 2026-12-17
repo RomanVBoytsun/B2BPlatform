@@ -335,6 +335,8 @@ Person, Employee, Employment, User и Account остаются раздельн�
 
 ## 14. Иллюстрации и архитектурные схемы
 
+- [C4 L1 — контекст системы, Этап 0 (SVG)](images/c4-context-stage-0.svg).
+
 - [Ландшафт 12 микросервисов (SVG)](images/hybrid-microservices-landscape.svg).
 - [Взаимодействие, Outbox/Inbox, аудит и отзыв доступа (SVG)](images/microservice-interaction-model.svg).
 - [Совместное размещение независимых микросервисов (SVG)](images/co-located-microservices-deployment.svg).
