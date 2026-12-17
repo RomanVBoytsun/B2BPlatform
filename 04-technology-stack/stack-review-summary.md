@@ -1,0 +1,54 @@
+# Итог анализа технологического стека — этап 4
+
+**Срез анализа: 17.12.2026.** Документ сводит результаты проверки кандидатов и открытые условия согласования. Он не подтверждает фактическую сборку, тестирование или эксплуатационную готовность прототипа.
+
+## 1. Результат по направлениям
+
+| Направление | Предварительный выбор | Результат анализа |
+|---|---|---|
+| IDE и рабочая станция | VS Code + C# + C# Dev Kit + Remote - WSL; Windows 11 x64; Ubuntu WSL 2 | Выбор согласован как рабочая модель; SDK 11.0.101 должен быть доступен внутри WSL для IntelliSense/build/test/debug |
+| Локальные контейнеры | Docker Desktop 4.103.0 + WSL 2 backend + WSL integration | Условно: образовательная лицензия для четырёх участников должна быть подтверждена; Docker VMM не выбран для основного Testcontainers стенда |
+| Целевой сервер | Ubuntu Server 26.04 LTS + Docker Engine 29.10.2 + Compose 5.8.1 + Buildx 0.39.1 | Предварительно выбран; проверяется на фактическом сервере и архитектуре |
+| Перенос | Один Dockerfile/Compose проект; PostgreSQL через pgBackRest backup/restore | Модель определена; T13 не выполнен |
+| Backend | .NET/ASP.NET Core 11.0.1; SDK 11.0.101; EF Core 11.0.1; Npgsql 11.0.0 | Совместимость диапазонов пакетов подтверждена; сборка/restore/test не выполнены |
+| Testing | xUnit v3 4.0.4; VSTest adapter 4.0.2; Microsoft.NET.Test.Sdk 18.13.0; Testcontainers 4.17.0; Playwright .NET 1.66.0 | NuGet metadata и release notes совместимы с net11; выбрать только VSTest, не смешивать с MTP без отдельной настройки |
+| Observability | OpenTelemetry 1.22.0; instrumentation 1.21.0; Jaeger 2.23.0 | Hosting package имеет net11 asset; instrumentation packages требуют locked restore; Jaeger только диагностический, без роли аудита |
+| Frontend | Node.js 26.15.1 LTS/npm 11.21.3; React 19.3.1; TypeScript 7.0.2; Ant Design 6.7.4; Vite 8.4.4/plugin-react 6.3.1; React Router 8.5.5; keycloak-js 26.2.5 | Peer ranges удовлетворены; нужен production build/type-check/OIDC test. Node 26.15.1 official Docker image ещё не опубликован, build image требуется синхронизировать |
+| Data / Identity | PostgreSQL 18.7; Keycloak 26.8.3 | PostgreSQL 19.0 не выбран до официального подтверждения совместимости Keycloak; Keycloak 26.8.3 актуален |
+| Database services | PgBouncer 1.26.2; pgBackRest 2.60.1 | PgBouncer 1.26.2 — security release от 15.12.2026; pgBackRest сохраняет ADR-138 |
+| Edge / security | Caddy 2.11.9; HTTPS/TLS на всех предусмотренных сетевых участках | Кандидаты сохранены; TLS/CA/SAN и отказ при неверном сертификате не испытаны |
+| Supply-chain | Trivy 0.77.0; SPDX SBOM; provenance; digest pinning | Набор определён; фактический аудит невозможен до появления манифестов, lock-файлов и образов |
+
+## 2. Условия до окончательного согласования
+
+1. Подтвердить образовательное право использования Docker Desktop для каждого из четырёх участников. Если оно не подтверждено, заменить Docker Desktop на бесплатную Linux-среду разработчика; целевой Linux Engine не меняется.
+2. Синхронизировать Node.js 26.15.1 между WSL и frontend build image: дождаться официального multi-arch образа либо создать собственный из подписанного Node archive на закреплённом Debian base.
+3. Получить фактические `.sln`, `.csproj`, `package.json`, lock-файлы, Dockerfile и Compose; выполнить locked restore, build, type-check, tests и Trivy scans.
+4. Выполнить T13/T18: один Compose-проект и Testcontainers на Docker Desktop WSL 2 и Linux Engine; проверить перенос PostgreSQL через pgBackRest.
+5. Проверить фактические digest, platform manifests, SBOM и лицензии всех прямых, транзитивных и dev dependencies. Неизвестные лицензии разобрать вручную.
+6. Выполнить интеграционные проверки Keycloak/OIDC, TLS/CA/SAN, PgBouncer/PostgreSQL TLS, backup/PITR/restore и браузерных сценариев.
+
+## 3. Что не требуется пересматривать
+
+- Раздел 01 «Постановка задачи» не изменяется.
+- Функциональные требования FR-001–FR-062 и согласованный архитектурный baseline не открываются повторно без нового противоречия.
+- Отдельный YARP API Gateway не вводится.
+- RabbitMQ/Temporal не добавляются без подтверждённой необходимости.
+- Jaeger не заменяет независимый аудит.
+- PostgreSQL incremental backups не включаются в выбранную стратегию; используются full backup + WAL/PITR.
+
+## 4. Заключение
+
+Аналитический выбор основных технологий и проверка опубликованных требований/версий выполнены по трём направлениям: среда разработки и контейнеризация, backend/testing, frontend и инфраструктурные компоненты. Стек можно представить на согласование как предварительно сформированный.
+
+Стек нельзя объявить окончательно верифицированным до выполнения условий раздела 2. Это отдельная последующая техническая проверка на реальных артефактах, а не причина повторять уже завершённый анализ версий.
+
+## Источники анализа
+
+- [Каталог технологического стека](README.md)
+- [Docker Desktop и Linux](docker-desktop-and-linux.md)
+- [.NET 11](dotnet-platform.md)
+- [Инструменты тестирования](testing-toolchain.md)
+- [Frontend](frontend-toolchain.md)
+- [Инфраструктурные компоненты](platform-components-review.md)
+- [Программа проверок](verification.md)
