@@ -45,3 +45,4 @@
 - [01. PostgreSQL: роли, права и подготовка БД](01-postgresql-roles-and-database-provisioning.md) — SQL-модель ролей микросервисов, создание БД по Б3, grants, схемы `app`/`infra`, подключение Migrator и проверки.
 - [02. PgBouncer: маршрутизация и runtime-подключения](02-pgbouncer-runtime-connections.md) — fallback по имени БД, SCRAM, session pooling, Npgsql, сетевые ограничения и проверки.
 - [03. Tenant Lifecycle: provisioning БД и каталог размещений](03-tenant-database-provisioning-and-catalog.md) — структура каталога, внутренние операции, идемпотентное создание БД, кеширование и обработка частичных сбоев.
+- [04. Operation permit и отзыв клиентского доступа](04-operation-permit-and-access-revocation.md) — сериализация выдачи permit и отзыва ClientGrant, идемпотентное освобождение и сверка после сбоя.
