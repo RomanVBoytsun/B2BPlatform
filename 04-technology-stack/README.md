@@ -6,7 +6,7 @@
 
 Приняты основные ограничения проекта. Конкретные сборки ниже предлагаются для первой совместной проверки. Сверены публикации поставщиков и зависимости пакетов. Сборка приложений, испытания совместимости и оценка эксплуатационной готовности не выполнялись.
 
-[Проверки, лицензии и выпуск](verification.md) · [Docker Desktop и перенос на Linux](docker-desktop-and-linux.md) · [.NET 11: разработка и runtime](dotnet-platform.md) · [Тестирование и качество](testing-toolchain.md) · [Frontend](frontend-toolchain.md) · [Инфраструктурные компоненты](platform-components-review.md)
+[Проверки, лицензии и выпуск](verification.md) · [Docker Desktop и перенос на Linux](docker-desktop-and-linux.md) · [.NET 11: разработка и runtime](dotnet-platform.md) · [Тестирование и качество](testing-toolchain.md) · [Frontend](frontend-toolchain.md) · [Инфраструктурные компоненты](platform-components-review.md) · [Итог анализа](stack-review-summary.md)
 
 ## Принципы выбора технологий
 
