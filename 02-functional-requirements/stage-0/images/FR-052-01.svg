@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="797pt" height="352pt"
+ viewBox="0.00 0.00 796.50 352.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 334)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-334 778.5,-334 778.5,18 -18,18"/>
+<text text-anchor="middle" x="380.25" y="-297.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;052 — Функциональный состав стартовой страницы</text>
+<!-- U -->
+<g id="node1" class="node">
+<title>U</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M331,-288C331,-288 134,-288 134,-288 128,-288 122,-282 122,-276 122,-276 122,-260 122,-260 122,-254 128,-248 134,-248 134,-248 331,-248 331,-248 337,-248 343,-254 343,-260 343,-260 343,-276 343,-276 343,-282 337,-288 331,-288"/>
+<text text-anchor="middle" x="232.5" y="-271.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Пользователь вошёл в доступное</text>
+<text text-anchor="middle" x="232.5" y="-259.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">пространство</text>
+</g>
+<!-- P -->
+<g id="node2" class="node">
+<title>P</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M464,-208C464,-208 259,-208 259,-208 253,-208 247,-202 247,-196 247,-196 247,-184 247,-184 247,-178 253,-172 259,-172 259,-172 464,-172 464,-172 470,-172 476,-178 476,-184 476,-184 476,-196 476,-196 476,-202 470,-208 464,-208"/>
+<text text-anchor="middle" x="361.5" y="-187.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Персональная стартовая страница</text>
+</g>
+<!-- U&#45;&gt;P -->
+<g id="edge1" class="edge">
+<title>U&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M265.05,-247.82C283.69,-236.84 307.1,-223.05 326.19,-211.81"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="327.56,-213.92 332.48,-208.1 325,-209.58 327.56,-213.92"/>
+</g>
+<!-- F -->
+<g id="node4" class="node">
+<title>F</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M211,-132C211,-132 20,-132 20,-132 14,-132 8,-126 8,-120 8,-120 8,-104 8,-104 8,-98 14,-92 20,-92 20,-92 211,-92 211,-92 217,-92 223,-98 223,-104 223,-104 223,-120 223,-120 223,-126 217,-132 211,-132"/>
+<text text-anchor="middle" x="115.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Навигация: доступные функции</text>
+<text text-anchor="middle" x="115.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">платформы (W172)</text>
+</g>
+<!-- P&#45;&gt;F -->
+<g id="edge3" class="edge">
+<title>P&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M306.29,-171.94C270.15,-160.78 222.66,-146.11 184.1,-134.19"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="184.63,-131.72 177,-132 183.14,-136.53 184.63,-131.72"/>
+</g>
+<!-- T -->
+<g id="node5" class="node">
+<title>T</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M468,-132C468,-132 255,-132 255,-132 249,-132 243,-126 243,-120 243,-120 243,-104 243,-104 243,-98 249,-92 255,-92 255,-92 468,-92 468,-92 474,-92 480,-98 480,-104 480,-104 480,-120 480,-120 480,-126 474,-132 468,-132"/>
+<text text-anchor="middle" x="361.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Персональные задачи согласования</text>
+<text text-anchor="middle" x="361.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">(W173, FR&#45;053)</text>
+</g>
+<!-- P&#45;&gt;T -->
+<g id="edge4" class="edge">
+<title>P&#45;&gt;T</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M361.5,-171.75C361.5,-162.24 361.5,-150.22 361.5,-139.53"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="364.02,-139.24 361.5,-132.04 358.98,-139.24 364.02,-139.24"/>
+</g>
+<!-- N -->
+<g id="node6" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M748.5,-132C748.5,-132 512.5,-132 512.5,-132 506.5,-132 500.5,-126 500.5,-120 500.5,-120 500.5,-104 500.5,-104 500.5,-98 506.5,-92 512.5,-92 512.5,-92 748.5,-92 748.5,-92 754.5,-92 760.5,-98 760.5,-104 760.5,-104 760.5,-120 760.5,-120 760.5,-126 754.5,-132 748.5,-132"/>
+<text text-anchor="middle" x="630.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Внутренние уведомления пользователя</text>
+<text text-anchor="middle" x="630.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">(W174, FR&#45;060)</text>
+</g>
+<!-- P&#45;&gt;N -->
+<g id="edge5" class="edge">
+<title>P&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M421.87,-171.94C461.63,-160.71 513.97,-145.92 556.28,-133.97"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="557,-136.38 563.24,-132 555.63,-131.53 557,-136.38"/>
+</g>
+<!-- G -->
+<g id="node3" class="node">
+<title>G</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M606,-288C606,-288 375,-288 375,-288 369,-288 363,-282 363,-276 363,-276 363,-260 363,-260 363,-254 369,-248 375,-248 375,-248 606,-248 606,-248 612,-248 618,-254 618,-260 618,-260 618,-276 618,-276 618,-282 612,-288 606,-288"/>
+<text text-anchor="middle" x="490.5" y="-271.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Действующая принадлежность, роли и</text>
+<text text-anchor="middle" x="490.5" y="-259.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">права доступа</text>
+</g>
+<!-- G&#45;&gt;P -->
+<g id="edge2" class="edge">
+<title>G&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M457.95,-247.82C439.31,-236.84 415.9,-223.05 396.81,-211.81"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="398,-209.58 390.52,-208.1 395.44,-213.92 398,-209.58"/>
+</g>
+<!-- R -->
+<g id="node8" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M219,-52C219,-52 12,-52 12,-52 6,-52 0,-46 0,-40 0,-40 0,-12 0,-12 0,-6 6,0 12,0 12,0 219,0 219,0 225,0 231,-6 231,-12 231,-12 231,-40 231,-40 231,-46 225,-52 219,-52"/>
+<text text-anchor="middle" x="115.5" y="-35.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Отзыв разрешения: функция</text>
+<text text-anchor="middle" x="115.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">недоступна, включая сохранённую</text>
+<text text-anchor="middle" x="115.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ссылку</text>
+</g>
+<!-- F&#45;&gt;R -->
+<g id="edge7" class="edge">
+<title>F&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M115.5,-91.94C115.5,-82.34 115.5,-70.44 115.5,-59.46"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="118.02,-59.24 115.5,-52.04 112.98,-59.24 118.02,-59.24"/>
+</g>
+<!-- E -->
+<g id="node7" class="node">
+<title>E</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M458.5,-44C458.5,-44 264.5,-44 264.5,-44 258.5,-44 252.5,-38 252.5,-32 252.5,-32 252.5,-20 252.5,-20 252.5,-14 258.5,-8 264.5,-8 264.5,-8 458.5,-8 458.5,-8 464.5,-8 470.5,-14 470.5,-20 470.5,-20 470.5,-32 470.5,-32 470.5,-38 464.5,-44 458.5,-44"/>
+<text text-anchor="middle" x="361.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Нет назначений: пустая очередь</text>
+</g>
+<!-- T&#45;&gt;E -->
+<g id="edge6" class="edge">
+<title>T&#45;&gt;E</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M361.5,-91.94C361.5,-79.96 361.5,-64.39 361.5,-51.5"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="364.02,-51.47 361.5,-44.27 358.98,-51.47 364.02,-51.47"/>
+</g>
+</g>
+</svg>
