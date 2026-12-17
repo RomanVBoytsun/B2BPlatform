@@ -105,3 +105,16 @@ flowchart TD
 Пока подтверждение не получено, критический переход имеет контролируемый промежуточный статус «Ожидает подтверждения аудита» и не объявляется завершённым. Повтор команды с тем же idempotency key возвращает тот же статус. После восстановления Audit Service ожидающие события автоматически доставляются и переход завершается однократно. Неопределённый исход разрешается сверкой operation_id/event_id, без слепого повтора бизнес-эффекта.
 
 Критерии и сценарии отказа приведены в [ADR-132](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md).
+
+
+## Минимальные межсервисные контракты прототипа (ADR-133)
+
+- Синхронные команды/запросы: HTTP/JSON, контракт OpenAPI 3.1.
+- Асинхронные события: JSON через PostgreSQL Outbox/Inbox по ADR-128, схема каждого типа — JSON Schema с версией.
+- Общие атрибуты запроса: request_id, correlation_id, idempotency_key для повторяемых команд, доверенный actor/calling_service и проверяемый organization/tenant scope; expected_version при необходимости.
+- Общие атрибуты события: event_id, event_type, schema_version, occurred_at, producer, actor/subject при наличии, organization_id/service scope, aggregate_id/version, correlation_id, causation_id.
+- Получатель проверяет вызывающий сервис, субъект, организационное основание, версию и идемпотентность. Данные tenant/role из клиентского запроса сами по себе не считаются доверенными.
+- Caddy остаётся внешним reverse proxy; отдельный API Gateway и брокер в прототип не вводятся. Внутренние API не публикуются наружу без отдельного решения.
+- Контракты версионируются обратно совместимыми изменениями; несовместимое изменение получает новую версию. Секреты и избыточные данные не передаются.
+
+Детали и критерии проверки — [ADR-133](../project-management/06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md).
