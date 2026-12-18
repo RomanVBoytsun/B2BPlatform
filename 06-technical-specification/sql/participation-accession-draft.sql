@@ -8,7 +8,7 @@ CREATE TABLE app.accession_agreement (
     joining_organization_id uuid NOT NULL,
     internal_number text,
     signed_at timestamptz,
-    CONSTRAINT ck_accession_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(internal_number) >= 1),
+    CONSTRAINT ck_accession_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(btrim(internal_number)) > 0),
     CONSTRAINT ck_accession_signed_internal_number CHECK (signed_at IS NULL OR internal_number IS NOT NULL),
     effective_date date NOT NULL,
     termination_date date,
