@@ -18,7 +18,7 @@ paths:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/AuditEventEnvelope' }
+            schema: { $ref: '#/components/schemas/AuditEventSubmission' }
       description: Идемпотентность определяется исключительно eventId из тела Event Envelope. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется.
       responses:
         '202':
@@ -97,13 +97,12 @@ components:
       description: Указывается при наличии причинной команды или события.
       schema: { type: string }
   schemas:
-    AuditEventEnvelope:
+    AuditEventSubmission:
       type: object
       additionalProperties: false
-      required: [eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
+      required: [eventId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
       properties:
         eventId: { type: string, format: uuid }
-        producerServiceId: { type: string, description: Must match the authenticated service identity; the receiver derives/validates it from the service token and never trusts the body value alone. }
         category: { type: string }
         actorReference: { type: string }
         organizationId: { type: string, format: uuid }
@@ -123,10 +122,12 @@ components:
         duplicate: { type: boolean }
     AuditEvent:
       allOf:
-        - $ref: '#/components/schemas/AuditEventEnvelope'
+        - $ref: '#/components/schemas/AuditEventSubmission'
         - type: object
+          required: [auditEventId, producerServiceId]
           properties:
             auditEventId: { type: string, format: uuid, readOnly: true }
+            producerServiceId: { type: string, readOnly: true, description: Derived by Independent Audit from the authenticated service identity; never supplied by the producer. }
     ApiError:
       type: object
       required: [code, message, correlationId]
