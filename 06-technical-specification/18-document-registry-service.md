@@ -216,7 +216,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 - атомарность Outbox, повтор доставки и дедупликация;
 - отсутствие файловых, версионных, корреспондентских и ЭДО-операций.
 
-Детальные проверочные сценарии Document Registry: [DOC-01–DOC-99](24-remaining-service-test-cases.md#3-document-registry).
+Детальные проверочные сценарии Document Registry: [DOC-01–DOC-100](24-remaining-service-test-cases.md#3-document-registry).
 
 ### Матрица уровней тестирования
 
@@ -226,7 +226,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 |---|---|---|
 | Unit | Бизнес-правила карточки и внешнего номера, уникальность FR-049, валидация типа объекта и отсутствие внутренней нумерации | DOC-01–DOC-06, DOC-14, DOC-19, DOC-21–DOC-24, DOC-32–DOC-37, DOC-93 |
 | Integration | Contract coordinator, owner reference API, Document Registry, Access Management, Outbox/Inbox и восстановление частичных сбоев | DOC-09–DOC-10, DOC-13–DOC-20, DOC-25–DOC-31, DOC-34–DOC-41, DOC-47–DOC-50, DOC-53–DOC-65, DOC-72–DOC-80, DOC-97 |
-| Contract | OpenAPI, JSON Schema, event schema, operationId, HTTP/error contracts и трассируемость FR/AC | DOC-21–DOC-24, DOC-57, DOC-63, DOC-67, DOC-71–DOC-72, DOC-81–DOC-97 |
+| Contract | OpenAPI, JSON Schema, event schema, operationId, HTTP/error contracts и трассируемость FR/AC | DOC-21–DOC-24, DOC-57, DOC-63, DOC-67, DOC-71–DOC-72, DOC-81–DOC-97, DOC-100 |
 | Security | Actor Context, service identity, permission, organization scope, ClientGrant, Operation Permit и IDOR | DOC-08, DOC-11–DOC-20, DOC-51–DOC-56, DOC-60–DOC-65, DOC-75, DOC-78–DOC-83 |
 | Concurrency | Конкурирующая регистрация одинакового внешнего номера и конкурентный повтор одной идемпотентной команды | DOC-05, DOC-49–DOC-50, DOC-98–DOC-99 |
 | Failure | Недоступность зависимостей, потеря ответа, неизвестный исход, повтор доставки и восстановление после частичной фиксации | DOC-09–DOC-10, DOC-25–DOC-31, DOC-54, DOC-58, DOC-64–DOC-66, DOC-70, DOC-74, DOC-92 |
