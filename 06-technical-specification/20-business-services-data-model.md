@@ -104,7 +104,7 @@ ChatParticipant: chat_id, organization_id, user_id, membership_state, joined_at,
 
 Message: message_id, chat_id, sender_user_id, sender_organization_id, text, created_at. Только текст; вложения не входят. Порядок сообщений детерминирован серверной последовательностью внутри чата; клиент не задаёт sender identity.
 
-Notification: notification_id, recipient_user_id, event_category W190–W197, source_reference, occurred_at, importance, relevance, delivery_state, read_at, processed_state. Состояние прочтения персонально адресату; доставка и прочтение раздельны. DELIVERED требует delivered_at, а read_at допускается только после доставленного уведомления.
+Notification: notification_id, recipient_user_id, event_category W190–W197, source_reference, occurred_at, importance, relevance, delivery_state, delivered_at, read_at, processed_state, processed_at. Доставка, прочтение и обработка — независимые состояния. DELIVERED требует delivered_at; read_at допускается только после доставки; PROCESSED требует processed_at, PENDING — отсутствие processed_at.
 
 ## 7. Independent Audit
 
