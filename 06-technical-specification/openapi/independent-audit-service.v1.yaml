@@ -96,13 +96,13 @@ components:
       name: X-Causation-Id
       in: header
       required: false
-      description: Указывается при наличии причинной команды или события.
-      schema: { type: string }
+      description: UUID причинной команды или события; указывается при наличии.
+      schema: { type: string, format: uuid }
   schemas:
     AuditEventSubmission:
       type: object
       additionalProperties: false
-      required: [eventId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
+      required: [eventId, category, actorReference, organizationId, objectType, objectId, occurredAt, operationId, correlationId, result]
       properties:
         eventId: { type: string, format: uuid }
         category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
@@ -111,7 +111,7 @@ components:
         objectType: { type: string }
         objectId: { type: string, format: uuid }
         occurredAt: { type: string, format: date-time }
-        operationId: { type: [string, 'null'], format: uuid }
+        operationId: { type: string, format: uuid }
         correlationId: { type: string, format: uuid }
         result: { type: string }
     AuditReceipt:
