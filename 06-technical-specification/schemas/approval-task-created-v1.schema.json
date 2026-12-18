@@ -49,6 +49,7 @@
             "contractId",
             "stepId",
             "organizationId",
+            "assignedUserId",
             "approvalRevision"
           ],
           "properties": {
@@ -73,10 +74,7 @@
               "format": "uuid"
             },
             "assignedUserId": {
-              "type": [
-                "string",
-                "null"
-              ],
+              "type": "string",
               "format": "uuid"
             },
             "approvalRevision": {
@@ -96,28 +94,7 @@
               ]
             }
           },
-          "anyOf": [
-            {
-              "required": [
-                "assignedUserId"
-              ],
-              "properties": {
-                "assignedUserId": {
-                  "type": "string"
-                }
-              }
-            },
-            {
-              "required": [
-                "assignedRoleCode"
-              ],
-              "properties": {
-                "assignedRoleCode": {
-                  "type": "string"
-                }
-              }
-            }
-          ]
+          "required": ["assignedUserId"]
         },
         "schemaVersion": {
           "const": 1
