@@ -19,7 +19,7 @@ paths:
         content:
           application/json:
             schema: { $ref: '#/components/schemas/AuditEventSubmission' }
-      description: Идемпотентность определяется исключительно eventId из тела AuditEventSubmission. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется. correlationId в теле обязателен и должен в точности совпадать с X-Correlation-Id; при отсутствии или несовпадении возвращается 400 без записи AuditEvent/Inbox. correlationId в теле обязателен и должен в точности совпадать с X-Correlation-Id; при отсутствии или несовпадении возвращается 400 без записи AuditEvent/Inbox.
+      description: Идемпотентность определяется исключительно eventId из тела AuditEventSubmission. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется. correlationId в теле обязателен и должен в точности совпадать с X-Correlation-Id; при отсутствии или несовпадении возвращается 400 без записи AuditEvent/Inbox.
       responses:
         '200':
           description: Событие устойчиво записано или ранее записано с тем же eventId и содержимым; ответ возвращается только после commit AuditEvent и Inbox
