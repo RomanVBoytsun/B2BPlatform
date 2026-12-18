@@ -121,6 +121,7 @@
 | DOC-87 | Сверить FR-047–049 строку матрицы 06.31 с тестовым покрытием Document Registry | Матрица ссылается на актуальный диапазон DOC-01–DOC-87 и не оставляет устаревшую ссылку DOC-01–05 |
 | DOC-88 | Выполнить статическую сверку всех 12 OpenAPI drafts | Всего 100 operationId; дубли operationId и path не обнаружены; инвентаризация 06.34 совпадает с фактическими YAML. Это не заменяет OpenAPI lint и JSON Schema validation |
 | DOC-89 | Сверить типы и состав Outbox envelope с 06.25 | `schema_version` имеет тип integer; outbox_event хранит aggregate_type, operation_id, tenant_id и остальные обязательные поля envelope; Inbox schema_version также integer |
+| DOC-90 | Проверить версионирование общего инфраструктурного DDL после изменения envelope | Текущие bundles используют shared-infrastructure-v1.0.1.sql; прежний v1.0.0 сохранён как историческая редакция; Migration Bundle фиксирует применённую версию |
 
 ## 4. Workflow & Approval
 
