@@ -115,10 +115,10 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [contractId, contractType, ownerOrganizationId]
+                required: [contractId, registeredObjectType, ownerOrganizationId]
                 properties:
                   contractId: { type: string, format: uuid }
-                  contractType: { type: string, const: TRANSPORT_ORGANIZATION }
+                  registeredObjectType: { type: string, const: TRANSPORT_ORGANIZATION }
                   ownerOrganizationId: { type: string, format: uuid }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
