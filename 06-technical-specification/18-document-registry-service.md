@@ -218,7 +218,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 - атомарность Outbox, повтор доставки и дедупликация;
 - отсутствие файловых, версионных, корреспондентских и ЭДО-операций.
 
-Детальные проверочные сценарии Document Registry: [DOC-01–DOC-100](24-remaining-service-test-cases.md#3-document-registry).
+Детальные проверочные сценарии Document Registry: [DOC-01–DOC-101](24-remaining-service-test-cases.md#3-document-registry).
 
 ### Матрица уровней тестирования
 
