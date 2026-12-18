@@ -153,6 +153,7 @@
 | DOC-100 | Передать пустые `externalNumber` или `source` через API и проверить физическую БД | OpenAPI отклоняет пустые строки; PostgreSQL CHECK constraints `ck_external_legal_number_value` и `ck_external_legal_number_source` независимо запрещают их сохранение |
 | DOC-101 | Вызвать смешанную bearerAuth/serviceAuth-операцию без Actor headers и с подменёнными Actor headers | Для serviceAuth отсутствие любого из двух заголовков X-Actor-Id/X-Organization-Id отклоняется; при bearerAuth контекст формируется сервером, подменённые заголовки игнорируются |
 | DOC-102 | Зарегистрировать внешний юридический номер с датой, отличной от текущей системной даты | API принимает `externalNumberDate` как дату, введённую пользователем; значение сохраняется в `external_number_date`, а системный `created_at` фиксируется отдельно и не подменяет дату внешнего номера |
+| DOC-103 | Получить внешний юридический номер через Contract и Participation API | Обе read-only проекции возвращают `externalNumberDate` с тем же пользовательским значением, которое хранит Document Registry; устаревшее имя `registeredAt` отсутствует |
 
 ## 4. Workflow & Approval
 
