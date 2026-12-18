@@ -2,7 +2,8 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Contract Service API
   version: 1.0.0-draft
-  description: Проект контракта для единственного хозяйственного типа прототипа — договора организации перевозок.
+  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. Внутренний номер выдаёт Document Registry.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
 paths:
@@ -13,15 +14,28 @@ paths:
       parameters:
         - name: search
           in: query
-          required: false
           schema: { type: string }
         - name: status
           in: query
-          required: false
           schema: { type: string, enum: [DRAFT, ON_APPROVAL, APPROVED, SIGNED, COMPLETED, CANCELLED] }
+        - name: direction
+          in: query
+          schema: { type: string, enum: [INCOMING, OUTGOING] }
+        - name: contractType
+          in: query
+          schema: { type: string, const: TRANSPORT_ORGANIZATION }
+        - name: responsibleEmployeeId
+          in: query
+          schema: { type: string, format: uuid }
+        - name: periodFrom
+          in: query
+          schema: { type: string, format: date }
+        - name: periodTo
+          in: query
+          schema: { type: string, format: date }
       responses:
         '200':
-          description: Реестр
+          description: Договоры в разрешённой выборке; недоступные записи не раскрываются
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ContractPage' }
@@ -39,7 +53,7 @@ paths:
             schema: { $ref: '#/components/schemas/ContractCreate' }
       responses:
         '201':
-          description: Проект создан
+          description: Проект создан; внутренний номер получен от Document Registry
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -49,16 +63,13 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
   /api/v1/contracts/{contractId}:
     parameters:
-      - name: contractId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/ContractId'
     get:
       operationId: getContract
       summary: Получить карточку договора
       responses:
         '200':
-          description: Карточка
+          description: Карточка в разрешённом scope
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -91,10 +102,7 @@ paths:
       operationId: submitContractForApproval
       summary: Запустить предопределённое согласование
       parameters:
-        - name: contractId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
       responses:
         '202':
@@ -106,19 +114,51 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /internal/api/v1/contracts/{contractId}/approval-result:
+    post:
+      operationId: applyApprovalResult
+      summary: Применить подтверждённый итог маршрутов Workflow
+      description: Только доверенный Workflow service identity. Contract проверяет итог обеих сторон и самостоятельно меняет статус; Workflow не изменяет Contract DB.
+      security:
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ApprovalResult' }
+      responses:
+        '200':
+          description: Результат применён
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Contract' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
   /api/v1/contracts/{contractId}/mark-signed:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
       parameters:
-        - name: contractId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [signedAt]
+              properties:
+                signedAt: { type: string, format: date-time }
       responses:
         '200':
-          description: Статус Подписан зафиксирован
+          description: Статус SIGNED зафиксирован; снимки реквизитов сторон сохранены
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -128,12 +168,9 @@ paths:
   /api/v1/contracts/{contractId}/complete:
     post:
       operationId: completeContract
-      summary: Завершить договор
+      summary: Завершить подписанный договор
       parameters:
-        - name: contractId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: false
@@ -153,13 +190,111 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/contracts/{contractId}/cancel:
+    post:
+      operationId: cancelContract
+      summary: Отменить договор до подписания
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: { type: string, minLength: 1 }
+      responses:
+        '200':
+          description: Договор отменён
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Contract' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/contracts/{contractId}/history:
+    get:
+      operationId: getContractHistory
+      summary: Получить историю изменений договора в разрешённом scope
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+      responses:
+        '200':
+          description: История договора
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ContractHistoryEntry' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/contracts/{contractId}/documents:
+    post:
+      operationId: linkDocumentToContract
+      summary: Связать договор с существующей карточкой документа
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [documentCardId]
+              properties:
+                documentCardId: { type: string, format: uuid }
+      responses:
+        '201':
+          description: Связь создана; новая карточка документа не создаётся
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/contracts/{contractId}/documents/{documentCardId}:
+    delete:
+      operationId: unlinkDocumentFromContract
+      summary: Удалить связь с карточкой документа без удаления самого документа
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+        - name: documentCardId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204': { description: Связь удалена }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
   parameters:
+    ContractId:
+      name: contractId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -171,6 +306,13 @@ components:
       required: true
       schema: { type: string }
   schemas:
+    ContractPartyInput:
+      type: object
+      additionalProperties: false
+      required: [organizationId, role]
+      properties:
+        organizationId: { type: string, format: uuid }
+        role: { type: string, enum: [CUSTOMER, EXECUTOR] }
     ContractCreate:
       type: object
       additionalProperties: false
@@ -183,6 +325,17 @@ components:
         subject: { type: string, minLength: 1 }
         validFrom: { type: string, format: date }
         validTo: { type: [string, 'null'], format: date }
+        conclusionDate: { type: [string, 'null'], format: date }
+        registrationDate: { type: [string, 'null'], format: date }
+        effectiveDate: { type: [string, 'null'], format: date }
+        contractNumber: { type: [string, 'null'] }
+        terms: { $ref: '#/components/schemas/ContractTerms' }
+        representatives:
+          type: array
+          items: { $ref: '#/components/schemas/ContractRepresentative' }
+        signatories:
+          type: array
+          items: { $ref: '#/components/schemas/ContractSignatory' }
     ContractUpdate:
       type: object
       additionalProperties: false
@@ -192,21 +345,96 @@ components:
         subject: { type: string, minLength: 1 }
         validFrom: { type: string, format: date }
         validTo: { type: [string, 'null'], format: date }
+        conclusionDate: { type: [string, 'null'], format: date }
+        registrationDate: { type: [string, 'null'], format: date }
+        effectiveDate: { type: [string, 'null'], format: date }
+        terms: { $ref: '#/components/schemas/ContractTerms' }
+        representatives:
+          type: array
+          items: { $ref: '#/components/schemas/ContractRepresentative' }
+        signatories:
+          type: array
+          items: { $ref: '#/components/schemas/ContractSignatory' }
+    ContractTerms:
+      type: object
+      additionalProperties: false
+      required: [subject, mainConditions]
+      properties:
+        subject: { type: string, minLength: 1 }
+        mainConditions: { type: string, minLength: 1 }
+    ContractRepresentative:
+      type: object
+      additionalProperties: false
+      required: [partyRole, details]
+      properties:
+        partyRole: { type: string, enum: [CUSTOMER, EXECUTOR] }
+        details: { type: object, additionalProperties: true }
+    ContractSignatory:
+      type: object
+      additionalProperties: false
+      required: [partyRole, details]
+      properties:
+        partyRole: { type: string, enum: [CUSTOMER, EXECUTOR] }
+        details: { type: object, additionalProperties: true }
+    ContractResponsible:
+      type: object
+      additionalProperties: false
+      required: [partyRole, employeeId]
+      properties:
+        partyRole: { type: string, enum: [CUSTOMER, EXECUTOR] }
+        employeeId: { type: string, format: uuid }
     Contract:
       type: object
       additionalProperties: false
-      required: [contractId, contractType, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status]
+      required: [contractId, contractType, internalNumber, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status, contractVersion]
       properties:
         contractId: { type: string, format: uuid, readOnly: true }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
+        internalNumber: { type: string, readOnly: true }
+        contractNumber: { type: [string, 'null'] }
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         name: { type: string }
         subject: { type: string }
+        conclusionDate: { type: [string, 'null'], format: date }
+        registrationDate: { type: [string, 'null'], format: date }
+        effectiveDate: { type: [string, 'null'], format: date }
         validFrom: { type: string, format: date }
         validTo: { type: [string, 'null'], format: date }
         actualTerminationDate: { type: [string, 'null'], format: date }
         status: { type: string, enum: [DRAFT, ON_APPROVAL, APPROVED, SIGNED, COMPLETED, CANCELLED] }
+        representatives:
+          type: array
+          items: { $ref: '#/components/schemas/ContractRepresentative' }
+        signatories:
+          type: array
+          items: { $ref: '#/components/schemas/ContractSignatory' }
+        responsibles:
+          type: array
+          items: { $ref: '#/components/schemas/ContractResponsible' }
+        terms: { $ref: '#/components/schemas/ContractTerms' }
+        contractVersion: { type: integer, minimum: 1, readOnly: true }
+    ApprovalResult:
+      type: object
+      additionalProperties: false
+      required: [outcome, customerRouteCompleted, executorRouteCompleted, workflowOperationId]
+      properties:
+        outcome: { type: string, enum: [APPROVED, REFUSED] }
+        customerRouteCompleted: { type: boolean }
+        executorRouteCompleted: { type: boolean }
+        workflowOperationId: { type: string, format: uuid }
+    ContractHistoryEntry:
+      type: object
+      additionalProperties: false
+      required: [historyId, changeType, initiatedByUserId, occurredAt]
+      properties:
+        historyId: { type: string, format: uuid }
+        changeType: { type: string }
+        previousStatus: { type: [string, 'null'] }
+        newStatus: { type: [string, 'null'] }
+        initiatedByUserId: { type: string, format: uuid }
+        occurredAt: { type: string, format: date-time }
+        operationId: { type: string, format: uuid }
     ContractPage:
       type: object
       required: [items]
