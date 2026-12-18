@@ -241,7 +241,7 @@ components:
           type: string
           format: date
         internalNumber:
-          type: string
+          type: [string, 'null']
           minLength: 1
           description: Необязателен до подписания; изменяется только Владельцем платформы.
     AccessionAgreementUpdate:
