@@ -93,7 +93,7 @@ Document Registry не вводит собственную матрицу рол
 ### 4.2 Проверка целевого договорного объекта
 
 До регистрации внешнего номера и выдачи внутреннего номера Document Registry проверяет целевой объект через минимальный внутренний API сервиса-владельца:
-- `TRANSPORT_CONTRACT` — `Contract Service: getContractRegistrationReference`;
+- `TRANSPORT_ORGANIZATION` (значение `contractType`, возвращаемое Contract Service) — `Contract Service: getContractRegistrationReference`;
 - `ACCESSION_AGREEMENT` — `Participation & Accession Service: getAccessionRegistrationReference`.
 
 Оба вызова выполняются с service identity. Если исходная операция инициирована пользователем, передаётся проверяемый Actor Context по API-012. Владелец возвращает только идентификатор объекта, подтверждённый тип и owner_organization_id, не раскрывая остальные реквизиты. Document Registry сопоставляет подтверждённую организацию с проверенным Actor Context и проверяет соответствие типа. Допустимый вид нумерации выводится из подтверждённого registeredObjectType по фиксированным правилам прототипа; documentType не принимается от потребителя. Для карточек DocumentCard допустимые document_type и status проверяются по серверному каталогу; полный состав каталога остаётся S08-Q02. Идентификатор и организация из тела запроса не считаются доказательством существования или владения объектом. При отсутствии объекта, несовпадении типа или организации регистрация отклоняется; межсервисный FK и прямое чтение чужой БД не используются.
