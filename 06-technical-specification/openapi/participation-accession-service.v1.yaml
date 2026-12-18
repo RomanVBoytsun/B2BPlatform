@@ -57,8 +57,8 @@ paths:
   /internal/api/v1/accession-agreements/{agreementId}/registration-reference:
     get:
       operationId: getAccessionRegistrationReference
-      summary: Подтвердить договор присоединения для регистрации внешнего номера
-      description: Закрытый вызов Document Registry. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются только agreementId, тип объекта и ownerOrganizationId, без остальных реквизитов договора.
+      summary: Подтвердить договор присоединения для нумерации и регистрации внешнего номера
+      description: Закрытый вызов Document Registry. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются agreementId, тип объекта и обе стороны договора — ownerOrganizationId и joiningOrganizationId; прочие реквизиты не раскрываются.
       security:
         - serviceAuth: []
       parameters:
@@ -71,11 +71,12 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [agreementId, registeredObjectType, ownerOrganizationId]
+                required: [agreementId, registeredObjectType, ownerOrganizationId, joiningOrganizationId]
                 properties:
                   agreementId: { type: string, format: uuid }
                   registeredObjectType: { type: string, const: ACCESSION_AGREEMENT }
                   ownerOrganizationId: { type: string, format: uuid }
+                  joiningOrganizationId: { type: string, format: uuid }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
