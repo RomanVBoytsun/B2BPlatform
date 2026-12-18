@@ -113,15 +113,15 @@ DECOMMISSIONED — отдельное состояние окончательн�
 
 Машинно-читаемый контракт: [tenant-lifecycle-service.v1.yaml](openapi/tenant-lifecycle-service.v1.yaml).
 
-| operationId | Назначение |
-|---|---|
-| createOrGetTenant | Идемпотентно создать/получить Tenant по подтверждённому основанию |
-| getTenant | Получить состояние Tenant и setup_state |
-| initializeTenant | Запустить/продолжить первоначальную настройку |
-| markTenantReady | Зафиксировать готовность после проверок всех обязательных БД и первого администратора |
-| changeTenantType | Изменить CLIENT/USER при подтверждённом основании и актуальной версии |
-| terminateTenant | Прекратить Tenant только при отсутствии всех оснований |
-| getTenantPlacements | Получить каталог размещений в закрытом сервисном контексте |
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| createOrGetTenant | Идемпотентно создать/получить Tenant по подтверждённому основанию | FR-021/AC-21 | TEN-01–02 |
+| getTenant | Получить состояние Tenant и setup_state | FR-021/AC-21, FR-023/AC-23, FR-024/AC-24 | TEN-06–08 |
+| initializeTenant | Запустить/продолжить первоначальную настройку | FR-022/AC-22 | TEN-03–04 |
+| markTenantReady | Зафиксировать готовность после проверок всех обязательных БД и первого администратора | FR-022/AC-22 | TEN-03–05 |
+| changeTenantType | Изменить CLIENT/USER при подтверждённом основании и актуальной версии | FR-023/AC-23 | TEN-06–08 |
+| terminateTenant | Прекратить Tenant только при отсутствии всех оснований | FR-024/AC-24 | TEN-07–08 |
+| getTenantPlacements | Получить каталог размещений в закрытом сервисном контексте | FR-025/AC-25 | TEN-09 |
 
 Все внутренние endpoints используют HTTPS, service identity и проверяемый Actor Context по 06.3/06.7. Клиент не выбирает физическую БД, database_name, service_id или storage placement. Команды идемпотентны; конкурентные изменения защищены concurrency token.
 
