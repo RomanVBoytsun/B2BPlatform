@@ -31,6 +31,7 @@ organization_id определяется сервером из текущего 
 | POST | /api/v1/contracts/{contractId}/complete | Завершить договор |
 | POST | /api/v1/contracts/{contractId}/cancel | Отменить до подписания |
 | GET | /api/v1/contracts/{contractId}/history | Получить доступную историю |
+| POST | /api/v1/contracts/{contractId}/document-registration | Зарегистрировать карточку документа через Document Registry и сохранить связь с договором (FR-047) |
 | GET | /api/v1/contracts/{contractId}/documents | Получить связанные карточки документов в разрешённой области |
 
 Contract Service проверяет статус и права. Workflow не обновляет Contract DB напрямую. Внешний юридический номер, источник и дата регистрируются в Document Registry; Contract API представляет их как read-only данные из сервиса-владельца и не принимает/не хранит их самостоятельно. Изменения после запуска согласования ограничиваются согласованной моделью версий карточки; точное правило требуется утвердить до реализации.
