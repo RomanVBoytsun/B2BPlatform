@@ -130,7 +130,7 @@ Workforce инициирует команду Keycloak и фиксирует р�
 | getAccountState | Получение синхронизированного состояния внешней учётной записи | FR-010/016 |
 | initiateAccountRecovery | Инициация перехода к Keycloak recovery flow; не реализует восстановление пароля в Workforce | FR-012/017 |
 
-Назначение/отзыв ролей и получение окончательного permission decision выполняются Access Management, не Workforce. Операции Workforce проверяют service identity, Actor Context, permission и организационный scope. Пагинация остаётся в формате конкретных draft до отдельного решения.
+Назначение/отзыв ролей и получение окончательного permission decision выполняются Access Management, не Workforce. Операции Workforce проверяют service identity, Actor Context, permission и организационный scope. В прототипе `listEmployees`, `listPositions` и `listUsers` возвращают полные коллекции в разрешённом организационном scope без пагинации; используются только явно описанные OpenAPI фильтры. Универсальный формат пагинации не вводится по правилам 06.7.
 
 ## 6. События
 
