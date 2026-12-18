@@ -3,7 +3,7 @@
 -- Apply the complete template independently to each organization_id + service_id service database.
 -- This creates local tables in that database; it does NOT create shared runtime
 -- tables or a shared database across services/organizations (ADR-127/128/144).
--- v1.0.2 aligns schema_version and the stored event envelope with 06.25.
+-- v1.0.2 aligns aggregate_version minimum with Event Envelope v1 (>= 1).
 -- Retention periods, retry intervals, worker concurrency and claim algorithms
 -- remain service/operation configuration and are not prescribed here.
 
