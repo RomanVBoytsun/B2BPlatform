@@ -19,6 +19,10 @@ CREATE TABLE app.document_card (
     updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Indexes for confirmed Document Registry list/read scenarios.
+CREATE INDEX ix_document_card_owner_organization_id_document_type
+    ON app.document_card (owner_organization_id, document_type);
+
 -- Immutable result of NumberSeries allocation.
 -- Each contracting party may have its own number for the same contract object.
 CREATE TABLE app.internal_registration_number (
@@ -58,6 +62,11 @@ CREATE TABLE app.external_legal_number (
     CONSTRAINT uq_external_legal_number_scope
         UNIQUE (registering_organization_id, document_type, external_number)
 );
+
+-- Supports party-scoped retrieval of external numbers for a confirmed contract object.
+CREATE INDEX ix_external_legal_number_registered_object_type_registered_object_id_registering_organization_id
+    ON app.external_legal_number
+       (registered_object_type, registered_object_id, registering_organization_id);
 
 -- Cross-service references (object IDs and employee IDs) have no cross-database FK.
 -- ContractDocumentReference is owned and persisted by Contract Service, not here.
