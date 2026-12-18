@@ -41,13 +41,26 @@ BEGIN
         RAISE EXCEPTION 'Contract owner and parties are immutable'
             USING ERRCODE = '23514';
     END IF;
-    IF OLD.signed_at IS NOT NULL
-       AND (
-           NEW.internal_number IS DISTINCT FROM OLD.internal_number
+    IF OLD.signed_at IS NOT NULL THEN
+        IF NEW.internal_number IS DISTINCT FROM OLD.internal_number
            OR NEW.signed_at IS DISTINCT FROM OLD.signed_at
-       ) THEN
-        RAISE EXCEPTION 'Signed contract internal number and signed_at are immutable'
-            USING ERRCODE = '23514';
+           OR NEW.name IS DISTINCT FROM OLD.name
+           OR NEW.subject IS DISTINCT FROM OLD.subject
+           OR NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date
+           OR NEW.registration_date IS DISTINCT FROM OLD.registration_date
+           OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
+           OR NEW.valid_from IS DISTINCT FROM OLD.valid_from
+           OR NEW.valid_to IS DISTINCT FROM OLD.valid_to
+           OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
+           OR NEW.executor_organization_id IS DISTINCT FROM OLD.executor_organization_id THEN
+            RAISE EXCEPTION 'Signed contract terms and parties are immutable'
+                USING ERRCODE = '23514';
+        END IF;
+        IF NEW.status IS DISTINCT FROM OLD.status
+           AND NOT (OLD.status = 'SIGNED' AND NEW.status = 'COMPLETED') THEN
+            RAISE EXCEPTION 'Invalid status change for signed contract'
+                USING ERRCODE = '23514';
+        END IF;
     END IF;
     RETURN NEW;
 END;
@@ -57,6 +70,33 @@ CREATE TRIGGER trg_contract_signed_number_immutability
 BEFORE UPDATE OF internal_number, signed_at, owner_organization_id, customer_organization_id, executor_organization_id ON app.contract
 FOR EACH ROW
 EXECUTE FUNCTION app.enforce_contract_signed_number_immutability();
+
+CREATE OR REPLACE FUNCTION app.prevent_signed_contract_child_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+DECLARE
+    v_contract_id uuid;
+    v_signed_at timestamptz;
+BEGIN
+    v_contract_id := COALESCE(NEW.contract_id, OLD.contract_id);
+    SELECT signed_at INTO v_signed_at
+      FROM app.contract
+     WHERE contract_id = v_contract_id;
+    IF v_signed_at IS NOT NULL THEN
+        RAISE EXCEPTION 'Signed contract content is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_contract_party_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
@@ -83,6 +123,10 @@ CREATE TABLE app.contract_party_snapshot (
     CONSTRAINT uq_contract_party_snapshot UNIQUE (contract_id, party_role)
 );
 
+CREATE TRIGGER trg_contract_party_snapshot_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party_snapshot
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
 CREATE TABLE app.contract_representative (
     representative_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
@@ -92,6 +136,10 @@ CREATE TABLE app.contract_representative (
 );
 CREATE INDEX ix_contract_representative_party
     ON app.contract_representative (contract_id, party_role);
+
+CREATE TRIGGER trg_contract_representative_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_representative
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
 CREATE TABLE app.contract_signatory (
     signatory_id uuid PRIMARY KEY,
@@ -103,11 +151,19 @@ CREATE TABLE app.contract_signatory (
 CREATE INDEX ix_contract_signatory_party
     ON app.contract_signatory (contract_id, party_role);
 
+CREATE TRIGGER trg_contract_signatory_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_signatory
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
 CREATE TABLE app.contract_terms (
     contract_id uuid PRIMARY KEY REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
     terms_data jsonb NOT NULL,
     updated_at timestamptz NOT NULL DEFAULT now()
 );
+
+CREATE TRIGGER trg_contract_terms_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_terms
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
 CREATE TABLE app.contract_responsible (
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
@@ -145,7 +201,7 @@ CREATE INDEX ix_contract_history_contract_time
 
 -- Organization, Employee, User, DocumentCard and Workflow IDs are cross-service references; no cross-database FKs.
 -- The contract's manually entered internal_number is stored directly on app.contract; Document Registry does not issue or store it.
--- Each organization-specific Contract DB stores only the number manually entered for its organization under ADR-127; the value is not changed after registration in Stage 0.
+-- One internal_number belongs to owner_organization_id; it may be absent/edited until signing and is frozen with the signed contract.
 -- External legal number, source and date are owned by Document Registry and are not persisted here.
 -- Representatives/signatories and party snapshots store only details actually present in the contract;
 -- exact JSON attributes must be mapped from approved W138-W139 content, not invented.
