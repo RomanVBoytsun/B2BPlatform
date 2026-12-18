@@ -316,4 +316,6 @@ components:
       description: Конфликт состояния, идемпотентности или уникальности
       content:
         application/json:
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
           schema: { $ref: '#/components/schemas/ApiError' }
