@@ -40,7 +40,7 @@ Document Registry не владеет:
 
 ## 3. Акторы и сценарии
 
-Акторы — уполномоченные пользователи организации-владельца карточки и доверенные сервисы Contract и Participation & Accession. Для сквозной регистрации карточки по FR-047 координатором является Contract Service, поскольку он владеет связью ContractDocumentReference. Конкретные роли и permissions определяются общей моделью авторизации и не расширяются этой спецификацией.
+Акторы — уполномоченные пользователи организации-владельца карточки и доверенные сервисы Contract, Participation & Accession и Counterparty. Counterparty использует Document Registry только для чтения связанных карточек в разрешённой организационной области в рамках W108; создание карточек и регистрационные операции ему не предоставляются. Для сквозной регистрации карточки по FR-047 координатором является Contract Service, поскольку он владеет связью ContractDocumentReference. Конкретные роли и permissions определяются общей моделью авторизации и не расширяются этой спецификацией.
 
 ### 3.1 Регистрация карточки (FR-047)
 
@@ -71,7 +71,7 @@ Contract Service проверяет обе стороны связи и фикс
 | Операция | Тип | Вызывающий | Назначение |
 |---|---|---|---|
 | listDocumentCards | Query | Пользователь | Реестр в разрешённой области; permission `document.read` |
-| getDocumentCard | Query | Пользователь / доверенный сервис | Получить карточку в разрешённой области; permission `document.read` |
+| getDocumentCard | Query | Пользователь / доверенный сервис Contract или Counterparty | Получить карточку в разрешённой области; Counterparty — только для чтения связанных документов по W108; permission `document.read` |
 | createDocumentCard | Command | Только Contract Service — координатор FR-047 | Создать карточку; service identity + Actor Context с `document.register`; идемпотентность обязательна; прямой пользовательский вызов запрещён |
 | assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер от имени стороны из Actor Context; результат содержит numberingOrganizationId и assignedNumber |
 | registerExternalLegalNumber | Command | Уполномоченный пользователь / доверенный backend с Actor Context | Зарегистрировать внешний номер, источник и дату; permission `document.register` и право на целевой договорный объект |
