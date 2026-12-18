@@ -6,7 +6,6 @@ CREATE TABLE app.accession_agreement (
     accession_agreement_id uuid PRIMARY KEY,
     owner_organization_id uuid NOT NULL,
     joining_organization_id uuid NOT NULL,
-    internal_number text NOT NULL,
     effective_date date NOT NULL,
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
@@ -24,9 +23,23 @@ CREATE TABLE app.accession_agreement (
             OR
             (state = 'TERMINATED' AND termination_date IS NOT NULL AND terminated_at IS NOT NULL)
         ),
-    CONSTRAINT uq_accession_internal_number
-        UNIQUE (internal_number)
 );
+-- One internal number per accession agreement and numbering organization.
+-- Each organization has a separate Participation & Accession DB under ADR-127.
+CREATE TABLE app.accession_internal_number (
+    accession_internal_number_id uuid NOT NULL,
+    accession_agreement_id uuid NOT NULL
+        REFERENCES app.accession_agreement(accession_agreement_id) ON DELETE RESTRICT,
+    numbering_organization_id uuid NOT NULL,
+    assigned_number text NOT NULL,
+    assigned_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT pk_accession_internal_number PRIMARY KEY (accession_internal_number_id),
+    CONSTRAINT uq_accession_internal_number_party UNIQUE (accession_agreement_id, numbering_organization_id),
+    CONSTRAINT uq_accession_internal_number_value UNIQUE (numbering_organization_id, assigned_number)
+);
+CREATE INDEX ix_accession_internal_number_agreement
+    ON app.accession_internal_number (accession_agreement_id);
+
 CREATE INDEX ix_accession_joining_org
     ON app.accession_agreement (joining_organization_id, effective_date DESC);
 
