@@ -28,6 +28,7 @@
 | CON-08 | Досрочно завершить | Сохранена actual_termination_date; ClientGrant остаётся действующим |
 | CON-09 | Повторить команду mark-signed/complete | Нет повторного бизнес-эффекта |
 | CON-10 | Создать договор с вручную введённым внутренним номером, затем выполнить разрешённое изменение других реквизитов проекта | `internalNumber` сохраняется без изменения; поле отсутствует в ContractUpdate, попытка передать его отклоняется схемой `additionalProperties: false` |
+| CON-11 | Передать пустой `internalNumber` при создании договора организации перевозок | OpenAPI `minLength: 1` и PostgreSQL CHECK `ck_contract_internal_number_nonempty` независимо запрещают пустую строку |
 
 ## 3. Document Registry
 
