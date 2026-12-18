@@ -39,7 +39,7 @@
 | SEC-006 | Runtime DB роли не имеют SUPERUSER, BYPASSRLS, CREATEDB, CREATEROLE, DDL и владения объектами. |
 | SEC-007 | Runtime роль не имеет доступа к БД другого микросервиса и административному контуру. |
 | SEC-008 | Подмена tenant/organization/service scope отклоняется сервером. |
-| SEC-009 | Защищённые операции используют Access Management и operation permit согласно архитектуре. |
+| SEC-009 | Защищённые операции используют Access Management и Operation Permit согласно архитектуре. |
 | SEC-010 | Отзыв ClientGrant блокирует новые permit; неизвестный исход операции не позволяет преждевременно завершить отзыв. |
 | SEC-011 | Секреты не хранятся в Git, образах, исходниках, открытых конфигурациях, логах и трассировках. |
 | SEC-012 | Внутренние API, provisioning и административные endpoints не публикуются через Caddy. |
