@@ -57,8 +57,8 @@ paths:
   /internal/api/v1/accession-agreements/{agreementId}/registration-reference:
     get:
       operationId: getAccessionRegistrationReference
-      summary: Подтвердить договор присоединения для нумерации и регистрации внешнего номера
-      description: Закрытый вызов Document Registry. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются agreementId, тип объекта и обе стороны договора — ownerOrganizationId и joiningOrganizationId; прочие реквизиты не раскрываются.
+      summary: Подтвердить договор присоединения для регистрации внешнего номера
+      description: Закрытый вызов Document Registry для проверки сторон при регистрации внешнего юридического номера. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются agreementId, тип объекта и обе стороны договора — ownerOrganizationId и joiningOrganizationId; прочие реквизиты не раскрываются.
       security:
         - serviceAuth: []
       parameters:
@@ -180,7 +180,7 @@ components:
     AccessionAgreementCreate:
       type: object
       additionalProperties: false
-      required: [joiningOrganizationId, effectiveDate]
+      required: [joiningOrganizationId, effectiveDate, internalNumber]
       properties:
         joiningOrganizationId:
           type: string
@@ -188,28 +188,21 @@ components:
         effectiveDate:
           type: string
           format: date
+        internalNumber:
+          type: string
+          minLength: 1
+          description: Внутренний номер, вручную указанный Владельцем.
     AccessionAgreement:
       type: object
       additionalProperties: false
-      required: [agreementId, ownerOrganizationId, joiningOrganizationId, effectiveDate, internalNumbers, state]
+      required: [agreementId, ownerOrganizationId, joiningOrganizationId, effectiveDate, internalNumber, state]
       properties:
         agreementId: { type: string, format: uuid, readOnly: true }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         joiningOrganizationId: { type: string, format: uuid, readOnly: true }
         effectiveDate: { type: string, format: date }
         terminationDate: { type: [string, 'null'], format: date }
-        internalNumbers:
-          type: array
-          minItems: 1
-          readOnly: true
-          description: Обязательная коллекция внутренних номеров в контексте текущей организации; после регистрации содержит номер этой организации. В каждой отдельной БД Participation & Accession по ADR-127 хранится только номер этой организации; межорганизационная агрегация не выполняется.
-          items:
-            type: object
-            additionalProperties: false
-            required: [numberingOrganizationId, assignedNumber]
-            properties:
-              numberingOrganizationId: { type: string, format: uuid }
-              assignedNumber: { type: string }
+        internalNumber: { type: string, minLength: 1, description: Внутренний номер Владельца, указанный вручную }
         externalLegalNumbers:
           type: array
           readOnly: true
