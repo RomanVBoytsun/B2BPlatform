@@ -15,6 +15,8 @@ Independent Audit Service — единственный владелец прин
 
 Audit DB использует `infra.inbox_event` из общего шаблона v1.0.2 по ADR-144 для дедупликации входящих событий. Запись Inbox и `app.audit_event` выполняется одной транзакцией. Собственный Outbox для Independent Audit не требуется, поскольку сервис не публикует доменные события; `event_id` в `app.audit_event` дополнительно защищён UNIQUE.
 
+Для записи в общий Inbox применяется отображение: `event_id=eventId`; `event_type=audit.event-submission.v1`; `schema_version=1`; `producer_service_id` определяется по проверенной service identity; `operation_id=operationId`; `correlation_id=correlationId`; `causation_id` берётся из `X-Causation-Id` при наличии. `operationId` обязателен во входном `AuditEventSubmission`, чтобы соответствовать `infra.inbox_event.operation_id NOT NULL`.
+
 ### Состав аудиторского факта
 
 Запись должна позволять установить категорию действия, субъекта, организацию, объект, время и результат. В зависимости от применимой категории дополнительно передаются operation/correlation identifiers и минимальный контекст, необходимый для объяснения действия. Полные карточки, содержимое чатов, access tokens, пароли, секреты и избыточные персональные данные не передаются.
