@@ -1,7 +1,7 @@
 # 06.31. Матрица технической трассировки FR к компонентам и испытаниям
 
 - **Назначение:** связать функциональные требования этапа 0 с владельцами технической реализации и существующими проверками.
-- **Статус:** первичная трассировка по группам FR; не заменяет пооперационную матрицу FR/AC → endpoint/event → field → test.
+- **Статус:** группировка FR и владельцев дополнена пооперационной трассировкой FR/AC и диапазонов тестов в спецификациях 06.S01–06.S12. Остаток: точные поля DTO/сущностей, event producer/consumer и ссылки на исполняемые тесты/результаты.
 - **Источник функционального смысла:** карточки FR-001–FR-062. Настоящий документ не переопределяет FR.
 
 | Группа FR | Функциональная область | Владелец реализации | Основные технические артефакты | Проверки |
@@ -22,7 +22,7 @@
 | FR-052–055 | Стартовая страница, очередь, исполнение и контекст задач | Workspace; Workflow | 20-workspace-service.md; 19-workflow-approval-service.md; 30-ui-form-and-state-specification.md; Workspace/Workflow OpenAPI and DDL | WS-01–07 |
 | FR-056–057 | Внутренние и межорганизационные чаты | Communication; Access Management | 21-communication-service.md; 15-access-management-service.md; 25-event-catalog-and-schemas.md; Communication OpenAPI and DDL | COM-01–09 |
 | FR-058–061 | Пользовательские уведомления и повторная доставка | Communication; Independent Audit | 21-communication-service.md; 22-independent-audit-service.md; 25-event-catalog-and-schemas.md; Communication/Audit OpenAPI and DDL | NOT-01–08; AUD-03, AUD-07 |
-| FR-062 | Дополнительная связь/поиск локального контрагента | Counterparty; Organization | Counterparty Service specification and API; 06.28 | CP-01–12 |
+| FR-062 | Дополнительная связь/поиск локального контрагента | Counterparty; Organization | Counterparty Service specification and API; 06.28 | CP-01–14 |
 
 ## 1. Правила использования матрицы
 
@@ -32,19 +32,17 @@
 2. Технические документы конкретизируют способ реализации, не меняя смысл FR.
 3. Один предметный объект имеет одного владельца данных; другие сервисы используют API/events и не обращаются к чужой БД.
 4. Наличие тест-кейса в таблице не означает, что он автоматизирован или выполнен.
-5. После подготовки OpenAPI и event schemas трассировка расширяется до конкретных operationId/eventType и исполняемого теста.
+5. Каждый operationId имеет FR/AC и диапазон проверочных сценариев в таблице API соответствующей спецификации; наличие сценария не означает, что тест автоматизирован или выполнен. EventType и producer/consumer связываются отдельно по 06.25/06.34.
 6. Замечания, требующие решения Заказчика, остаются открытыми и не закрываются технической интерпретацией.
-7. Согласованная базовая матрица ролей фиксируется в 06.27; тесты ACM-13–ACM-22 проверяют её реализацию и специальные объектные ограничения.
+7. Согласованная базовая матрица ролей фиксируется в 06.27; тесты ACM-13–ACM-23 проверяют её реализацию и специальные объектные ограничения.
 
 ## 2. Остаток по трассировке
 
 Для завершения полной трассировки необходимо добавить:
-- точный FR/AC и предметную операцию к каждому operationId;
-- для Document Registry пооперационная трассировка всех шести operationId на FR/AC закреплена в OpenAPI; для остальных сервисов эта детализация остаётся частью общего остатка.
-- eventType и producer/consumer к каждому межсервисному переходу;
-- поля сущностей, используемые каждым endpoint;
-- позитивный/негативный/конкурентный тест для каждого endpoint;
-- ссылки на автоматизированный тестовый артефакт и результат CI.
+- точные поля request/response DTO и физические/логические поля сущностей для каждого operationId;
+- eventType, producer и consumer к каждому межсервисному переходу;
+- однозначную связь каждого сценария с исполняемым тестовым методом/файлом;
+- результаты запуска предметных contract, security, concurrency и integration/E2E тестов. FR/AC и диапазоны проверочных сценариев для всех 102 operationId уже указаны в API-таблицах соответствующих спецификаций.
 
 
 
@@ -52,9 +50,9 @@
 
 | Сервис | Подтверждённые API operationId | События каталога 06.25 | Проверки |
 |---|---|---|---|
-| Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision | approval.task-created.v1; approval.decision-recorded.v1; approval.route-completed.v1 | WF-01–WF-13 |
-| Workspace | getPersonalDashboard; listMyTasks; getTaskContext | Потребляет approval.task-created.v1, approval.decision-recorded.v1, approval.route-completed.v1 | WS-01–WS-06 |
-| Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead | chat.message-created.v1; notification.created.v1; notification.delivered.v1; потребляет утверждённые события доступа и процессов | COM-01–COM-08; NOT-01–NOT-08 |
+| Workflow & Approval | startApprovalProcess; configureApprovalRouteParticipants; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision | approval.task-created.v1; approval.decision-recorded.v1; approval.route-completed.v1 | WF-01–WF-13 |
+| Workspace | getPersonalDashboard; listMyTasks; getTaskContext | Потребляет approval.task-created.v1, approval.decision-recorded.v1, approval.route-completed.v1 | WS-01–WS-07 |
+| Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead | chat.message-created.v1; notification.created.v1; notification.delivered.v1; потребляет утверждённые события доступа и процессов | COM-01–COM-09; NOT-01–NOT-08 |
 | Independent Audit | acceptAuditEvent; queryAuditEvents | Потребляет аудиторские события producer-сервисов; синхронный ACK возвращается из acceptAuditEvent и не является доменным событием | AUD-01–AUD-08 |
 
 События в таблице — проектный каталог. Все 38 межсервисных событий имеют payload-схемы; наличие схемы не подтверждает прохождение producer/consumer испытаний. Полная совместимость и автоматизированные тесты остаются в gate 06.34.
