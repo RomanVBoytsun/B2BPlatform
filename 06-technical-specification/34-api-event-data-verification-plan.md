@@ -268,11 +268,11 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 - Все 40 JSON Schema прошли проверку метасхемой Draft 2020-12.
 - Проверено 102 значения `operationId`; дубликатов не обнаружено.
 - Все 18 SQL-файлов из каталога `sql` прошли синтаксический разбор PostgreSQL parser `pglast`. В ходе проверки исправлено некорректное dollar quoting двух PL/pgSQL-функций Communication DDL.
-- Все 12 активных сервисных DDL drafts успешно выполнены на PostgreSQL 18.7: для каждого сервиса создана отдельная тестовая БД, применён `shared-infrastructure-v1.0.2.sql`, затем доменный DDL соответствующего сервиса. Устаревшие объединённые drafts и upgrade scripts в этот прогон не включались.
+- Все 12 активных сервисных DDL drafts успешно выполнены на PostgreSQL 18.7: для каждого сервиса создана отдельная тестовая БД, применён `shared-infrastructure-v1.0.2.sql`, затем доменный DDL соответствующего сервиса. Устаревшие объединённые drafts и upgrade scripts в этот прогон не включались. Результат: GitHub Actions `Technical contract validation`, commit `2c513283f4e7c79b2fc9845eba4cfab9516fd58a`.
 - **19.12.2026 — успешно:** GitHub Actions `Markdown links`, commit `a89616e22430db90f099835de78c2236a76c55ab`; проверено 2 501 Markdown-ссылок, ошибок нет.
 - **Отдельно не проверено:** EF Core Migration Bundles и upgrade path существующих БД, seed data, предметные проверки ограничений/триггеров, соответствие payload реальным примерам событий, producer/consumer compatibility, интеграционные/E2E, нагрузочные и отказные испытания.
 
-## 9. Что не подтверждено настоящим документом
+## 10. Что не подтверждено настоящим документом
 
 - OpenAPI 3.1 validation пройдена; отдельные style/lint правила и стендовые producer/consumer испытания не выполнены. В каталоге 06.25 — 38 межсервисных событий и 3 внутренних; все 38 межсервисных событий имеют отдельные payload-схемы, использующие общий `$defs.envelope` через `allOf`. Проверка экземпляров payload и producer/consumer compatibility не выполнена.
 - Все 12 активных сервисных DDL успешно выполнены на чистых PostgreSQL 18.7 БД с shared infrastructure v1.0.2. EF Core Migration Bundles, upgrade path и фактические runtime/permission проверки не выполнены.
