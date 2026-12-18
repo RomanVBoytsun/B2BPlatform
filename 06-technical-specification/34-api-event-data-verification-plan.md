@@ -162,13 +162,16 @@ Event payloads, подлежащие контрактной верификаци
 
 | ID | Проверка Z-06-90–97 | Ожидаемый результат |
 |---|---|---|
-| EVT-V07 | 16 схем базовых сервисов из 06.25; обязательные поля, типы/enum, producer, aggregateType, schemaVersion, запрещённые лишние поля | Неизвестные поля и некорректные события отклоняются; aggregateId и scope совпадают с payload по правилам 06.25 |
+| EVT-V07 | Все 38 межсервисных payload-схем из 06.25; обязательные поля, типы/enum, producer, aggregateType, schemaVersion, запрещённые лишние поля | Неизвестные поля и некорректные события отклоняются; aggregateId и scope совпадают с payload по правилам 06.25 |
 | EVT-V08 | Изменить Organization/Participation/Employee/Employment/AccountReference, повторить команду/событие, вызвать откат транзакции | version положительна и увеличивается при успешном изменении, aggregateVersion совпадает с записью в транзакции Outbox; повтор не создаёт новое событие/версию, rollback не оставляет событие |
 | EVT-V09 | Прекратить PENDING и ACTIVE периоды, включая PENDING при другом действующем периоде | PENDING не отзывается как ACTIVE; права действующего периода сохраняются; ACTIVE отзывает выданные, не полученные ClientGrant |
 | EVT-V10 | Подтверждённое изменение состояния Account и повторная доставка; неподтверждённая команда Keycloak | Событие только о подтверждённом результате, повторная команда Keycloak не отправляется, неподтверждённое изменение не публикуется |
 | EVT-V11 | Изменение типа/состояния Tenant и запуск provisioning | Различные previous/current значения, переход соответствует 06.14; IN_PROGRESS не означает READY |
 
 Общий Event Envelope не заменяет payload schema конкретного события. Каталог событий должен быть сверён с матрицей межсервисных контрактов; этот документ не добавляет новые события.
+
+| EVT-V12 | Counterparty: counterparty.created/updated/organization-linked; Contract: contract.created/completed/cancelled/document-linked/document-unlinked/submitted-for-approval; Workflow: approval.route-completed. Проверить все десять payload-схем, producer, aggregateType/aggregateId, organization scope, approvalRevision, routeState и aggregateVersion | Каждая схема соответствует каталогу и DDL; `routeState` только COMPLETED/REJECTED; aggregateVersion принадлежит версии соответствующего агрегата и не подменяется approvalRevision |
+| EVT-V13 | Завершить оба независимых маршрута; принять итог аудита; повторить ACK и доставку; смоделировать недоступность Audit Service и устаревшую approvalRevision | До устойчивого ACK Contract остаётся ON_APPROVAL; после ACK Contract применяет результат только к текущей approvalRevision; повтор не создаёт второй эффект; недоступность аудита не приводит к окончательному статусу |
 
 ## 6. Проверки DDL и миграций
 
@@ -222,7 +225,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 
 ## 9. Что не подтверждено настоящим документом
 
-- Полный OpenAPI lint и стендовые producer/consumer испытания не выполнены. В каталоге 06.25 — 39 межсервисных событий: 28 имеют payload-схемы, 11 требуют отдельных схем; три внутренних события не требуют отдельного межсервисного контракта. Все имеющиеся схемы используют общий `$defs.envelope` через `allOf`; результаты статической валидации отражены в статусе проекта.
+- Полный OpenAPI lint и стендовые producer/consumer испытания не выполнены. В каталоге 06.25 — 38 межсервисных событий и 3 внутренних; все 38 межсервисных событий имеют отдельные payload-схемы, использующие общий `$defs.envelope` через `allOf`. Полная OpenAPI validation, producer/consumer и стендовые испытания не выполнены.
 - Не выполнялись DDL на PostgreSQL 18.7.
 - Не создавались и не запускались EF Core Migration Bundles.
 - Не выполнялись contract, integration, load или Playwright tests.
