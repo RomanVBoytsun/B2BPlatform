@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Workforce & Identity Link Service API
   version: 1.0.0-draft
-  description: Проект API. Модель Person/User и кардинальности сверяются с ADR-010/130 до реализации.
+  description: Draft API for Person, Employee, Employment, User and Keycloak identity references. Credentials and sessions remain in Keycloak; roles remain in Access Management.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -14,11 +14,9 @@ paths:
       parameters:
         - name: search
           in: query
-          required: false
           schema: { type: string }
         - name: employmentState
           in: query
-          required: false
           schema: { type: string, enum: [WORKING, DISMISSED] }
       responses:
         '200':
@@ -36,7 +34,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: createEmployee
-      summary: Создать карточку сотрудника
+      summary: Создать кадровую карточку сотрудника
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -56,10 +54,7 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
   /api/v1/employees/{employeeId}:
     parameters:
-      - name: employeeId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/EmployeeId'
     get:
       operationId: getEmployee
       summary: Получить карточку сотрудника
@@ -99,7 +94,7 @@ paths:
       summary: Список должностей своей организации
       responses:
         '200':
-          description: Список должностей
+          description: Должности
           content:
             application/json:
               schema:
@@ -114,6 +109,8 @@ paths:
     post:
       operationId: createPosition
       summary: Создать должность
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -134,15 +131,45 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
-  /api/v1/employees/{employeeId}/employments:
+  /api/v1/positions/{positionId}:
     parameters:
-      - name: employeeId
+      - name: positionId
         in: path
         required: true
         schema: { type: string, format: uuid }
+    patch:
+      operationId: updatePosition
+      summary: Переименовать должность без изменения её идентификатора
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1 }
+      responses:
+        '200':
+          description: Должность переименована
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Position' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/employees/{employeeId}/employments:
+    parameters:
+      - $ref: '#/components/parameters/EmployeeId'
     post:
       operationId: startEmployment
-      summary: Установить трудовую принадлежность
+      summary: Начать новый период трудовой принадлежности
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -156,7 +183,7 @@ paths:
                 effectiveFrom: { type: string, format: date }
       responses:
         '201':
-          description: Трудовая принадлежность создана
+          description: Период Employment создан
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Employment' }
@@ -172,7 +199,10 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: terminateEmployment
-      summary: Завершить трудовую принадлежность
+      summary: Завершить конкретный период Employment
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
         content:
@@ -185,7 +215,7 @@ paths:
                 effectiveTo: { type: string, format: date }
       responses:
         '200':
-          description: Трудовая принадлежность завершена
+          description: Период Employment завершён
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Employment' }
@@ -193,6 +223,200 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/users:
+    get:
+      operationId: listUsers
+      summary: Реестр внутренних пользователей в разрешённом организационном scope
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Пользователи; назначения ролей получаются из Access Management
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/UserSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: createUser
+      summary: Создать внутреннего пользователя на подтверждённом основании
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [personId]
+              properties:
+                personId: { type: string, format: uuid }
+                employeeId: { type: [string, 'null'], format: uuid }
+      responses:
+        '201':
+          description: Внутренний User создан
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserSummary' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/users/{userId}:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getUser
+      summary: Получить карточку внутреннего пользователя
+      responses:
+        '200':
+          description: Карточка пользователя и read-only проекция ролей
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/UserSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/users/{userId}/accounts:
+    parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: createOrLinkAccount
+      summary: Создать или связать внешнюю Account через Keycloak
+      description: Workforce проверяет ограничение FR-009 — не более одной действующей Account на Person. Пароли и секреты передаются только в Keycloak flow и не сохраняются в Workforce.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [personId]
+              properties:
+                personId: { type: string, format: uuid }
+                email: { type: string, format: email }
+      responses:
+        '202':
+          description: Операция создания/связывания Account принята; результат отслеживается по operationId
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccountOperation' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/accounts/{accountReferenceId}/state:
+    parameters:
+      - name: accountReferenceId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      operationId: changeAccountState
+      summary: Изменить состояние внешней учётной записи через Keycloak
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [targetState]
+              properties:
+                targetState:
+                  type: string
+                  enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED]
+      responses:
+        '202':
+          description: Команда принята; результат синхронизации отслеживается по operationId
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccountOperation' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/identities/resolve:
+    post:
+      operationId: resolveUserByExternalIdentity
+      summary: Разрешить проверенный issuer/subject в внутреннего User
+      description: Доступно только доверенному backend после проверки OIDC-токена. Клиент не может передавать произвольный subject как доказательство личности.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [issuer, subject]
+              properties:
+                issuer: { type: string, minLength: 1 }
+                subject: { type: string, minLength: 1 }
+      responses:
+        '200':
+          description: Внутренний User и состояние Account
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ResolvedIdentity' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/accounts/{accountReferenceId}:
+    parameters:
+      - name: accountReferenceId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getAccountState
+      summary: Получить синхронизированное состояние внешней Account
+      responses:
+        '200':
+          description: Состояние ссылки на внешнюю учётную запись
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccountReference' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/accounts/recovery:
+    post:
+      operationId: initiateAccountRecovery
+      summary: Инициировать восстановление через Keycloak
+      description: Workforce передаёт пользователя в Keycloak recovery flow. Проверка личности и восстановление секрета выполняются Keycloak; блокировки и основания доступа не снимаются.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [email]
+              properties:
+                email: { type: string, format: email }
+      responses:
+        '202': { description: Запрос передан в Keycloak recovery flow }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '429': { description: Ограничение частоты запросов применяется политикой Keycloak }
 components:
   securitySchemes:
     bearerAuth:
@@ -200,6 +424,11 @@ components:
       scheme: bearer
       bearerFormat: JWT
   parameters:
+    EmployeeId:
+      name: employeeId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -221,6 +450,7 @@ components:
         patronymic: { type: [string, 'null'] }
         email: { type: string, format: email }
         phone: { type: string, minLength: 1 }
+        personId: { type: [string, 'null'], format: uuid }
     EmployeeUpdate:
       type: object
       additionalProperties: false
@@ -242,8 +472,8 @@ components:
         patronymic: { type: [string, 'null'] }
         email: { type: string, format: email }
         phone: { type: string }
-        employmentState: { type: string, enum: [WORKING, DISMISSED], readOnly: true }
         personId: { type: [string, 'null'], format: uuid, readOnly: true }
+        employmentState: { type: string, enum: [WORKING, DISMISSED], readOnly: true }
     Position:
       type: object
       required: [positionId, name]
@@ -259,6 +489,43 @@ components:
         positionId: { type: string, format: uuid }
         effectiveFrom: { type: string, format: date }
         effectiveTo: { type: [string, 'null'], format: date }
+    UserSummary:
+      type: object
+      required: [userId]
+      properties:
+        userId: { type: string, format: uuid, readOnly: true }
+        personId: { type: [string, 'null'], format: uuid, readOnly: true }
+        employeeId: { type: [string, 'null'], format: uuid, readOnly: true }
+        accountState: { type: [string, 'null'], enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED] }
+        roleAssignments:
+          type: array
+          readOnly: true
+          description: Read-only projection retrieved from Access Management.
+          items:
+            type: object
+            properties:
+              roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+              organizationId: { type: string, format: uuid }
+    AccountReference:
+      type: object
+      required: [accountReferenceId, personId, accountState]
+      properties:
+        accountReferenceId: { type: string, format: uuid, readOnly: true }
+        personId: { type: string, format: uuid, readOnly: true }
+        accountState: { type: string, enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED] }
+        externalAccountId: { type: string, readOnly: true }
+    AccountOperation:
+      type: object
+      required: [operationId, state]
+      properties:
+        operationId: { type: string, format: uuid }
+        state: { type: string, enum: [ACCEPTED, RUNNING, SUCCEEDED, FAILED] }
+    ResolvedIdentity:
+      type: object
+      required: [userId, accountState]
+      properties:
+        userId: { type: string, format: uuid }
+        accountState: { type: string, enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED] }
     ApiError:
       type: object
       required: [code, message, correlationId]
@@ -268,7 +535,7 @@ components:
         correlationId: { type: string, format: uuid }
   responses:
     BadRequest:
-      description: Ошибка валидации
+      description: Некорректный запрос
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
@@ -288,7 +555,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
-      description: Конфликт состояния или конкурентного изменения
+      description: Конфликт состояния, уникальности или конкурентного изменения
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
