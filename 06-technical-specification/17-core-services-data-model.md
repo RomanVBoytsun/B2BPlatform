@@ -85,6 +85,8 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | effective_date | date | Да |
 | termination_date | date | До прекращения отсутствует |
 | state | Состояние по FR-018/019 | Да |
+| registered_at | timestamptz | Да, системная отметка регистрации |
+| terminated_at | timestamptz | До прекращения отсутствует |
 
 Полный набор статусов и реквизитов, включая дату заключения/регистрации, необходимо подтвердить по FR-018/019 и соответствующему документу карточки договора. Договор присоединения не является договором перевозки.
 
@@ -101,21 +103,6 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | state | Enum | Да | Состояние участия |
 
 Уникальность действующего участия Пользователя определяется организацией; повторная команда активации идемпотентна. Точная история повторных присоединений должна быть согласована с FR-019.
-
-## 3A. Participation & Accession Service
-
-### AccessionAgreement
-
-- accession_agreement_id — UUID, PK;
-- owner_organization_id — Владелец/Исполнитель;
-- joining_organization_id — присоединяемая организация/Заказчик;
-- internal_number — внутренний номер, вручную введённый уполномоченным сотрудником Владельца по FR-048; автоматическая выдача и изменение после регистрации не входят в этап 0 (ADR-145);
-- effective_date — календарная дата вступления в силу;
-- termination_date — nullable, дата прекращения;
-- state — REGISTERED или TERMINATED;
-- registered_at, terminated_at — системные временные отметки.
-
-Состояние договора не означает активацию участия. Наступление effective_date само по себе не открывает функции Пользователя.
 
 ### Participation period
 
