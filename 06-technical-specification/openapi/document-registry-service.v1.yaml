@@ -69,7 +69,7 @@ paths:
     post:
       operationId: assignInternalRegistrationNumber
       summary: Идемпотентно выдать внутренний номер договорному объекту
-      description: Только для доверенных Contract Service и Participation & Accession Service. Формат номера остаётся предметом отдельного решения.
+      description: Только для доверенных Contract Service и Participation & Accession Service. Если команда выполняется по инициативе пользователя, вызывающий сервис передаёт проверяемый Actor Context по API-012; получатель связывает его с service identity и проверяет полномочия и организационный scope. Формат номера остаётся предметом отдельного решения.
       security:
         - serviceAuth: []
       parameters:
@@ -94,12 +94,11 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
-  /api/v1/documents/{documentId}/external-number:
-    parameters:
-      - $ref: '#/components/parameters/DocumentId'
+  /api/v1/external-legal-numbers:
     post:
       operationId: registerExternalLegalNumber
-      summary: Зарегистрировать внешний юридический номер, источник и дату
+      summary: Зарегистрировать внешний юридический номер для договорного объекта
+      description: Поддерживаются договор организации перевозок и договор присоединения. Организация-владелец определяется и проверяется сервером по аутентифицированному пользовательскому контексту; не доверять organizationId из тела запроса. При вызове через backend от имени пользователя передаётся проверяемый Actor Context по API-012.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -129,6 +128,7 @@ paths:
     get:
       operationId: verifyDocumentCardReference
       summary: Проверить существование и доступность карточки для Contract Service
+      description: При вызове по инициативе пользователя вызывающий сервис передаёт проверяемый Actor Context по API-012. Получатель проверяет его связь с service identity и scope; контекст не заменяет проверку полномочий.
       security:
         - serviceAuth: []
       responses:
@@ -205,17 +205,25 @@ components:
     ExternalLegalNumberRegistration:
       type: object
       additionalProperties: false
-      required: [externalNumber, source, registeredAt]
+      required: [registeredObjectType, registeredObjectId, documentType, externalNumber, source, registeredAt]
       properties:
+        registeredObjectType:
+          type: string
+          description: Тип договорного объекта; поддерживаются договор организации перевозок и договор присоединения.
+        registeredObjectId: { type: string, format: uuid }
+        documentType: { type: string, description: Вид документа в пределах подтверждённого FR-049. }
         externalNumber: { type: string, minLength: 1 }
         source: { type: string, minLength: 1 }
         registeredAt: { type: string, format: date }
     ExternalLegalNumber:
       type: object
       additionalProperties: false
-      required: [externalNumberId, externalNumber, source, registeredAt]
+      required: [externalNumberId, registeredObjectType, registeredObjectId, documentType, externalNumber, source, registeredAt]
       properties:
         externalNumberId: { type: string, format: uuid }
+        registeredObjectType: { type: string }
+        registeredObjectId: { type: string, format: uuid }
+        documentType: { type: string }
         externalNumber: { type: string }
         source: { type: string }
         registeredAt: { type: string, format: date }
