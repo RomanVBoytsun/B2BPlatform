@@ -81,7 +81,7 @@ END;
 $$;
 
 CREATE TRIGGER trg_contract_signed_number_immutability
-BEFORE UPDATE OF internal_number, signed_at, owner_organization_id, customer_organization_id, executor_organization_id ON app.contract
+BEFORE UPDATE ON app.contract
 FOR EACH ROW
 EXECUTE FUNCTION app.enforce_contract_signed_number_immutability();
 
@@ -134,6 +134,10 @@ $;
 CREATE TRIGGER trg_contract_party_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
+CREATE TRIGGER trg_contract_party_approval_frozen
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
+FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
 
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
