@@ -32,14 +32,29 @@
 | Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; resolveUserByExternalIdentity; getAccountState; getAccountOperation; initiateAccountRecovery |
 | Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit |
 | Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization; listCounterpartyContracts; listCounterpartyDocuments |
-| Contract | listContracts; createTransportContract; getContract; updateContractDraft; submitContractForApproval; markContractSigned; completeContract |
+| Contract | listContracts; createTransportContract; getContract; updateContractDraft; submitContractForApproval; applyApprovalResult; markContractSigned; completeContract; cancelContract; getContractHistory; linkDocumentToContract; unlinkDocumentFromContract |
 | Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; assignInternalDocumentNumber; registerExternalLegalNumber; linkDocumentToContract |
 | Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
 | Workspace | getPersonalDashboard; listMyTasks; getTaskContext |
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 90 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 95 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+
+### Дополнительные проверки Contract
+
+- Реестр включает только договоры в разрешённой области; недоступный договор не раскрывается даже по точному номеру.
+- Направление INCOMING/OUTGOING определяется договорной ролью Заказчика/Исполнителя.
+- Внутренний номер выдаёт Document Registry; повтор команды не создаёт повторный номер или договор.
+- Назначенный ответственный Employee принадлежит соответствующей стороне; чужой Employee не может быть назначен.
+- Статус APPROVED устанавливается только после подтверждённых положительных результатов обеих сторон от Workflow.
+- Отказ закрывает текущий цикл без статуса REJECTED; повторный цикл не создаётся.
+- SIGNED фиксирует внешний факт подписания и сохраняет снимки реквизитов обеих сторон; снимки после SIGNED неизменяемы.
+- CANCELLED недоступен после SIGNED; COMPLETED возможен только из SIGNED.
+- При NULL valid_to договор бессрочный и не завершается автоматически.
+- Завершение/отмена договора не отзывает ClientGrant.
+- Связывание Document Card не создаёт/не удаляет карточку и не расширяет права; недоступный документ отклоняется.
+- Повторное связывание одной пары contract_id/document_card_id идемпотентно.
 
 ### Дополнительные проверки Counterparty
 
