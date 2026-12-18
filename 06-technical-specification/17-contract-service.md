@@ -70,9 +70,9 @@ Contract хранит связь с существующей учётной ка
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number, external_number/contract_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
 
-Внутренний номер получается от Document Registry по FR-048 и сохраняется в Contract. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
+Внутренний номер получается от Document Registry по FR-048 и сохраняется в Contract. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
 
 ### ContractParty
 
@@ -120,7 +120,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 
 ## 5. Интеграции
 
-- **Document Registry:** выдаёт внутренний номер по FR-048; владеет карточкой документа. Contract хранит только полученный номер и ссылки.
+- **Document Registry:** выдаёт внутренний номер по FR-048, регистрирует внешний юридический номер по FR-049 и владеет учётными карточками и регистрационными номерами. Contract хранит внутренний номер, а внешний юридический номер, источник и дату получает как read-only представление; связь с карточкой документа хранит у себя.
 - **Workflow & Approval:** запускает маршруты и передаёт итоговые результаты обеих сторон. Workflow не изменяет Contract DB. Contract применяет подтверждённый итог и самостоятельно меняет статус.
 - **Workforce:** подтверждает существование и организационную принадлежность Employee, назначаемого ответственным.
 - **Counterparty:** получает разрешённые проекции договоров; не владеет договором.
