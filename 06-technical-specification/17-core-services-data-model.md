@@ -103,6 +103,35 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 
 Уникальность действующего участия Пользователя определяется организацией; повторная команда активации идемпотентна. Точная история повторных присоединений должна быть согласована с FR-019.
 
+## 3A. Participation & Accession Service
+
+### AccessionAgreement
+
+- accession_agreement_id — UUID, PK;
+- owner_organization_id — Владелец/Исполнитель;
+- joining_organization_id — присоединяемая организация/Заказчик;
+- internal_number — уникальный номер, присваиваемый сервисом;
+- external_number — внешний юридический номер, если представлен;
+- effective_date — календарная дата вступления в силу;
+- termination_date — nullable, дата прекращения;
+- state — REGISTERED или TERMINATED;
+- registered_at, terminated_at — системные временные отметки.
+
+Состояние договора не означает активацию участия. Наступление effective_date само по себе не открывает функции Пользователя.
+
+### Participation period
+
+Каждая запись представляет отдельный период участия организации как Пользователя:
+- participation_id — UUID, PK;
+- organization_id — глобальная идентичность;
+- accession_agreement_id — договорное основание;
+- participation_type — USER;
+- state — PENDING / ACTIVE / TERMINATED;
+- effective_from / effective_to — период действия;
+- activated_at / terminated_at — временные отметки фиксации переходов.
+
+Исторические периоды не перезаписываются. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
+
 ## 4. Tenant Lifecycle Service
 
 ### Tenant
