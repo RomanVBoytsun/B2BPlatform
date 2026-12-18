@@ -1,0 +1,26 @@
+from pathlib import Path
+import re, sys
+root = Path('.')
+d = root / '02-functional-requirements/stage-0/03-requirements'
+files = sorted(d.glob('FR-[0-9][0-9][0-9].md'))
+fail = []
+if len(files) != 62: fail.append(f'Expected 62 FR cards, found {len(files)}')
+wmap = {}
+for p in files:
+    n = int(re.search(r'FR-(\d{3})', p.name).group(1))
+    s = p.read_text(encoding='utf-8')
+    hs = re.findall(r'^## (\d{2})\.', s, re.M)
+    if hs != [f'{i:02d}' for i in range(1,16)]: fail.append(f'{p}: sections 01..15 missing or out of order')
+    ac = re.findall(r'^### (AC-\d+)', s, re.M)
+    if ac != [f'AC-{n:02d}']: fail.append(f'{p}: expected AC-{n:02d}, found {ac}')
+    m = re.search(r'^## 06\..*?^(?=## 07\.)', s, re.M|re.S)
+    if not m: fail.append(f'{p}: section 06 missing'); continue
+    for w in re.findall(r'\bW(\d{3})\b', m.group(0)):
+        if w in wmap: fail.append(f'W{w} duplicated: {wmap[w]} and {p}')
+        wmap[w] = str(p)
+expected = {f'{i:03d}' for i in range(1,207)}
+if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
+print(f'FR cards={len(files)}; unique W={len(wmap)}; AC groups={sum(bool(re.search(r"^### AC-\\d+", p.read_text(encoding="utf-8"), re.M)) for p in files)}')
+if fail:
+    print('\n'.join(fail)); sys.exit(1)
+print('Functional requirements structural validation passed.')
