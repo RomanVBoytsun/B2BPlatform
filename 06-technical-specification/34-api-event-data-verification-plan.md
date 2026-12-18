@@ -225,6 +225,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 | DB-V13 | Передать `internalNumber` пустым и состоящим только из пробелов для Contract и AccessionAgreement; проверить SQL и OpenAPI | Пустые/пробельные значения отклоняются; NULL допустим до SIGNED; внутренние пробелы и исходное значение не нормализуются |
 | DB-V14 | `acceptAuditEvent`: пустые/пробельные actorReference, objectType, result и producer identity | Пустые/пробельные значения отклоняются OpenAPI/DDL; обязательные реквизиты аудиторского факта не сохраняются пустыми |
 | DB-V15 | Проверить `process_instance` и `process_step` против `CONTRACT_PARTY_APPROVAL_V1`: definition/version, обязательные sequence и assigned_user_id, шаги PARTY_REVIEW/PARTY_APPROVAL, уникальность одного approver | В БД нельзя сохранить другой шаблон, шаг без конкретного сотрудника/порядка, некорректную группу или более одного финального approver на маршрут |
+| DB-V16 | Сохранить ContractPartySnapshot с полным, неполным, неверно типизированным и расширенным `snapshot_data` | Принимаются только семь полей Organization API с корректными типами; пропущенное, пустое или лишнее поле отклоняется CHECK; для CUSTOMER/EXECUTOR допускается ровно один снимок |
 
 ## 7. Gate перед началом реализации сервиса
 
