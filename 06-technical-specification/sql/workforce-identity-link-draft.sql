@@ -114,6 +114,7 @@ CREATE TABLE app.external_identity_link (
     user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
     issuer text NOT NULL,
     subject text NOT NULL,
+    account_reference_id uuid REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT,
     linked_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_identity_issuer_not_empty CHECK (length(trim(issuer)) > 0),
     CONSTRAINT ck_identity_subject_not_empty CHECK (length(trim(subject)) > 0),
