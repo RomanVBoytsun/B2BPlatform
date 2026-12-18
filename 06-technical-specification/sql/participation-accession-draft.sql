@@ -46,8 +46,9 @@ BEGIN
        AND (
            NEW.internal_number IS DISTINCT FROM OLD.internal_number
            OR NEW.signed_at IS DISTINCT FROM OLD.signed_at
+           OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
        ) THEN
-        RAISE EXCEPTION 'Signed accession agreement internal number and signed_at are immutable'
+        RAISE EXCEPTION 'Signed accession agreement terms and number are immutable'
             USING ERRCODE = '23514';
     END IF;
     RETURN NEW;
