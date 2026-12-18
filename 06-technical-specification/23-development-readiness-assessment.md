@@ -61,7 +61,7 @@
 | 4 | Workforce & Identity Link Service | 78% | Account lifecycle, Keycloak compensation/recovery и permissions |
 | 5 | Access Management Service | 76% | Матрица ролей, Audit acknowledgement и concurrency/reconciliation tests |
 | 6 | Counterparty Service | 84% | Исполняемая проверка OpenAPI/DDL и интеграция с Workforce/Organization |
-| 7 | Contract Service | 75% | Snapshot model, Workflow contract и DDL/API validation |
+| 7 | Contract Service | 84% | Проверка OpenAPI/DDL и транзакции снимков при SIGNED |
 | 8 | Document Registry Service | 88% | Проверка OpenAPI/DDL и тесты DOC-V01–V02; каталоги типов/статусов и пагинация сознательно отложены за пределы прототипа |
 | 9 | Workflow & Approval Service | 88% | Проверка OpenAPI/DDL и реализация/испытание фиксированного маршрута обеих сторон |
 | 10 | Workspace Service | 76% | Проверка TaskProjection, обработки событий и полного набора задач без пагинации в прототипе |
