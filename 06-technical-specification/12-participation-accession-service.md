@@ -86,7 +86,7 @@ Participation проверяет основание и готовность че
 | termination_date | Дата прекращения, отсутствует до прекращения |
 | state | REGISTERED / TERMINATED |
 | registered_at / signed_at / terminated_at | Системные временные отметки; signed_at фиксирует подписание |
-| version | Положительная версия записи для If-Match; увеличивается при каждом изменении |
+| version | integer; положительная версия записи для If-Match и aggregateVersion событий; увеличивается при каждом изменении |
 
 Внутренний номер — единственный номер организации-владельца (Владельца платформы), хранимый в `internal_number` собственной БД Participation & Accession. До signed_at он может отсутствовать и изменяться только владельцем; markAccessionAgreementSigned требует актуальный If-Match/version и непустой номер. После signed_at изменение запрещено сервисом и DDL-триггером `trg_accession_signed_number_immutability`. Отдельная сущность AccessionInternalNumber и вызов Document Registry не требуются.
 
@@ -122,7 +122,7 @@ Participation проверяет основание и готовность че
 | terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 |
 | getOrganizationParticipation | Получить текущий и исторические периоды участия | FR-019/020 |
 
-Команды проверяют service identity, Actor Context, permission и scope по 06.03/06.07. owner_organization_id договора присоединения назначается сервером из платформенного контура и не принимается от клиента. updateAccessionAgreement и markAccessionAgreementSigned требуют If-Match по version; версия увеличивается при каждом успешном изменении, включая фиксацию signed_at. Идемпотентность применяется по общим правилам. Внешний юридический номер регистрируется непосредственно в Document Registry; при формировании представления договора его номер, источник и дата читаются из Document Registry и не становятся собственными данными Participation. Tenant Lifecycle вызывается для подтверждения готовности; его данные не читаются напрямую.
+Команды проверяют service identity, Actor Context, permission и scope по 06.03/06.07. owner_organization_id договора присоединения назначается сервером из платформенного контура и не принимается от клиента. updateAccessionAgreement и markAccessionAgreementSigned требуют If-Match по version; версия integer увеличивается при каждом успешном изменении, включая фиксацию signed_at; её итоговое значение передаётся в Event Envelope как aggregateVersion. Идемпотентность применяется по общим правилам. Внешний юридический номер регистрируется непосредственно в Document Registry; при формировании представления договора его номер, источник и дата читаются из Document Registry и не становятся собственными данными Participation. Tenant Lifecycle вызывается для подтверждения готовности; его данные не читаются напрямую.
 
 ## 6. События и межсервисное взаимодействие
 
