@@ -87,11 +87,11 @@ ProcessInstance содержит process_instance_id, contract_id, approval_revi
 
 ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута, route_state и version (положительная bigint). У сторон независимые маршруты.
 
-ProcessStep содержит step_id, route_id, process_instance_id (согласованная локальная ссылка на экземпляр маршрута), sequence или parallel_group, step_definition_code, назначенного пользователя/роль в пределах предусмотренной модели, state, opened_at, closed_at и version (положительная bigint). Назначение не может пересекать границу стороны.
+ProcessStep содержит step_id, route_id, process_instance_id (согласованная локальная ссылка на экземпляр маршрута), sequence_number, parallel_group, step_definition_code (`PARTY_REVIEW` или `PARTY_APPROVAL`), обязательный assigned_user_id конкретного сотрудника, optional assigned_role_code как контекст, state, opened_at, closed_at и version (положительная bigint). Назначение не может пересекать границу стороны. Для `CONTRACT_PARTY_APPROVAL_V1`: PARTY_REVIEW — sequence 1, параллельная группа REVIEW, один шаг на сотрудника; PARTY_APPROVAL — sequence 2, один назначенный сотрудник на маршрут.
 
 ApprovalDecision содержит decision_id, step_id, process_instance_id, contract_id, decision_type (согласование/утверждение/отказ), participant_user_id, comment, decided_at. Шаг, экземпляр и contract_id согласованы локальными составными FK; approval_revision определяется через ProcessInstance. Отказ окончательно закрывает текущий цикл; повторное решение по закрытому шагу запрещено.
 
-Версия соответствующего агрегата увеличивается при каждом успешном изменении ProcessInstance, ProcessRoute или ProcessStep в той же транзакции с Outbox. Для `approval.route-completed.v1` aggregateVersion равен версии ProcessRoute после фиксации завершения маршрута. Точные состояния процесса/шага и фиксированные маршруты требуют утверждения; пользовательский конструктор не создаётся.
+Версия соответствующего агрегата увеличивается при каждом успешном изменении ProcessInstance, ProcessRoute или ProcessStep в той же транзакции с Outbox. Для `approval.route-completed.v1` aggregateVersion равен версии ProcessRoute после фиксации завершения маршрута. Состояния и фиксированный маршрут `CONTRACT_PARTY_APPROVAL_V1` определены в 06.19/06.29; пользовательский конструктор не создаётся.
 
 ## 5. Workspace
 
