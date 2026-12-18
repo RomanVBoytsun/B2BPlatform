@@ -55,15 +55,15 @@
 
 | № | Микросервис | Оценка готовности | Основной остаток |
 |---:|---|---:|---|
-| 1 | Organization Service | 80% | Нормализация регистрационных данных, permissions, OpenAPI/DDL validation |
+| 1 | Organization Service | 80% | Завершить нормализацию регистрационных данных, проверить permissions и сквозные сценарии идентификации |
 | 2 | Participation & Accession Service | 78% | Финальные реквизиты, события, интеграции и миграции |
-| 3 | Tenant Lifecycle Service | 82% | Provisioning dependencies, failure/recovery и PostgreSQL validation |
+| 3 | Tenant Lifecycle Service | 82% | Проверить provisioning dependencies, failure/recovery и миграционный путь |
 | 4 | Workforce & Identity Link Service | 78% | Account lifecycle, Keycloak compensation/recovery и permissions |
 | 5 | Access Management Service | 76% | Матрица ролей, Audit acknowledgement и concurrency/reconciliation tests |
-| 6 | Counterparty Service | 84% | Исполняемая проверка OpenAPI/DDL и интеграция с Workforce/Organization |
-| 7 | Contract Service | 84% | Проверка OpenAPI/DDL и транзакции снимков при SIGNED |
-| 8 | Document Registry Service | 85% | OpenAPI/DDL проверены; enum-каталоги и статусная машина отложены; в прототипе полные разрешённые списки без пагинации, унификация пагинации отложена на последующий этап |
-| 9 | Workflow & Approval Service | 88% | Проверка OpenAPI/DDL и реализация/испытание фиксированного маршрута обеих сторон |
+| 6 | Counterparty Service | 84% | Проверить интеграцию с Workforce/Organization, security и конкурентные сценарии |
+| 7 | Contract Service | 84% | Проверить транзакции снимков при SIGNED, concurrency и межсервисную координацию |
+| 8 | Document Registry Service | 85% | OpenAPI/DDL проверены; enum-каталоги и статусная машина не входят в прототип; полные разрешённые списки без пагинации; остаются payload, audit и интеграционные испытания |
+| 9 | Workflow & Approval Service | 88% | Реализация и испытание фиксированного маршрута обеих сторон, ACK аудита и повторная обработка |
 | 10 | Workspace Service | 76% | Проверка TaskProjection, обработки событий и согласование применимых list filters/sort/pagination по общим API-правилам |
 | 11 | Communication Service | 74% | Получатели W190–W197, лимиты, retention и retry policy |
 | 12 | Independent Audit Service | 86% | Проверка атомарной Inbox/AuditEvent записи, OpenAPI/DDL и политики хранения |
@@ -74,11 +74,11 @@
 
 | Артефакт | Наличие | Статус |
 |---|---:|---|
-| Сервисные спецификации | 12/12 | Есть; требуют финальной детализации |
+| Сервисные спецификации | 12/12 | Рабочие спецификации подготовлены; остаются сквозная трассировка и подтверждение испытаниями |
 | OpenAPI 3.1 drafts | 12/12 | Все 12 прошли автоматическую OpenAPI 3.1 validation; operationId уникальны; предметные contract tests ещё не выполнены |
 | DDL drafts | 12/12 сервисных контуров | Все 12 активных сервисных DDL успешно выполнены на PostgreSQL 18.7 в отдельных чистых БД; ожидаемые предметные таблицы и четыре инфраструктурные таблицы проверены в каждой БД. EF Core Migration Bundles и upgrade path ещё не проверены |
 | JSON Schema | 38 межсервисных payload + 1 внутренняя payload + 1 envelope | Все 40 файлов проходят JSON parse и Draft 2020-12 meta-schema validation; все 38 межсервисных payload-схем присутствуют. Проверка экземпляров payload и producer/consumer compatibility не выполнена |
-| Каталог API-операций | 12/12 | Не все операции имеют окончательные DTO и operation-level AC |
+| Каталог API-операций | 12/12 | 102 operationId синхронизированы с 12 OpenAPI; остаётся связать каждую операцию с AC и исполняемыми тестами |
 | Тестовые сценарии | 12/12 | Не все преобразованы в исполняемые contract/integration tests |
 | Permission catalog | Базовая и специальные permissions согласованы | Реальные права Keycloak и backend enforcement требуют фактической проверки |
 | Workflow specification | Согласована | `CONTRACT_PARTY_APPROVAL_V1` определён в 06.19/06.29; OpenAPI, DDL, task schema и EVT-V23–V26 синхронизированы |
@@ -127,7 +127,7 @@
 
 **Можно реализовывать по согласованным спецификациям:** Counterparty, фиксированный Workflow, Document Registry и Independent Audit. Бизнес-решения и сервисные контракты прототипа закреплены; OpenAPI/JSON Schema проверены, все 12 сервисных DDL выполнены на PostgreSQL 18.7. Выпуск и сквозной допуск зависят от EF Core Migration Bundles, payload/producer-consumer и фактических интеграционных испытаний, а не от новых бизнес-согласований. Backend enforcement и реальные права Keycloak требуют отдельной проверки.
 
-**Условия допуска полного сквозного прототипа:** EF Core Migration Bundles и upgrade path; payload instance/producer-consumer validation; integration, security, concurrency, failure и E2E тесты; NFR measurement baseline прототипа. OpenAPI/JSON Schema validation и выполнение 12 сервисных DDL на PostgreSQL 18.7 уже пройдены. Численные SLA/RPS/RTO/RPO и сроки хранения не являются блокером прототипа и определяются до пилота. Q-003, Q-010, S08-Q02 и S08-Q04 закрыты; S08-Q03 остаётся открытым до согласования применимых list operations и формата пагинации. Enum-каталоги DocumentCard не вводятся в прототип.
+**Условия допуска полного сквозного прототипа:** EF Core Migration Bundles и upgrade path; payload instance/producer-consumer validation; integration, security, concurrency, failure и E2E тесты; NFR measurement baseline прототипа. OpenAPI/JSON Schema validation и выполнение 12 сервисных DDL на PostgreSQL 18.7 уже пройдены. Численные SLA/RPS/RTO/RPO и сроки хранения не являются блокером прототипа и определяются до пилота. Q-003, Q-010 и S08-Q02–Q04 закрыты для прототипа. DocumentCard использует nullable document_type/status без каталогов и статусной машины; Document Registry возвращает полные разрешённые списки без пагинации; AuditEvent mapping определён. Унификация пагинации отложена на последующий этап. Enum-каталоги DocumentCard не вводятся в прототип.
 
 ## 8. Вывод
 
