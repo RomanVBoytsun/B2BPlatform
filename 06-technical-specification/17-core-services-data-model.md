@@ -274,7 +274,7 @@ owner_organization_id, client_organization_id, grant_id, grant_state, access_ver
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (one of the parties; usually executor), internal_number (nullable until signing; owner-editable), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (one of the parties; usually executor), internal_number (nullable until signing; owner-editable), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, signed_at (nullable until SIGNED), customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
 
 ### ContractParty и ContractPartySnapshot
 
