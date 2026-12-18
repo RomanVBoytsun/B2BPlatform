@@ -118,9 +118,12 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
-  /api/v1/organizations/{organizationId}/identity-verifications:
+  /api/v1/identity-registration-requests/{registrationRequestId}/verifications:
     parameters:
-      - $ref: '#/components/parameters/OrganizationId'
+      - name: registrationRequestId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
     post:
       operationId: recordOrganizationIdentityVerification
       summary: Зафиксировать результат первичной проверки
@@ -150,7 +153,7 @@ paths:
     post:
       operationId: decideOrganizationIdentityMatch
       summary: Подтвердить сопоставление или регистрацию новой идентичности
-      description: Решение принимает уполномоченный сотрудник Владельца; автопривязка и слияние запрещены.
+      description: Решение принимает уполномоченный сотрудник Владельца после первичной проверки; допускается сопоставление с существующей записью или регистрация новой при наличии основания FR-001. При неоднозначности решение не принимается; автопривязка и слияние запрещены.
       tags: [Identity]
       requestBody:
         required: true
@@ -245,7 +248,7 @@ components:
       required: [decision, registrationRequestId]
       properties:
         registrationRequestId: { type: string, format: uuid }
-        decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW, REJECT] }
+        decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW] }
         matchedOrganizationId: { type: string, format: uuid }
     IdentityMatchDecisionResult:
       type: object
@@ -255,6 +258,8 @@ components:
         decisionId: { type: string, format: uuid }
         decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW, REJECT] }
         organizationId: { type: string, format: uuid }
+        registrationRequestId: { type: string, format: uuid }
+        responsibleUserId: { type: string, format: uuid, readOnly: true }
         decidedAt: { type: string, format: date-time }
     OperationAccepted:
       type: object
