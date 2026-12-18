@@ -5,7 +5,7 @@
 
 ## Источник событий Document Registry
 
-Регистрация учётной карточки, выдача внутреннего номера и регистрация внешнего юридического номера Document Registry относятся к существующей категории FR-030/ADR-069 «создание и изменение договоров». Новая категория независимого аудита не вводится. Для этих операций применяется асинхронная доставка через Outbox по ADR-128; по ADR-132 они не требуют синхронного подтверждения приёма, поскольку не входят в перечень критических операций. Точный AuditEvent payload и mapping остаются предметом общей детализации.
+Регистрация учётной карточки и внешнего юридического номера Document Registry относятся к существующей категории FR-030/ADR-069 «создание и изменение договоров». Выдача внутреннего номера Contract или Participation & Accession не аудируется Document Registry. Новая категория независимого аудита не вводится. Для операций Document Registry применяется асинхронная доставка через Outbox по ADR-128; по ADR-132 они не требуют синхронного подтверждения приёма, поскольку не входят в перечень критических операций.
 
 ## Детализация независимого аудита
 
@@ -18,6 +18,28 @@ Independent Audit Service — единственный владелец прин
 Запись должна позволять установить категорию действия, субъекта, организацию, объект, время и результат. В зависимости от применимой категории дополнительно передаются operation/correlation identifiers и минимальный контекст, необходимый для объяснения действия. Полные карточки, содержимое чатов, access tokens, пароли, секреты и избыточные персональные данные не передаются.
 
 Аудиторский факт отражает действие на момент его совершения. Последующий отзыв доступа, изменение объекта или прекращение договора не удаляет и не переписывает ранее принятый факт.
+
+### Mapping Document Registry
+
+Worker Document Registry преобразует локальные Outbox-факты в `AuditEventEnvelope` и вызывает `acceptAuditEvent`. Преобразование не меняет исходный `eventId`; повторная доставка использует тот же идентификатор.
+
+| Поле AuditEvent | `document.registered.v1` (DocumentCard) | Outbox-факт регистрации ExternalLegalNumber |
+|---|---|---|
+| `eventId` | `eventId` общего Event Envelope | Стабильный `eventId` аудиторской Outbox-записи |
+| `producerServiceId` | Определяется Independent Audit по проверенной service identity Document Registry | То же |
+| `category` | `CONTRACT_CREATE_UPDATE` — категория FR-030 «создание и изменение договоров» | То же |
+| `actorReference` | `payload.actorReference`, из проверенного Actor Context | Actor Reference из проверенного Actor Context, сохранённый в Outbox |
+| `organizationId` | `payload.ownerOrganizationId` | `registering_organization_id` |
+| `objectType` | `DocumentCard` | `ExternalLegalNumber` |
+| `objectId` | `payload.documentId` | `external_number_id` |
+| `occurredAt` | `occurredAt` общего Event Envelope | Время успешной регистрации, зафиксированное в Outbox |
+| `operationId` | `operationId` общего Event Envelope | `operationId` исходной команды |
+| `correlationId` | `correlationId` общего Event Envelope | `correlationId` исходной команды |
+| `result` | `SUCCESS` — событие создаётся только после commit успешной регистрации | `SUCCESS` — Outbox-факт создаётся в транзакции успешной регистрации |
+
+`producerServiceId` устанавливается по аутентифицированному service token на стороне Independent Audit и должен соответствовать разрешённому producer; значение из тела запроса не является источником доверия. `category` — стабильный технический код существующей категории FR-030, её бизнес-смысл не меняется. Audit API сохраняет только перечисленные поля; номер документа, внешний номер, источник, полное содержимое карточки и другие реквизиты в AuditEvent не передаются. При повторе `eventId` Audit Service возвращает исходное подтверждение без создания второй записи.
+
+Для ExternalLegalNumber Outbox-аудитный факт является техническим сообщением доставки в Independent Audit, а не новым доменным событием каталога 06.25. Он фиксируется атомарно с `external_legal_number`; отдельный eventType и новая категория FR-030 не вводятся.
 
 ### Приём и чтение
 
