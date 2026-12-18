@@ -74,6 +74,10 @@ contract_id, contract_type=TRANSPORT_ORGANIZATION, name, subject, conclusion_dat
 
 Внутренние номера получаются от Document Registry по FR-048 отдельно от имени каждой стороны и сохраняются в ContractInternalNumber. В рамках Б3 каждая организационная БД Contract хранит номер своей организации; API представляет значения коллекцией internalNumbers с numberingOrganizationId. При проверке объекта Document Registry получает обе стороны договора через getContractRegistrationReference. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
 
+### ContractInternalNumber
+
+Party-scoped запись внутреннего номера: contract_internal_number_id, contract_id, numbering_organization_id, assigned_number, assigned_at. Document Registry является источником номера. В каждой отдельной БД Contract по ADR-127 хранится номер только своей организации; API возвращает коллекцию `internalNumbers` с идентификатором numberingOrganizationId. Межорганизационная агрегация не выполняется.
+
 ### ContractParty
 
 Две стороны договора: CUSTOMER и EXECUTOR, каждая с organization_id. Contract Party — снимок договорной роли в конкретном экземпляре, не глобальная Organization и не локальная карточка Counterparty.
