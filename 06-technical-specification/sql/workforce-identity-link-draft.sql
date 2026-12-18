@@ -105,9 +105,9 @@ CREATE TABLE app.account_reference (
 );
 -- FR-009: one Person can have at most one active Account.
 -- This is not a Person-to-User uniqueness rule.
-CREATE UNIQUE INDEX uq_account_reference_one_active_per_person
+CREATE UNIQUE INDEX uq_account_reference_one_current_per_person
     ON app.account_reference (person_id)
-    WHERE account_state = 'ACTIVE';
+    WHERE account_state IN ('ACTIVE', 'BLOCKED');
 
 CREATE TABLE app.external_identity_link (
     identity_link_id uuid PRIMARY KEY,
