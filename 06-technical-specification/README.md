@@ -142,6 +142,22 @@ DDL-файлы предназначены для ревью и не являют
 - [Contract Service](sql/contract-service-draft.sql)
 - [Document Registry Service](sql/document-registry-service-draft.sql)
 
+## Дополнительные физические модели PostgreSQL
+
+Черновики DDL для ревью, не готовые миграции:
+- [Access Management](sql/access-management-draft.sql)
+- [Workflow & Approval](sql/workflow-approval-draft.sql)
+- [Communication](sql/communication-draft.sql)
+- [Independent Audit](sql/independent-audit-draft.sql)
+
+## Дополнительные схемы событий
+
+- [ClientAccessGranted v1](schemas/access-client-granted-v1.schema.json)
+- [RoleAssigned v1](schemas/access-role-assigned-v1.schema.json)
+- [ApprovalTaskCreated v1](schemas/approval-task-created-v1.schema.json)
+- [DocumentRegistered v1](schemas/document-registered-v1.schema.json)
+- [ChatMessageCreated v1](schemas/chat-message-created-v1.schema.json)
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
