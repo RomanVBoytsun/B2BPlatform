@@ -33,7 +33,6 @@
 | client_access.revoke | Клиентский доступ | Отзыв | Executor organization for pair |
 | contract.read | Договоры | Просмотр | Own organization / active ClientGrant |
 | contract.create | Договоры | Создание проекта | Contract party in own scope |
-| contract.owner.assign | Договоры | Явное назначение организации-владельца при создании | Initiating party must be a party; selected owner must be one of contract parties |
 | contract.internal_number.update | Договоры | Ввод/изменение внутреннего номера до подписания | owner_organization_id / unsigned contract |
 | contract.update | Договоры | Изменение разрешённых полей | Own party / allowed state |
 | contract.submit | Договоры | Запуск согласования | Authorized contract party |
@@ -75,7 +74,6 @@
 | client_access.grant / client_access.revoke | Да, если организация выступает Исполнителем и есть основание | Да, если организация выступает Исполнителем и есть основание | Нет |
 | contract.read | Да, в разрешённом scope | Да, в разрешённом scope | Назначенные/доступные договоры |
 | contract.create / contract.update / contract.submit | Да, в пределах стороны и полномочий | Да, в пределах стороны и полномочий | Только разрешённые действия по назначению |
-| contract.owner.assign | Только при создании договора, если инициатор — сторона и имеет отдельное право | То же условие | Нет по умолчанию |
 | contract.internal_number.update | Только если является владельцем договора | Только если является владельцем договора | Нет по умолчанию |
 | contract.mark_signed | Только если является уполномоченным пользователем организации-владельца и имеет отдельное право | То же условие | Нет по умолчанию |
 | contract.complete | Да, в пределах стороны и полномочий | Да, в пределах стороны и полномочий | Нет по умолчанию |
@@ -92,7 +90,7 @@
 
 1. «Да» означает наличие базового permission роли, но не безусловный доступ ко всем объектам.
 2. Администратор не получает полномочий Владельца платформы только по названию роли. `organization.identity.review`, `organization.identity.verify`, `accession.manage`, `accession.internal_number.update`, `accession.mark_signed` и `tenant.initialize` доступны только соответствующему доверенному процессу Владельца платформы.
-3. `contract.owner.assign` проверяет, что инициатор является стороной договора, а выбранный владелец — одной из сторон. После создания владелец неизменяем.
+3. На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены.
 4. `contract.internal_number.update` доступен только организации-владельцу договора до подписания; это ограничение действует и для Администратора, и для Руководителя.
 5. `contract.mark_signed` требует отдельного подтверждённого полномочия подписания от имени организации-владельца, статуса APPROVED, актуальной версии и заполненного номера. Базовая роль сама по себе не является подтверждением права подписывать.
 6. `client_access.grant` и `client_access.revoke` доступны только от имени Исполнителя и только при подтверждённом основании пары.

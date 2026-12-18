@@ -63,7 +63,7 @@ Contract хранит связь с существующей учётной ка
 
 ### 2.5. Изменение карточки
 
-Внутренний номер может отсутствовать при создании. Инициатор явно назначает owner_organization_id из двух сторон и имеет contract.owner.assign; владелец не определяется автоматически по Actor Context. Только владелец с contract.internal_number.update может вводить/исправлять номер в DRAFT, ON_APPROVAL и APPROVED. После запуска согласования остальные согласуемые поля заморожены. Вложенная запись подписанного/согласуемого состава не может быть перепривязана к другому contract_id; принадлежность записи агрегату неизменяема. Изменение только номера увеличивает contract_version и записывается в ContractHistory, но не меняет approval_revision и не сбрасывает решения маршрутов. При SIGNED номер обязателен; подписанное содержание неизменяемо.
+Внутренний номер может отсутствовать при создании. На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены.owner.assign; владелец не определяется автоматически по Actor Context. Только владелец с contract.internal_number.update может вводить/исправлять номер в DRAFT, ON_APPROVAL и APPROVED. После запуска согласования остальные согласуемые поля заморожены. Вложенная запись подписанного/согласуемого состава не может быть перепривязана к другому contract_id; принадлежность записи агрегату неизменяема. Изменение только номера увеличивает contract_version и записывается в ContractHistory, но не меняет approval_revision и не сбрасывает решения маршрутов. При SIGNED номер обязателен; подписанное содержание неизменяемо.
 
 ## 3. Данные
 
@@ -110,7 +110,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 | operationId | Назначение | FR/AC | Проверки |
 |---|---|---|---|
 | listContracts | Получить входящий/исходящий реестр в разрешённом scope | FR-043/AC-43 | CON-01–09 |
-| createTransportContract | Создать проект договора организации перевозок с явным владельцем | FR-043/AC-43 | CON-01–02, CON-10 |
+| createTransportContract | Создать проект договора организации перевозок с автоматически определённым владельцем | FR-043/AC-43 | CON-01–02, CON-10 |
 | getContract | Получить карточку договора в разрешённом scope | FR-043/AC-43, FR-044/AC-44 | CON-01–04 |
 | updateContractDraft | Изменить разрешённые поля проекта и внутренний номер до SIGNED | FR-043/AC-43, FR-048/AC-48 | CON-10–20, CON-27–28 |
 | getContractRegistrationReference | Закрытый минимальный ответ для Document Registry: contract_id, тип и обе стороны; остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
@@ -125,7 +125,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 | listContractDocuments | Получить разрешённые карточки документов договора | FR-045/AC-45 | DOC-07–08 |
 | unlinkDocumentFromContract | Удалить только связь с карточкой, не удаляя сам документ | FR-045/AC-45 | DOC-08–10 |
 
-При создании договора owner_organization_id явно указывает организацию-владельца; internal_number может отсутствовать. До SIGNED только владелец с contract.internal_number.update передаёт/изменяет номер через updateContractDraft. После submitContractForApproval изменение иных согласуемых полей запрещено; изменение только internal_number сохраняет approval_revision и результаты маршрутов. markContractSigned требует непустой internal_number. Публичные команды проверяют service identity, Actor Context, permission, сторону договора и scope. Внутренний applyApprovalResult доступен только доверенному Workflow service identity и принимает обязательную approvalRevision, совпадающую с текущей approval_revision договора. Несовпадение отклоняется без смены статуса. Все endpoints используют HTTPS. Изменяющие команды идемпотентны и проверяют contract_version/If-Match; markContractSigned также требует If-Match по contract_version; версия увеличивается при каждом успешном изменении, включая фиксацию signed_at, чтобы конкурентное изменение номера не прошло незамеченным.
+При создании договора сервер определяет owner_organization_id как executor_organization_id; internal_number может отсутствовать. До SIGNED только владелец с contract.internal_number.update передаёт/изменяет номер через updateContractDraft. После submitContractForApproval изменение иных согласуемых полей запрещено; изменение только internal_number сохраняет approval_revision и результаты маршрутов. markContractSigned требует непустой internal_number. Публичные команды проверяют service identity, Actor Context, permission, сторону договора и scope. Внутренний applyApprovalResult доступен только доверенному Workflow service identity и принимает обязательную approvalRevision, совпадающую с текущей approval_revision договора. Несовпадение отклоняется без смены статуса. Все endpoints используют HTTPS. Изменяющие команды идемпотентны и проверяют contract_version/If-Match; markContractSigned также требует If-Match по contract_version; версия увеличивается при каждом успешном изменении, включая фиксацию signed_at, чтобы конкурентное изменение номера не прошло незамеченным.
 
 ## 5. Интеграции
 

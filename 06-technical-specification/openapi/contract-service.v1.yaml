@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Contract Service API
   version: 1.0.0-draft
-  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. При создании инициатор явно указывает ownerOrganizationId; владелец не выводится автоматически из Actor Context.
+  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -44,8 +44,8 @@ paths:
     post:
       operationId: createTransportContract
       summary: Создать проект договора организации перевозок
-      x-required-permissions: [contract.create, contract.owner.assign]
-      description: Инициатор явно указывает ownerOrganizationId. Он должен совпадать с customerOrganizationId или executorOrganizationId; инициатор должен быть одной из сторон и иметь contract.owner.assign. Владелец не выводится автоматически из инициатора.
+      x-required-permissions: [contract.create]
+      description: На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -82,7 +82,7 @@ paths:
     patch:
       operationId: updateContractDraft
       summary: Изменить разрешённые поля до подписания
-      description: ownerOrganizationId был явно назначен при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. После запуска согласования изменять можно только internalNumber; результаты согласования сохраняются. Подписание без номера отклоняется.
+      description: ownerOrganizationId был автоматически определён при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. После запуска согласования изменять можно только internalNumber; результаты согласования сохраняются. Подписание без номера отклоняется.
       x-required-permissions: [contract.update]
       x-conditional-permissions: internalNumber requires contract.internal_number.update and Actor Context organization_id = ownerOrganizationId
       parameters:
@@ -457,12 +457,11 @@ components:
     ContractCreate:
       type: object
       additionalProperties: false
-      required: [contractType, customerOrganizationId, executorOrganizationId, ownerOrganizationId, name, subject, validFrom]
+      required: [contractType, customerOrganizationId, executorOrganizationId, name, subject, validFrom]
       properties:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
-        ownerOrganizationId: { type: string, format: uuid, description: Явно назначенная организация-владелец; одна из сторон договора }
         internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; изменяется только владельцем договора }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
