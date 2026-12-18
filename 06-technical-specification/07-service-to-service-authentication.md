@@ -8,7 +8,7 @@
 
 Для внутренних синхронных вызовов используется OAuth 2.0 Client Credentials через Keycloak. Каждый микросервис имеет собственный confidential client и включённый service account. Отдельный service mesh, API Gateway и инфраструктура выдачи сертификатов для этого не вводятся.
 
-Client Credentials подтверждает идентичность вызывающего приложения, но сам по себе не подтверждает права конечного пользователя. Получатель отдельно проверяет actor/context и, для защищённых операций, получает operation permit у Access Management Service.
+Client Credentials подтверждает идентичность вызывающего приложения, но сам по себе не подтверждает права конечного пользователя. Получатель отдельно проверяет actor/context и, для защищённых операций, получает Operation Permit у Access Management Service.
 
 ## 2. Настройка Keycloak
 
@@ -47,7 +47,7 @@ Service account Tenant Lifecycle Service используется для зап�
 
 Токен с неверным issuer, audience, подписью, сроком или неизвестным client_id отклоняется до выполнения бизнес-операции. Для недоступности Keycloak при проверке новых токенов не вводится fallback на анонимный или общий сервисный доступ; уже выданный токен может проверяться по кешированным ключам подписи до истечения срока действия.
 
-## 4. Пользовательский контекст и operation permit
+## 4. Пользовательский контекст и Operation Permit
 
 1. Входящий пользовательский запрос аутентифицируется отдельно по пользовательскому OIDC access token.
 2. Сервис формирует внутренний контекст `actor_id`, `organization_id`, `correlation_id` и `causation_id` из проверенного пользовательского запроса и собственных серверных данных. `actor_id` — внутренний идентификатор User, разрешённый через Workforce & Identity Link Service по проверенному субъекту Keycloak; он не берётся из произвольного поля клиента.
@@ -83,8 +83,8 @@ Service account Tenant Lifecycle Service используется для зап�
 ## 7. Связанные материалы
 
 - [ADR-133 — межсервисные контракты](../project-management/06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md)
-- [ADR-131 — operation permit](../project-management/06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md)
+- [ADR-131 — Operation Permit](../project-management/06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md)
 - [06.3 — provisioning и каталог](03-tenant-database-provisioning-and-catalog.md)
-- [06.4 — operation permit](04-operation-permit-and-access-revocation.md)
+- [06.4 — Operation Permit](04-operation-permit-and-access-revocation.md)
 - [Keycloak 26.8 — Service Accounts](https://www.keycloak.org/docs/26.8.1/server_admin/#_service_accounts)
 - [ASP.NET Core 11 — JWT Bearer authentication](https://learn.microsoft.com/en-us/aspnet/core/security/authentication/configure-jwt-bearer-authentication?view=aspnetcore-11.0)
