@@ -32,6 +32,7 @@
 | ACC-13 | Передать ownerOrganizationId при создании договора присоединения или изменить ownerOrganizationId/joiningOrganizationId после регистрации | Поля сторон не принимаются от клиента при создании; назначаются сервером и не могут быть изменены после регистрации; DDL-триггер отклоняет прямое изменение |
 | ACC-14 | Одновременно изменить internalNumber и выполнить markAccessionAgreementSigned с одной версией If-Match | Только одна команда фиксируется; вторая получает 409; подписанное событие содержит последнее подтверждённое значение номера |
 | ACC-15 | Проверить payload `accession.agreement-signed.v1` по JSON Schema и envelope contract | Envelope и payload проходят Draft 2020-12 validation; обязательны agreementId, ownerOrganizationId, непустой internalNumber и signedAt; envelope.organizationId совпадает с ownerOrganizationId; лишние поля запрещены |
+| ACC-16 | После подписания договора присоединения изменить effective_date, owner_organization_id, joining_organization_id или internal_number прямым DML | Изменение отклоняется DDL-триггером; допускается только прекращение договора без изменения подписанных реквизитов |
 
 ## 3. Tenant Lifecycle
 
