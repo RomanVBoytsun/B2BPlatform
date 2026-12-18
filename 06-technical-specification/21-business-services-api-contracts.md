@@ -45,7 +45,7 @@ Contract Service проверяет статус и права. Workflow не о
 | GET | /api/v1/documents/{documentId} | Получить карточку |
 | POST | /internal/api/v1/registration-numbers/assign | Идемпотентно выдать внутренний номер по подтверждённому типу договорного объекта |
 | POST | /api/v1/external-legal-numbers | Зарегистрировать внешний номер, источник и дату для договорного объекта |
-| GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить внешний номер, источник и дату в разрешённом scope |
+| GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить список внешних номеров, источника и даты для организации из Actor Context |
 | GET | /internal/api/v1/documents/{documentId}/reference-check | Проверить существование и доступность карточки для Contract |
 
 Для FR-047 Contract Service координирует сквозную регистрацию: проверяет договор и права, вызывает POST `/api/v1/documents` с Idempotency-Key и проверяемым Actor Context, получает document_id, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после сохранения связи. При частичном сбое повторяется незавершённый шаг; повтор создания с тем же ключом возвращает исходный document_id. Распределённая транзакция и компенсационное удаление карточки не используются.
