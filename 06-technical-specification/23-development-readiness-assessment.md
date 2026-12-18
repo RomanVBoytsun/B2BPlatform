@@ -41,11 +41,11 @@
 | Общесистемные требования ТЗ | 89% | 91% | Утверждение общих соглашений и эксплуатационных параметров |
 | Функциональные спецификации сервисов | 80% | 82% | 06.S09–06.S12 дополнены моделью владения, сценариями, операциями, транзакционными границами и проверяемыми инвариантами; остаются локальные решения |
 | Модели данных | 83% | 85% | Все 12 сервисных DDL успешно выполнены на PostgreSQL 18.7 в отдельных тестовых БД; остаются EF Core Migration Bundles, upgrade path и предметные проверки ограничений/триггеров |
-| API и события | 84% | 85% | 12 OpenAPI прошли OpenAPI 3.1 validation; 40 JSON Schema прошли Draft 2020-12 meta-schema; 102 operationId уникальны и совпадают с инвентаризацией 06.34; event catalog coverage проверен. Payload samples, producer/consumer и integration tests ещё не выполнены |
+| API и события | 84% | 85% | 12 OpenAPI прошли OpenAPI 3.1 validation; 40 JSON Schema прошли Draft 2020-12 meta-schema; 102 operationId совпадают с инвентаризацией 06.34; event catalog coverage проверен. Правила list operations и cursor истории чата синхронизированы через API-V08. Payload samples, producer/consumer и integration tests ещё не выполнены |
 | Пользовательские интерфейсы | 82% | 80% | Есть интерактивная демонстрация и карта экранов; это не готовый frontend и не полный комплект рабочих форм |
 | Безопасность и доступ | 80% | 82% | Базовая матрица и специальные object-level permissions документированы; фактическая конфигурация Keycloak и security/concurrency tests ещё не проверены |
 | Нефункциональные требования | 72% | 72% | Для прототипа целевые SLA/RPS/RTO/RPO не вводятся; определены измерительные испытания и отсутствие автоматического удаления; целевые пороги требуются до пилота |
-| Тестирование и приёмка | 81% | 74% | Сценарии WF/WS/COM/AUD сопоставлены с инвариантами сервисов; автоматические проверки и интеграционные испытания не выполнялись |
+| Тестирование и приёмка | 81% | 74% | Сценарии WF/WS/COM/AUD сопоставлены с инвариантами сервисов; статические OpenAPI/JSON Schema/DDL проверки пройдены, предметные contract, security, concurrency и integration/E2E испытания не выполнялись |
 
 **Итоговая экспертная оценка готовности к началу контролируемой разработки: 84%.**
 
@@ -60,7 +60,7 @@
 | 3 | Tenant Lifecycle Service | 82% | Проверить provisioning dependencies, failure/recovery и миграционный путь |
 | 4 | Workforce & Identity Link Service | 78% | Account lifecycle, Keycloak compensation/recovery и permissions |
 | 5 | Access Management Service | 76% | Матрица ролей, Audit acknowledgement и concurrency/reconciliation tests |
-| 6 | Counterparty Service | 84% | Проверить интеграцию с Workforce/Organization, security и конкурентные сценарии |
+| 6 | Counterparty Service | 84% | FR-032 search/linked/subjectType синхронизированы с Organization и моделью данных; проверить интеграцию, security и конкурентные сценарии |
 | 7 | Contract Service | 84% | Проверить транзакции снимков при SIGNED, concurrency и межсервисную координацию |
 | 8 | Document Registry Service | 85% | OpenAPI/DDL проверены; enum-каталоги и статусная машина не входят в прототип; полные разрешённые списки без пагинации; остаются payload, audit и интеграционные испытания |
 | 9 | Workflow & Approval Service | 88% | Реализация и испытание фиксированного маршрута обеих сторон, ACK аудита и повторная обработка |
@@ -84,7 +84,7 @@
 | Workflow specification | Согласована | `CONTRACT_PARTY_APPROVAL_V1` определён в 06.19/06.29; OpenAPI, DDL, task schema и EVT-V23–V26 синхронизированы |
 | UI specification | Основные формы и состояния описаны; интерактивные основные потоки, горизонтальная навигация и демонстрационные модули по основным областям | Большинство дополнительных модулей — табличные проекции, не полноценные формы; макеты, тексты, accessibility и визуальная проверка отсутствуют |
 | FR traceability | По функциональным группам | Пооперационная трассировка остаётся |
-| План контрактной верификации | 102 operationId в 12 OpenAPI drafts; уровни и сценарии проверки определены | OpenAPI 3.1 validation, JSON Schema meta-schema validation, статический SQL parse и выполнение 12 сервисных DDL на PostgreSQL 18.7 пройдены; EF bundles, payload instances, producer/consumer и интеграционные проверки ещё не выполнялись |
+| План контрактной верификации | 102 operationId в 12 OpenAPI drafts; уровни L1–L10, API-V01–V08 и сценарии определены | OpenAPI 3.1 validation, JSON Schema meta-schema validation, статический SQL parse и выполнение 12 сервисных DDL на PostgreSQL 18.7 пройдены; EF bundles, payload instances, producer/consumer и интеграционные проверки ещё не выполнялись |
 
 ## 6. Что мешает полной готовности
 
