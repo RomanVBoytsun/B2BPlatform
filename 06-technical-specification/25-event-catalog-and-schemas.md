@@ -37,7 +37,7 @@
 | organization.identity-match-confirmed.v1 | Organization | Counterparty | Подтверждено сопоставление |
 | organization.verification-recorded.v1 | Organization | Participation | Зафиксирована первичная проверка |
 | accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Зарегистрировано основание присоединения |
-| accession.agreement-signed.v1 | Participation | Independent Audit | Зафиксирован факт подписания договора присоединения; внутренний номер обязателен и после события неизменяем |
+| accession.agreement-signed.v1 | Participation | Independent Audit | Зафиксирован факт подписания договора присоединения; payload содержит итоговый internalNumber и signedAt; номер после события неизменяем |
 | participation.activated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя активировано |
 | participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя прекращено |
 | tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Запущено provisioning |
@@ -58,7 +58,7 @@
 | counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Изменены разрешённые локальные сведения карточки |
 | counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Локальная карточка связана с подтверждённой Organization |
 | contract.created.v1 | Contract | Communication, Audit | Создан договор |
-| contract.signed.v1 | Contract | Counterparty, Communication, Audit | Зафиксирован факт внешнего подписания договора |
+| contract.signed.v1 | Contract | Counterparty, Communication, Audit | Зафиксирован факт внешнего подписания; payload содержит итоговый internalNumber владельца и signedAt |
 | contract.completed.v1 | Contract | Counterparty, Communication, Audit | Договор завершён |
 | contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Договор отменён до подписания |
 | contract.document-linked.v1 | Contract | Counterparty | Существующая карточка документа связана с договором |
@@ -81,7 +81,7 @@
 - contract.created.v1 публикуется после устойчивого создания проекта договора с сохранением вручную введённого внутреннего номера в Contract Service. Автоматическая выдача внутреннего номера Document Registry не выполняется (ADR-145).
 - contract.submitted-for-approval.v1 публикуется после фиксации состояния ON_APPROVAL и успешного запуска процесса Workflow с корреляцией operation_id.
 - contract.status-changed.v1 публикуется после изменения статуса самим Contract Service. Workflow не публикует событие, которое напрямую изменяет статус договора.
-- contract.signed.v1 публикуется после фиксации внешнего факта подписания; в той же транзакционной границе сохраняются снимки реквизитов обеих сторон. Платформа не удостоверяет подпись.
+- contract.signed.v1 публикуется после фиксации внешнего факта подписания и проверки обязательного internal_number; в той же транзакционной границе сохраняются signed_at, итоговый номер, снимки реквизитов обеих сторон и Outbox. Платформа не удостоверяет подпись.
 - contract.completed.v1 публикуется после перехода SIGNED → COMPLETED по valid_to или подтверждённому досрочному завершению.
 - contract.cancelled.v1 публикуется после допустимой отмены до SIGNED и закрытия оставшихся шагов Workflow.
 - contract.document-linked.v1 / contract.document-unlinked.v1 отражают только изменение ссылки на существующую карточку Document Registry; карточка документа не создаётся и не удаляется.
@@ -129,7 +129,7 @@
 ## 2.1. Семантика событий Participation & Accession
 
 - accession.agreement-registered.v1 публикуется после регистрации договора присоединения в состоянии REGISTERED. Наступление effective_date не означает активацию участия.
-- accession.agreement-signed.v1 публикуется после фиксации signed_at и обязательного internal_number в локальной транзакции Participation & Accession; повторная доставка идемпотентна.
+- accession.agreement-signed.v1 публикуется после фиксации signed_at и обязательного internal_number в локальной транзакции Participation & Accession; payload содержит идентификатор договора, owner_organization_id, итоговый internal_number и signed_at; повторная доставка идемпотентна.
 - participation.activated.v1 публикуется после фиксации отдельного периода Participation в состоянии ACTIVE при наступившей effective_date, незавершённом договоре, подтверждённом TenantReady и решении уполномоченного сотрудника Владельца.
 - participation.terminated.v1 публикуется после прекращения связанного периода участия. Access Management использует событие для отзыва только ClientGrant, предоставленных организацией как Исполнителем; полученные ею ClientGrant сохраняются. Tenant Lifecycle оценивает оставшиеся основания использования тенанта и самостоятельно принимает решение о типе/состоянии тенанта.
 - Событие прекращения участия не означает, что отзыв всех выданных ClientGrant и изменение типа/состояния тенанта уже завершены. Эти сервисы выполняют собственные транзакции и обеспечивают идемпотентную обработку.
