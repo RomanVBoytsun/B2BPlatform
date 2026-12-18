@@ -195,7 +195,17 @@ components:
         joiningOrganizationId: { type: string, format: uuid, readOnly: true }
         effectiveDate: { type: string, format: date }
         terminationDate: { type: [string, 'null'], format: date }
-        internalNumber: { type: string, readOnly: true }
+        internalNumbers:
+          type: array
+          readOnly: true
+          description: Внутренние номера договора присоединения по организациям-сторонам; в БД конкретной организации по ADR-127 хранится номер этой организации.
+          items:
+            type: object
+            additionalProperties: false
+            required: [numberingOrganizationId, assignedNumber]
+            properties:
+              numberingOrganizationId: { type: string, format: uuid }
+              assignedNumber: { type: string }
         externalLegalNumbers:
           type: array
           readOnly: true
