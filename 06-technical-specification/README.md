@@ -115,7 +115,7 @@ DDL для всех 12 сервисов представлен отдельны�
 
 ## JSON Schema событий
 
-В каталоге 06.25 — 42 события (39 межсервисных и 3 внутренних); 28 межсервисных событий имеют payload-схемы, 11 требуют схем. JSON Schema проверяются по Draft 2020-12; совместимость producer/consumer подтверждается отдельными контрактными испытаниями по 06.34.
+В каталоге 06.25 — 41 событие (38 межсервисных и 3 внутренних); все 38 межсервисных событий имеют payload-схемы. Подтверждение приёма аудита возвращается API `acceptAuditEvent` и не является отдельным доменным событием. JSON Schema проверяются по Draft 2020-12; совместимость producer/consumer подтверждается отдельными контрактными испытаниями по 06.34.
 
 - [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
 - [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
