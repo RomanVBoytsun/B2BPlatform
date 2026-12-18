@@ -66,7 +66,10 @@ paths:
     get:
       operationId: getDocumentCard
       summary: Получить карточку в разрешённой организационной области
-      description: Требуется permission document.read; недоступный объект не раскрывается. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131 на время защищённой операции.
+      description: Требуется permission document.read; недоступный объект не раскрывается. Пользовательский вызов использует bearerAuth; доверенный backend — serviceAuth и проверяемый Actor Context по API-012. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131 на время защищённой операции.
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
       responses:
         '200':
           description: Карточка
