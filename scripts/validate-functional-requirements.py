@@ -21,6 +21,9 @@ for p in files:
     for w in re.findall(r'\bW(\d{3})\b', m.group(0)):
         if w in wmap: fail.append(f'W{w} duplicated: {wmap[w]} and {p}')
         wmap[w] = str(p)
+    for ref in re.findall(r'!\[[^\]]*\]\((\.\./images/[^)]+\.svg)\)', s):
+        svg_refs.add((p.parent / ref).resolve())
+    mermaid_count += len(re.findall(r'```mermaid\s', s))
 expected = {f'{i:03d}' for i in range(1,207)}
 if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
 img_dir = root / '02-functional-requirements/stage-0/images'
