@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | Participation & Accession | Organization | Найти/подтвердить global identity | HTTPS API | FR-001–004, 018 |
 | Participation & Accession | Tenant Lifecycle | Подготовить/активировать тенант по основанию | HTTPS command + result | FR-020–023 |
+| Participation & Accession | Access Management | Инициировать отзыв ClientGrant, предоставленных прекращающей участие организацией как Исполнителем | Outbox event participation.terminated.v1 → обработка Access Management | FR-019, FR-027, ADR-131 |
 | Tenant Lifecycle | Provisioner | Создать БД/роли/размещение | Закрытый внутренний API | ADR-127, PR |
 | Tenant Lifecycle | Workforce | Проверить/назначить первого администратора | HTTPS API | FR-022 |
 | Workforce | Keycloak | Создать/связать/блокировать внешнюю учётную запись в разрешённом объёме | Admin API / OIDC | FR-009–012, 016–017 |
@@ -42,3 +43,8 @@
 - Контракт Contract↔Workflow для результатов независимых маршрутов.
 - События задач и восстановление TaskProjection.
 - Каталог AuditEvent и классификация критических операций.
+
+
+### Прекращение участия организации
+
+Participation & Accession фиксирует прекращение договора и периода участия, затем публикует participation.terminated.v1. Access Management отзывает все выданные этой организацией ClientGrant, сохраняя полученные ею grants. Tenant Lifecycle независимо оценивает оставшиеся клиентские основания и определяет тип/состояние тенанта. Participation не изменяет ClientGrant или Tenant напрямую. Событие означает факт прекращения участия, но не подтверждение завершения downstream-операций; результаты обрабатываются и подтверждаются владельцами соответствующих данных.
