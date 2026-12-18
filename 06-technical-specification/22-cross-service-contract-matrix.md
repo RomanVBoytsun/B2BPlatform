@@ -6,6 +6,7 @@
 |---|---|---|---|---|
 | Participation & Accession | Organization | Найти/подтвердить global identity | HTTPS API | FR-001–004, 018 |
 | Participation & Accession | Tenant Lifecycle | Подготовить/активировать тенант по основанию | HTTPS command + result | FR-020–023 |
+| Participation & Accession | Document Registry | Получить внутренний номер договора присоединения по фиксированному правилу | HTTPS command + result | FR-018, FR-048 |
 | Participation & Accession | Access Management | Инициировать отзыв ClientGrant, предоставленных прекращающей участие организацией как Исполнителем | Outbox event participation.terminated.v1 → обработка Access Management | FR-019, FR-027, ADR-131 |
 | Tenant Lifecycle | Provisioner | Создать БД/роли/размещение | Закрытый внутренний API | ADR-127, PR |
 | Tenant Lifecycle | Workforce | Проверить/назначить первого администратора | HTTPS API | FR-022 |
