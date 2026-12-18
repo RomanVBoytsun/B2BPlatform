@@ -104,6 +104,16 @@ Participation не владеет tenant_id, ClientGrant или внутренн
 
 Подтверждено: tenant_id, organization_id, тип и состояние. Один тенант на организацию-участника. Состояния: «Создаётся», «Активно», «Прекращено», «Выведено из эксплуатации». Тип и состояние — разные измерения. Клиент без собственного участия не получает тенант только ради доступа. При переходе Клиент→Пользователь используется прежний tenant_id.
 
+## Tenant, InitialSetup и TenantDatabasePlacement
+
+Владелец: Tenant Lifecycle Service.
+
+**Tenant** содержит tenant_id, organization_id (уникальный), tenant_type (CLIENT/USER), tenant_state (CREATING/ACTIVE/TERMINATED/DECOMMISSIONED), setup_state (NOT_STARTED/IN_PROGRESS/READY), системные временные отметки и concurrency version. tenant_state, setup_state и состояния размещений независимы.
+
+**TenantDatabasePlacement** описывает одну пару organization_id + service_id по Б3: placement_id, tenant_id, organization_id, service_id, database_name, placement_state (PROVISIONING/READY/MAINTENANCE/FAILED), last_operation_id и системные даты. Не хранит connection string, пароль, host/port или версию миграций. Источник версии схемы — история миграций внутри соответствующей БД.
+
+**ProvisioningOperation** фиксирует координирующую операцию подготовки: operation_id, tenant_id, состояние, started_at/completed_at и безопасный failure_code. Технические попытки Provisioner не меняют бизнес-состояние Tenant.
+
 ## ClientGrant и OperationPermit
 
 Владелец: Access Management Service.
