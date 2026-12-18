@@ -87,6 +87,8 @@ Participation проверяет основание и готовность че
 | state | REGISTERED / TERMINATED |
 | registered_at / terminated_at | Системные временные отметки |
 
+AccessionInternalNumber — отдельная party-scoped запись: accession_internal_number_id, accession_agreement_id, numbering_organization_id, assigned_number, assigned_at. Document Registry является источником номера. В каждой отдельной БД Participation & Accession по ADR-127 хранится номер только своей организации; API возвращает коллекцию `internalNumbers` с numberingOrganizationId. Межорганизационная агрегация не выполняется.
+
 ### Participation
 
 Каждая запись описывает отдельный период участия организации как Пользователя.
