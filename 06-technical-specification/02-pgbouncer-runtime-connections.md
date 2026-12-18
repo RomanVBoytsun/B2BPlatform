@@ -12,7 +12,7 @@
 4. PgBouncer по имени БД направляет соединение к тому же имени БД на PostgreSQL. Имя пользователя не подменяется.
 5. PostgreSQL проверяет SCRAM-аутентификацию и право `CONNECT` для исходной runtime-роли.
 
-Клиентский запрос не может задавать имя БД, адрес PgBouncer/PostgreSQL, имя роли или connection string. PgBouncer не является механизмом бизнес-авторизации и не заменяет operation permit.
+Клиентский запрос не может задавать имя БД, адрес PgBouncer/PostgreSQL, имя роли или connection string. PgBouncer не является механизмом бизнес-авторизации и не заменяет Operation Permit.
 
 ## 2. Базовая конфигурация PgBouncer
 
