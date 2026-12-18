@@ -34,13 +34,13 @@ CREATE TABLE app.contract (
 CREATE OR REPLACE FUNCTION app.bump_contract_version()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $contract_version$
 BEGIN
     NEW.contract_version := OLD.contract_version + 1;
     NEW.updated_at := now();
     RETURN NEW;
 END;
-$;
+$contract_version$;
 
 CREATE TRIGGER trg_contract_bump_version
 BEFORE UPDATE ON app.contract
@@ -205,6 +205,35 @@ FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
 CREATE TRIGGER trg_contract_party_no_truncate
 BEFORE TRUNCATE ON app.contract_party
 FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
+
+CREATE OR REPLACE FUNCTION app.enforce_contract_party_role_scope()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $party_scope$
+DECLARE
+    v_customer uuid;
+    v_executor uuid;
+BEGIN
+    SELECT customer_organization_id, executor_organization_id
+      INTO STRICT v_customer, v_executor
+      FROM app.contract
+     WHERE contract_id = NEW.contract_id
+     FOR KEY SHARE;
+
+    IF (NEW.party_role = 'CUSTOMER' AND NEW.party_organization_id <> v_customer)
+       OR (NEW.party_role = 'EXECUTOR' AND NEW.party_organization_id <> v_executor) THEN
+        RAISE EXCEPTION 'ContractParty organization does not match its contract role'
+            USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END;
+$party_scope$;
+
+CREATE TRIGGER trg_contract_party_role_scope
+BEFORE INSERT OR UPDATE OF contract_id, party_organization_id, party_role
+ON app.contract_party
+FOR EACH ROW EXECUTE FUNCTION app.enforce_contract_party_role_scope();
+
 
 -- The manually entered internal_number is stored directly on app.contract.
 -- It may be absent/edited by owner_organization_id until SIGNED; signing requires a non-empty value.
