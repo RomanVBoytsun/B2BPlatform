@@ -43,6 +43,7 @@ paths:
       x-required-permissions: [accession.internal_number.update]
       parameters:
         - $ref: '#/components/parameters/AgreementId'
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
