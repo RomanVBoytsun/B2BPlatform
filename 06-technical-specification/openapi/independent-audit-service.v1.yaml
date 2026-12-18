@@ -90,8 +90,8 @@ components:
       name: X-Correlation-Id
       in: header
       required: true
-      description: Сквозной идентификатор цепочки запросов по ADR-133.
-      schema: { type: string }
+      description: Сквозной UUID идентификатор цепочки запросов по ADR-133; должен совпадать с correlationId тела AuditEventSubmission.
+      schema: { type: string, format: uuid }
     XCausationId:
       name: X-Causation-Id
       in: header
