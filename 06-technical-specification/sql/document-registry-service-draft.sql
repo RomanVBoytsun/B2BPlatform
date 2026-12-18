@@ -43,8 +43,8 @@ CREATE TABLE app.external_legal_number (
     source text NOT NULL,
     external_number_date date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT ck_external_legal_number_value CHECK (char_length(external_number) >= 1),
-    CONSTRAINT ck_external_legal_number_source CHECK (char_length(source) >= 1),
+    CONSTRAINT ck_external_legal_number_value CHECK (char_length(btrim(external_number)) > 0),
+    CONSTRAINT ck_external_legal_number_source CHECK (char_length(btrim(source)) > 0),
     CONSTRAINT ck_external_legal_number_object_type
         CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
     CONSTRAINT uq_external_legal_number_scope
