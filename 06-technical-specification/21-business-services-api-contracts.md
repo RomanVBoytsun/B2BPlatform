@@ -45,7 +45,10 @@ Contract Service проверяет статус и права. Workflow не о
 | POST | /internal/api/v1/registration-numbers/assign | Выдать внутренний номер доверенному Contract или Participation & Accession |
 | POST | /api/v1/external-legal-numbers | Зарегистрировать внешний номер, источник и дату для договорного объекта по его типу и ID |
 | GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить внешний номер, источник и дату в разрешённом scope |
+| GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить внешний номер, источник и дату в разрешённом scope |
 | GET | /internal/api/v1/documents/{documentId}/reference-check | Проверить существование и доступность карточки для Contract |
+
+Для FR-047 Contract Service координирует регистрацию: вызывает POST `/api/v1/documents` с Idempotency-Key и Actor Context, затем фиксирует собственную ContractDocumentReference. Для проверки договорных объектов Document Registry использует `GET /internal/api/v1/contracts/{contractId}/registration-reference` и `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`; возвращаются только ID, подтверждённый тип и ownerOrganizationId.
 
 Document Registry проверяет договорный объект перед регистрацией/чтением внешнего номера через минимальные внутренние операции владельцев: `GET /internal/api/v1/contracts/{contractId}/registration-reference` и `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`. Владелец возвращает только идентификатор, тип и ownerOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся Actor Context по API-012.
 
