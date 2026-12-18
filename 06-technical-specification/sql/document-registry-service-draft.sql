@@ -29,6 +29,8 @@ CREATE TABLE app.internal_registration_number (
     numbering_organization_id uuid NOT NULL,
     assigned_number text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT ck_internal_registration_object_type
+        CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
     CONSTRAINT uq_internal_registration_number_object_party
         UNIQUE (registered_object_type, registered_object_id, numbering_organization_id),
     CONSTRAINT uq_internal_registration_number_scope
@@ -51,6 +53,8 @@ CREATE TABLE app.external_legal_number (
     source text NOT NULL,
     registered_at date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT ck_external_legal_number_object_type
+        CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
     CONSTRAINT uq_external_legal_number_scope
         UNIQUE (registering_organization_id, document_type, external_number)
 );
