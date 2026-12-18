@@ -40,7 +40,7 @@
 | contract.mark_signed | Договоры | Фиксация факта подписания | owner_organization_id / APPROVED / current version |
 | contract.complete | Договоры | Завершение | Authorized contract party |
 | document.read | Документы | Просмотр карточки | Own scope / active ClientGrant |
-| document.register | Документы | Регистрация карточки | Authorized party |
+| document.register | Документы | Регистрация учётной карточки и внешнего юридического номера | Authorized party / contracting party confirmed by owner service |
 | approval.route.configure_participants | Согласование | Назначение участников собственной стороны | Own route |
 | approval.step.decide | Согласование | Решение по активному шагу | Assigned participant |
 | workspace.read | Рабочее пространство | Просмотр панели/задач | Own user |
