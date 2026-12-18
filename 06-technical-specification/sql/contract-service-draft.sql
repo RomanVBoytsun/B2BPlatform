@@ -33,7 +33,7 @@ CREATE TABLE app.contract (
 CREATE OR REPLACE FUNCTION app.enforce_contract_signed_number_immutability()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $$
 BEGIN
     IF NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
        OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
@@ -51,7 +51,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER trg_contract_signed_number_immutability
 BEFORE UPDATE OF internal_number, signed_at, owner_organization_id, customer_organization_id, executor_organization_id ON app.contract
