@@ -30,7 +30,7 @@
 
 - [Журнал решений](README.md)
 - [ADR-086. Уточнение границ задач, почты, уведомлений и клиентского чата](ADR-086-workspace-task-mail-notification-chat-boundaries.md)
-- [ADR-116 — решение по вложениям и резолюциям](README.md#adr-116)
+- [ADR-116 — решение по вложениям и резолюциям](README.md)
 - [ADR-124. Единый микросервис Communication с модулями Chat и Notification](ADR-124-communication-single-service.md)
 - [Communication Service](../../06-technical-specification/21-communication-service.md)
 - [Workspace Service](../../06-technical-specification/20-workspace-service.md)
