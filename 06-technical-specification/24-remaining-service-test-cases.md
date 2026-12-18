@@ -129,6 +129,7 @@
 | DOC-94 | Проверить payload `document.registered.v1` на отсутствие связи с договором | Поле `contractId` отсутствует: Document Registry публикует событие создания DocumentCard, а ContractDocumentReference принадлежит Contract Service и сохраняется отдельно |
 | DOC-95 | Сверить семантику `contract.created.v1` и `document.registered.v1` с ADR-145 и границами сервисов | `contract.created.v1` публикуется после сохранения вручную введённого internalNumber в Contract; `document.registered.v1` отражает только создание DocumentCard; Document Registry не генерирует и не аудирует внутренние номера |
 | DOC-96 | Сверить инфраструктурную версию в DDL Document Registry и проверочном bundle | Комментарий DDL ссылается на shared-infrastructure-v1.0.2.sql; bundle применяет ту же версию; v1.0.1 не указана как текущая |
+| DOC-97 | Проверить сквозное владение и неизменяемость внутреннего номера на этапе 0 | Contract и AccessionAgreement хранят введённый internal_number непосредственно в своих БД; в ContractUpdate поле отсутствует; DDL не содержит отдельных таблиц contract_internal_number/accession_internal_number; изменение номера после регистрации не предусмотрено |
 
 ## 4. Workflow & Approval
 
