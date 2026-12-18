@@ -110,7 +110,7 @@ OpenAPI: [counterparty-service.v1.yaml](openapi/counterparty-service.v1.yaml).
 
 Операции чтения связанных договоров/документов используют контракты Contract и Document Registry; Counterparty не реализует CRUD чужих объектов. `contacts`, `interactionDescription`, `responsibleEmployeeId` и `internalComment` входят в DTO локальной карточки. При передаче `contacts` в update массив заменяет весь текущий список в одной локальной транзакции; отсутствие поля оставляет список без изменений.
 
-Все API работают по HTTPS. owner_organization_id берётся из проверенного серверного контекста, а не из тела запроса. Изменения защищены concurrency token. `listLocalCounterparties` возвращает только локальные карточки владельца в разрешённой области. Формат пагинации, сортировки и дополнительных фильтров не унифицируется до отдельного решения; OpenAPI не должен обещать полный набор или неподтверждённые cursor/offset/page/limit параметры.
+Все API работают по HTTPS. owner_organization_id берётся из проверенного серверного контекста, а не из тела запроса. Изменения защищены concurrency token. В прототипе `listLocalCounterparties`, `listCounterpartyContracts` и `listCounterpartyDocuments` возвращают полные коллекции в разрешённой области без пагинации. Для локального реестра применяются только параметры `search` и `linked`, определённые OpenAPI; произвольные фильтры и сортировка не добавляются.
 
 ## 6. События и интеграции
 
