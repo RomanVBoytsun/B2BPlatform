@@ -114,6 +114,7 @@
 | DOC-80 | Передать Idempotency-Key длиной менее 16 символов, но допустимый по общему контракту 06.7 | OpenAPI не отклоняет значение по неподтверждённому minLength; проверяются только ограничения общего контракта и бизнес-обработка |
 | DOC-81 | Проверить трассируемость семи операций Document Registry в OpenAPI | Каждая операция содержит точные ссылки FR/AC: list/create FR-047/AC-47; get FR-045/AC-45 и FR-047/AC-47; assign FR-048/AC-48; register/list external FR-049/AC-49; verify reference FR-045/AC-45 |
 | DOC-82 | Вызвать user-facing Document Registry API с bearerAuth и поддельными X-Actor-Id/X-Organization-Id | Actor Context формируется самим Document Registry из проверенного пользовательского токена и серверных данных; переданные клиентом Actor headers не меняют пользователя или организационный scope |
+| DOC-83 | Проверить security и Actor Context parameters для listDocumentCards, createDocumentCard и verifyDocumentCardReference | listDocumentCards доступна пользователю по bearerAuth без Actor headers; createDocumentCard и verifyDocumentCardReference доступны только доверенному serviceAuth и требуют X-Actor-Id/X-Organization-Id при пользовательской инициативе |
 
 ## 4. Workflow & Approval
 
