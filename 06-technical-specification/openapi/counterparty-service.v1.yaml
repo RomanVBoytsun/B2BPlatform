@@ -217,7 +217,7 @@ components:
       additionalProperties: false
       required: [localName, countryCode]
       properties:
-        localName: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        localName: { type: string, minLength: 1, pattern: '.*\S.*' }
         countryCode: { type: string, const: RU, description: ISO 3166-1 alpha-2; only RU is enabled in the prototype. }
         registrationNumbers:
           type: array
@@ -236,7 +236,7 @@ components:
       additionalProperties: false
       minProperties: 1
       properties:
-        localName: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        localName: { type: string, minLength: 1, pattern: '.*\S.*' }
         countryCode: { type: string, const: RU }
         registrationNumbers:
           type: array
@@ -255,7 +255,7 @@ components:
       additionalProperties: false
       required: [fullName]
       properties:
-        fullName: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        fullName: { type: string, minLength: 1, pattern: '.*\S.*' }
         positionTitle: { type: [string, 'null'] }
         phone: { type: [string, 'null'] }
         email: { type: [string, 'null'], format: email }
