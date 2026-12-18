@@ -41,7 +41,7 @@ CREATE TABLE app.external_legal_number (
     document_type text NOT NULL,
     external_number text NOT NULL,
     source text NOT NULL,
-    registered_at date NOT NULL,
+    external_number_date date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_external_legal_number_value CHECK (char_length(external_number) >= 1),
     CONSTRAINT ck_external_legal_number_source CHECK (char_length(source) >= 1),
