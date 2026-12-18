@@ -87,14 +87,9 @@
 | [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Коды разрешений и вопросы распределения по трём фиксированным ролям |
 | [28. Предложения по Q-003 и Q-010](28-q003-q010-proposals.md) | Минимальные справочники и предлагаемая детализация локальной карточки контрагента |
 
-## Машинно-читаемые контракты
-
-- [JSON Schema: Event Envelope v1](schemas/event-envelope-v1.schema.json) — общий envelope для событий Outbox/Inbox.
-- [OpenAPI: Organization Service v1 (draft)](openapi/organization-service.v1.yaml) — первый машинно-читаемый API-контракт для согласования. Это проект, не утверждённый действующий endpoint.
-
 ## Машинно-читаемые API-контракты
 
-Все файлы ниже — черновики OpenAPI 3.1 для согласования, не действующие API до утверждения. В них необходимо завершить проверки security scopes, DTO, error responses, concurrency и соответствия FR/ADR.
+Все файлы — проекты OpenAPI 3.1, не утверждённые действующие API. Перед реализацией обязательны lint, проверка $ref, DTO, security scopes, ошибок, конкурентности и соответствия FR/ADR.
 
 | Сервис | OpenAPI draft |
 |---|---|
@@ -110,53 +105,39 @@
 | Communication | [communication-service.v1.yaml](openapi/communication-service.v1.yaml) |
 | Independent Audit | [independent-audit-service.v1.yaml](openapi/independent-audit-service.v1.yaml) |
 
-Counterparty Service пока не имеет машинно-читаемого контракта: Q-010 оставляет неопределёнными состав локальных полей, редактирование и уникальность. Создание полного DTO до решения Заказчика было бы предположением.
+Counterparty Service не имеет полного OpenAPI: Q-010 оставляет открытыми состав локальных полей, правила редактирования и уникальности. Неопределённый DTO не заменяется предположением.
 
-## Физические модели PostgreSQL (черновики)
+## Физические модели PostgreSQL (DDL drafts)
 
-DDL-файлы предназначены для ревью и не являются миграциями:
+Это черновики для ревью, не EF Core migrations и не готовые к применению скрипты. Каждый сервис размещается в собственной БД согласно Б3.
+
 - [Organization и Tenant catalog](sql/core-organization-tenant-draft.sql)
 - [Workforce & Identity Link](sql/workforce-identity-link-draft.sql)
-- [Contract Service](sql/contract-service-draft.sql)
-- [Document Registry Service](sql/document-registry-service-draft.sql)
-
-Перед применением каждый DDL должен быть сверён с ADR-127, границами Б3, ролями PostgreSQL и правилами миграций. Полные DDL остальных сервисов ещё не подготовлены.
-
-## JSON Schema конкретных событий
-
-Ниже приведены payload-контракты первой группы событий. Это drafts; перед использованием они должны пройти JSON Schema validation и согласование producer/consumer.
-
-- [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
-- [TenantReady v1](schemas/tenant-ready-v1.schema.json)
-- [ClientAccessRevoked v1](schemas/access-client-revoked-v1.schema.json)
-- [ContractStatusChanged v1](schemas/contract-status-changed-v1.schema.json)
-- [ApprovalDecisionRecorded v1](schemas/approval-decision-recorded-v1.schema.json)
-- [NotificationCreated v1](schemas/notification-created-v1.schema.json)
-- [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
-
-## SQL DDL drafts
-
-Это проектные файлы для ревью, не готовые миграции EF Core:
-- [Organization и Tenant catalog](sql/core-organization-tenant-draft.sql)
-- [Workforce & Identity Link](sql/workforce-identity-link-draft.sql)
-- [Contract Service](sql/contract-service-draft.sql)
-- [Document Registry Service](sql/document-registry-service-draft.sql)
-
-## Дополнительные физические модели PostgreSQL
-
-Черновики DDL для ревью, не готовые миграции:
 - [Access Management](sql/access-management-draft.sql)
+- [Contract Service](sql/contract-service-draft.sql)
+- [Document Registry Service](sql/document-registry-service-draft.sql)
 - [Workflow & Approval](sql/workflow-approval-draft.sql)
 - [Communication](sql/communication-draft.sql)
 - [Independent Audit](sql/independent-audit-draft.sql)
 
-## Дополнительные схемы событий
+DDL для Participation & Accession, Counterparty и Workspace ещё не подготовлены. [Объединённый contract-document draft](sql/contract-document-draft.sql) устарел и не должен применяться; использовать отдельные файлы Contract и Document Registry.
 
+## JSON Schema событий
+
+Все схемы ниже — drafts. JSON-синтаксис проверен; полноценная JSON Schema validation и контрактные проверки producer/consumer ещё требуются.
+
+- [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
+- [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
+- [TenantReady v1](schemas/tenant-ready-v1.schema.json)
 - [ClientAccessGranted v1](schemas/access-client-granted-v1.schema.json)
+- [ClientAccessRevoked v1](schemas/access-client-revoked-v1.schema.json)
 - [RoleAssigned v1](schemas/access-role-assigned-v1.schema.json)
+- [ContractStatusChanged v1](schemas/contract-status-changed-v1.schema.json)
+- [ApprovalDecisionRecorded v1](schemas/approval-decision-recorded-v1.schema.json)
 - [ApprovalTaskCreated v1](schemas/approval-task-created-v1.schema.json)
 - [DocumentRegistered v1](schemas/document-registered-v1.schema.json)
 - [ChatMessageCreated v1](schemas/chat-message-created-v1.schema.json)
+- [NotificationCreated v1](schemas/notification-created-v1.schema.json)
 
 ## Требования к поставке прототипа
 
