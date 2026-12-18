@@ -108,6 +108,7 @@
 | Сценарий | Участники | Проверяемый результат |
 |---|---|---|
 | Регистрация и сопоставление организации | Organization → Tenant Lifecycle / Counterparty | Глобальная запись появляется только после решения; локальная связь не создаёт доступ |
+| Подписание договора организации перевозок | Contract → Counterparty/Communication/Audit | Внутренний номер владельца обязателен; signed_at, подписанные снимки и contract.signed.v1 фиксируются атомарно |
 | Подписание договора присоединения | Participation & Accession → Independent Audit | Внутренний номер обязателен; signed_at и accession.agreement-signed.v1 фиксируются атомарно |
 | Присоединение Пользователя | Participation & Accession → Tenant Lifecycle | Участие активируется только после даты вступления и подтверждения TenantReady |
 | Изменение типа тенанта | Tenant Lifecycle → зависимые сервисы | Сохраняется tenant_id и organization_id; тип меняется без создания второго тенанта |
@@ -120,13 +121,15 @@
 
 ## 5. Проверки событий
 
-Текущие payload schemas:
+Event payloads, подлежащие контрактной верификации (наличие и полнота отдельных схем проверяются как часть gate):
 - OrganizationIdentityRegistered v1;
 - TenantReady v1;
 - ClientAccessGranted v1;
 - ClientAccessRevoked v1;
 - RoleAssigned v1;
 - ContractStatusChanged v1;
+- ContractSigned v1 — итоговый internalNumber владельца и signedAt;
+- AccessionAgreementSigned v1 — итоговый internalNumber Владельца платформы и signedAt;
 - ApprovalDecisionRecorded v1;
 - ApprovalTaskCreated v1;
 - DocumentRegistered v1;
