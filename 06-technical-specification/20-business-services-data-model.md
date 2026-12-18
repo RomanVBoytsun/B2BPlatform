@@ -40,12 +40,15 @@ history_id, contract_id, change_type, previous_status, new_status, initiated_by_
 
 ### LocalCounterparty
 
-counterparty_id, owner_organization_id, organization_id (nullable until confirmed link), local_name, country_code, registration_numbers, legal_address, postal_address, responsible_employee_id (ссылка на Employee владельца данных), internal_comment, created_at, updated_at, version.
+counterparty_id, owner_organization_id, organization_id (nullable until confirmed link), local_name, country_code (RU in prototype), registration_numbers, legal_address, postal_address, interaction_description, responsible_employee_id (nullable; Employee владельца данных), internal_comment, created_at, updated_at, version.
 
 - owner_organization_id is assigned from verified server-side context.
 - organization_id is set only after successful Organization Service lookup; Organization exists only after manual identity decision FR-003.
 - after linking, global legal/registration details are read-only from Organization Service.
-- local uniqueness by owner_organization_id + organization_id is not imposed until Q-010 is resolved.
+- one linked local card per `(owner_organization_id, organization_id)`; uniqueness applies only after linking. Unlinked cards are not deduplicated by name/address.
+- `interaction_description` is the only additional local economic field; `local_name` is the working name.
+- `responsible_employee_id` is optional; if present, Workforce validates active Employment in owner organization.
+- `internal_comment` is optional and private to owner organization.
 - no bank details.
 
 ### CounterpartyContractReference
@@ -58,7 +61,7 @@ counterparty_document_reference_id, counterparty_id, document_card_id, created_a
 
 ### ContactPerson
 
-FR-033 confirms contact-person management, but field composition, cardinality, lifecycle and access rules are unresolved by Q-010. No physical columns or DTO are prescribed until that decision.
+ContactPerson has cardinality 0..N per LocalCounterparty: contact_person_id, counterparty_id, full_name (required), position_title, phone, email, comment, created_at, updated_at. Only full_name is mandatory; remaining fields are nullable. Contacts are private to owner_organization_id and are not exposed to another organization after ClientGrant. The API replaces the contact list atomically only when `contacts` is supplied in an update; an omitted field leaves it unchanged.
 
 ### ClientGrantProjection
 
