@@ -117,18 +117,19 @@ Workforce инициирует команду Keycloak и фиксирует р�
 
 Машинно-читаемый контракт: [workforce-identity-link-service.v1.yaml](openapi/workforce-identity-link-service.v1.yaml).
 
-| operationId | Назначение | FR |
-|---|---|---|
-| listEmployees / createEmployee / getEmployee / updateEmployee | Реестр и карточка сотрудника | FR-005 |
-| listPositions / createPosition / updatePosition | Должности организации | FR-006 |
-| startEmployment / terminateEmployment | Начало и завершение периода работы | FR-007 |
-| listUsers / getUser | Реестр и карточка внутреннего пользователя с данными о ролях из Access Management | FR-008 |
-| createUser | Создание внутреннего User на подтверждённом основании | FR-009/011 |
-| createOrLinkAccount | Создание/связывание внешней Account через Keycloak; проверка FR-009 | FR-009/011 |
-| changeAccountState | Активация, блокировка, разблокировка, прекращение или замена через Keycloak | FR-010 |
-| resolveUserByExternalIdentity | Разрешение проверенного issuer/subject в User | FR-011/012/014 |
-| getAccountState | Получение синхронизированного состояния внешней учётной записи | FR-010/016 |
-| initiateAccountRecovery | Инициация перехода к Keycloak recovery flow; не реализует восстановление пароля в Workforce | FR-012/017 |
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| listEmployees / createEmployee / getEmployee / updateEmployee | Реестр и карточка сотрудника | FR-005/AC-05 | WFL-01–02 |
+| listPositions / createPosition / updatePosition | Должности организации | FR-006/AC-06 | WFL-03 |
+| startEmployment / terminateEmployment | Начало и завершение периода работы | FR-007/AC-07 | WFL-04, WFL-08 |
+| listUsers / getUser | Реестр и карточка внутреннего пользователя с данными о ролях из Access Management | FR-008/AC-08 | WFL-05–06 |
+| createUser | Создание внутреннего User на подтверждённом основании | FR-009/AC-09, FR-011/AC-11 | WFL-05–06 |
+| createOrLinkAccount | Создание/связывание внешней Account через Keycloak; проверка подтверждённого основания | FR-009/AC-09, FR-011/AC-11 | WFL-05–06 |
+| changeAccountState | Активация, блокировка, разблокировка, прекращение или замена через Keycloak | FR-010/AC-10, FR-016/AC-16 | WFL-07–09 |
+| resolveUserByExternalIdentity | Разрешение проверенного issuer/subject в User | FR-011/AC-11, FR-012/AC-12, FR-014/AC-14 | WFL-06 |
+| getAccountState | Получение синхронизированного состояния внешней учётной записи | FR-010/AC-10, FR-016/AC-16 | WFL-07–09 |
+| getAccountOperation | Получить состояние синхронизации/команды Keycloak | FR-017/AC-17 | WFL-07, WFL-09 |
+| initiateAccountRecovery | Инициация перехода к Keycloak recovery flow; не реализует восстановление пароля в Workforce | FR-012/AC-12, FR-017/AC-17 | WFL-06, WFL-09 |
 
 Назначение/отзыв ролей и получение окончательного permission decision выполняются Access Management, не Workforce. Операции Workforce проверяют service identity, Actor Context, permission и организационный scope. В прототипе `listEmployees`, `listPositions` и `listUsers` возвращают полные коллекции в разрешённом организационном scope без пагинации; используются только явно описанные OpenAPI фильтры. Универсальный формат пагинации не вводится по правилам 06.7.
 
