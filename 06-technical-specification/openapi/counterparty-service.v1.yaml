@@ -3,9 +3,9 @@ info:
   title: B2BPlatform Counterparty Service API
   version: 1.0.0-draft
   description: >
-    Ограниченный проект контракта по полям, прямо подтверждённым FR-033/034.
-    Не является полным контрактом: Q-010 оставляет открытыми дополнительные локальные сведения,
-    состав контактов, правила редактирования и уникальность. Неизвестные поля не добавлены.
+    Контракт локальной карточки по FR-033/034: локальные реквизиты, хозяйственное описание,
+    контакты, ответственный и внутренний комментарий. Локальные поля доступны только владельцу карточки;
+    ClientGrant не раскрывает их другой организации. Одна связанная карточка на пару владелец/Organization.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -76,9 +76,9 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
     patch:
-      operationId: updateLocalCounterpartyConfirmedFields
-      summary: Изменить только подтверждённые локальные реквизиты до сопоставления
-      description: "Глобальные реквизиты после сопоставления не редактируются в Counterparty. Набор иных локальных полей зависит от решения Q-010. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      operationId: updateLocalCounterparty
+      summary: Изменить локальные сведения карточки владельцем
+      description: "Владелец карточки может изменять локальные реквизиты и сведения до и после сопоставления. Глобальные реквизиты после сопоставления read-only из Organization Service. contacts, если передан, атомарно заменяет весь список; если поле отсутствует, список не меняется. Локальные сведения не раскрываются Клиенту после ClientGrant. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/IfMatch'
@@ -217,40 +217,81 @@ components:
       additionalProperties: false
       required: [localName, countryCode]
       properties:
-        localName: { type: string, minLength: 1 }
-        countryCode: { type: string, minLength: 2, maxLength: 2 }
+        localName: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        countryCode: { type: string, const: RU, description: ISO 3166-1 alpha-2; only RU is enabled in the prototype. }
         registrationNumbers:
           type: array
           items: { type: string, minLength: 1 }
         legalAddress: { type: [string, 'null'] }
         postalAddress: { type: [string, 'null'] }
+        interactionDescription: { type: [string, 'null'] }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+        internalComment: { type: [string, 'null'] }
+        contacts:
+          type: array
+          description: Optional complete initial list of private contact persons; 0..N.
+          items: { $ref: '#/components/schemas/ContactPersonInput' }
     LocalCounterpartyUpdate:
       type: object
       additionalProperties: false
       minProperties: 1
       properties:
-        localName: { type: string, minLength: 1 }
-        countryCode: { type: string, minLength: 2, maxLength: 2 }
+        localName: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        countryCode: { type: string, const: RU }
         registrationNumbers:
           type: array
           items: { type: string, minLength: 1 }
         legalAddress: { type: [string, 'null'] }
         postalAddress: { type: [string, 'null'] }
+        interactionDescription: { type: [string, 'null'] }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+        internalComment: { type: [string, 'null'] }
+        contacts:
+          type: array
+          description: If supplied, atomically replaces the complete private contact list; [] clears it.
+          items: { $ref: '#/components/schemas/ContactPersonInput' }
+    ContactPersonInput:
+      type: object
+      additionalProperties: false
+      required: [fullName]
+      properties:
+        fullName: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        positionTitle: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        email: { type: [string, 'null'], format: email }
+        comment: { type: [string, 'null'] }
+    ContactPerson:
+      type: object
+      additionalProperties: false
+      required: [contactPersonId, fullName]
+      properties:
+        contactPersonId: { type: string, format: uuid, readOnly: true }
+        fullName: { type: string }
+        positionTitle: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        email: { type: [string, 'null'] }
+        comment: { type: [string, 'null'] }
     LocalCounterparty:
       type: object
       additionalProperties: false
-      required: [counterpartyId, ownerOrganizationId, localName, countryCode, clientFlag]
+      required: [counterpartyId, ownerOrganizationId, localName, countryCode, contacts, clientFlag]
       properties:
         counterpartyId: { type: string, format: uuid, readOnly: true }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         organizationId: { type: [string, 'null'], format: uuid, readOnly: true }
         localName: { type: string }
-        countryCode: { type: string }
+        countryCode: { type: string, const: RU }
         registrationNumbers:
           type: array
           items: { type: string }
         legalAddress: { type: [string, 'null'] }
         postalAddress: { type: [string, 'null'] }
+        interactionDescription: { type: [string, 'null'] }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+        internalComment: { type: [string, 'null'] }
+        contacts:
+          type: array
+          items: { $ref: '#/components/schemas/ContactPerson' }
         clientFlag: { type: boolean, readOnly: true }
         clientGrantId: { type: [string, 'null'], format: uuid, readOnly: true }
         clientGrantAccessVersion: { type: [integer, 'null'], minimum: 1, readOnly: true }
