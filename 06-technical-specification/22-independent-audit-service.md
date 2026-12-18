@@ -27,7 +27,7 @@ Worker Document Registry преобразует локальные Outbox-фак
 |---|---|---|
 | `eventId` | `eventId` общего Event Envelope | Стабильный `eventId` аудиторской Outbox-записи |
 | `producerServiceId` | Определяется Independent Audit по проверенной service identity Document Registry | То же |
-| `category` | `CONTRACT_CREATE_UPDATE` — категория FR-030 «создание и изменение договоров» | То же |
+| `category` | «Создание и изменение договоров» — существующая категория FR-030; отдельный технический enum-код не вводится | То же |
 | `actorReference` | `payload.actorReference`, из проверенного Actor Context | Actor Reference из проверенного Actor Context, сохранённый в Outbox |
 | `organizationId` | `payload.ownerOrganizationId` | `registering_organization_id` |
 | `objectType` | `DocumentCard` | `ExternalLegalNumber` |
