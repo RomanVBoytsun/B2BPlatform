@@ -27,7 +27,7 @@ Worker Document Registry преобразует локальные Outbox-фак
 |---|---|---|
 | `eventId` | `eventId` общего Event Envelope | Стабильный `eventId` аудиторской Outbox-записи |
 | `producerServiceId` | Определяется Independent Audit по проверенной service identity Document Registry | То же |
-| `category` | «Создание и изменение договоров» — существующая категория FR-030; отдельный технический enum-код не вводится | То же |
+| `category` | `CONTRACT_CREATE_UPDATE` — существующая категория ADR-069 «создание и изменение договоров» | То же |
 | `actorReference` | `payload.actorReference`, из проверенного Actor Context | Actor Reference из проверенного Actor Context, сохранённый в Outbox |
 | `organizationId` | `payload.ownerOrganizationId` | `registering_organization_id` |
 | `objectType` | `DocumentCard` | `ExternalLegalNumber` |
@@ -37,7 +37,7 @@ Worker Document Registry преобразует локальные Outbox-фак
 | `correlationId` | `correlationId` общего Event Envelope | `correlationId` исходной команды |
 | `result` | `SUCCESS` — событие создаётся только после commit успешной регистрации | `SUCCESS` — Outbox-факт создаётся в транзакции успешной регистрации |
 
-`producerServiceId` отсутствует во входном `AuditEventSubmission`: Independent Audit определяет его по аутентифицированной service identity из service token, проверяет разрешённость producer и сохраняет установленное значение в `producer_service_id`. В ответе и при чтении оно возвращается как read-only поле `AuditEvent.producerServiceId`. Любая попытка передать `producerServiceId` во входном теле отклоняется строгой схемой `additionalProperties: false`. `category` — стабильный технический код существующей категории FR-030, её бизнес-смысл не меняется. Audit API сохраняет только перечисленные поля; номер документа, внешний номер, источник, полное содержимое карточки и другие реквизиты в AuditEvent не передаются. При повторе `eventId` Audit Service возвращает исходное подтверждение без создания второй записи.
+`producerServiceId` отсутствует во входном `AuditEventSubmission`: Independent Audit определяет его по аутентифицированной service identity из service token, проверяет разрешённость producer и сохраняет установленное значение в `producer_service_id`. В ответе и при чтении оно возвращается как read-only поле `AuditEvent.producerServiceId`. Любая попытка передать `producerServiceId` во входном теле отклоняется строгой схемой `additionalProperties: false`. `category` использует закрытый технический enum из пяти категорий ADR-069: `ORGANIZATION_LIFECYCLE`, `IDENTITY_ACCESS_MANAGEMENT`, `CONTRACT_CREATE_UPDATE`, `CONTRACT_APPROVAL`, `CLIENT_ACCESS_LIFECYCLE`. Эти коды только представляют существующие бизнес-категории и не расширяют их. Audit API сохраняет только перечисленные поля; номер документа, внешний номер, источник, полное содержимое карточки и другие реквизиты в AuditEvent не передаются. При повторе `eventId` Audit Service возвращает исходное подтверждение без создания второй записи.
 
 Для ExternalLegalNumber Outbox-аудитный факт является техническим сообщением доставки в Independent Audit, а не новым доменным событием каталога 06.25. Он фиксируется атомарно с `external_legal_number`; отдельный eventType и новая категория FR-030 не вводятся.
 
