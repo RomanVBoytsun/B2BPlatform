@@ -93,7 +93,7 @@ CREATE TABLE app.organization (
 
 ## 9. Единая инфраструктурная DDL-модель
 
-Канонический шаблон: [shared-infrastructure-v1.sql](sql/shared-infrastructure-v1.sql), версия 1.0.0, по ADR-142.
+Канонический шаблон: [shared-infrastructure-v1.sql](sql/shared-infrastructure-v1.sql), версия 1.0.0, по ADR-144.
 
 - Шаблон задаёт структуры `infra.outbox_event`, `infra.outbox_delivery`, `infra.inbox_event` и `infra.idempotency_record`.
 - Полный шаблон v1.0.0 создаёт стандартные таблицы Outbox, Outbox delivery, Inbox и Idempotency-Key в локальной БД сервиса; сервис использует только применимые компоненты. Версия шаблона фиксируется в составе Migration Bundle.
