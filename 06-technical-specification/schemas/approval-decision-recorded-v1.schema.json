@@ -1,37 +1,97 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"https://b2bplatform.local/schemas/approval-decision-recorded-v1.schema.json",
-  "title":"ApprovalDecisionRecorded v1",
-  "type":"object",
-  "additionalProperties":false,
-  "required":["eventId","eventType","schemaVersion","occurredAt","producerService","aggregateType","aggregateId","aggregateVersion","operationId","correlationId","payload"],
-  "properties":{
-    "eventId":{"type":"string","format":"uuid"},
-    "eventType":{"const":"approval.decision-recorded.v1"},
-    "schemaVersion":{"const":1},
-    "occurredAt":{"type":"string","format":"date-time"},
-    "producerService":{"const":"workflow-approval-service"},
-    "aggregateType":{"const":"ProcessInstance"},
-    "aggregateId":{"type":"string","format":"uuid"},
-    "aggregateVersion":{"type":"integer","minimum":1},
-    "operationId":{"type":"string","format":"uuid"},
-    "correlationId":{"type":"string","format":"uuid"},
-    "causationId":{"type":["string","null"],"format":"uuid"},
-    "organizationId":{"type":"string","format":"uuid"},
-    "tenantId":{"type":["string","null"],"format":"uuid"},
-    "payload":{
-      "type":"object","additionalProperties":false,
-      "required":["decisionId","processInstanceId","contractId","stepId","decisionType","participantUserId","decidedAt"],
-      "properties":{
-        "decisionId":{"type":"string","format":"uuid"},
-        "processInstanceId":{"type":"string","format":"uuid"},
-        "contractId":{"type":"string","format":"uuid"},
-        "stepId":{"type":"string","format":"uuid"},
-        "decisionType":{"type":"string","enum":["APPROVE","CONFIRM","REJECT"]},
-        "participantUserId":{"type":"string","format":"uuid"},
-        "comment":{"type":["string","null"]},
-        "decidedAt":{"type":"string","format":"date-time"}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/approval-decision-recorded-v1.schema.json",
+  "title": "ApprovalDecisionRecorded v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "approval.decision-recorded.v1"
+        },
+        "producerService": {
+          "const": "workflow-approval-service"
+        },
+        "aggregateType": {
+          "const": "ProcessInstance"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decisionId",
+            "processInstanceId",
+            "contractId",
+            "stepId",
+            "decisionType",
+            "participantUserId",
+            "decidedAt"
+          ],
+          "properties": {
+            "decisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "processInstanceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contractId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "stepId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "decisionType": {
+              "type": "string",
+              "enum": [
+                "APPROVE",
+                "CONFIRM",
+                "REJECT"
+              ]
+            },
+            "participantUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "comment": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "decidedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
       }
     }
-  }
+  ],
+  "unevaluatedProperties": false
 }
