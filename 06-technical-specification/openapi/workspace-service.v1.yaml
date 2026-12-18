@@ -22,7 +22,7 @@ paths:
   /api/v1/workspace/tasks:
     get:
       operationId: listMyTasks
-      summary: Получить полный список задач текущего пользователя без пагинации в прототипе
+      summary: Получить очередь задач текущего пользователя
       parameters:
         - name: state
           in: query
