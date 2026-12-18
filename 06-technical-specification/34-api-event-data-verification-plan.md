@@ -29,7 +29,7 @@
 | Organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch |
 | Participation & Accession | registerAccessionAgreement; getAccessionAgreement; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
 | Tenant Lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
-| Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; startEmployment; terminateEmployment |
+| Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; resolveUserByExternalIdentity; getAccountState; getAccountOperation; initiateAccountRecovery |
 | Access Management | listFixedRoles; listUserRoleAssignments; assignUserRole; revokeRoleAssignment; grantClientAccess; getClientGrant; beginClientGrantRevocation; acquireOperationPermit; releaseOperationPermit |
 | Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization |
 | Contract | listContracts; createTransportContract; getContract; updateContractDraft; submitContractForApproval; markContractSigned; completeContract |
@@ -39,7 +39,7 @@
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 76 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 79 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
 
 ## 3. Универсальная матрица тестов для каждой операции
 
