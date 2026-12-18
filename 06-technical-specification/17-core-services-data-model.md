@@ -177,37 +177,55 @@ ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preser
 
 ## 5. Workforce & Identity Link Service
 
+### Person
+
+- person_id — UUID;
+- только атрибуты физического лица, подтверждённые FR/ADR;
+- дополнительные документы/персональные сведения не добавляются без функционального основания.
+
+Кардинальности Person–Employee–User не выводятся сверх ADR-010/130.
+
 ### Employee
 
 | Поле | Тип | Обязательность | Правило |
 |---|---|---|---|
-| employee_id | UUID | Да | Идентификатор карточки сотрудника |
+| employee_id | UUID | Да | Идентификатор кадровой записи |
 | organization_id | UUID | Да | Организационный scope |
 | surname | Строка | Да | FR-005 |
 | given_name | Строка | Да | FR-005 |
 | patronymic | Строка | Нет | FR-005 |
-| email | Строка | Да | Подтверждение не требуется |
-| phone | Строка | Да | Подтверждение не требуется |
-| person_id | UUID | Нет | Связь при наличии |
-| created_at / updated_at | timestamptz | Да | Технические поля |
+| email | Строка | Да | Контакт, подтверждение не требуется |
+| phone | Строка | Да | Контакт, подтверждение не требуется |
+| person_id | UUID | Нет | Связь с Person при наличии |
+| created_at / updated_at | timestamptz | Да | UTC |
 
-Поиск: фамилия, имя, отчество, email, телефон. Статус вычисляется по действующей Employment, не хранится как независимо редактируемое поле.
+Статус Employee вычисляется по действующему Employment и не хранится как отдельно редактируемый атрибут.
 
 ### Position
 
-position_id, organization_id, name. Создание и изменение наименования разрешено; переименование не создаёт нового назначения (FR-006).
+position_id, organization_id, name, created_at, updated_at. Переименование сохраняет position_id и существующие назначения (FR-006).
 
 ### Employment
 
-employment_id, employee_id, organization_id, position_id, effective_from, effective_to. Точный набор дат/атрибутов и правило нескольких исторических периодов необходимо сверить с FR-007; текущий статус вычисляется по наличию действующего периода.
+employment_id, employee_id, organization_id, position_id, effective_from, effective_to (nullable), created_at. Повторное трудоустройство создаёт новый Employment, прежний период сохраняется. Не вводить уникальность одного текущего Employment без прямого основания FR/ADR.
 
-### Person
+### User
 
-person_id и подтверждённые сведения физического лица. Набор атрибутов и кардинальность Person↔Employee уточняются по ADR-010/130. Не добавлять поля документа личности без функционального основания.
+user_id и системные временные отметки. User — внутренний субъект платформы, не Employee и не Account. Связи с Person и организационными основаниями создаются только на подтверждённых основаниях ADR-010/130; дополнительные кардинальности не вводятся.
 
-### User / ExternalIdentityLink
+### Account reference и ExternalIdentityLink
 
-User: user_id, account_state и ссылка на employee/person согласно согласованной модели. ExternalIdentityLink: user_id, issuer, subject. subject уникален в пределах issuer. Один Person может иметь не более одной действующей учётной записи (FR-009); пароли остаются в Keycloak. Точная кардинальность связи User↔Employee и модель замены учётной записи должны быть сверены с ADR.
+Keycloak владеет внешней Account, паролями, OIDC-сессиями и восстановлением. Workforce хранит только ссылку/внешний account identifier и синхронизируемое состояние Account, необходимые для FR-009/010/016.
+
+ExternalIdentityLink: identity_link_id, user_id, issuer, subject, linked_at. issuer+subject уникальны. subject принимается только после проверки OIDC-токена.
+
+FR-009: у одного Person не более одной действующей Account. В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на активную Account для Person. Прекращённая Account сохраняется; повторная действующая Account допускается после прекращения предыдущей. Это не устанавливает правило один Person — один User.
+
+Пароли, password hashes, access/refresh tokens и session data в предметной БД не хранятся.
+
+### Граница RoleAssignment
+
+RoleAssignment, каталог ролей и permissions принадлежат Access Management Service. Workforce не создаёт и не изменяет назначения. Список ролей в карточке User — read-only проекция данных Access Management.
 
 ## 6. Access Management Service
 
