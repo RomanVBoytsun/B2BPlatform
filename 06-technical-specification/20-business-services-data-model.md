@@ -80,15 +80,15 @@ ExternalLegalNumber — зарегистрированное значение: e
 
 ## 4. Workflow & Approval
 
-ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer, положительная; UNIQUE(contract_id, approval_revision)), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome. ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
+ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer, положительная; UNIQUE(contract_id, approval_revision)), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome, version (положительная bigint). ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
 
-ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута и route_state. У сторон независимые маршруты.
+ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута, route_state и version (положительная bigint). У сторон независимые маршруты.
 
-ProcessStep содержит step_id, route_id, process_instance_id (согласованная локальная ссылка на экземпляр маршрута), sequence или parallel_group, step_definition_code, назначенного пользователя/роль в пределах предусмотренной модели, state, opened_at, closed_at. Назначение не может пересекать границу стороны.
+ProcessStep содержит step_id, route_id, process_instance_id (согласованная локальная ссылка на экземпляр маршрута), sequence или parallel_group, step_definition_code, назначенного пользователя/роль в пределах предусмотренной модели, state, opened_at, closed_at и version (положительная bigint). Назначение не может пересекать границу стороны.
 
 ApprovalDecision содержит decision_id, step_id, process_instance_id, contract_id, decision_type (согласование/утверждение/отказ), participant_user_id, comment, decided_at. Шаг, экземпляр и contract_id согласованы локальными составными FK; approval_revision определяется через ProcessInstance. Отказ окончательно закрывает текущий цикл; повторное решение по закрытому шагу запрещено.
 
-Точные состояния процесса/шага и фиксированные маршруты требуют утверждения; пользовательский конструктор не создаётся.
+Версия соответствующего агрегата увеличивается при каждом успешном изменении ProcessInstance, ProcessRoute или ProcessStep в той же транзакции с Outbox. Для `approval.route-completed.v1` aggregateVersion равен версии ProcessRoute после фиксации завершения маршрута. Точные состояния процесса/шага и фиксированные маршруты требуют утверждения; пользовательский конструктор не создаётся.
 
 ## 5. Workspace
 
