@@ -242,8 +242,23 @@ CREATE TABLE app.contract_party_snapshot (
     snapshot_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
     party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
-    snapshot_data jsonb NOT NULL CHECK (jsonb_typeof(snapshot_data) = 'object'),
+    snapshot_data jsonb NOT NULL,
     captured_at timestamptz NOT NULL,
+    CONSTRAINT ck_contract_party_snapshot_shape CHECK (
+        jsonb_typeof(snapshot_data) = 'object'
+        AND snapshot_data ?& ARRAY['organizationId','subjectType','countryCode','registrationKey','inn','legalName','legalAddress']
+        AND jsonb_typeof(snapshot_data->'organizationId') = 'string'
+        AND jsonb_typeof(snapshot_data->'subjectType') = 'string'
+        AND snapshot_data->>'subjectType' IN ('LEGAL_ENTITY','SOLE_PROPRIETOR')
+        AND snapshot_data->>'countryCode' = 'RU'
+        AND jsonb_typeof(snapshot_data->'registrationKey') = 'string'
+        AND jsonb_typeof(snapshot_data->'inn') = 'string'
+        AND jsonb_typeof(snapshot_data->'legalName') = 'string'
+        AND char_length(btrim(snapshot_data->>'legalName')) > 0
+        AND jsonb_typeof(snapshot_data->'legalAddress') = 'string'
+        AND char_length(btrim(snapshot_data->>'legalAddress')) > 0
+        AND snapshot_data - ARRAY['organizationId','subjectType','countryCode','registrationKey','inn','legalName','legalAddress'] = '{}'::jsonb
+    ),
     CONSTRAINT uq_contract_party_snapshot UNIQUE (contract_id, party_role)
 );
 
