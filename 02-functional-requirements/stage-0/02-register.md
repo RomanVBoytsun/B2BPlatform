@@ -72,7 +72,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-029"></a>[FR-029](03-requirements/FR-029.md) | Управление общими и локальными настройками | [W091–W093](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#L13-L15) | Согласовано |
+| <a name="fr-029"></a>[FR-029](03-requirements/FR-029.md) | Управление общими и локальными настройками | [W091–W093](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#L13-L15) | Отложено до этапа 2 (W093 — архитектурная граница этапа 0) |
 
 ### 01.12. Независимый аудит
 
@@ -162,7 +162,7 @@
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
 | <a name="fr-056"></a>[FR-056](03-requirements/FR-056.md) | Внутренние личные и групповые чаты | [W181–W183](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/01-vnutrennii-chat.md#L13-L15), [W184](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/01-vnutrennii-chat.md#L23), [W185](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/01-vnutrennii-chat.md#L31) | Согласовано |
-| <a name="fr-057"></a>[FR-057](03-requirements/FR-057.md) | Межорганизационный чат | [W186–W188](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/02-klientskii-chat.md#L17-L19), [W189](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/02-klientskii-chat.md#L27) | Согласовано |
+| <a name="fr-057"></a>[FR-057](03-requirements/FR-057.md) | Межорганизационный чат | [W186–W188](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/02-klientskii-chat.md#L17-L19), [W189](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/02-klientskii-chat.md#L27) | Согласовано; W188 отложено |
 
 ### 04.06. Система уведомлений
 
