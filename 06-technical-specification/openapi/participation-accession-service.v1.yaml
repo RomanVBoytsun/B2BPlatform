@@ -196,19 +196,20 @@ components:
         effectiveDate: { type: string, format: date }
         terminationDate: { type: [string, 'null'], format: date }
         internalNumber: { type: string, readOnly: true }
-        externalNumber:
-          type: [string, 'null']
+        externalLegalNumbers:
+          type: array
           readOnly: true
-          description: Значение представляется из Document Registry; Participation не хранит и не изменяет его.
-        externalNumberSource:
-          type: [string, 'null']
-          readOnly: true
-          description: Источник представляется из Document Registry.
-        externalNumberDate:
-          type: [string, 'null']
-          format: date
-          readOnly: true
-          description: Дата регистрации представляется из Document Registry.
+          description: Все внешние юридические номера, зарегистрированные текущей стороной; данные читаются из Document Registry и не хранятся Participation.
+          items:
+            type: object
+            additionalProperties: false
+            required: [registeringOrganizationId, documentType, externalNumber, source, registeredAt]
+            properties:
+              registeringOrganizationId: { type: string, format: uuid }
+              documentType: { type: string }
+              externalNumber: { type: string }
+              source: { type: string }
+              registeredAt: { type: string, format: date }
         state: { type: string, enum: [REGISTERED, TERMINATED] }
     Participation:
       type: object
