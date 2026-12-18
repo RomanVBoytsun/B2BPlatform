@@ -35,7 +35,7 @@ CREATE TABLE app.accession_agreement (
 CREATE OR REPLACE FUNCTION app.enforce_accession_signed_number_immutability()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $$
 BEGIN
     IF NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
        OR NEW.joining_organization_id IS DISTINCT FROM OLD.joining_organization_id THEN
@@ -52,7 +52,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER trg_accession_signed_number_immutability
 BEFORE UPDATE OF internal_number, signed_at, owner_organization_id, joining_organization_id ON app.accession_agreement
