@@ -200,6 +200,12 @@ Event payloads, подлежащие контрактной верификаци
 
 SQL-файлы в репозитории пока являются DDL drafts. Они не считаются EF Core migrations и не должны применяться в рабочем окружении без ревью.
 
+| DB-V06 | RoleAssignment и ClientGrant: все четыре состояния и комбинации audit/revocation timestamps | Только согласованные комбинации допустимы; ACTIVE требует ACK выдачи; REVOKED требует ACK отзыва и монотонный порядок временных отметок |
+| DB-V07 | Tenant: CREATING/ACTIVE/TERMINATED/DECOMMISSIONED и временные отметки | Каждому состоянию соответствует ровно допустимый набор timestamp; переходы сохраняют порядок activated_at <= terminated_at <= decommissioned_at |
+| DB-V08 | Communication: участник INTERNAL-чата из owner organization; участник INTERORGANIZATIONAL-чата только из executor/client; отправитель сообщения — активный участник | Участник третьей организации и отправитель без активного членства отклоняются; ACTIVE/LEFT/REMOVED согласованы с left_at |
+| DB-V09 | Notification: обработка PENDING → PROCESSED независимо от delivery_state и read_at | PENDING требует processed_at IS NULL; PROCESSED требует processed_at IS NOT NULL; прочтение не означает обработку |
+| DB-V10 | Workspace получает события с source_version N+1, N+1 повторно и N после N+1 | Проекция принимает N+1 один раз; повтор и устаревшая N не меняют состояние и source_version |
+
 ## 7. Gate перед началом реализации сервиса
 
 Сервис допускается к реализации по согласованному объёму, когда:
