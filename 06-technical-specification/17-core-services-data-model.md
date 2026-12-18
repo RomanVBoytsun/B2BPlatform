@@ -291,7 +291,7 @@ contract_id, предмет и основные условия договора,
 
 ### ContractResponsible
 
-contract_id, party_role, employee_id, assigned_at. По одной основной записи на договорную сторону; Workforce подтверждает принадлежность Employee к стороне и действующее кадровое основание. Межсервисного FK нет.
+contract_id, party_role, employee_id, assigned_at. По одной основной записи на договорную сторону; назначение замораживается после запуска согласования; Workforce подтверждает принадлежность Employee к стороне и действующее кадровое основание. Межсервисного FK нет.
 
 ### ContractDocumentReference
 
