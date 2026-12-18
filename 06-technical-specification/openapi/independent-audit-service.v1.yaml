@@ -34,6 +34,8 @@ paths:
     get:
       operationId: queryAuditEvents
       summary: Поиск аудиторских событий с отдельным разрешением
+      x-required-permissions: [audit.read]
+      description: "Требует audit.read. Сервер ограничивает результат организационным scope из проверенного Actor Context и разрешёнными полномочиями пользователя. Query-параметр organizationId является только фильтром внутри уже разрешённого scope и не расширяет доступ. Административная роль организации сама по себе не предоставляет audit.read."
       security:
         - bearerAuth: []
       parameters:
