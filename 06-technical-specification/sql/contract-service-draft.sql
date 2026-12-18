@@ -1,5 +1,6 @@
--- Contract Service database: draft DDL for review, not a migration.
+-- Contract Service database. Draft only; not a migration bundle.
 CREATE SCHEMA IF NOT EXISTS app;
+CREATE SCHEMA IF NOT EXISTS infra;
 
 CREATE TABLE app.contract (
     contract_id uuid PRIMARY KEY,
@@ -24,26 +25,94 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_termination CHECK (actual_termination_date IS NULL OR actual_termination_date >= valid_from),
     CONSTRAINT ck_contract_parties_different CHECK (customer_organization_id <> executor_organization_id)
 );
-
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
+CREATE INDEX ix_contract_number ON app.contract (internal_number, contract_number);
+
+CREATE TABLE app.contract_party (
+    contract_party_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    party_organization_id uuid NOT NULL,
+    party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_contract_party_role UNIQUE (contract_id, party_role),
+    CONSTRAINT uq_contract_party_org UNIQUE (contract_id, party_organization_id)
+);
 
 CREATE TABLE app.contract_party_snapshot (
     snapshot_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
-    party_organization_id uuid NOT NULL,
     party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
     snapshot_data jsonb NOT NULL,
     captured_at timestamptz NOT NULL,
     CONSTRAINT uq_contract_party_snapshot UNIQUE (contract_id, party_role)
 );
 
+CREATE TABLE app.contract_representative (
+    representative_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
+    representative_data jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_contract_representative_party
+    ON app.contract_representative (contract_id, party_role);
+
+CREATE TABLE app.contract_signatory (
+    signatory_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
+    signatory_data jsonb NOT NULL,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_contract_signatory_party
+    ON app.contract_signatory (contract_id, party_role);
+
+CREATE TABLE app.contract_terms (
+    contract_id uuid PRIMARY KEY REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    terms_data jsonb NOT NULL,
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
+
 CREATE TABLE app.contract_responsible (
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
     party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
     employee_id uuid NOT NULL,
+    assigned_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (contract_id, party_role)
 );
+CREATE INDEX ix_contract_responsible_employee ON app.contract_responsible (employee_id);
 
--- Cross-service organization_id and employee_id are references only; no cross-DB FK.
--- Snapshot JSON structure, exact status rules, numbering and update permissions require approval.
+CREATE TABLE app.contract_document_reference (
+    contract_document_reference_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    document_card_id uuid NOT NULL,
+    linked_by_user_id uuid NOT NULL,
+    linked_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_contract_document_reference UNIQUE (contract_id, document_card_id)
+);
+CREATE INDEX ix_contract_document_reference_document
+    ON app.contract_document_reference (document_card_id);
+
+CREATE TABLE app.contract_history (
+    history_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    change_type text NOT NULL,
+    previous_status text,
+    new_status text,
+    initiated_by_user_id uuid NOT NULL,
+    operation_id uuid NOT NULL,
+    occurred_at timestamptz NOT NULL DEFAULT now(),
+    change_context jsonb
+);
+CREATE INDEX ix_contract_history_contract_time
+    ON app.contract_history (contract_id, occurred_at DESC);
+
+-- Organization, Employee, User, DocumentCard and Workflow IDs are cross-service references; no cross-database FKs.
+-- Internal number is issued by Document Registry; it is not accepted as user-supplied input.
+-- Representatives/signatories and party snapshots store only details actually present in the contract;
+-- exact JSON attributes must be mapped from approved W138-W139 content, not invented.
+-- Contract terms contain W140 subject and main terms only; no unapproved structured logistics schema.
+-- Workflow owns approval routes/steps; Contract applies its confirmed result and owns contract status.
+-- Contract completion does not revoke ClientGrant.
+-- Snapshot rows are immutable after SIGNED; history rows are append-only.
