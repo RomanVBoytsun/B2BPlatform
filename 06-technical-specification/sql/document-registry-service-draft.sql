@@ -4,9 +4,8 @@
 -- DocumentCard field requiredness is not specified by FR-047; user-supplied fields
 -- remain nullable in this draft pending confirmation (S08-Q02).
 CREATE SCHEMA IF NOT EXISTS app;
-CREATE SCHEMA IF NOT EXISTS infra;
--- Physical Outbox and Idempotency-Key tables are not defined in this domain draft;
--- their common/service-specific DDL placement remains open under S08-Q05.
+-- Infrastructure schema/tables are supplied by shared-infrastructure-v1.sql (ADR-144).
+-- Apply this domain DDL through document-registry-service-bundle.psql.
 
 CREATE TABLE app.document_card (
     document_id uuid NOT NULL,
