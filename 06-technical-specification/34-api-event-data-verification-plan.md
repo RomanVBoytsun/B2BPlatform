@@ -33,19 +33,19 @@
 | Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit |
 | Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization; listCounterpartyContracts; listCounterpartyDocuments |
 | Contract | listContracts; createTransportContract; getContract; updateContractDraft; getContractRegistrationReference; submitContractForApproval; applyApprovalResult; markContractSigned; completeContract; cancelContract; getContractHistory; registerDocumentForContract; linkDocumentToContract; listContractDocuments; unlinkDocumentFromContract |
-| Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; assignInternalRegistrationNumber; registerExternalLegalNumber; listExternalLegalNumbers; verifyDocumentCardReference |
+| Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; registerExternalLegalNumber; listExternalLegalNumbers; verifyDocumentCardReference |
 | Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
 | Workspace | getPersonalDashboard; listMyTasks; getTaskContext |
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 100 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 99 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
 
 ### Дополнительные проверки Contract
 
 - Реестр включает только договоры в разрешённой области; недоступный договор не раскрывается даже по точному номеру.
 - Направление INCOMING/OUTGOING определяется договорной ролью Заказчика/Исполнителя.
-- Внутренний номер выдаёт Document Registry; повтор команды не создаёт повторный номер или договор.
+- Внутренний номер вводится пользователем при создании договора и сохраняется сервисом-владельцем; Document Registry не генерирует и не хранит его.
 - Назначенный ответственный Employee принадлежит соответствующей стороне; чужой Employee не может быть назначен.
 - Статус APPROVED устанавливается только после подтверждённых положительных результатов обеих сторон от Workflow.
 - Отказ закрывает текущий цикл без статуса REJECTED; повторный цикл не создаётся.
