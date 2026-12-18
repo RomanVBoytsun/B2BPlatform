@@ -1,9 +1,13 @@
--- B2BPlatform PostgreSQL 18.7
--- Draft DDL for review; not a migration bundle.
--- Verify schema placement and role grants against ADR-127 before applying.
-
+-- Workforce & Identity Link Service database. Draft only; not a migration bundle.
+-- No password, password hash, OIDC token or session data is stored here.
 CREATE SCHEMA IF NOT EXISTS app;
 CREATE SCHEMA IF NOT EXISTS infra;
+
+CREATE TABLE app.person (
+    person_id uuid PRIMARY KEY,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
 
 CREATE TABLE app.employee (
     employee_id uuid PRIMARY KEY,
@@ -13,23 +17,23 @@ CREATE TABLE app.employee (
     patronymic text,
     email text NOT NULL,
     phone text NOT NULL,
-    person_id uuid,
+    person_id uuid REFERENCES app.person(person_id) ON DELETE RESTRICT,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_employee_surname_not_empty CHECK (length(trim(surname)) > 0),
     CONSTRAINT ck_employee_given_name_not_empty CHECK (length(trim(given_name)) > 0),
     CONSTRAINT ck_employee_email_not_empty CHECK (length(trim(email)) > 0),
-    CONSTRAINT ck_employee_phone_not_empty CHECK (length(trim(phone)) > 0)
+    CONSTRAINT ck_employee_phone_not_empty CHECK (length(trim(phone)) > 0),
+    CONSTRAINT uq_employee_org_id UNIQUE (organization_id, employee_id)
 );
-
 CREATE INDEX ix_employee_org_name
     ON app.employee (organization_id, surname, given_name);
-
 CREATE INDEX ix_employee_org_email
     ON app.employee (organization_id, lower(email));
-
 CREATE INDEX ix_employee_org_phone
     ON app.employee (organization_id, phone);
+CREATE INDEX ix_employee_person
+    ON app.employee (person_id) WHERE person_id IS NOT NULL;
 
 CREATE TABLE app.position (
     position_id uuid PRIMARY KEY,
@@ -38,7 +42,8 @@ CREATE TABLE app.position (
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_position_name_not_empty CHECK (length(trim(name)) > 0),
-    CONSTRAINT uq_position_org_name UNIQUE (organization_id, name)
+    CONSTRAINT uq_position_org_name UNIQUE (organization_id, name),
+    CONSTRAINT uq_position_org_id UNIQUE (organization_id, position_id)
 );
 
 CREATE TABLE app.employment (
@@ -49,34 +54,75 @@ CREATE TABLE app.employment (
     effective_from date NOT NULL,
     effective_to date,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT fk_employment_employee
-        FOREIGN KEY (employee_id) REFERENCES app.employee(employee_id) ON DELETE RESTRICT,
-    CONSTRAINT fk_employment_position
-        FOREIGN KEY (position_id) REFERENCES app.position(position_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_employment_employee_org
+        FOREIGN KEY (organization_id, employee_id)
+        REFERENCES app.employee(organization_id, employee_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_employment_position_org
+        FOREIGN KEY (organization_id, position_id)
+        REFERENCES app.position(organization_id, position_id) ON DELETE RESTRICT,
     CONSTRAINT ck_employment_period
         CHECK (effective_to IS NULL OR effective_to >= effective_from)
 );
-
 CREATE INDEX ix_employment_employee_period
     ON app.employment (employee_id, effective_from DESC);
-
 CREATE INDEX ix_employment_org_position
     ON app.employment (organization_id, position_id);
 
--- One current employment per employee is NOT imposed here:
--- verify whether multiple concurrent employments are allowed by FR/ADR before adding a partial unique index.
+CREATE TABLE app.platform_user (
+    user_id uuid PRIMARY KEY,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now()
+);
 
-CREATE TABLE app.user_identity_link (
+-- User-to-Person relationship is represented without imposing unapproved cardinality.
+CREATE TABLE app.user_person_link (
+    user_person_link_id uuid PRIMARY KEY,
+    user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
+    person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    linked_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_user_person_link_user ON app.user_person_link (user_id);
+CREATE INDEX ix_user_person_link_person ON app.user_person_link (person_id);
+
+CREATE TABLE app.account_reference (
+    account_reference_id uuid PRIMARY KEY,
+    person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    external_account_id text NOT NULL,
+    account_state text NOT NULL
+        CHECK (account_state IN ('ACTIVE', 'BLOCKED', 'TERMINATED', 'REPLACED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    terminated_at timestamptz,
+    CONSTRAINT ck_account_reference_external_id_not_empty
+        CHECK (length(trim(external_account_id)) > 0),
+    CONSTRAINT ck_account_reference_terminated_at
+        CHECK (
+            (account_state IN ('TERMINATED', 'REPLACED') AND terminated_at IS NOT NULL)
+            OR
+            (account_state IN ('ACTIVE', 'BLOCKED') AND terminated_at IS NULL)
+        ),
+    CONSTRAINT uq_account_reference_external_id UNIQUE (external_account_id)
+);
+-- FR-009: one Person can have at most one active Account.
+-- This is not a Person-to-User uniqueness rule.
+CREATE UNIQUE INDEX uq_account_reference_one_active_per_person
+    ON app.account_reference (person_id)
+    WHERE account_state = 'ACTIVE';
+
+CREATE TABLE app.external_identity_link (
     identity_link_id uuid PRIMARY KEY,
-    user_id uuid NOT NULL,
+    user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
     issuer text NOT NULL,
     subject text NOT NULL,
     linked_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT uq_user_identity_issuer_subject UNIQUE (issuer, subject)
+    CONSTRAINT ck_identity_issuer_not_empty CHECK (length(trim(issuer)) > 0),
+    CONSTRAINT ck_identity_subject_not_empty CHECK (length(trim(subject)) > 0),
+    CONSTRAINT uq_external_identity_issuer_subject UNIQUE (issuer, subject)
 );
+CREATE INDEX ix_external_identity_link_user
+    ON app.external_identity_link (user_id);
 
-CREATE INDEX ix_user_identity_link_user
-    ON app.user_identity_link (user_id);
-
--- Role assignment and ClientGrant physical schemas are intentionally not emitted here:
--- their final role matrix and full lifecycle constraints remain under review.
+-- Account credentials, password hashes, OIDC sessions and tokens remain in Keycloak.
+-- RoleAssignment and permissions belong to Access Management and are not stored here.
+-- No uniqueness constraint is imposed on Person-User or concurrent Employment periods.
+-- Cross-service organization references are identifiers only; no cross-database FKs.
