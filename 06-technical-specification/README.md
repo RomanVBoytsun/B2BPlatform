@@ -105,7 +105,8 @@ Counterparty OpenAPI ограничен подтверждёнными FR-033/03
 
 Это черновики для ревью, не EF Core migrations и не готовые к применению скрипты. Каждый сервис размещается в отдельной БД по модели Б3.
 
-- [Organization и Tenant catalog](sql/core-organization-tenant-draft.sql)
+- [Organization Service](sql/organization-service-draft.sql)
+- [Tenant Lifecycle Service](sql/tenant-lifecycle-service-draft.sql)
 - [Participation & Accession](sql/participation-accession-draft.sql)
 - [Workforce & Identity Link](sql/workforce-identity-link-draft.sql)
 - [Access Management](sql/access-management-draft.sql)
@@ -117,7 +118,7 @@ Counterparty OpenAPI ограничен подтверждёнными FR-033/03
 - [Communication](sql/communication-draft.sql)
 - [Independent Audit](sql/independent-audit-draft.sql)
 
-DDL для каждого сервиса теперь представлен как отдельный черновик. Все файлы требуют проверки на целевых PostgreSQL БД, согласования ограничений и подготовки EF Core Migration Bundles. [Старый объединённый Contract/Document DDL](sql/contract-document-draft.sql) устарел и не должен применяться.
+DDL для всех 12 сервисов представлен отдельными черновиками. Все файлы требуют проверки на целевых PostgreSQL БД, согласования ограничений и подготовки EF Core Migration Bundles. [Объединённый Organization/Tenant DDL](sql/core-organization-tenant-draft.sql) и [объединённый Contract/Document DDL](sql/contract-document-draft.sql) устарели и не должны применяться.
 
 ## JSON Schema событий
 
