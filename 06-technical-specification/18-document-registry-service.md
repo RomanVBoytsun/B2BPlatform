@@ -76,7 +76,7 @@ Contract Service проверяет обе стороны связи и фикс
 | assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер от имени стороны из Actor Context; результат содержит numberingOrganizationId и assignedNumber |
 | registerExternalLegalNumber | Command | Уполномоченный пользователь / доверенный backend с Actor Context | Зарегистрировать внешний номер, источник и дату; permission `document.register` и право на целевой договорный объект |
 | listExternalLegalNumbers | Query | Пользователь / доверенный сервис | Получить все внешние номера договорного объекта, зарегистрированные организацией из Actor Context; permission `document.read` |
-| verifyRegistrationTarget | Query | Document Registry → Contract / Participation & Accession | Получить подтверждённый тип и обе стороны договорного объекта для проверки Actor Context |
+| verifyRegistrationTarget | Outbound query (dependency) | Document Registry → Contract / Participation & Accession | Вызвать registration-reference API владельца; это исходящий вызов, не endpoint Document Registry |
 | verifyDocumentCardReference | Query | Contract Service | Проверить существование и доступность карточки для связывания; permission `document.read` |
 
 Операции изменения связи документа с договором принадлежат Contract Service и описываются в спецификации 06.S07. CRUD, удаление карточки, аннулирование номера и изменение/перенумерация не добавляются без подтверждённого FR.
@@ -141,7 +141,7 @@ FR-047–049 не задают исчерпывающий каталог все�
 
 ## 7. API
 
-OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml).
+OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml). Registration-reference операции принадлежат Contract и Participation & Accession и описаны в их OpenAPI; в Document Registry это исходящие вызовы, а не собственные endpoints.
 
 Пользовательские операции используют HTTPS. Межсервисные операции используют закрытый внутренний HTTPS API с отдельной service identity; внутренние endpoints не публикуются через Caddy. Если вызов выполняется по инициативе пользователя, вызывающий сервис передаёт Actor Context в соответствии с API-012 и разделом «Аутентификация, Service identity и Actor Context» документа 06.03. Получатель проверяет его связь с service identity, внутренним User, организационным scope и полномочием; Actor Context не является самостоятельным разрешением. Идентификаторы организации и субъекта не принимаются как доказательство полномочий из тела запроса.
 
@@ -225,6 +225,8 @@ Document Registry публикует `document.registered.v1` после уст�
 - отказ Document Registry до фиксации карточки: ContractDocumentReference не создаётся;
 - атомарность Outbox, повтор доставки и дедупликация;
 - отсутствие файловых, версионных, корреспондентских и ЭДО-операций.
+
+Детальные проверочные сценарии Document Registry: [DOC-01–DOC-67](24-remaining-service-test-cases.md#3-document-registry).
 
 ## 15. Трассировка
 
