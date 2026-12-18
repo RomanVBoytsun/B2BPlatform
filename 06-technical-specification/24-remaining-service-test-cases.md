@@ -126,6 +126,7 @@
 | DOC-91 | Проверить ограничение aggregate_version в общем DDL v1.0.2 и согласованность с Event Envelope | Outbox DDL задаёт CHECK (aggregate_version >= 1), что совпадает с event-envelope-v1.schema.json и document-registered-v1.schema.json; v1.0.1 остаётся неизменной исторической версией |
 | DOC-92 | Обновить существующую БД с инфраструктурной схемы v1.0.1 до v1.0.2 | Upgrade script проверяет отсутствие Outbox-записей с aggregate_version < 1; при наличии таких записей миграция останавливается без изменения ограничения, при отсутствии — ограничение заменяется и валидируется |
 | DOC-93 | Сверить каталог ошибок Document Registry после исключения автоматической внутренней нумерации | OpenAPI содержит только актуальные error codes; `INTERNAL_NUMBER_CONFLICT` отсутствует в ApiError и Conflict response |
+| DOC-94 | Проверить payload `document.registered.v1` на отсутствие связи с договором | Поле `contractId` отсутствует: Document Registry публикует событие создания DocumentCard, а ContractDocumentReference принадлежит Contract Service и сохраняется отдельно |
 
 ## 4. Workflow & Approval
 
