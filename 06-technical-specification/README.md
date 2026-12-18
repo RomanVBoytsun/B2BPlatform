@@ -147,6 +147,16 @@ DDL для всех 12 сервисов представлен отдельны�
 - [workforce.account-state-changed.v1](schemas/workforce-account-state-changed-v1.schema.json)
 - [access.role-revoked.v1](schemas/access-role-revoked-v1.schema.json)
 - [access.client-revoking.v1](schemas/access-client-revoking-v1.schema.json)
+- [CounterpartyCreated v1](schemas/counterparty-created-v1.schema.json)
+- [CounterpartyUpdated v1](schemas/counterparty-updated-v1.schema.json)
+- [CounterpartyOrganizationLinked v1](schemas/counterparty-organization-linked-v1.schema.json)
+- [ContractCreated v1](schemas/contract-created-v1.schema.json)
+- [ContractCompleted v1](schemas/contract-completed-v1.schema.json)
+- [ContractCancelled v1](schemas/contract-cancelled-v1.schema.json)
+- [ContractDocumentLinked v1](schemas/contract-document-linked-v1.schema.json)
+- [ContractDocumentUnlinked v1](schemas/contract-document-unlinked-v1.schema.json)
+- [ContractSubmittedForApproval v1](schemas/contract-submitted-for-approval-v1.schema.json)
+- [ApprovalRouteCompleted v1](schemas/approval-route-completed-v1.schema.json)
 
 ## Интерактивные UI-прототипы
 
