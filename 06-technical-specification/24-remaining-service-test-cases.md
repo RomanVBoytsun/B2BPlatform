@@ -109,6 +109,10 @@
 | DOC-75 | Получить DocumentCard через getDocumentCard от имени доверенного backend | OpenAPI разрешает serviceAuth; вызывающий передаёт проверяемый Actor Context по API-012, permission и scope проверяются независимо; bearerAuth остаётся пользовательским вариантом |
 | DOC-76 | Развернуть shared-infrastructure-v1.sql в двух отдельных БД разных сервисов/организаций | В каждой БД создаётся собственный набор infra-таблиц; данные и delivery state не пересекаются; общей runtime-БД или общей таблицы нет согласно ADR-127/128/144 |
 | DOC-77 | Проверить каталог потребителей событий Contract для Document Registry | Document Registry отсутствует среди потребителей contract.created.v1, contract.signed.v1, contract.document-linked.v1 и contract.document-unlinked.v1; взаимодействие по подтверждению договорного объекта выполняется через owner API |
+| DOC-78 | Вызвать внутренние операции Document Registry без X-Request-Id или X-Correlation-Id | Запрос отклоняется на общей проверке контракта; оба заголовка обязательны для внутренних HTTPS API |
+| DOC-79 | Выполнить внутренний вызов по инициативе пользователя с подменённым X-Actor-Id/X-Organization-Id или неверной service identity | Получатель отклоняет вызов либо контекст; заголовки не заменяют проверку service identity, внутреннего User, полномочий и организационного scope |
+| DOC-80 | Передать Idempotency-Key длиной менее 16 символов, но допустимый по общему контракту 06.7 | OpenAPI не отклоняет значение по неподтверждённому minLength; проверяются только ограничения общего контракта и бизнес-обработка |
+| DOC-81 | Проверить трассируемость семи операций Document Registry в OpenAPI | Каждая операция содержит точные ссылки FR/AC: list/create FR-047/AC-47; get FR-045/AC-45 и FR-047/AC-47; assign FR-048/AC-48; register/list external FR-049/AC-49; verify reference FR-045/AC-45 |
 
 ## 4. Workflow & Approval
 
