@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Document Registry Service API
   version: 1.0.0-draft
-  description: Учётные карточки и внешние юридические номера без файлов, сканов, версий и ЭДО. В прототипе documentType и status — необязательные nullable-строки без enum-каталогов и статусной машины. Семантика пагинации списков остаётся открытой по S08-Q03; неподтверждённые cursor/offset/page/limit и гарантии полного набора не вводятся.
+  description: Учётные карточки и внешние юридические номера без файлов, сканов, версий и ЭДО. В прототипе documentType и status — необязательные nullable-строки без enum-каталогов и статусной машины. Списки DocumentCard и ExternalLegalNumber возвращают полные коллекции в разрешённом организационном scope без пагинации; cursor/offset/page/limit не используются.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
