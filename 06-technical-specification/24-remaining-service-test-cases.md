@@ -119,6 +119,7 @@
 | DOC-85 | Сверить межсервисную матрицу registration-reference API с FR-048/FR-049 | Вызовы getContractRegistrationReference и getAccessionRegistrationReference трассируются на FR-048 для внутренней нумерации и FR-049 для внешней регистрации |
 | DOC-86 | Сверить инвентаризацию operationId в 06.34 с 12 актуальными OpenAPI drafts | Все operationId перечислены без пропусков и устаревших операций; общее число соответствует фактическим YAML-контрактам (100 на момент проверки) |
 | DOC-87 | Сверить FR-047–049 строку матрицы 06.31 с тестовым покрытием Document Registry | Матрица ссылается на актуальный диапазон DOC-01–DOC-87 и не оставляет устаревшую ссылку DOC-01–05 |
+| DOC-88 | Выполнить статическую сверку всех 12 OpenAPI drafts | Всего 100 operationId; дубли operationId и path не обнаружены; инвентаризация 06.34 совпадает с фактическими YAML. Это не заменяет OpenAPI lint и JSON Schema validation |
 
 ## 4. Workflow & Approval
 
