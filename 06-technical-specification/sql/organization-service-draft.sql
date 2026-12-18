@@ -28,17 +28,6 @@ CREATE TABLE app.organization (
 );
 CREATE INDEX ix_organization_inn ON app.organization (inn);
 
-CREATE TABLE app.identity_verification (
-    verification_id uuid PRIMARY KEY,
-    registration_request_id uuid NOT NULL REFERENCES app.identity_registration_request(registration_request_id) ON DELETE RESTRICT,
-    result text NOT NULL CHECK (result IN ('PASSED', 'FAILED')),
-    responsible_user_id uuid NOT NULL,
-    checked_at timestamptz NOT NULL DEFAULT now()
-);
-CREATE INDEX ix_identity_verification_org_checked
-    ON app.identity_verification (registration_request_id, checked_at DESC);
-
-
 -- Registration requests retain submitted identity data independently of Organization.
 CREATE TABLE app.identity_registration_request (
     registration_request_id uuid PRIMARY KEY,
@@ -64,6 +53,17 @@ CREATE TABLE app.identity_registration_request (
 CREATE INDEX ix_identity_request_registration_key
     ON app.identity_registration_request (country_code, subject_type, registration_key);
 
+CREATE TABLE app.identity_verification (
+    verification_id uuid PRIMARY KEY,
+    registration_request_id uuid NOT NULL
+        REFERENCES app.identity_registration_request(registration_request_id) ON DELETE RESTRICT,
+    result text NOT NULL CHECK (result IN ('PASSED', 'FAILED')),
+    responsible_user_id uuid NOT NULL,
+    checked_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_identity_verification_request_checked
+    ON app.identity_verification (registration_request_id, checked_at DESC);
+
 CREATE TABLE app.identity_match_decision (
     decision_id uuid PRIMARY KEY,
     registration_request_id uuid NOT NULL
@@ -86,7 +86,6 @@ CREATE TABLE app.identity_match_decision (
 CREATE INDEX ix_identity_decision_request
     ON app.identity_match_decision (registration_request_id, decided_at DESC);
 
--- Verification is tied to the registration request, which exists before Organization.
-
 -- responsible_user_id is a cross-service reference; no FK to Workforce DB.
+-- No automatic identity matching or merging is implemented.
 -- Verify registration-key normalization, uniqueness scope and legal formats against FR-001..004 before migration.
