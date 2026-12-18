@@ -18,7 +18,7 @@
 | producerService | string | Да | Код сервиса-источника |
 | aggregateType | string | Да | Тип предметного агрегата |
 | aggregateId | UUID | Да | ID агрегата у владельца |
-| aggregateVersion | integer | Да | Монотонная версия изменения агрегата; для Contract равна `contract_version`, для AccessionAgreement — `version`, зафиксированным в той же транзакции, что и Outbox |
+| aggregateVersion | положительное целое число | Да | Монотонная версия изменения агрегата; для Contract равна `contract_version`, для AccessionAgreement — `version`, зафиксированным в той же транзакции, что и Outbox |
 | operationId | UUID | Да | Идентификатор бизнес-операции |
 | correlationId | UUID | Да | Сквозная корреляция |
 | causationId | UUID/null | Нет | ID команды/события-причины |
