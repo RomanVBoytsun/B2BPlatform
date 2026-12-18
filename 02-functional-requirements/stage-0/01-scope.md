@@ -1,6 +1,6 @@
 # 01. Состав прототипа
 
-[Этап 0](README.md) · [Постановка задачи](../../01-task-statement/04-development-stages.md#L10-L91) · [Реестр требований](02-register.md)
+[Этап 0](README.md) · [Постановка задачи](../../01-task-statement/04-development-stages.md) · [Реестр требований](02-register.md)
 
 ## 1. Назначение прототипа
 
