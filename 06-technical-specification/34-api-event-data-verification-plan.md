@@ -1,0 +1,146 @@
+# 06.34. План контрактной верификации API, событий и сервисных границ
+
+- **Область:** 12 микросервисов Этапа 0, их OpenAPI 3.1, JSON Schema, DDL и межсервисные контракты.
+- **Назначение:** определить обязательные автоматизированные проверки перед реализацией и при изменении контрактов.
+- **Статус:** спецификация проверок; не является отчётом о выполненных тестах.
+- **Источники истины:** FR-001–FR-062, ADR, спецификации сервисов 06.S01–06.S12, OpenAPI drafts, Event Catalog, DDL drafts.
+
+## 1. Обязательные уровни верификации
+
+| Уровень | Объект | Проверка | Условие прохождения |
+|---|---|---|---|
+| L1 | OpenAPI | Парсинг YAML и OpenAPI 3.1 validation | Нет синтаксических и структурных ошибок |
+| L2 | OpenAPI | Проверка всех ссылок $ref, operationId и уникальности operationId | Все ссылки разрешены; operationId уникальны |
+| L3 | OpenAPI | Request/response schema validation | Позитивные и негативные примеры соответствуют схемам |
+| L4 | Security | Security scheme и permission/scope каждого operationId | Нет публичного endpoint без явного основания; проверяется scope организации и объекта |
+| L5 | JSON Schema | Draft 2020-12 validation для envelope и payload | Все схемы валидны; примеры producer соответствуют схеме |
+| L6 | Events | Producer/consumer compatibility | Producer выпускает согласованный eventType; consumer корректно обрабатывает версию |
+| L7 | DDL | PostgreSQL 18.7 parse/apply в изолированной БД | DDL применим с нуля; ограничения и индексы создаются |
+| L8 | Migrations | EF Core migration up/down и повторное применение | Чистая установка и обновление поддерживаются; destructive changes контролируются |
+| L9 | Integration | Контрактные тесты API и межсервисных сценариев | Проверены успех, отказ, повтор, конфликт и недоступность зависимости |
+| L10 | Traceability | FR/AC → operationId/eventType → data → test | У каждой операции и каждого события есть функциональное основание и проверка |
+
+## 2. Инвентаризация OpenAPI operationId
+
+Следующие operationId извлечены из текущих OpenAPI drafts. Их наличие не означает, что операции прошли валидацию или согласование.
+
+| Сервис | operationId |
+|---|---|
+| Organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch |
+| Participation & Accession | registerAccessionAgreement; getAccessionAgreement; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
+| Tenant Lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
+| Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; startEmployment; terminateEmployment |
+| Access Management | listFixedRoles; listUserRoleAssignments; assignUserRole; revokeRoleAssignment; grantClientAccess; getClientGrant; beginClientGrantRevocation; acquireOperationPermit; releaseOperationPermit |
+| Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization |
+| Contract | listContracts; createTransportContract; getContract; updateContractDraft; submitContractForApproval; markContractSigned; completeContract |
+| Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; assignInternalDocumentNumber; registerExternalLegalNumber; linkDocumentToContract |
+| Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
+| Workspace | getPersonalDashboard; listMyTasks; getTaskContext |
+| Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
+| Independent Audit | acceptAuditEvent; queryAuditEvents |
+
+**Инвентаризировано: 76 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+
+## 3. Универсальная матрица тестов для каждой операции
+
+Для каждой операции, где применимо, должны быть подготовлены проверки:
+
+1. Успешный запрос с минимальным допустимым набором данных.
+2. Успешный запрос со всеми разрешёнными необязательными полями.
+3. Отсутствие каждого обязательного поля по отдельности.
+4. Некорректный формат идентификатора, даты, enum и строкового значения.
+5. Неаутентифицированный вызов.
+6. Аутентифицированный вызов без permission.
+7. Вызов с чужим organization_id/tenant_id/object_id.
+8. Вызов с отозванным/приостановленным доступом, если операция зависит от ClientGrant.
+9. Повтор идентичного запроса с тем же Idempotency-Key.
+10. Повтор с тем же ключом и отличающимся телом.
+11. Конкурентное изменение с устаревшим If-Match/версией.
+12. Отсутствующий объект и объект вне разрешённого scope.
+13. Недоступность обязательной зависимости.
+14. Проверка, что отказ не оставляет частично изменённого состояния.
+15. Проверка audit event для операций, которые по требованиям должны аудироваться.
+
+Для GET-операций не применяются тесты идемпотентности команд, если они не имеют побочного эффекта. Для конкретной операции фиксируется обоснованный набор применимых тестов.
+
+## 4. Обязательные межсервисные сценарии
+
+| Сценарий | Участники | Проверяемый результат |
+|---|---|---|
+| Регистрация и сопоставление организации | Organization → Tenant Lifecycle / Counterparty | Глобальная запись появляется только после решения; локальная связь не создаёт доступ |
+| Присоединение Пользователя | Participation & Accession → Tenant Lifecycle | Участие активируется только после даты вступления и подтверждения TenantReady |
+| Изменение типа тенанта | Tenant Lifecycle → зависимые сервисы | Сохраняется tenant_id и organization_id; тип меняется без создания второго тенанта |
+| Предоставление клиентского доступа | Contract → Access Management → Communication/другие потребители | Доступ выдаётся Исполнителем на пару организаций при допустимом договорном основании |
+| Отзыв клиентского доступа | Access Management → все защищённые сервисы | Новые операции блокируются; сохранённые ссылки не обходят проверку |
+| Договорное согласование | Contract → Workflow → Workspace/Communication → Contract | Два независимых маршрута; договор утверждается только после положительных итогов обеих сторон |
+| Решение по шагу | Workflow → Workspace/Communication | Решение атомарно; задача обновляется идемпотентно; другая сторона не видит внутренний шаг |
+| Регистрация документа | Document Registry → Contract | Связь по идентификатору; нет прямого доступа к чужой БД |
+| Аудит операции | Producer → Independent Audit | Событие коррелируется с исходной операцией; повтор не создаёт дубль |
+
+## 5. Проверки событий
+
+Текущие payload schemas:
+- OrganizationIdentityRegistered v1;
+- TenantReady v1;
+- ClientAccessGranted v1;
+- ClientAccessRevoked v1;
+- RoleAssigned v1;
+- ContractStatusChanged v1;
+- ApprovalDecisionRecorded v1;
+- ApprovalTaskCreated v1;
+- DocumentRegistered v1;
+- ChatMessageCreated v1;
+- NotificationCreated v1.
+
+Для каждого eventType обязательны:
+- положительный пример;
+- негативный пример с отсутствующим required field;
+- пример неизвестного/недопустимого enum;
+- проверка producerService, aggregateType и schemaVersion;
+- проверка идемпотентной обработки eventId;
+- повторная доставка одного события;
+- обработка события более поздней версии;
+- тест отсутствующего/неизвестного causationId;
+- проверка порядка и aggregateVersion там, где порядок имеет значение;
+- подтверждение, что payload не содержит секретов и лишних персональных данных.
+
+Общий Event Envelope не заменяет payload schema конкретного события. Каталог событий должен быть сверён с матрицей межсервисных контрактов; этот документ не добавляет новые события.
+
+## 6. Проверки DDL и миграций
+
+Для каждой из 12 сервисных БД:
+1. Создать пустую отдельную БД PostgreSQL 18.7.
+2. Применить миграции с нуля.
+3. Проверить наличие таблиц, PK, FK внутри БД, UNIQUE/CHECK constraints и индексов.
+4. Проверить отсутствие межсервисных FK.
+5. Проверить, что схема не хранит пароли, токены и connection strings.
+6. Запустить минимальные тестовые вставки/обновления для ограничений.
+7. Выполнить upgrade с предыдущей версии схемы.
+8. Проверить повторный запуск provisioning и миграций.
+9. Проверить backup/restore в соответствии с NFR/ADR.
+10. Сохранить лог, версию PostgreSQL, версию миграции и результат.
+
+SQL-файлы в репозитории пока являются DDL drafts. Они не считаются EF Core migrations и не должны применяться в рабочем окружении без ревью.
+
+## 7. Gate перед началом реализации сервиса
+
+Сервис допускается к реализации по согласованному объёму, когда:
+- его FR/AC определены и не имеют блокирующих противоречий;
+- спецификация сервиса заполнена по стандарту 06.00;
+- operationId и DTO прошли OpenAPI validation;
+- event schemas согласованы с producer/consumer;
+- DDL соответствует Б3 и прошёл применение на чистой БД;
+- permissions и organization scope определены;
+- тест-кейсы покрывают позитивные, негативные, security и concurrency сценарии;
+- открытые вопросы, влияющие на сервис, либо закрыты Заказчиком, либо явно исключены из текущей реализации.
+
+## 8. Что не подтверждено настоящим документом
+
+- Не запускались OpenAPI linters и JSON Schema validators на всём каталоге.
+- Не выполнялись DDL на PostgreSQL 18.7.
+- Не создавались и не запускались EF Core Migration Bundles.
+- Не выполнялись contract, integration, load или Playwright tests.
+- Не проверялись реальные права Keycloak и PostgreSQL.
+- Не утверждалась матрица permission по ролям.
+- Не закрывались Q-003, Q-010 и конкретные фиксированные маршруты Workflow.
+
