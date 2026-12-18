@@ -7,6 +7,8 @@
 | Participation & Accession | Organization | Найти/подтвердить global identity | HTTPS API | FR-001–004, 018 |
 | Participation & Accession | Tenant Lifecycle | Запросить создание/получить подтверждение готовности; изменение типа и состояния остаётся у Tenant Lifecycle | HTTPS command + result | FR-020–023 |
 | Participation & Accession | Document Registry | Получить внутренний номер договора присоединения по FR-048 с идемпотентной выдачей | Закрытая HTTPS command + result, service identity | FR-018, FR-048 |
+| Document Registry | Participation & Accession | Проверить договор присоединения перед регистрацией/чтением внешнего юридического номера | Закрытый HTTPS GET `getAccessionRegistrationReference`; service identity + Actor Context по API-012 при пользовательской инициативе | FR-049 |
+
 | Participation & Accession | Document Registry | Зарегистрировать/прочитать внешний юридический номер договора присоединения; Document Registry — единственный владелец номера, источника и даты | HTTPS API в проверенном Actor Context по API-012; service identity при backend-вызове | FR-049 |
 | Participation & Accession | Access Management | Инициировать отзыв ClientGrant, предоставленных прекращающей участие организацией как Исполнителем | Outbox event participation.terminated.v1 → обработка Access Management | FR-019, FR-027, ADR-131 |
 | Tenant Lifecycle | Provisioner | Создать БД/роли/размещение | Закрытый внутренний API | ADR-127, PR |
@@ -29,6 +31,7 @@
 | Workflow & Approval | Contract | Передать итог независимого маршрута | Internal command/event | FR-046, 050–051 |
 | Contract | Document Registry | Проверить существование и доступность карточки; получить/создать карточку в рамках договорного сценария | HTTPS API; Contract владеет ContractDocumentReference | FR-045, 047–049 |
 | Contract | Document Registry | Получить внутренний номер договора организации перевозок по FR-048 с идемпотентной выдачей | Закрытая HTTPS command + result, service identity | FR-044, FR-048 |
+| Document Registry | Contract | Проверить договор организации перевозок перед регистрацией/чтением внешнего юридического номера | Закрытый HTTPS GET `getContractRegistrationReference`; service identity + Actor Context по API-012 при пользовательской инициативе | FR-044, FR-049 |
 | Contract | Document Registry | Зарегистрировать/получить внешний юридический номер договора организации перевозок, источник и дату; Document Registry — единственный владелец | HTTPS API в проверенном Actor Context по API-012; service identity при backend-вызове | FR-044, FR-049 |
 | Contract | Workforce | Проверить Employee и его принадлежность соответствующей стороне при назначении ответственного | HTTPS internal API | FR-044/W141, FR-007 |
 | Workflow & Approval | Contract | Передать подтверждённый итог независимых маршрутов обеих сторон | Internal HTTPS API/event; Contract применяет итог и меняет статус | FR-046, FR-050–051 |
