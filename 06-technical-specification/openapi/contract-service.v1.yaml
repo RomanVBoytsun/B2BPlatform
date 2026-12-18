@@ -102,7 +102,7 @@ paths:
     get:
       operationId: getContractRegistrationReference
       summary: Подтвердить договорный объект для регистрации внешнего номера
-      description: Закрытый вызов Document Registry. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются только contractId, contractType и ownerOrganizationId, без остальных реквизитов договора.
+      description: Закрытый вызов Document Registry для подтверждения договорного объекта. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются contractId, registeredObjectType и обе стороны договора — customerOrganizationId и executorOrganizationId; прочие реквизиты не раскрываются.
       security:
         - serviceAuth: []
       parameters:
@@ -115,11 +115,12 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [contractId, registeredObjectType, ownerOrganizationId]
+                required: [contractId, registeredObjectType, customerOrganizationId, executorOrganizationId]
                 properties:
                   contractId: { type: string, format: uuid }
                   registeredObjectType: { type: string, const: TRANSPORT_ORGANIZATION }
-                  ownerOrganizationId: { type: string, format: uuid }
+                  customerOrganizationId: { type: string, format: uuid }
+                  executorOrganizationId: { type: string, format: uuid }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
