@@ -286,13 +286,13 @@ components:
           items:
             type: object
             additionalProperties: false
-            required: [registeringOrganizationId, documentType, externalNumber, source, registeredAt]
+            required: [registeringOrganizationId, documentType, externalNumber, source, externalNumberDate]
             properties:
               registeringOrganizationId: { type: string, format: uuid }
               documentType: { type: string }
               externalNumber: { type: string }
               source: { type: string }
-              registeredAt: { type: string, format: date }
+              externalNumberDate: { type: string, format: date }
         state: { type: string, enum: [REGISTERED, TERMINATED] }
         version: { type: integer, minimum: 1, readOnly: true }
     Participation:
