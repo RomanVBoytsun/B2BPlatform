@@ -7,6 +7,7 @@ CREATE TABLE app.accession_agreement (
     owner_organization_id uuid NOT NULL,
     joining_organization_id uuid NOT NULL,
     internal_number text NOT NULL,
+    CONSTRAINT ck_accession_internal_number_nonempty CHECK (char_length(internal_number) >= 1),
     effective_date date NOT NULL,
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
