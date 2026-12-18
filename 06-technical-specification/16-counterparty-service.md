@@ -101,13 +101,15 @@ Counterparty хранит только ссылки на объекты влад
 
 OpenAPI: [counterparty-service.v1.yaml](openapi/counterparty-service.v1.yaml).
 
-| operationId | Назначение | FR |
-|---|---|---|
-| listLocalCounterparties | Получить локальный реестр своей организации | FR-032 |
-| createLocalCounterparty | Создать локальную карточку без глобальной регистрации и доступа | FR-034 |
-| getLocalCounterparty | Получить карточку в scope владельца | FR-033 |
-| updateLocalCounterparty | Изменить локальные реквизиты, хозяйственное описание, контакты, ответственного и комментарий; глобальные сведения недоступны для изменения | FR-033 |
-| linkCounterpartyToOrganization | Проверить Organization через Organization Service и установить ссылку | FR-003/034 |
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| listLocalCounterparties | Получить локальный реестр своей организации | FR-032/AC-32, FR-062/AC-62 | CP-01–02, CP-13–14 |
+| createLocalCounterparty | Создать локальную карточку без глобальной регистрации и доступа | FR-034/AC-34 | CP-01–02, CP-10–11 |
+| getLocalCounterparty | Получить карточку в scope владельца | FR-033/AC-33 | CP-05, CP-08, CP-12 |
+| updateLocalCounterparty | Изменить локальные реквизиты, хозяйственное описание, контакты, ответственного и комментарий; глобальные сведения недоступны для изменения | FR-033/AC-33 | CP-05, CP-11–12 |
+| linkCounterpartyToOrganization | Проверить Organization через Organization Service и установить ссылку | FR-003/AC-03, FR-034/AC-34 | CP-03, CP-10 |
+| listCounterpartyContracts | Получить разрешённые ссылки на договоры, связанные с локальной карточкой | FR-033/AC-33 | CP-07, CP-13 |
+| listCounterpartyDocuments | Получить разрешённые ссылки на карточки документов, связанные с локальной карточкой | FR-033/AC-33, FR-047/AC-47 | CP-07, CP-13 |
 
 Операции чтения связанных договоров/документов используют контракты Contract и Document Registry; Counterparty не реализует CRUD чужих объектов. `contacts`, `interactionDescription`, `responsibleEmployeeId` и `internalComment` входят в DTO локальной карточки. При передаче `contacts` в update массив заменяет весь текущий список в одной локальной транзакции; отсутствие поля оставляет список без изменений.
 
