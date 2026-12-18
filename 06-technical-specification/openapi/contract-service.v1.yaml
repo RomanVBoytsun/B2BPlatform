@@ -475,8 +475,9 @@ components:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         internalNumbers:
           type: array
+          minItems: 1
           readOnly: true
-          description: Коллекция внутренних номеров в контексте текущей организации. В каждой отдельной БД Contract по ADR-127 хранится номер только этой организации; межорганизационная агрегация не выполняется.
+          description: Обязательная коллекция внутренних номеров в контексте текущей организации; после регистрации содержит номер этой организации. В каждой отдельной БД Contract по ADR-127 хранится только номер этой организации; межорганизационная агрегация не выполняется.
           items:
             type: object
             additionalProperties: false
