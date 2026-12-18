@@ -128,8 +128,8 @@ Event payloads, подлежащие контрактной верификаци
 - ClientAccessRevoked v1;
 - RoleAssigned v1;
 - ContractStatusChanged v1;
-- ContractSigned v1 — итоговый internalNumber владельца и signedAt;
-- AccessionAgreementSigned v1 — итоговый internalNumber Владельца платформы и signedAt;
+- `contract.signed.v1` — [contract-signed-v1.schema.json](schemas/contract-signed-v1.schema.json);
+- `accession.agreement-signed.v1` — [accession-agreement-signed-v1.schema.json](schemas/accession-agreement-signed-v1.schema.json);
 - ApprovalDecisionRecorded v1;
 - ApprovalTaskCreated v1;
 - DocumentRegistered v1;
