@@ -15,7 +15,7 @@
 | FR-032–034, FR-062 | Локальные контрагенты и глобальная связь | Counterparty; Organization | 16-counterparty-service.md; 13-domain-entity-contracts.md; Counterparty OpenAPI/DDL; Q-010 proposal | CP-01–07 |
 | FR-035–042 | Исполнение процессов, ветвление, формы, запуск, задачи, предметные действия, изоляция | Workflow & Approval; Workspace; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 20/21/22 docs; OpenAPI/DDL | WF-01–08; WS-01–06 |
 | FR-043–046 | Карточка договора и жизненный цикл | Contract | 17-contract-service.md; 13/14/20 docs; Contract OpenAPI/DDL | CON-01–09 |
-| FR-047–049 | Учётные карточки и нумерация документов | Document Registry | 18-document-registry-service.md; 20 docs; Document OpenAPI/DDL | DOC-01–05 |
+| FR-047–049 | Учётные карточки и нумерация документов | Document Registry | 18-document-registry-service.md; 20 docs; Document Registry OpenAPI/DDL; 24 remaining service test cases | DOC-01–DOC-87 |
 | FR-050–051 | Независимые маршруты и решения сторон | Workflow & Approval; Contract | 29-workflow-execution-specification.md; 14-state-transition-catalog.md; Workflow/Contract OpenAPI | WF-01–08; CON-05–07 |
 | FR-052–055 | Стартовая страница, очередь, исполнение и контекст задач | Workspace; Workflow | 20-workspace-service.md; 30-ui-form-and-state-specification.md; Workspace/Workflow OpenAPI/DDL | WS-01–06 |
 | FR-056–057 | Внутренние и межорганизационные чаты | Communication; Access Management | 21-communication-service.md; 12-notification-event-catalog.md; Communication OpenAPI/DDL | COM-01–08 |
@@ -35,6 +35,7 @@
 
 Для завершения полной трассировки необходимо добавить:
 - конкретный FR/AC к каждому operationId;
+- для Document Registry пооперационная трассировка всех семи operationId на FR/AC закреплена в OpenAPI; для остальных сервисов эта детализация остаётся частью общего остатка.
 - eventType и producer/consumer к каждому межсервисному переходу;
 - поля сущностей, используемые каждым endpoint;
 - позитивный/негативный/конкурентный тест для каждого endpoint;
