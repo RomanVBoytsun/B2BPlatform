@@ -58,6 +58,7 @@ jobs:
           schema_dir = root / "06-technical-specification" / "schemas"
           sql_dir = root / "06-technical-specification" / "sql"
           event_catalog_path = root / "06-technical-specification" / "25-event-catalog-and-schemas.md"
+          api_inventory_path = root / "06-technical-specification" / "34-api-event-data-verification-plan.md"
 
           failures = []
           operation_ids = []
@@ -131,6 +132,24 @@ jobs:
               except Exception as exc:
                   failures.append(f"{path}: {type(exc).__name__}: {exc}")
 
+          inventory_text = api_inventory_path.read_text(encoding="utf-8")
+          inventory_section = inventory_text.split("| Сервис | operationId |", 1)[1].split("**Инвентаризировано:", 1)[0]
+          listed_operation_ids = set()
+          for line in inventory_section.splitlines():
+              if line.startswith("|") and not line.startswith("|---"):
+                  cells = line.split("|")
+                  if len(cells) > 2:
+                      listed_operation_ids.update(
+                          operation_id.strip()
+                          for operation_id in cells[2].split(";")
+                          if operation_id.strip()
+                      )
+          actual_operation_ids = {operation_id for operation_id, _ in operation_ids}
+          if actual_operation_ids != listed_operation_ids:
+              missing = sorted(actual_operation_ids - listed_operation_ids)
+              extra = sorted(listed_operation_ids - actual_operation_ids)
+              failures.append(f"OpenAPI/API inventory mismatch; missing in inventory={missing}, missing in OpenAPI={extra}")
+
           duplicates = {}
           for operation_id, source in operation_ids:
               duplicates.setdefault(operation_id, []).append(source)
@@ -144,6 +163,7 @@ jobs:
           print(f"Event types: {len(event_types)} (38 interservice, 3 internal)")
           print(f"Event payload schemas: {len(schema_names)}")
           print(f"operationId values: {len(operation_ids)}")
+          print(f"API inventory operationId values: {len(listed_operation_ids)}")
           print(f"Unique operationId values: {len(duplicates)}")
 
           if len(openapi_files) != 12:
