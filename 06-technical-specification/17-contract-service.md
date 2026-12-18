@@ -1,7 +1,7 @@
 # Contract Service
 
 - **Назначение:** ведение карточки договора организации перевозок, договорных сторон, условий, сроков, состояния и истории конкретного экземпляра договора.
-- **FR:** FR-043–046; связанные FR-045, FR-047–049, FR-048; W132–W152.
+- **FR:** FR-043–046; связанные FR-045, FR-047–049; W132–W152.
 - **Владелец данных:** Contract Service.
 - **Статус:** уточнённая спецификация; допуск к реализации зависит от закрытия блокирующих вопросов и gate 06.34.
 
@@ -70,9 +70,9 @@ Contract хранит связь с существующей учётной ка
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. ContractInternalNumber хранит отдельные записи numbering_organization_id + assigned_number для сторон договора.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. internal_number хранит одно вручную введённое значение текущей организации.
 
-Внутренний номер по FR-048 вручную указывает пользователь от имени своей организации при создании договора. Contract Service хранит одно значение internal_number в своей БД; в рамках Б3 каждая организационная БД Contract содержит только номер своей организации. Document Registry не выдаёт, не хранит и не изменяет внутренние номера. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
+Внутренний номер по FR-048 вручную указывает пользователь от имени своей организации при создании договора. Contract Service хранит одно значение internal_number в своей БД; в рамках Б3 каждая организационная БД Contract содержит только номер своей организации. Document Registry не выдаёт, не хранит и не изменяет внутренние номера. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Автоматическая генерация, шаблоны и нумераторы не входят в этап 0 (ADR-145).
 
 Внутренний номер — реквизит Contract, вводимый пользователем вручную и хранимый в поле `internal_number` в БД Contract. Отдельная сущность ContractInternalNumber и ссылка на Document Registry не требуются. В каждой отдельной БД Contract по ADR-127 хранится значение только своей организации.
 
