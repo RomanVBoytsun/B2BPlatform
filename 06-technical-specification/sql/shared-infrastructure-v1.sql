@@ -1,6 +1,6 @@
 -- Shared infrastructure DDL model v1.0.0.
 -- Canonical schema component for service-owned PostgreSQL databases.
--- Apply independently to each organization_id + service_id database that uses it.
+-- Apply the complete template independently to each organization_id + service_id service database.
 -- This creates local tables in that database; it does NOT create shared runtime
 -- tables or a shared database across services/organizations (ADR-127/128/142).
 -- Retention periods, retry intervals, worker concurrency and claim algorithms
