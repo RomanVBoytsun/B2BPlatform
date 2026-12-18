@@ -5,7 +5,6 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.contract (
     contract_id uuid PRIMARY KEY,
     contract_type text NOT NULL CHECK (contract_type = 'TRANSPORT_ORGANIZATION'),
-    internal_number text NOT NULL UNIQUE,
     name text NOT NULL,
     subject text NOT NULL,
     conclusion_date date,
@@ -26,7 +25,6 @@ CREATE TABLE app.contract (
 );
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
-CREATE INDEX ix_contract_internal_number ON app.contract (internal_number);
 
 CREATE TABLE app.contract_party (
     contract_party_id uuid PRIMARY KEY,
@@ -37,6 +35,22 @@ CREATE TABLE app.contract_party (
     CONSTRAINT uq_contract_party_role UNIQUE (contract_id, party_role),
     CONSTRAINT uq_contract_party_org UNIQUE (contract_id, party_organization_id)
 );
+
+-- One internal number per contract and numbering organization.
+-- Under ADR-127 each organization has its own Contract Service database;
+-- the local projection contains the number assigned to this database's organization.
+CREATE TABLE app.contract_internal_number (
+    contract_internal_number_id uuid NOT NULL,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
+    numbering_organization_id uuid NOT NULL,
+    assigned_number text NOT NULL,
+    assigned_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT pk_contract_internal_number PRIMARY KEY (contract_internal_number_id),
+    CONSTRAINT uq_contract_internal_number_party UNIQUE (contract_id, numbering_organization_id),
+    CONSTRAINT uq_contract_internal_number_value UNIQUE (numbering_organization_id, assigned_number)
+);
+CREATE INDEX ix_contract_internal_number_contract
+    ON app.contract_internal_number (contract_id);
 
 CREATE TABLE app.contract_party_snapshot (
     snapshot_id uuid PRIMARY KEY,
