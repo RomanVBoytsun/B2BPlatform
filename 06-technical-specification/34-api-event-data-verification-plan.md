@@ -189,7 +189,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 
 ## 9. Что не подтверждено настоящим документом
 
-- Не запускались OpenAPI linters и JSON Schema validators на всём каталоге.
+- Не запускались OpenAPI linters и JSON Schema validators на всём каталоге. По матрице 06.25 выявлено 39 межсервисных событий: 12 имеют payload-схемы, 27 требуют отдельной схемы; два события являются внутренними для Communication и не требуют отдельного межсервисного контракта.
 - Не выполнялись DDL на PostgreSQL 18.7.
 - Не создавались и не запускались EF Core Migration Bundles.
 - Не выполнялись contract, integration, load или Playwright tests.

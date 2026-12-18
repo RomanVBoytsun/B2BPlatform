@@ -146,6 +146,67 @@
 - Повторная доставка `document.registered.v1` не создаёт повторную карточку и обрабатывается через Inbox/eventId. Единственный подтверждённый потребитель — Independent Audit; payload содержит только минимальные идентификаторы и метаданные, необходимые для аудиторского факта, без полной карточки и чувствительных сведений.
 - Конкретные поля AuditEvent payload и mapping остаются предметом детализации по 06.34 и ADR-132. Для операций Document Registry, отнесённых к обычным изменениям договора, применяется асинхронная доставка Outbox без синхронного ACK; критические операции и их подтверждение определяются только ADR-132.
 
+
+
+## 2.8. Матрица покрытия payload-схемами
+
+Матрица составлена по фактическому каталогу 06.25 и содержимому папки `schemas`. Наличие файла означает только наличие схемы в репозитории, но не подтверждает её валидацию или совместимость producer/consumer.
+
+| Event type | Producer | Consumer | Покрытие | Ожидаемый файл |
+|---|---|---|---|---|
+| organization.identity-registered.v1 | Organization | Participation, Tenant Lifecycle, Counterparty | Payload-схема есть | organization-identity-registered-v1.schema.json |
+| organization.details-changed.v1 | Organization | Counterparty | Требуется payload-схема | organization-details-changed-v1.schema.json |
+| organization.identity-match-confirmed.v1 | Organization | Counterparty | Требуется payload-схема | organization-identity-match-confirmed-v1.schema.json |
+| organization.verification-recorded.v1 | Organization | Participation | Требуется payload-схема | organization-verification-recorded-v1.schema.json |
+| accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Требуется payload-схема | accession-agreement-registered-v1.schema.json |
+| accession.agreement-signed.v1 | Participation | Independent Audit | Payload-схема есть | accession-agreement-signed-v1.schema.json |
+| participation.activated.v1 | Participation | Tenant Lifecycle, Access Management | Требуется payload-схема | participation-activated-v1.schema.json |
+| participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management | Требуется payload-схема | participation-terminated-v1.schema.json |
+| tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Требуется payload-схема | tenant-provisioning-started-v1.schema.json |
+| tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Payload-схема есть | tenant-ready-v1.schema.json |
+| tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Требуется payload-схема | tenant-type-changed-v1.schema.json |
+| tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Требуется payload-схема | tenant-state-changed-v1.schema.json |
+| workforce.employee-changed.v1 | Workforce | Workspace, Independent Audit | Требуется payload-схема | workforce-employee-changed-v1.schema.json |
+| workforce.employment-started.v1 | Workforce | Access Management | Требуется payload-схема | workforce-employment-started-v1.schema.json |
+| workforce.employment-ended.v1 | Workforce | Access Management | Требуется payload-схема | workforce-employment-ended-v1.schema.json |
+| workforce.user-created.v1 | Workforce | Access Management, Independent Audit | Требуется payload-схема | workforce-user-created-v1.schema.json |
+| workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit | Требуется payload-схема | workforce-account-state-changed-v1.schema.json |
+| access.role-assigned.v1 | Access Management | Workspace, Audit | Payload-схема есть | access-role-assigned-v1.schema.json |
+| access.role-revoked.v1 | Access Management | Workspace, Audit | Требуется payload-схема | access-role-revoked-v1.schema.json |
+| access.client-granted.v1 | Access Management | Counterparty, Communication, Audit | Payload-схема есть | access-client-granted-v1.schema.json |
+| access.client-revoking.v1 | Access Management | Communication, Audit | Требуется payload-схема | access-client-revoking-v1.schema.json |
+| access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit | Payload-схема есть | access-client-revoked-v1.schema.json |
+| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-created-v1.schema.json |
+| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-updated-v1.schema.json |
+| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-organization-linked-v1.schema.json |
+| contract.created.v1 | Contract | Communication, Audit | Требуется payload-схема | contract-created-v1.schema.json |
+| contract.signed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-signed-v1.schema.json |
+| contract.completed.v1 | Contract | Counterparty, Communication, Audit | Требуется payload-схема | contract-completed-v1.schema.json |
+| contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Требуется payload-схема | contract-cancelled-v1.schema.json |
+| contract.document-linked.v1 | Contract | Counterparty | Требуется payload-схема | contract-document-linked-v1.schema.json |
+| contract.document-unlinked.v1 | Contract | Counterparty | Требуется payload-схема | contract-document-unlinked-v1.schema.json |
+| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Требуется payload-схема | contract-submitted-for-approval-v1.schema.json |
+| approval.task-created.v1 | Workflow | Workspace, Communication | Payload-схема есть | approval-task-created-v1.schema.json |
+| approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Payload-схема есть | approval-decision-recorded-v1.schema.json |
+| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Требуется payload-схема | approval-route-completed-v1.schema.json |
+| contract.status-changed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-status-changed-v1.schema.json |
+| document.registered.v1 | Document Registry | Independent Audit | Payload-схема есть | document-registered-v1.schema.json |
+| chat.message-created.v1 | Communication | Communication Notification module | Внутреннее событие; схема есть | — |
+| notification.created.v1 | Communication | Workspace/UI delivery | Payload-схема есть | notification-created-v1.schema.json |
+| notification.delivered.v1 | Communication | Communication | Внутреннее событие; отдельная межсервисная схема не требуется | — |
+| audit.event-accepted.v1 | Independent Audit | Producer worker | Требуется payload-схема | audit-event-accepted-v1.schema.json |
+
+### Итог покрытия
+
+- Всего записей каталога: 41.
+- Внутренние события одного сервиса/его модулей: 2 (`chat.message-created.v1`, `notification.delivered.v1`); отдельный межсервисный payload-контракт для них не требуется. Существующая схема chat-message-created сохраняется как контракт между внутренними модулями.
+- Межсервисные события: 39.
+- Межсервисные payload-схемы, существующие в репозитории: 12.
+- Межсервисные события без отдельной payload-схемы: 27.
+- В папке также есть общая `event-envelope-v1.schema.json`; она не заменяет payload-схемы.
+
+Схемы для 27 отсутствующих межсервисных событий не генерируются автоматически: сначала проверяются payload, обязательность полей, aggregate и версии по FR/ADR, спецификациям producer/consumer и DDL. Неизвестные поля не придумываются. После согласования payload создаются отдельные JSON Schema.
+
 ## 3. Пример JSON Schema envelope
 
 ```json
