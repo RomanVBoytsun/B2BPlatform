@@ -23,7 +23,8 @@ jobs:
           python3 -m pip install --disable-pip-version-check \
             openapi-spec-validator==0.7.2 \
             jsonschema==4.23.0 \
-            PyYAML==6.0.2
+            PyYAML==6.0.2 \
+            pglast==7.10
 
       - name: Validate all OpenAPI drafts and JSON Schemas
         run: |
@@ -35,10 +36,12 @@ jobs:
           import yaml
           from jsonschema import Draft202012Validator
           from openapi_spec_validator import validate
+          from pglast import parse_sql
 
           root = pathlib.Path(".")
           openapi_dir = root / "06-technical-specification" / "openapi"
           schema_dir = root / "06-technical-specification" / "schemas"
+          sql_dir = root / "06-technical-specification" / "sql"
 
           failures = []
           operation_ids = []
@@ -69,6 +72,13 @@ jobs:
               except Exception as exc:
                   failures.append(f"{path}: {type(exc).__name__}: {exc}")
 
+          sql_files = sorted(sql_dir.glob("*.sql"))
+          for path in sql_files:
+              try:
+                  parse_sql(path.read_text(encoding="utf-8"))
+              except Exception as exc:
+                  failures.append(f"{path}: {type(exc).__name__}: {exc}")
+
           duplicates = {}
           for operation_id, source in operation_ids:
               duplicates.setdefault(operation_id, []).append(source)
@@ -78,6 +88,7 @@ jobs:
 
           print(f"OpenAPI files: {len(openapi_files)}")
           print(f"JSON Schema files: {len(schema_files)}")
+          print(f"SQL files parsed: {len(sql_files)}")
           print(f"operationId values: {len(operation_ids)}")
           print(f"Unique operationId values: {len(duplicates)}")
 
@@ -85,6 +96,8 @@ jobs:
               failures.append(f"Expected 12 OpenAPI drafts, found {len(openapi_files)}")
           if len(schema_files) != 40:
               failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
+          if len(sql_files) != 18:
+              failures.append(f"Expected 18 SQL files, found {len(sql_files)}")
           if len(operation_ids) != 102:
               failures.append(f"Expected 102 operationId values, found {len(operation_ids)}")
 
