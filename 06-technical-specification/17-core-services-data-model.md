@@ -283,3 +283,34 @@ owner_organization_id, client_organization_id, grant_id, grant_state, access_ver
 ## 7. Неразрешённые детали физической модели
 
 До выпуска миграций для каждого сервиса остаётся определить точные длины строк, SQL enum/check constraints, индексы поиска, политику soft/hard delete, аудит изменений, индексы истории и физические имена таблиц. Q-003 и Q-010 остаются открытыми; не блокировать ими несвязанные части базовых сервисов.
+
+## 7A. Contract Service
+
+### Contract
+
+contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number (from Document Registry), contract_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
+
+### ContractParty и ContractPartySnapshot
+
+ContractParty: contract_party_id, contract_id, party_organization_id, party_role (CUSTOMER/EXECUTOR). ContractPartySnapshot сохраняет реквизиты обеих сторон на момент подписания; снимки неизменяемы после SIGNED. Поля снимка ограничиваются реквизитами, реально отражёнными в договоре (W139).
+
+### ContractRepresentative и ContractSignatory
+
+Отдельные предметные группы сведений представителей и подписантов по сторонам (W138). Это данные договора, не реестр физических лиц и не проверка юридических полномочий. Не добавлять неподтверждённые атрибуты.
+
+### ContractTerms
+
+contract_id, предмет и основные условия договора, включая состав работ/услуг, если входит в предмет (W140). Детальная типизированная схема не расширяется без функционального основания.
+
+### ContractResponsible
+
+contract_id, party_role, employee_id, assigned_at. По одной основной записи на договорную сторону; Workforce подтверждает принадлежность Employee к стороне и действующее кадровое основание. Межсервисного FK нет.
+
+### ContractDocumentReference
+
+contract_document_reference_id, contract_id, document_card_id, linked_by_user_id, linked_at. document_card_id принадлежит Document Registry; повторная связь одной пары не создаёт дубликат.
+
+### ContractHistory
+
+history_id, contract_id, change_type, previous_status, new_status, initiated_by_user_id, operation_id, occurred_at, change_context. Append-only история; не заменяет Independent Audit.
+
