@@ -9,7 +9,7 @@
 | Organization | Register identity; get organization; update legal name/address; search by registration key; list match candidates; confirm match; record verification result | FR-001–004, FR-062 |
 | Participation & Accession | Register accession agreement; get agreement; confirm effective date/status; activate participation; terminate participation | FR-018–020 |
 | Tenant Lifecycle | Create-or-get tenant; get tenant; set initial administrator/readiness; change tenant type; change lifecycle state; get placement; request provisioning | FR-021–025 |
-| Workforce & Identity Link | Create/list/get/update employee; search/filter employees; manage positions; start/end employment; create user; resolve Keycloak subject; change account state; restore access | FR-005–012, FR-014, FR-017 |
+| Workforce & Identity Link | Create/list/get/update employee; search/filter employees; create/rename positions; start/end employment; list/get/create User; create/link external Account through Keycloak; change/get Account state; resolve validated issuer/subject; initiate Keycloak recovery | FR-005–012, FR-014, FR-017 |
 | Access Management | List fixed roles/permissions; assign role; revoke role; evaluate permission; grant client access; get grant state; begin revocation; issue permit; release permit; reconcile in-flight operations | FR-013–016, FR-026–028, FR-042 |
 | Counterparty | List/search counterparties; get local card; create; update permitted local fields; link global identity; read linked global data; list linked contracts/documents | FR-032–034, FR-062 |
 | Contract | List/search; create draft; update permitted fields; get contract; submit for approval; apply result; mark signed; complete; cancel; get history | FR-043–046 |
