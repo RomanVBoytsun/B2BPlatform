@@ -110,7 +110,7 @@ Operation Permit не применяется ко всем операциям Do
 
 Агрегат учётной карточки документа, принадлежащий Document Registry. Содержит подтверждённые FR-047 реквизиты: document_id, document_type, document_number (номер исходного документа, если применимо), document_date, author_sender, owner_organization_id, status, responsible_employee_id. Идентификатор карточки и owner_organization_id устанавливаются системой. FR-047 перечисляет состав данных, но не задаёт обязательность каждого пользовательского реквизита; поэтому nullable/required для document_type, document_number, document_date, author_sender, status и responsible_employee_id остаётся открытым до подтверждения. Не трактовать техническое NOT NULL в черновике как бизнес-правило.
 
-Внутренний регистрационный номер платформы не является document_number. Внешний юридический номер по FR-049 также имеет отдельную семантику и не подменяет номер исходного документа.
+Внутренний номер договора, хранимый в Contract или Participation, не является document_number учётной карточки DocumentCard. Внешний юридический номер по FR-049 также имеет отдельную семантику и не подменяет номер исходного документа.
 
 ### ExternalLegalNumber — зарегистрированное значение
 
