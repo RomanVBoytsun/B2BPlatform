@@ -101,6 +101,7 @@
 | DOC-67 | Сверить каталог операций Document Registry с его OpenAPI | Все собственные HTTP endpoints имеют operationId в OpenAPI; registration-reference вызовы к Contract/Participation явно классифицированы как исходящие зависимости, а не endpoints Document Registry |
 | DOC-68 | Получить зарегистрированный договор Contract/Accession через API организации | `internalNumbers` присутствует и содержит номер текущей организации; отсутствие номера не допускается после успешной регистрации договора |
 | DOC-69 | Передать неподдерживаемый registeredObjectType в команды/запросы Document Registry | OpenAPI schema отклоняет значение; сервер дополнительно сверяет тип с owner reference API; данные не создаются и не читаются |
+| DOC-70 | Проверить retry после 500/503 для Query и Command | Query повторяется после безопасной проверки/восстановления без Idempotency-Key; Command при неизвестном исходе сверяется по operation_id и повторяется только с прежним Idempotency-Key |
 
 ## 4. Workflow & Approval
 
