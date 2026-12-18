@@ -1,4 +1,4 @@
--- Tenant Lifecycle Service central catalog database. Draft only; not a migration bundle.
+-- Tenant Lifecycle Service Central Owner DB draft; not a migration bundle.
 CREATE SCHEMA IF NOT EXISTS app;
 CREATE SCHEMA IF NOT EXISTS infra;
 
@@ -7,30 +7,61 @@ CREATE TABLE app.tenant (
     organization_id uuid NOT NULL UNIQUE,
     tenant_type text NOT NULL CHECK (tenant_type IN ('CLIENT', 'USER')),
     tenant_state text NOT NULL CHECK (tenant_state IN ('CREATING', 'ACTIVE', 'TERMINATED', 'DECOMMISSIONED')),
+    setup_state text NOT NULL DEFAULT 'NOT_STARTED'
+        CHECK (setup_state IN ('NOT_STARTED', 'IN_PROGRESS', 'READY')),
     created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
     activated_at timestamptz,
     terminated_at timestamptz,
-    CONSTRAINT ck_tenant_activated_state
-        CHECK (tenant_state <> 'ACTIVE' OR activated_at IS NOT NULL),
-    CONSTRAINT ck_tenant_terminated_state
-        CHECK (tenant_state NOT IN ('TERMINATED', 'DECOMMISSIONED') OR terminated_at IS NOT NULL)
+    decommissioned_at timestamptz,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+    CONSTRAINT ck_tenant_active_ready
+        CHECK (tenant_state <> 'ACTIVE' OR setup_state = 'READY'),
+    CONSTRAINT ck_tenant_activated_timestamp
+        CHECK ((tenant_state = 'ACTIVE' AND activated_at IS NOT NULL) OR tenant_state <> 'ACTIVE'),
+    CONSTRAINT ck_tenant_terminated_timestamp
+        CHECK ((tenant_state = 'TERMINATED' AND terminated_at IS NOT NULL) OR tenant_state <> 'TERMINATED'),
+    CONSTRAINT ck_tenant_decommissioned_timestamp
+        CHECK ((tenant_state = 'DECOMMISSIONED' AND decommissioned_at IS NOT NULL) OR tenant_state <> 'DECOMMISSIONED')
 );
 
 CREATE TABLE app.tenant_database_placement (
     placement_id uuid PRIMARY KEY,
     tenant_id uuid NOT NULL REFERENCES app.tenant(tenant_id) ON DELETE RESTRICT,
     organization_id uuid NOT NULL,
-    service_id varchar(100) NOT NULL,
-    database_key varchar(200) NOT NULL,
-    placement_state text NOT NULL CHECK (placement_state IN ('PENDING', 'PROVISIONING', 'READY', 'FAILED')),
-    schema_version varchar(100),
+    service_id varchar(32) NOT NULL,
+    database_name varchar(63) NOT NULL UNIQUE,
+    placement_state text NOT NULL
+        CHECK (placement_state IN ('PROVISIONING', 'READY', 'MAINTENANCE', 'FAILED')),
     last_operation_id uuid NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT uq_tenant_database_placement_org_service UNIQUE (organization_id, service_id)
 );
-CREATE INDEX ix_tenant_database_placement_tenant ON app.tenant_database_placement (tenant_id);
+CREATE INDEX ix_tenant_database_placement_tenant
+    ON app.tenant_database_placement (tenant_id);
 
--- database_key is opaque placement metadata. Never store connection strings or secrets.
--- organization_id is a cross-service reference to Organization DB; no cross-database FK.
--- Confirm placement cardinality and catalogue ownership against ADR-127 before migration.
+CREATE TABLE app.provisioning_operation (
+    operation_id uuid PRIMARY KEY,
+    tenant_id uuid NOT NULL REFERENCES app.tenant(tenant_id) ON DELETE RESTRICT,
+    state text NOT NULL CHECK (state IN ('ACCEPTED', 'RUNNING', 'SUCCEEDED', 'FAILED')),
+    started_at timestamptz NOT NULL DEFAULT now(),
+    completed_at timestamptz,
+    failure_code text,
+    CONSTRAINT ck_provisioning_operation_completion
+        CHECK (
+            (state IN ('ACCEPTED', 'RUNNING') AND completed_at IS NULL)
+            OR
+            (state IN ('SUCCEEDED', 'FAILED') AND completed_at IS NOT NULL)
+        )
+);
+CREATE INDEX ix_provisioning_operation_tenant
+    ON app.provisioning_operation (tenant_id, started_at DESC);
+
+-- Tenant Lifecycle owns tenant and placement catalog.
+-- database_name is computed by trusted server-side provisioning; it is not client input.
+-- No credentials, connection strings, host/port or migration schema version are stored here.
+-- Service Migrator applies migrations; schema version is read from each service DB migration history.
+-- Provisioner performs technical provisioning and cannot change Tenant business state.
+-- Organization, Workforce, Participation and Access Management references are cross-service IDs; no cross-database FKs.
+-- DECOMMISSIONED does not imply physical data deletion.
