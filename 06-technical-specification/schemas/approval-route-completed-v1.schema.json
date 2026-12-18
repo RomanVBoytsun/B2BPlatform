@@ -78,7 +78,7 @@
             "routeState": {
               "type": "string",
               "enum": [
-                "APPROVED",
+                "COMPLETED",
                 "REJECTED"
               ]
             },
