@@ -355,6 +355,24 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/account-operations/{operationId}:
+    parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getAccountOperation
+      summary: Получить состояние асинхронной операции синхронизации с Keycloak
+      responses:
+        '200':
+          description: Состояние операции
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccountOperation' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /internal/api/v1/identities/resolve:
     post:
       operationId: resolveUserByExternalIdentity
