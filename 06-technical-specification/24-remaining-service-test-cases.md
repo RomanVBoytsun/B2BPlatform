@@ -35,7 +35,7 @@
 | CON-15 | Создать договор, когда организация Actor Context не совпадает ни с customerOrganizationId, ни с executorOrganizationId | Создание отклоняется; ownerOrganizationId не принимается из запроса, назначается сервером из проверенного Actor Context |
 | CON-16 | Попытаться передать поддельный ownerOrganizationId в ContractCreate или изменить владельца после создания | Поле запрещено в ContractCreate; владелец назначается из Actor Context, остаётся неизменным, DDL-триггер отклоняет прямую смену |
 | CON-17 | Одновременно изменить internalNumber и выполнить markContractSigned с одной версией If-Match | Только одна команда может зафиксировать актуальную версию; проигравшая получает 409, подписанное событие содержит последнее подтверждённое значение номера |
-| CON-18 | Проверить payload `contract.signed.v1` по JSON Schema | Envelope и payload проходят Draft 2020-12 validation; обязательны contractId, ownerOrganizationId, непустой internalNumber и signedAt; лишние поля запрещены |
+| CON-18 | Проверить payload `contract.signed.v1` по JSON Schema и envelope contract | Envelope и payload проходят Draft 2020-12 validation; обязательны contractId, ownerOrganizationId, непустой internalNumber и signedAt; envelope.organizationId совпадает с ownerOrganizationId; лишние поля запрещены |
 
 ## 3. Document Registry
 
