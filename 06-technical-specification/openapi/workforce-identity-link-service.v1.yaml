@@ -355,9 +355,11 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
-  /api/v1/identities/resolve:
+  /internal/api/v1/identities/resolve:
     post:
       operationId: resolveUserByExternalIdentity
+      security:
+        - serviceAuth: []
       summary: Разрешить проверенный issuer/subject в внутреннего User
       description: Доступно только доверенному backend после проверки OIDC-токена. Клиент не может передавать произвольный subject как доказательство личности.
       requestBody:
@@ -398,7 +400,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-  /api/v1/accounts/recovery:
+  /api/v1/account-recovery:
     post:
       operationId: initiateAccountRecovery
       summary: Инициировать восстановление через Keycloak
@@ -414,11 +416,16 @@ paths:
               properties:
                 email: { type: string, format: email }
       responses:
-        '202': { description: Запрос передан в Keycloak recovery flow }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '429': { description: Ограничение частоты запросов применяется политикой Keycloak }
+        '202':
+          description: Универсальное подтверждение приёма запроса; ответ не раскрывает наличие или состояние учётной записи
 components:
   securitySchemes:
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://keycloak.example.invalid/realms/b2b/protocol/openid-connect/token
+          scopes: {}
     bearerAuth:
       type: http
       scheme: bearer
@@ -496,7 +503,11 @@ components:
         userId: { type: string, format: uuid, readOnly: true }
         personId: { type: [string, 'null'], format: uuid, readOnly: true }
         employeeId: { type: [string, 'null'], format: uuid, readOnly: true }
-        accountState: { type: [string, 'null'], enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED] }
+        accountState:
+          anyOf:
+            - type: string
+              enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED]
+            - type: 'null'
         roleAssignments:
           type: array
           readOnly: true
