@@ -72,7 +72,7 @@ paths:
     post:
       operationId: assignInternalRegistrationNumber
       summary: Идемпотентно выдать внутренний номер договорному объекту
-      description: Только для доверенных Contract Service и Participation & Accession Service. При пользовательской инициативе Contract передаёт Actor Context с исходным полномочием contract.create, Participation & Accession — accession.manage. Document Registry проверяет service identity и Actor Context; service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
+      description: Только для доверенных Contract Service и Participation & Accession Service. До выдачи Document Registry проверяет целевой объект через registration-reference API владельца и получает подтверждённые тип и ownerOrganizationId. При пользовательской инициативе Contract передаёт Actor Context с исходным полномочием contract.create, Participation & Accession — accession.manage. Document Registry проверяет service identity и Actor Context; service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
       security:
         - serviceAuth: []
       parameters:
@@ -194,37 +194,37 @@ components:
     DocumentCardCreate:
       type: object
       additionalProperties: false
-      required: [documentType, documentDate, status]
+      description: FR-047 перечисляет состав реквизитов, но не устанавливает обязательность каждого поля. Required/nullable уточняются по S08-Q02; ownerOrganizationId и documentId назначаются сервером.
       properties:
-        documentType: { type: string }
+        documentType: { type: [string, 'null'] }
         documentNumber: { type: [string, 'null'] }
-        documentDate: { type: string, format: date }
+        documentDate: { type: [string, 'null'], format: date }
         authorSender: { type: [string, 'null'] }
-        status: { type: string }
+        status: { type: [string, 'null'] }
         responsibleEmployeeId: { type: [string, 'null'], format: uuid }
     DocumentCard:
       type: object
       additionalProperties: false
-      required: [documentId, documentType, documentDate, ownerOrganizationId, status]
+      required: [documentId, ownerOrganizationId]
       properties:
         documentId: { type: string, format: uuid, readOnly: true }
-        documentType: { type: string }
+        documentType: { type: [string, 'null'] }
         documentNumber: { type: [string, 'null'] }
-        documentDate: { type: string, format: date }
+        documentDate: { type: [string, 'null'], format: date }
         authorSender: { type: [string, 'null'] }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
-        status: { type: string }
+        status: { type: [string, 'null'] }
         responsibleEmployeeId: { type: [string, 'null'], format: uuid }
     InternalNumberAssignment:
       type: object
       additionalProperties: false
-      required: [registeredObjectType, registeredObjectId, documentType]
+      required: [registeredObjectType, registeredObjectId]
+      description: The target owner service confirms the object type and organization. The numbering domain is derived from that confirmed type; caller-supplied documentType is not accepted.
       properties:
         registeredObjectType:
           type: string
-          description: Вид регистрируемого объекта ограничен договором организации перевозок или договором присоединения; машинные коды требуют фиксации в общем каталоге.
+          description: Target object type; accepted values are determined by the owner reference API, not trusted from this field alone.
         registeredObjectId: { type: string, format: uuid }
-        documentType: { type: string }
     InternalRegistrationNumber:
       type: object
       additionalProperties: false
@@ -237,25 +237,24 @@ components:
     ExternalLegalNumberRegistration:
       type: object
       additionalProperties: false
-      required: [registeredObjectType, registeredObjectId, documentType, externalNumber, source, registeredAt]
+      required: [registeredObjectType, registeredObjectId, externalNumber, source, registeredAt]
+      description: Document Registry derives the document/contract kind from the owner-confirmed registeredObjectType. Caller-supplied documentType is not accepted.
       properties:
         registeredObjectType:
           type: string
-          description: Тип договорного объекта; поддерживаются договор организации перевозок и договор присоединения.
+          description: Target object type; must be confirmed by the owner service reference API.
         registeredObjectId: { type: string, format: uuid }
-        documentType: { type: string, description: Вид документа в пределах подтверждённого FR-049. }
         externalNumber: { type: string, minLength: 1 }
         source: { type: string, minLength: 1 }
         registeredAt: { type: string, format: date }
     ExternalLegalNumber:
       type: object
       additionalProperties: false
-      required: [externalNumberId, registeredObjectType, registeredObjectId, documentType, externalNumber, source, registeredAt]
+      required: [externalNumberId, registeredObjectType, registeredObjectId, externalNumber, source, registeredAt]
       properties:
         externalNumberId: { type: string, format: uuid }
         registeredObjectType: { type: string }
         registeredObjectId: { type: string, format: uuid }
-        documentType: { type: string }
         externalNumber: { type: string }
         source: { type: string }
         registeredAt: { type: string, format: date }
