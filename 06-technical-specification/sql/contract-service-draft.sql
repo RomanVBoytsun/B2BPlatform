@@ -301,7 +301,8 @@ FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
 
 CREATE TABLE app.contract_terms (
     contract_id uuid PRIMARY KEY REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
-    terms_data jsonb NOT NULL,
+    subject text NOT NULL CHECK (char_length(btrim(subject)) > 0),
+    main_conditions text NOT NULL CHECK (char_length(btrim(main_conditions)) > 0),
     updated_at timestamptz NOT NULL DEFAULT now()
 );
 
