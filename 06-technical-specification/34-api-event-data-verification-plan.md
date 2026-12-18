@@ -39,7 +39,7 @@
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 101 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 102 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
 
 ### Дополнительные проверки Contract
 
@@ -224,6 +224,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 | DB-V12 | Проверить заполнение `infra.inbox_event` при `acceptAuditEvent` | event_type=`audit.event-submission.v1`, schema_version=1, producer_service_id из service identity, operation_id/correlation_id из запроса, causation_id из заголовка при наличии; обязательные поля не NULL |
 | DB-V13 | Передать `internalNumber` пустым и состоящим только из пробелов для Contract и AccessionAgreement; проверить SQL и OpenAPI | Пустые/пробельные значения отклоняются; NULL допустим до SIGNED; внутренние пробелы и исходное значение не нормализуются |
 | DB-V14 | `acceptAuditEvent`: пустые/пробельные actorReference, objectType, result и producer identity | Пустые/пробельные значения отклоняются OpenAPI/DDL; обязательные реквизиты аудиторского факта не сохраняются пустыми |
+| DB-V15 | Проверить `process_instance` и `process_step` против `CONTRACT_PARTY_APPROVAL_V1`: definition/version, обязательные sequence и assigned_user_id, шаги PARTY_REVIEW/PARTY_APPROVAL, уникальность одного approver | В БД нельзя сохранить другой шаблон, шаг без конкретного сотрудника/порядка, некорректную группу или более одного финального approver на маршрут |
 
 ## 7. Gate перед началом реализации сервиса
 
