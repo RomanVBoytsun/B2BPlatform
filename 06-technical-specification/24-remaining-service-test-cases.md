@@ -60,6 +60,9 @@
 | DOC-26 | Потерять ответ на POST /api/v1/documents после локальной фиксации карточки | Повтор с тем же Idempotency-Key возвращает первоначальный document_id |
 | DOC-27 | Недоступен Document Registry до создания карточки | ContractDocumentReference не создаётся; операция безопасно повторяется после восстановления зависимости |
 | DOC-28 | Недоступен Contract при сохранении ContractDocumentReference после создания карточки | DocumentCard остаётся без связи; полный успех FR-047 не возвращается; повторяется только шаг связывания |
+| DOC-29 | Вызвать Contract registerDocumentForContract с валидной карточкой и договором | Contract создаёт DocumentCard через Document Registry, сохраняет ContractDocumentReference и возвращает documentCardId только после обеих фиксаций |
+| DOC-30 | Вызвать registerDocumentForContract повторно с тем же Idempotency-Key и содержимым | Возвращается исходный documentCardId; в Document Registry и Contract не появляются дубликаты |
+| DOC-31 | Вызвать registerDocumentForContract с тем же ключом и изменённым содержимым | Возвращается 409; карточка и связь не дублируются и не изменяются |
 
 ## 4. Workflow & Approval
 
