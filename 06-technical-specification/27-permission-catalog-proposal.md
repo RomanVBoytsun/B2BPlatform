@@ -22,6 +22,8 @@
 | role.read | Роли | Просмотр фиксированных ролей/прав | Own organization |
 | role.assign | Роли | Назначение/отзыв | Own organization |
 | accession.manage | Договор присоединения | Регистрация/прекращение | Owner control plane |
+| accession.internal_number.update | Договор присоединения | Ввод/изменение внутреннего номера до подписания | Platform owner control plane / unsigned agreement |
+| accession.mark_signed | Договор присоединения | Фиксация факта подписания | Platform owner control plane / current version |
 | tenant.read | Тенант | Просмотр состояния | Authorized Owner/own organization |
 | tenant.initialize | Тенант | Первичная настройка | Owner process / own organization in assigned steps |
 | counterparty.read | Контрагенты | Просмотр локальной карточки | Own organization |
@@ -31,9 +33,11 @@
 | client_access.revoke | Клиентский доступ | Отзыв | Executor organization for pair |
 | contract.read | Договоры | Просмотр | Own organization / active ClientGrant |
 | contract.create | Договоры | Создание проекта | Contract party in own scope |
+| contract.owner.assign | Договоры | Явное назначение организации-владельца при создании | Initiating party; selected owner must be one of contract parties |
+| contract.internal_number.update | Договоры | Ввод/изменение внутреннего номера до подписания | owner_organization_id / unsigned contract |
 | contract.update | Договоры | Изменение разрешённых полей | Own party / allowed state |
 | contract.submit | Договоры | Запуск согласования | Authorized contract party |
-| contract.mark_signed | Договоры | Фиксация факта подписания | Authorized contract party |
+| contract.mark_signed | Договоры | Фиксация факта подписания | owner_organization_id / APPROVED / current version |
 | contract.complete | Договоры | Завершение | Authorized contract party |
 | document.read | Документы | Просмотр карточки | Own scope / active ClientGrant |
 | document.register | Документы | Регистрация карточки | Authorized party |
@@ -54,7 +58,7 @@
 
 ## 3. Неутверждённая матрица
 
-Распределение permission codes по трём ролям остаётся на утверждение Заказчиком. Нельзя заполнить её догадкой. Для каждой строки требуется решение: Администратор / Руководитель / Сотрудник / только специальный процесс Владельца / запрет.
+Распределение permission codes по трём ролям остаётся на утверждение Заказчиком. Добавленные `contract.owner.assign`, `contract.internal_number.update`, `accession.internal_number.update` и `accession.mark_signed` являются предлагаемыми кодами для явного разделения полномочий; они не назначаются автоматически ни одной системной роли. Нельзя заполнить её догадкой. Для каждой строки требуется решение: Администратор / Руководитель / Сотрудник / только специальный процесс Владельца / запрет.
 
 ## 4. Обязательные инварианты
 
