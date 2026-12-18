@@ -1,4 +1,6 @@
 -- Independent Audit Service database. Draft only; not a migration bundle.
+-- Apply infra.inbox_event from shared-infrastructure-v1.0.2.sql in the same database;
+-- Inbox receipt and app.audit_event must commit in one transaction. No Audit Outbox is required.
 CREATE SCHEMA IF NOT EXISTS app;
 CREATE SCHEMA IF NOT EXISTS infra;
 
