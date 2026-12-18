@@ -93,10 +93,10 @@ CREATE TABLE app.organization (
 
 ## 9. Единая инфраструктурная DDL-модель
 
-Канонический шаблон: [shared-infrastructure-v1.sql](sql/shared-infrastructure-v1.sql), версия 1.0.0, по ADR-144.
+Канонический шаблон: [shared-infrastructure-v1.0.1.sql](sql/shared-infrastructure-v1.0.1.sql), версия 1.0.1, по ADR-144.
 
-- Шаблон задаёт структуры `infra.outbox_event`, `infra.outbox_delivery`, `infra.inbox_event` и `infra.idempotency_record`.
-- Полный шаблон v1.0.0 создаёт стандартные таблицы Outbox, Outbox delivery, Inbox и Idempotency-Key в локальной БД сервиса; сервис использует только применимые компоненты. Версия шаблона фиксируется в составе Migration Bundle.
+- Шаблон задаёт структуры `infra.outbox_event`, `infra.outbox_delivery`, `infra.inbox_event` и `infra.idempotency_record`. В Outbox сохраняется envelope 06.25: `event_type`, integer `schema_version`, `producer_service_id`, `aggregate_type`, `aggregate_id`, `aggregate_version`, `operation_id`, `correlation_id`, `causation_id`, organization/tenant scope и минимальный payload.
+- Полный шаблон v1.0.1 создаёт стандартные таблицы Outbox, Outbox delivery, Inbox и Idempotency-Key в локальной БД сервиса; сервис использует только применимые компоненты. Версия шаблона фиксируется в составе Migration Bundle.
 - Применение выполняется отдельно внутри каждой БД organization_id + service_id. Таблицы не разделяются между организациями или микросервисами.
 - Общей инфраструктурной БД и межсервисного доступа к infra-таблицам нет; ADR-127 и ADR-128 сохраняют силу.
 - Состав используемых компонентов определяется ролью сервиса как publisher, consumer и/или владельца идемпотентных команд.
