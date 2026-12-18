@@ -12,7 +12,7 @@ contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (explic
 
 ### ContractParty и ContractPartySnapshot
 
-ContractParty: contract_party_id, contract_id, party_organization_id, party_role (CUSTOMER/EXECUTOR). ContractPartySnapshot хранит идентификатор стороны, роль, минимально необходимый набор реквизитов и время фиксации; сохраняет реквизиты обеих сторон на момент подписания; снимки создаются в одной локальной транзакции с SIGNED и неизменяемы после SIGNED. Поля снимка ограничиваются реквизитами, реально отражёнными в договоре (W139).
+ContractParty: contract_party_id, contract_id, party_organization_id, party_role (CUSTOMER/EXECUTOR). ContractPartySnapshot: snapshot_id, contract_id, party_role, snapshot_data, captured_at. `snapshot_data` содержит ровно `organizationId`, `subjectType`, `countryCode`, `registrationKey`, `inn`, `legalName`, `legalAddress` из подтверждённой Organization API; `party_role` и `captured_at` хранятся отдельно. Для CUSTOMER и EXECUTOR создаётся ровно по одному снимку в одной локальной транзакции с переходом в SIGNED. Снимки неизменяемы после SIGNED; последующие изменения Organization не меняют исторические реквизиты (W139).
 
 ### ContractRepresentative и ContractSignatory
 
