@@ -30,7 +30,7 @@
 | Participation & Accession | registerAccessionAgreement; getAccessionAgreement; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
 | Tenant Lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
 | Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; resolveUserByExternalIdentity; getAccountState; getAccountOperation; initiateAccountRecovery |
-| Access Management | listFixedRoles; listUserRoleAssignments; assignUserRole; revokeRoleAssignment; grantClientAccess; getClientGrant; beginClientGrantRevocation; acquireOperationPermit; releaseOperationPermit |
+| Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit |
 | Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization |
 | Contract | listContracts; createTransportContract; getContract; updateContractDraft; submitContractForApproval; markContractSigned; completeContract |
 | Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; assignInternalDocumentNumber; registerExternalLegalNumber; linkDocumentToContract |
@@ -39,7 +39,7 @@
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 79 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 88 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
 
 ## 3. Универсальная матрица тестов для каждой операции
 
@@ -52,6 +52,9 @@
 5. Неаутентифицированный пользовательский вызов.
 6. Межсервисный вызов с неизвестной/отозванной service identity, неверным issuer/audience или сроком токена.
 7. Аутентифицированный вызов без permission.
+8. Попытка назначения/отзыва роли без подтверждения обязательного аудита; права не должны вступать в силу преждевременно.
+9. Попытка выдать ClientGrant без подтверждённого Contract/Tenant basis или до Audit acknowledgement.
+10. Гонка acquire/revoke/release и reconciliation permit; TTL не считается подтверждением завершения.
 8. Вызов с чужим organization_id/tenant_id/object_id.
 9. Подмена Actor Context, несоответствие Actor Context подтверждённому User или service identity.
 10. Вызов с отозванным/приостановленным доступом, если операция зависит от ClientGrant.
@@ -153,6 +156,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 - Не создавались и не запускались EF Core Migration Bundles.
 - Не выполнялись contract, integration, load или Playwright tests.
 - Не проверялись реальные права Keycloak и PostgreSQL.
-- Не утверждалась матрица permission по ролям.
+- Не утверждалась матрица permission по трём системным ролям для Этапа 0.
+- Создание организациями собственных ролей и индивидуальное назначение permissions не входит в Этап 0; архитектурное расширение на последующих этапах не считается реализованным.
 - Не закрывались Q-003, Q-010 и конкретные фиксированные маршруты Workflow.
 
