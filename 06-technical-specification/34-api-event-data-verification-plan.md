@@ -216,6 +216,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 | DB-V08 | Communication: участник INTERNAL-чата из owner organization; участник INTERORGANIZATIONAL-чата только из executor/client; отправитель сообщения — активный участник | Участник третьей организации и отправитель без активного членства отклоняются; ACTIVE/LEFT/REMOVED согласованы с left_at |
 | DB-V09 | Notification: обработка PENDING → PROCESSED независимо от delivery_state и read_at | PENDING требует processed_at IS NULL; PROCESSED требует processed_at IS NOT NULL; прочтение не означает обработку |
 | DB-V10 | Workspace получает события с source_version N+1, N+1 повторно и N после N+1 | Проекция принимает N+1 один раз; повтор и устаревшая N не меняют состояние и source_version |
+| DB-V11 | Independent Audit: применить shared `infra.inbox_event`; принять новое событие, повторить тот же eventId с тем же и изменённым содержимым, смоделировать rollback между Inbox и AuditEvent | Inbox и AuditEvent фиксируются атомарно; rollback не оставляет частичной записи; идентичный повтор не создаёт дубль; изменённое содержимое с тем же eventId даёт 409; `event_id` UNIQUE сохраняется |
 
 ## 7. Gate перед началом реализации сервиса
 
