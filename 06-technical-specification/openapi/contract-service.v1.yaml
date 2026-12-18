@@ -180,6 +180,7 @@ paths:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
       description: Только пользователь организации ownerOrganizationId с contract.mark_signed может подписать договор. Допускается только состояние APPROVED; требуются актуальный If-Match/contractVersion и непустой internalNumber. Подписание и Outbox фиксируются атомарно.
+      x-required-permissions: [contract.mark_signed]
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
