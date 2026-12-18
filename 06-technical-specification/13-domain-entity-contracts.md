@@ -88,6 +88,16 @@
 - Пользовательские роли и индивидуальные разрешения вне ролевой модели запрещены.
 - Состав permission catalog и соответствие ролей конкретным операциям ещё требуется утвердить.
 
+## AccessionAgreement и Participation
+
+Владелец: Participation & Accession Service. Договор присоединения и период участия — разные сущности.
+
+**AccessionAgreement** хранит стороны (Владелец — Исполнитель; присоединяемая организация — Заказчик), основные реквизиты, внутренний номер, внешний номер при наличии, effective_date, termination_date, состояние REGISTERED/TERMINATED и системные временные отметки. Внутренний номер присваивается сервисом; его не передаёт клиент.
+
+**Participation** — отдельный период участия организации как Пользователя: participation_id, organization_id, accession_agreement_id, participation_type=USER, state=PENDING/ACTIVE/TERMINATED, effective_from/effective_to, activated_at/terminated_at. Завершённые периоды сохраняются. У одной организации не более одного ACTIVE периода USER одновременно. Повторное участие создаёт отдельный период, не перезаписывая историю.
+
+Participation не владеет tenant_id, ClientGrant или внутренними правами. Tenant Lifecycle и Access Management остаются владельцами соответствующих данных.
+
 ## Tenant
 
 Владелец: Tenant Lifecycle Service.
