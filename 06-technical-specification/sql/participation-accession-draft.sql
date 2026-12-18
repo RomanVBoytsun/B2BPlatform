@@ -31,6 +31,28 @@ CREATE TABLE app.accession_agreement (
 -- The manually entered internal_number is stored directly on app.accession_agreement.
 -- Only owner_organization_id may set/change it before signed_at; signed agreements require a non-empty value.
 
+CREATE OR REPLACE FUNCTION app.enforce_accession_signed_number_immutability()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+BEGIN
+    IF OLD.signed_at IS NOT NULL
+       AND (
+           NEW.internal_number IS DISTINCT FROM OLD.internal_number
+           OR NEW.signed_at IS DISTINCT FROM OLD.signed_at
+       ) THEN
+        RAISE EXCEPTION 'Signed accession agreement internal number and signed_at are immutable'
+            USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_accession_signed_number_immutability
+BEFORE UPDATE OF internal_number, signed_at ON app.accession_agreement
+FOR EACH ROW
+EXECUTE FUNCTION app.enforce_accession_signed_number_immutability();
+
 CREATE INDEX ix_accession_joining_org
     ON app.accession_agreement (joining_organization_id, effective_date DESC);
 
