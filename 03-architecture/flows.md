@@ -54,5 +54,6 @@ Workflow & Approval Service управляет предопределённым 
 - Получатель проверяет актуальность основания доступа перед чтением или изменением данных.
 - Прямой доступ к БД другого микросервиса запрещён. Runtime-роли имеют доступ только к БД своего микросервиса в пределах согласованной модели Б3.
 - При недоступности авторитетного источника доступа новое разрешение не выдаётся; применяется fail-closed.
+- С начала отзыва ClientGrant новый допуск чтения и изменения данных этой пары запрещён. После окончательного отзыва Клиенту недоступна вся история отношений пары, включая завершённые договоры; история сохраняется, другие действующие связи не затрагиваются ([FR-027](../02-functional-requirements/stage-0/03-requirements/FR-027.md), [ADR-036](../project-management/06-decision-log/ADR-036-access-only-while-client-flag-active.md)).
 
 Подробные механизмы отзыва доступа, аудита, межсервисных контрактов и PostgreSQL-ролей определены в [ADR-131](../project-management/06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md), [ADR-132](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md), [ADR-133](../project-management/06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md) и [ADR-136](../project-management/06-decision-log/ADR-136-postgresql-roles-for-prototype.md).

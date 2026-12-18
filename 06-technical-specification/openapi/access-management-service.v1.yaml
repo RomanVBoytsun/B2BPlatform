@@ -290,7 +290,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Начать отзыв клиентского доступа
-      description: "Атомарно переводит Grant в REVOKING и увеличивает access_version; новые permit запрещаются. REVOKED возможен после завершения/сверки всех permit и обязательного Audit acknowledgement. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Атомарно переводит Grant в REVOKING и увеличивает access_version; новые permit, включая permit для чтения истории, запрещаются. REVOKED возможен после завершения/сверки всех permit и обязательного Audit acknowledgement. После REVOKED Клиенту недоступны текущие и исторические хозяйственные сведения этой пары; история данных сохраняется без отдельного основания чтения (FR-027, ADR-036). Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [ClientAccess]
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
@@ -416,6 +416,7 @@ paths:
     get:
       operationId: getGrantHistory
       summary: Получить историю периодов доступа пары в разрешённом scope
+      description: "Возвращает факты периодов ClientGrant, а не хозяйственную историю пары. Не предоставляет разрешение на чтение ранее доступных договоров, документов и иных сведений отозванной связи (FR-027, ADR-036)."
       parameters:
         - name: executorOrganizationId
           in: path
