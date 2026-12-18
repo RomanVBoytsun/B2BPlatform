@@ -137,6 +137,10 @@ JSON-синтаксис файлов проверен. Полная провер
 - [ChatMessageCreated v1](schemas/chat-message-created-v1.schema.json)
 - [NotificationCreated v1](schemas/notification-created-v1.schema.json)
 
+## Трассировка функциональных требований
+
+[31. Матрица FR → сервисы → технические артефакты → проверки](31-fr-technical-traceability-matrix.md) — первичная трассировка по функциональным группам. Пооперационная трассировка до operationId, eventType и автоматизированного теста остаётся следующим уровнем детализации.
+
 ## Требования к поставке прототипа
 
 В составе результата должны быть:
