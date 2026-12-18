@@ -6,7 +6,13 @@ CREATE TABLE app.audit_event (
     audit_event_id uuid PRIMARY KEY,
     event_id uuid NOT NULL UNIQUE,
     producer_service_id text NOT NULL,
-    category text NOT NULL,
+    category text NOT NULL CHECK (category IN (
+        'ORGANIZATION_LIFECYCLE',
+        'IDENTITY_ACCESS_MANAGEMENT',
+        'CONTRACT_CREATE_UPDATE',
+        'CONTRACT_APPROVAL',
+        'CLIENT_ACCESS_LIFECYCLE'
+    )),
     actor_reference text NOT NULL,
     organization_id uuid NOT NULL,
     object_type text NOT NULL,
