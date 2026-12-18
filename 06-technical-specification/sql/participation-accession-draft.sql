@@ -6,6 +6,7 @@ CREATE TABLE app.accession_agreement (
     accession_agreement_id uuid PRIMARY KEY,
     owner_organization_id uuid NOT NULL,
     joining_organization_id uuid NOT NULL,
+    internal_number text NOT NULL,
     effective_date date NOT NULL,
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
@@ -24,21 +25,8 @@ CREATE TABLE app.accession_agreement (
             (state = 'TERMINATED' AND termination_date IS NOT NULL AND terminated_at IS NOT NULL)
         )
 );
--- One internal number per accession agreement and numbering organization.
--- Each organization has a separate Participation & Accession DB under ADR-127.
-CREATE TABLE app.accession_internal_number (
-    accession_internal_number_id uuid NOT NULL,
-    accession_agreement_id uuid NOT NULL
-        REFERENCES app.accession_agreement(accession_agreement_id) ON DELETE RESTRICT,
-    numbering_organization_id uuid NOT NULL,
-    assigned_number text NOT NULL,
-    assigned_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT pk_accession_internal_number PRIMARY KEY (accession_internal_number_id),
-    CONSTRAINT uq_accession_internal_number_party UNIQUE (accession_agreement_id, numbering_organization_id),
-    CONSTRAINT uq_accession_internal_number_value UNIQUE (numbering_organization_id, assigned_number)
-);
-CREATE INDEX ix_accession_internal_number_agreement
-    ON app.accession_internal_number (accession_agreement_id);
+-- The manually entered internal_number is stored directly on app.accession_agreement.
+-- It is immutable after registration in the Stage 0 prototype (ADR-145).
 
 CREATE INDEX ix_accession_joining_org
     ON app.accession_agreement (joining_organization_id, effective_date DESC);
@@ -77,7 +65,6 @@ CREATE INDEX ix_participation_agreement
 
 -- Tenant readiness is verified through Tenant Lifecycle API/event, not a cross-DB FK.
 -- Access Management owns ClientGrant revocation; Tenant Lifecycle owns tenant type/state.
--- Party-scoped internal numbers are issued by Document Registry and stored in accession_internal_number.
--- Each organization-specific Participation DB stores only the number assigned to its organization under ADR-127; no client-supplied number is accepted.
+-- The internal_number is manually entered by the Owner and stored in this organization's AccessionAgreement. Document Registry does not issue or store it.
 -- Historical participation periods are retained; repeat participation uses a new period record.
 -- responsible organization/user references are cross-service references; no cross-database FKs.
