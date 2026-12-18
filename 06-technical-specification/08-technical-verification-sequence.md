@@ -8,22 +8,22 @@
 
 | Порядок | Область | Проверки | Источник критериев | Зависимости |
 |---|---|---|---|---|
-| 1 | PostgreSQL роли и создание БД | PG-01–PG-12 | [06.1](01-postgresql-roles-and-database-provisioning.md) | PostgreSQL 18.x, начальная настройка кластера |
-| 2 | Аутентификация сервисов | S2S-01–S2S-08 | [06.7](07-service-to-service-authentication.md) | Keycloak, внутренние HTTPS endpoints |
-| 3 | PgBouncer и Npgsql | PB-01–PB-10 | [06.2](02-pgbouncer-runtime-connections.md) | Роли Runtime, SCRAM, сеть PostgreSQL |
-| 4 | Каталог и provisioning | PR-01–PR-12 | [06.3](03-tenant-database-provisioning-and-catalog.md) | Роли, PgBouncer, service authentication, migration bundle |
-| 5 | Operation Permit и отзыв | OP-01–OP-11 | [06.4](04-operation-permit-and-access-revocation.md) | Service authentication, Access Management DB, Outbox/Inbox, Audit Service |
-| 6 | EF Core migration bundle | MIG-01–MIG-08 | [06.5](05-ef-core-migration-bundle-execution.md) | PostgreSQL roles, provisioning, каталог, service authentication |
-| 7 | Backup/restore | BK-01–BK-10 | [06.6](06-pgbackrest-backup-and-restore.md) | PostgreSQL, Backup Agent, отдельный repository, схема ролей |
+| 1 | PostgreSQL: роли и создание БД | PG-01–PG-12 | [PostgreSQL: роли и создание БД](01-postgresql-roles-and-database-provisioning.md) | PostgreSQL 18.x, начальная настройка кластера |
+| 2 | Межсервисная аутентификация | S2S-01–S2S-08 | [Аутентификация межсервисных вызовов](07-service-to-service-authentication.md) | Keycloak, внутренние HTTPS endpoints |
+| 3 | PgBouncer и Npgsql | PB-01–PB-10 | [PgBouncer: runtime-подключения](02-pgbouncer-runtime-connections.md) | Роли Runtime, SCRAM, сеть PostgreSQL |
+| 4 | Каталог и provisioning | PR-01–PR-12 | [Tenant Lifecycle: provisioning БД и каталог размещений](03-tenant-database-provisioning-and-catalog.md) | Роли, PgBouncer, service authentication, подготовленный Migration Bundle |
+| 5 | Operation Permit и отзыв | OP-01–OP-11 | [Operation Permit и отзыв клиентского доступа](04-operation-permit-and-access-revocation.md) | Service authentication, Access Management DB, Outbox/Inbox, Audit Service |
+| 6 | Выполнение EF Core Migration Bundle | MIG-01–MIG-08 | [EF Core Migration Bundle: сборка и выполнение](05-ef-core-migration-bundle-execution.md) | Подготовленный bundle, PostgreSQL roles, provisioning, каталог, service authentication |
+| 7 | Backup/restore | BK-01–BK-10 | [pgBackRest: резервирование и восстановление](06-pgbackrest-backup-and-restore.md) | PostgreSQL, Backup Agent, отдельный repository, схема ролей |
 
-Порядок отражает зависимости. Независимые наборы могут разрабатываться параллельно, но итоговая интеграционная проверка выполняется в указанной последовательности.
+Порядок отражает зависимости. Независимые наборы могут разрабатываться параллельно, но итоговая интеграционная проверка выполняется в указанной последовательности. Подготовка и проверка Migration Bundle выполняется до provisioning целевых БД; применение подготовленных миграций к созданным БД выполняется после provisioning. Это два разных шага, поэтому циклической зависимости между PR и MIG нет.
 
 ## 2. Сквозные сценарии
 
 После успешного прохождения отдельных наборов выполняются сквозные сценарии:
 
 1. **Создание нового тенанта:** Tenant Lifecycle Service определяет обязательные пары Б3, инициирует provisioning, микросервисы создают БД и применяют актуальные миграции, каталог получает `ready`, тенант активируется.
-2. **Штатный пользовательский запрос:** пользователь проходит аутентификацию Keycloak, микросервис проверяет полномочия, получает Operation Permit, выбирает БД по каталогу и подключается через PgBouncer под своей Runtime-ролью.
+2. **Штатный пользовательский запрос:** пользователь проходит аутентификацию Keycloak, микросервис проверяет полномочия и организационный scope, выбирает БД по каталогу и подключается через PgBouncer под своей Runtime-ролью. Operation Permit запрашивается только для защищённой межорганизационной операции, подпадающей под модель отзыва ClientGrant по ADR-131.
 3. **Отзыв доступа во время операции:** ClientGrant становится `Revoking`, новые permit блокируются, ранее допущенная операция завершается, аудит подтверждается, затем Grant становится `Revoked`.
 4. **Частичный сбой provisioning:** часть БД создаётся, одна операция завершается ошибкой; тенант не активируется, успешные БД сохраняются, повтор выполняется только для незавершённых.
 5. **Ошибка миграции при релизе:** bundle обрабатывает обязательный список БД; новая версия не включается при любой ошибке, предыдущая версия продолжает работу с уже обновлёнными БД.
