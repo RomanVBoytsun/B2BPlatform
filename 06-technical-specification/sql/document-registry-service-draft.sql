@@ -6,7 +6,8 @@
 CREATE SCHEMA IF NOT EXISTS app;
 
 CREATE TABLE app.document_card (
-    document_id uuid PRIMARY KEY,
+    document_id uuid NOT NULL,
+    CONSTRAINT pk_document_card PRIMARY KEY (document_id),
     document_type text,
     document_number text,
     document_date date,
@@ -21,15 +22,16 @@ CREATE TABLE app.document_card (
 -- Immutable result of NumberSeries allocation.
 -- Each contracting party may have its own number for the same contract object.
 CREATE TABLE app.internal_registration_number (
-    registration_id uuid PRIMARY KEY,
+    registration_id uuid NOT NULL,
+    CONSTRAINT pk_internal_registration_number PRIMARY KEY (registration_id),
     registered_object_type text NOT NULL,
     registered_object_id uuid NOT NULL,
     numbering_organization_id uuid NOT NULL,
     assigned_number text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT uq_internal_number_object_party
+    CONSTRAINT uq_internal_registration_number_object_party
         UNIQUE (registered_object_type, registered_object_id, numbering_organization_id),
-    CONSTRAINT uq_internal_number_scope
+    CONSTRAINT uq_internal_registration_number_scope
         UNIQUE (numbering_organization_id, registered_object_type, assigned_number)
 );
 
@@ -39,7 +41,8 @@ CREATE TABLE app.internal_registration_number (
 -- FR-049 uniqueness: registering organization + document type + external number.
 -- No additional one-number-per-contract constraint is imposed.
 CREATE TABLE app.external_legal_number (
-    external_number_id uuid PRIMARY KEY,
+    external_number_id uuid NOT NULL,
+    CONSTRAINT pk_external_legal_number PRIMARY KEY (external_number_id),
     registered_object_type text NOT NULL,
     registered_object_id uuid NOT NULL,
     registering_organization_id uuid NOT NULL,
@@ -48,7 +51,7 @@ CREATE TABLE app.external_legal_number (
     source text NOT NULL,
     registered_at date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT uq_external_number_scope
+    CONSTRAINT uq_external_legal_number_scope
         UNIQUE (registering_organization_id, document_type, external_number)
 );
 
