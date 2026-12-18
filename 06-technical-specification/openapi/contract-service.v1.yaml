@@ -67,6 +67,10 @@ paths:
     get:
       operationId: getContract
       summary: Получить карточку договора
+      description: Пользовательское чтение проверяет contract.read и scope. Для доверенного вызова от Document Registry при проверке целевого объекта допускается serviceAuth; вызывающий передаёт проверяемый Actor Context по API-012, Contract самостоятельно подтверждает существование, тип и ownerOrganizationId.
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
       responses:
         '200':
           description: Карточка в разрешённом scope
