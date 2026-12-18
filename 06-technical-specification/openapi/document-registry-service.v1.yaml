@@ -11,8 +11,13 @@ paths:
     get:
       operationId: listDocumentCards
       summary: Реестр учётных карточек в разрешённой организационной области
-      description: Требуется permission document.read. Чтение в собственной организационной области выполняется без Operation Permit. Если запрос обращается к защищённым данным другой организации на основании ClientGrant, до чтения обязателен permit по ADR-131; он удерживается до завершения ответа и затем освобождается.
+      description: Трассировка: FR-047 / AC-47. Требуется permission document.read. Чтение в собственной организационной области выполняется без Operation Permit. Если запрос обращается к защищённым данным другой организации на основании ClientGrant, до чтения обязателен permit по ADR-131; он удерживается до завершения ответа и затем освобождается.
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
         - name: documentType
           in: query
           required: false
@@ -38,10 +43,15 @@ paths:
     post:
       operationId: createDocumentCard
       summary: Создать учётную карточку документа
-      description: Внутренняя операция только для Contract Service как координатора FR-047. Требуется serviceAuth и проверяемый Actor Context по API-012 с полномочием document.register. ownerOrganizationId определяется сервером из Actor Context, а не из тела запроса. Прямой пользовательский вызов запрещён.
+      description: Трассировка: FR-047 / AC-47. Внутренняя операция только для Contract Service как координатора FR-047. Требуется serviceAuth и проверяемый Actor Context по API-012 с полномочием document.register. ownerOrganizationId определяется сервером из Actor Context, а не из тела запроса. Прямой пользовательский вызов запрещён.
       security:
         - serviceAuth: []
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
@@ -66,10 +76,16 @@ paths:
     get:
       operationId: getDocumentCard
       summary: Получить карточку в разрешённой организационной области
-      description: Требуется permission document.read; недоступный объект не раскрывается. Пользовательский вызов использует bearerAuth; доверенный backend — serviceAuth и проверяемый Actor Context по API-012. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131 на время защищённой операции.
+      description: Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. Пользовательский вызов использует bearerAuth; доверенный backend — serviceAuth и проверяемый Actor Context по API-012. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131 на время защищённой операции.
       security:
         - bearerAuth: []
         - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
       responses:
         '200':
           description: Карточка
@@ -86,10 +102,15 @@ paths:
     post:
       operationId: assignInternalRegistrationNumber
       summary: Идемпотентно выдать внутренний номер договорному объекту
-      description: Только для доверенных Contract Service и Participation & Accession Service. До выдачи Document Registry проверяет целевой объект через registration-reference API владельца и получает обе стороны договора. При пользовательской инициативе вызывающий сервис передаёт Actor Context с исходным полномочием contract.create или accession.manage. Организация из Actor Context должна совпадать с одной из сторон и становится numberingOrganizationId. Service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
+      description: Трассировка: FR-048 / AC-48. Только для доверенных Contract Service и Participation & Accession Service. До выдачи Document Registry проверяет целевой объект через registration-reference API владельца и получает обе стороны договора. При пользовательской инициативе вызывающий сервис передаёт Actor Context с исходным полномочием contract.create или accession.manage. Организация из Actor Context должна совпадать с одной из сторон и становится numberingOrganizationId. Service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
       security:
         - serviceAuth: []
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
@@ -118,11 +139,16 @@ paths:
     post:
       operationId: registerExternalLegalNumber
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry вызывает минимальный registration-reference endpoint сервиса-владельца с service identity и получает обе стороны договора. Организация из Actor Context должна совпадать с одной из сторон и становится registeringOrganizationId. documentType определяется сервером из подтверждённого типа объекта. Не доверять организации или типу документа из тела запроса.
+      description: Трассировка: FR-049 / AC-49. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry вызывает минимальный registration-reference endpoint сервиса-владельца с service identity и получает обе стороны договора. Организация из Actor Context должна совпадать с одной из сторон и становится registeringOrganizationId. documentType определяется сервером из подтверждённого типа объекта. Не доверять организации или типу документа из тела запроса.
       security:
         - bearerAuth: []
         - serviceAuth: []
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
@@ -151,11 +177,16 @@ paths:
     get:
       operationId: listExternalLegalNumbers
       summary: Получить внешние юридические номера договорного объекта для стороны из Actor Context
-      description: Требуется permission document.read. Для чтения в собственной организационной области permit не требуется; если чтение основано на межорганизационном ClientGrant, до доступа к данным обязателен Operation Permit по ADR-131, удерживаемый до завершения ответа. При вызове от backend передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец, проверяет, что организация из Actor Context является одной из сторон, и возвращает все номера этого объекта, зарегистрированные именно этой организацией. Номера другой стороны не возвращаются.
+      description: Трассировка: FR-049 / AC-49. Требуется permission document.read. Для чтения в собственной организационной области permit не требуется; если чтение основано на межорганизационном ClientGrant, до доступа к данным обязателен Operation Permit по ADR-131, удерживаемый до завершения ответа. При вызове от backend передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец, проверяет, что организация из Actor Context является одной из сторон, и возвращает все номера этого объекта, зарегистрированные именно этой организацией. Номера другой стороны не возвращаются.
       security:
         - bearerAuth: []
         - serviceAuth: []
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
         - name: registeredObjectType
           in: path
           required: true
@@ -184,9 +215,15 @@ paths:
     get:
       operationId: verifyDocumentCardReference
       summary: Проверить существование и доступность карточки для Contract Service
-      description: Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.
+      description: Трассировка: FR-045 / AC-45. Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.
       security:
         - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
       responses:
         '204':
           description: Карточка существует и доступна в переданном доверенном контексте
@@ -209,6 +246,36 @@ components:
           tokenUrl: /realms/b2b/protocol/openid-connect/token
           scopes: {}
   parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор конкретного HTTP-запроса по общему контракту ADR-133.
+      schema: { type: string }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной идентификатор цепочки вызовов по общему контракту ADR-133.
+      schema: { type: string }
+    CausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: Идентификатор непосредственной причинной команды/события, если применимо.
+      schema: { type: string }
+    ActorId:
+      name: X-Actor-Id
+      in: header
+      required: false
+      description: Внутренний User ID; только для доверенного serviceAuth-вызова по инициативе пользователя. Получатель связывает значение с service identity и проверяет самостоятельно.
+      schema: { type: string, format: uuid }
+    OrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      description: Организационный scope; только для доверенного serviceAuth-вызова по инициативе пользователя. Не является самостоятельным доказательством доступа.
+      schema: { type: string, format: uuid }
     DocumentId:
       name: documentId
       in: path
@@ -218,7 +285,7 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string, minLength: 16 }
+      schema: { type: string }
   schemas:
     DocumentCardCreate:
       type: object
