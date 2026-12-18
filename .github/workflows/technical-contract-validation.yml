@@ -107,5 +107,5 @@ jobs:
                   print(f"- {failure}")
               sys.exit(1)
 
-          print("All OpenAPI and JSON Schema contracts passed validation.")
+          print("All OpenAPI, JSON Schema, and SQL static validations passed.")
           PY
