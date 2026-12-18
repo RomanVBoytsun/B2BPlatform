@@ -11,6 +11,7 @@ paths:
     get:
       operationId: listDocumentCards
       summary: Реестр учётных карточек в разрешённой организационной области
+      description: Требуется permission document.read; проверяется организационный scope и актуальный ClientGrant, если применимо.
       parameters:
         - name: documentType
           in: query
@@ -33,6 +34,7 @@ paths:
     post:
       operationId: createDocumentCard
       summary: Создать учётную карточку документа
+      description: Требуется permission document.register; ownerOrganizationId определяется сервером из проверенного Actor Context.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -56,6 +58,7 @@ paths:
     get:
       operationId: getDocumentCard
       summary: Получить карточку в разрешённой организационной области
+      description: Требуется permission document.read; недоступный объект не раскрывается.
       responses:
         '200':
           description: Карточка
@@ -69,7 +72,7 @@ paths:
     post:
       operationId: assignInternalRegistrationNumber
       summary: Идемпотентно выдать внутренний номер договорному объекту
-      description: Только для доверенных Contract Service и Participation & Accession Service. Если команда выполняется по инициативе пользователя, вызывающий сервис передаёт проверяемый Actor Context по API-012; получатель связывает его с service identity и проверяет полномочия и организационный scope. Формат номера остаётся предметом отдельного решения.
+      description: Только для доверенных Contract Service и Participation & Accession Service. При пользовательской инициативе Contract передаёт Actor Context с исходным полномочием contract.create, Participation & Accession — accession.manage. Document Registry проверяет service identity и Actor Context; service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
       security:
         - serviceAuth: []
       parameters:
@@ -98,7 +101,7 @@ paths:
     post:
       operationId: registerExternalLegalNumber
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: Поддерживаются договор организации перевозок и договор присоединения. Организация-владелец определяется и проверяется сервером по аутентифицированному пользовательскому контексту; не доверять organizationId из тела запроса. При вызове через backend от имени пользователя передаётся проверяемый Actor Context по API-012.
+      description: Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry проверяет объект чтением через сервис-владелец с service identity и проверяемым Actor Context по API-012, затем сопоставляет подтверждённый ownerOrganizationId с организацией Actor Context. Не доверять organizationId из тела запроса.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -122,12 +125,36 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}:
+    get:
+      operationId: getExternalLegalNumber
+      summary: Получить внешний юридический номер договорного объекта
+      description: Требуется permission document.read. Целевой объект проверяется через сервис-владелец; возвращается только запись для подтверждённой организации и разрешённого scope.
+      parameters:
+        - name: registeredObjectType
+          in: path
+          required: true
+          schema: { type: string, description: TRANSPORT_CONTRACT или ACCESSION_AGREEMENT }
+        - name: registeredObjectId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Внешний юридический номер, источник и дата
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /internal/api/v1/documents/{documentId}/reference-check:
     parameters:
       - $ref: '#/components/parameters/DocumentId'
     get:
       operationId: verifyDocumentCardReference
       summary: Проверить существование и доступность карточки для Contract Service
+      description: Требуется permission document.read в переданном пользовательском контексте. Получатель проверяет service identity и Actor Context по API-012; контекст не заменяет проверку полномочий.
       description: При вызове по инициативе пользователя вызывающий сервис передаёт проверяемый Actor Context по API-012. Получатель проверяет его связь с service identity и scope; контекст не заменяет проверку полномочий.
       security:
         - serviceAuth: []
