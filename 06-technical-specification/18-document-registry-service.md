@@ -163,7 +163,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 
 ## 9. Транзакции и конкурентность
 
-Каждая локальная команда фиксирует собственное бизнес-изменение и соответствующую Outbox-запись одной транзакцией. Идемпотентность команды и бизнес-уникальность защищаются независимо: Idempotency-Key предотвращает повтор бизнес-эффекта запроса, уникальные ограничения защищают предметную область. Физические структуры Outbox/Inbox/Idempotency-Key определены каноническим шаблоном [shared-infrastructure-v1.sql](sql/shared-infrastructure-v1.sql) по ADR-144. Полный шаблон v1.0.0 применяется в собственной БД Document Registry в составе миграционного комплекта; общих runtime-таблиц нет. Проверочный комплект — [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql); фактическое применение на PostgreSQL 18.7 проверяется по DOC-74.
+Каждая локальная команда фиксирует собственное бизнес-изменение и соответствующую Outbox-запись одной транзакцией. Идемпотентность команды и бизнес-уникальность защищаются независимо: Idempotency-Key предотвращает повтор бизнес-эффекта запроса, уникальные ограничения защищают предметную область. Физические структуры Outbox/Inbox/Idempotency-Key определены каноническим шаблоном [shared-infrastructure-v1.0.1.sql](sql/shared-infrastructure-v1.0.1.sql) по ADR-144. Полный шаблон v1.0.0 применяется в собственной БД Document Registry в составе миграционного комплекта; общих runtime-таблиц нет. Проверочный комплект — [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql); фактическое применение на PostgreSQL 18.7 проверяется по DOC-74.
 
 Сквозная регистрация карточки по FR-047 координируется Contract Service, который владеет ContractDocumentReference:
 1. Contract Service принимает команду регистрации карточки и проверяет договор/права.
@@ -234,7 +234,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 - атомарность Outbox, повтор доставки и дедупликация;
 - отсутствие файловых, версионных, корреспондентских и ЭДО-операций.
 
-Детальные проверочные сценарии Document Registry: [DOC-01–DOC-88](24-remaining-service-test-cases.md#3-document-registry).
+Детальные проверочные сценарии Document Registry: [DOC-01–DOC-89](24-remaining-service-test-cases.md#3-document-registry).
 
 ## 15. Трассировка
 
