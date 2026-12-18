@@ -57,6 +57,11 @@
 | counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Изменены разрешённые локальные сведения карточки |
 | counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Локальная карточка связана с подтверждённой Organization |
 | contract.created.v1 | Contract | Document Registry, Communication, Audit | Создан договор |
+| contract.signed.v1 | Contract | Counterparty, Document Registry, Communication, Audit | Зафиксирован факт внешнего подписания договора |
+| contract.completed.v1 | Contract | Counterparty, Communication, Audit | Договор завершён |
+| contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Договор отменён до подписания |
+| contract.document-linked.v1 | Contract | Document Registry, Counterparty | Существующая карточка документа связана с договором |
+| contract.document-unlinked.v1 | Contract | Document Registry, Counterparty | Связь договора с карточкой документа удалена |
 | contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование |
 | approval.task-created.v1 | Workflow | Workspace, Communication | Назначена задача |
 | approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Зафиксировано решение шага |
@@ -69,6 +74,17 @@
 | audit.event-accepted.v1 | Independent Audit | Producer worker | Аудит-событие принято |
 
 До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
+
+## 2.6. Семантика событий Contract
+
+- contract.created.v1 публикуется после устойчивого создания проекта договора и сохранения выданного Document Registry внутреннего номера.
+- contract.submitted-for-approval.v1 публикуется после фиксации состояния ON_APPROVAL и успешного запуска процесса Workflow с корреляцией operation_id.
+- contract.status-changed.v1 публикуется после изменения статуса самим Contract Service. Workflow не публикует событие, которое напрямую изменяет статус договора.
+- contract.signed.v1 публикуется после фиксации внешнего факта подписания; в той же транзакционной границе сохраняются снимки реквизитов обеих сторон. Платформа не удостоверяет подпись.
+- contract.completed.v1 публикуется после перехода SIGNED → COMPLETED по valid_to или подтверждённому досрочному завершению.
+- contract.cancelled.v1 публикуется после допустимой отмены до SIGNED и закрытия оставшихся шагов Workflow.
+- contract.document-linked.v1 / contract.document-unlinked.v1 отражают только изменение ссылки на существующую карточку Document Registry; карточка документа не создаётся и не удаляется.
+- Все события создаются через Outbox после локальной транзакции; повторная доставка идемпотентна. Завершение/отмена договора не отзывает ClientGrant.
 
 ## 2.5. Семантика событий Counterparty
 
