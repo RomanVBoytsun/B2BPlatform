@@ -81,6 +81,7 @@ paths:
     post:
       operationId: markAccessionAgreementSigned
       summary: Зафиксировать факт подписания договора присоединения
+      description: Только уполномоченный пользователь Владельца платформы из проверенного Actor Context может подписать договор. Требуются актуальный If-Match/version и непустой internalNumber; signedAt и Outbox фиксируются атомарно.
       description: Подписание допускается только при наличии внутреннего номера. После подписания номер неизменяем.
       parameters:
         - $ref: '#/components/parameters/AgreementId'
