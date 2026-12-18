@@ -30,4 +30,7 @@ CREATE INDEX ix_task_projection_contract
     ON app.task_projection (contract_id);
 
 -- IDs refer to authoritative records in Workflow and Contract databases; no cross-database FK.
+-- Consumer applies projection updates in one Inbox + projection transaction, only when incoming
+-- source_version is greater than the stored source_version. Equal versions are duplicate deliveries;
+-- lower versions are stale and must not overwrite current projection state.
 -- The exact assignment model and task states must be aligned to FR-040/053/054 before migration.
