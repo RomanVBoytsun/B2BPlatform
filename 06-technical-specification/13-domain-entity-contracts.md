@@ -132,7 +132,7 @@ Participation не владеет tenant_id, ClientGrant или внутренн
 
 Владелец: Contract Service. Поддерживаемый тип прототипа — TRANSPORT_ORGANIZATION.
 
-**Contract** содержит contract_id, contract_type, internal_number (получается от Document Registry), contract_number (внешний номер при наличии), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable для бессрочного договора), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version и системные даты.
+**Contract** содержит contract_id, contract_type, internal_number (вручную вводится пользователем своей организации по FR-048; после регистрации не изменяется на этапе 0), contract_number (внешний номер при наличии), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable для бессрочного договора), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version и системные даты.
 
 **ContractParty** фиксирует договорную сторону конкретного экземпляра: organization_id и party_role CUSTOMER/EXECUTOR. Это ссылка на Organization, не копия глобальной записи.
 
