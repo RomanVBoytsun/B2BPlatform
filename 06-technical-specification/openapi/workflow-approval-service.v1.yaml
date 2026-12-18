@@ -87,6 +87,46 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/approval-processes/{processId}/my-route/participants:
+    parameters:
+      - name: processId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      operationId: configureApprovalRouteParticipants
+      summary: Настроить участников собственного маршрута
+      description: "Доступно Администратору или Руководителю собственной стороны с approval.route.configure_participants только до активации маршрута. reviewerUserIds содержит одного или нескольких конкретных сотрудников; approverUserId — одного конкретного сотрудника для последовательного финального шага. Workflow проверяет принадлежность и действующий Employment каждого пользователя через Workforce. Роль без конкретного userId не является назначением."
+      x-required-permissions: [approval.route.configure_participants]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reviewerUserIds, approverUserId]
+              properties:
+                reviewerUserIds:
+                  type: array
+                  minItems: 1
+                  uniqueItems: true
+                  items: { type: string, format: uuid }
+                approverUserId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Участники собственного маршрута назначены; параллельные шаги согласования активированы
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApprovalRouteConfigured' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/approval-steps/{stepId}/decisions:
     parameters:
       - name: stepId
@@ -183,6 +223,15 @@ components:
         approvalRevision: { type: integer, minimum: 1, readOnly: true }
         state: { type: string }
         ownRouteState: { type: string }
+    ApprovalRouteConfigured:
+      type: object
+      additionalProperties: false
+      required: [routeId, state, reviewStepCount, approverAssigned]
+      properties:
+        routeId: { type: string, format: uuid }
+        state: { type: string, const: ACTIVE }
+        reviewStepCount: { type: integer, minimum: 1 }
+        approverAssigned: { type: boolean, const: true }
     ApprovalStep:
       type: object
       required: [stepId, state]
