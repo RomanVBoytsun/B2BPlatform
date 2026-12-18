@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Contract Service API
   version: 1.0.0-draft
-  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. При создании ownerOrganizationId назначается сервером из проверенного Actor Context инициатора; организация инициатора должна быть одной из сторон договора. Передавать ownerOrganizationId в ContractCreate запрещено.
+  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. При создании инициатор явно указывает ownerOrganizationId; владелец не выводится автоматически из Actor Context.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -44,7 +44,8 @@ paths:
     post:
       operationId: createTransportContract
       summary: Создать проект договора организации перевозок
-      description: ownerOrganizationId назначается сервером из проверенного Actor Context инициатора; организация инициатора должна совпадать с одной из сторон. Внутренний номер при создании необязателен.
+      x-required-permissions: [contract.create, contract.owner.assign]
+      description: Инициатор явно указывает ownerOrganizationId. Он должен совпадать с customerOrganizationId или executorOrganizationId; инициатор должен быть одной из сторон и иметь contract.owner.assign. Владелец не выводится автоматически из инициатора.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -54,7 +55,7 @@ paths:
             schema: { $ref: '#/components/schemas/ContractCreate' }
       responses:
         '201':
-          description: Проект создан; вручную указанный внутренний номер сохранён
+          description: Проект создан; внутренний номер может отсутствовать до подписания
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -81,7 +82,9 @@ paths:
     patch:
       operationId: updateContractDraft
       summary: Изменить разрешённые поля до подписания
-      description: ownerOrganizationId назначается сервером при создании из проверенного Actor Context и неизменяем. Только пользователь этой организации может менять internalNumber до подписания. Изменение номера запрещено после перехода в SIGNED. Подписание без номера отклоняется.
+      description: ownerOrganizationId был явно назначен при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. После запуска согласования изменять можно только internalNumber; результаты согласования сохраняются. Подписание без номера отклоняется.
+      x-required-permissions: [contract.update]
+      x-conditional-permissions: internalNumber requires contract.internal_number.update and Actor Context organization_id = ownerOrganizationId
       parameters:
         - $ref: '#/components/parameters/IfMatch'
       requestBody:
@@ -413,6 +416,7 @@ components:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
+        ownerOrganizationId: { type: string, format: uuid, description: Явно назначенная организация-владелец; одна из сторон договора }
         internalNumber: { type: [string, 'null'], minLength: 1, description: Необязателен до подписания; изменяется только владельцем договора }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
@@ -522,6 +526,7 @@ components:
           items: { $ref: '#/components/schemas/ContractResponsible' }
         terms: { $ref: '#/components/schemas/ContractTerms' }
         contractVersion: { type: integer, minimum: 1, readOnly: true }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
     ApprovalResult:
       type: object
       additionalProperties: false
