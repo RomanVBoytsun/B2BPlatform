@@ -31,6 +31,7 @@ organization_id определяется сервером из текущего 
 | POST | /api/v1/contracts/{contractId}/complete | Завершить договор |
 | POST | /api/v1/contracts/{contractId}/cancel | Отменить до подписания |
 | GET | /api/v1/contracts/{contractId}/history | Получить доступную историю |
+| GET | /api/v1/contracts/{contractId}/documents | Получить связанные карточки документов в разрешённой области |
 
 Contract Service проверяет статус и права. Workflow не обновляет Contract DB напрямую. Изменения после запуска согласования ограничиваются согласованной моделью версий карточки; точное правило требуется утвердить до реализации.
 
