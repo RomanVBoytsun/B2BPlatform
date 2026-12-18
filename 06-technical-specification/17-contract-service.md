@@ -78,8 +78,6 @@ contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id, intern
 
 ### ContractParty
 
-`owner_organization_id` — отдельный реквизит Contract, который явно задаётся при создании; он должен совпадать с `customer_organization_id` или `executor_organization_id`. Инициатор должен быть одной из сторон и иметь contract.owner.assign. После создания владелец неизменяем. Он определяет организацию, уполномоченную менять внутренний номер до подписания.
-
 Две стороны договора: CUSTOMER и EXECUTOR, каждая с organization_id. Contract Party — снимок договорной роли в конкретном экземпляре, не глобальная Organization и не локальная карточка Counterparty.
 
 ### ContractPartySnapshot
