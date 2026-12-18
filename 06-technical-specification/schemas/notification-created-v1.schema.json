@@ -1,36 +1,98 @@
 {
-  "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"https://b2bplatform.local/schemas/notification-created-v1.schema.json",
-  "title":"NotificationCreated v1",
-  "type":"object",
-  "additionalProperties":false,
-  "required":["eventId","eventType","schemaVersion","occurredAt","producerService","aggregateType","aggregateId","aggregateVersion","operationId","correlationId","payload"],
-  "properties":{
-    "eventId":{"type":"string","format":"uuid"},
-    "eventType":{"const":"notification.created.v1"},
-    "schemaVersion":{"const":1},
-    "occurredAt":{"type":"string","format":"date-time"},
-    "producerService":{"const":"communication-service"},
-    "aggregateType":{"const":"Notification"},
-    "aggregateId":{"type":"string","format":"uuid"},
-    "aggregateVersion":{"type":"integer","minimum":1},
-    "operationId":{"type":"string","format":"uuid"},
-    "correlationId":{"type":"string","format":"uuid"},
-    "causationId":{"type":["string","null"],"format":"uuid"},
-    "organizationId":{"type":["string","null"],"format":"uuid"},
-    "tenantId":{"type":["string","null"],"format":"uuid"},
-    "payload":{
-      "type":"object","additionalProperties":false,
-      "required":["notificationId","recipientUserId","category","sourceReference","importance","occurredAt"],
-      "properties":{
-        "notificationId":{"type":"string","format":"uuid"},
-        "recipientUserId":{"type":"string","format":"uuid"},
-        "category":{"type":"string","enum":["W190","W191","W192","W193","W194","W195","W196","W197"]},
-        "sourceReference":{"type":"string"},
-        "importance":{"type":"string"},
-        "occurredAt":{"type":"string","format":"date-time"},
-        "safeSummary":{"type":["string","null"]}
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/notification-created-v1.schema.json",
+  "title": "NotificationCreated v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "notification.created.v1"
+        },
+        "producerService": {
+          "const": "communication-service"
+        },
+        "aggregateType": {
+          "const": "Notification"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "notificationId",
+            "recipientUserId",
+            "category",
+            "sourceReference",
+            "importance",
+            "occurredAt"
+          ],
+          "properties": {
+            "notificationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "W190",
+                "W191",
+                "W192",
+                "W193",
+                "W194",
+                "W195",
+                "W196",
+                "W197"
+              ]
+            },
+            "sourceReference": {
+              "type": "string"
+            },
+            "importance": {
+              "type": "string"
+            },
+            "occurredAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "safeSummary": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
       }
     }
-  }
+  ],
+  "unevaluatedProperties": false
 }
