@@ -1,0 +1,42 @@
+# 06.31. Матрица технической трассировки FR к компонентам и испытаниям
+
+- **Назначение:** связать функциональные требования этапа 0 с владельцами технической реализации и существующими проверками.
+- **Статус:** первичная трассировка по группам FR; не заменяет пооперационную матрицу FR/AC → endpoint/event → field → test.
+- **Источник функционального смысла:** карточки FR-001–FR-062. Настоящий документ не переопределяет FR.
+
+| Группа FR | Функциональная область | Владелец реализации | Основные технические артефакты | Проверки |
+|---|---|---|---|---|
+| FR-001–004 | Глобальная идентичность и сопоставление организаций | Organization | 11-organization-service.md; 13-domain-entity-contracts.md; organization OpenAPI; Organization DDL | ORG-01–08 |
+| FR-005–017 | Сотрудники, пользователи, должности, роли и учётные записи | Workforce & Identity Link; Access Management | 14-workforce-identity-link-service.md; 17-core-services-data-model.md; Workforce/Access OpenAPI; DDL | WFL-01–10; ACM-01–03 |
+| FR-018–020 | Договор присоединения и активация участия | Participation & Accession; Tenant Lifecycle | 12-participation-accession-service.md; 17-core-services-data-model.md; Participation/Tenant OpenAPI; DDL | ACC-01–07; TEN-01–08 |
+| FR-021–025 | Создание, настройка, состояние и тип тенанта | Tenant Lifecycle | 13-tenant-lifecycle-service.md; 17-core-services-data-model.md; Tenant OpenAPI/DDL | TEN-01–08 |
+| FR-026–028 | Предоставление, контроль и отзыв клиентского доступа | Access Management | 15-access-management-service.md; 10-authorization-and-access-matrix.md; Access OpenAPI/DDL; ADR-131 | ACM-04–12 |
+| FR-029–031 | Настройки, независимый аудит и общие справочники | Владельцы соответствующих функций; Independent Audit | 22-independent-audit-service.md; 27-permission-catalog-proposal.md; 16-nfr-verification-matrix.md | AUD-01–08; отдельные тесты справочников после решения Q-003 |
+| FR-032–034, FR-062 | Локальные контрагенты и глобальная связь | Counterparty; Organization | 16-counterparty-service.md; 13-domain-entity-contracts.md; Counterparty OpenAPI/DDL; Q-010 proposal | CP-01–07 |
+| FR-035–042 | Исполнение процессов, ветвление, формы, запуск, задачи, предметные действия, изоляция | Workflow & Approval; Workspace; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 20/21/22 docs; OpenAPI/DDL | WF-01–08; WS-01–06 |
+| FR-043–046 | Карточка договора и жизненный цикл | Contract | 17-contract-service.md; 13/14/20 docs; Contract OpenAPI/DDL | CON-01–09 |
+| FR-047–049 | Учётные карточки и нумерация документов | Document Registry | 18-document-registry-service.md; 20 docs; Document OpenAPI/DDL | DOC-01–05 |
+| FR-050–051 | Независимые маршруты и решения сторон | Workflow & Approval; Contract | 29-workflow-execution-specification.md; 14-state-transition-catalog.md; Workflow/Contract OpenAPI | WF-01–08; CON-05–07 |
+| FR-052–055 | Стартовая страница, очередь, исполнение и контекст задач | Workspace; Workflow | 20-workspace-service.md; 30-ui-form-and-state-specification.md; Workspace/Workflow OpenAPI/DDL | WS-01–06 |
+| FR-056–057 | Внутренние и межорганизационные чаты | Communication; Access Management | 21-communication-service.md; 12-notification-event-catalog.md; Communication OpenAPI/DDL | COM-01–08 |
+| FR-058–061 | Пользовательские уведомления и повторная доставка | Communication | 12-notification-event-catalog.md; 25-event-catalog-and-schemas.md; Communication OpenAPI/DDL | NOT-01–07 |
+| FR-062 | Дополнительная связь/поиск локального контрагента | Counterparty; Organization | Counterparty Service specification and API; Q-010 | CP-01–07 |
+
+## 1. Правила использования матрицы
+
+1. FR остаётся единственным источником функционального объёма и AC.
+2. Технические документы конкретизируют способ реализации, не меняя смысл FR.
+3. Один предметный объект имеет одного владельца данных; другие сервисы используют API/events и не обращаются к чужой БД.
+4. Наличие тест-кейса в таблице не означает, что он автоматизирован или выполнен.
+5. После подготовки OpenAPI и event schemas трассировка расширяется до конкретных operationId/eventType и исполняемого теста.
+6. Замечания, требующие решения Заказчика, остаются открытыми и не закрываются технической интерпретацией.
+
+## 2. Остаток по трассировке
+
+Для завершения полной трассировки необходимо добавить:
+- конкретный FR/AC к каждому operationId;
+- eventType и producer/consumer к каждому межсервисному переходу;
+- поля сущностей, используемые каждым endpoint;
+- позитивный/негативный/конкурентный тест для каждого endpoint;
+- ссылки на автоматизированный тестовый артефакт и результат CI.
+
