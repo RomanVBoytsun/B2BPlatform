@@ -253,7 +253,7 @@ components:
       required: [registrationId, registeredObjectType, registeredObjectId, numberingOrganizationId, assignedNumber]
       properties:
         registrationId: { type: string, format: uuid }
-        registeredObjectType: { type: string }
+        registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
         registeredObjectId: { type: string, format: uuid }
         numberingOrganizationId: { type: string, format: uuid }
         assignedNumber: { type: string }
@@ -277,7 +277,7 @@ components:
       required: [externalNumberId, registeredObjectType, registeredObjectId, registeringOrganizationId, documentType, externalNumber, source, registeredAt]
       properties:
         externalNumberId: { type: string, format: uuid }
-        registeredObjectType: { type: string }
+        registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
         registeredObjectId: { type: string, format: uuid }
         registeringOrganizationId: { type: string, format: uuid, readOnly: true }
         documentType: { type: string, readOnly: true, description: Derived by Document Registry from the owner-confirmed object type. }
