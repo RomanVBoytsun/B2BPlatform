@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/participation-terminated-v1.schema.json",
+  "title": "participation.terminated.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "participation.terminated.v1"
+        },
+        "producerService": {
+          "const": "participation-accession-service"
+        },
+        "aggregateType": {
+          "const": "Participation"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "participationId",
+            "organizationId",
+            "agreementId",
+            "previousState",
+            "terminatedAt"
+          ],
+          "properties": {
+            "participationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "agreementId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "previousState": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "ACTIVE"
+              ]
+            },
+            "terminatedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

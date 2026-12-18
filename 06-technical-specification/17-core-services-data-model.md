@@ -12,7 +12,7 @@
 | Время события/изменения | timestamptz, хранение в UTC; API ISO 8601 |
 | Дата без времени | date |
 | Состояние | Ограниченное значение/enum, меняется только доменной командой |
-| Версия записи | Технический concurrency token; конкретный механизм — xmin/row version — фиксируется реализацией единообразно |
+| Версия записи | Технический concurrency token; у изменяемых агрегатов, публикующих события, — положительная монотонная version (или contract_version), фиксируемая атомарно с Outbox; остальные concurrency tokens определяются реализацией |
 | Tenant scope | organization_id устанавливается сервером из проверенного контекста |
 | Межсервисная ссылка | Идентификатор владельца данных; не FK через границу БД |
 | Удаление | Не использовать каскадное удаление для бизнес-истории и ссылок между доменами |
@@ -32,6 +32,7 @@
 | inn | Строка | Да | После регистрации запрещено | FR-002 |
 | legal_name | Строка | Да | Разрешено организации | FR-002 |
 | legal_address | Строка | Да | Разрешено организации | FR-002 |
+| version | bigint | Да | Положительная, увеличивается атомарно с изменением и Outbox | 06.25 |
 | created_at | timestamptz | Да | Системное | Техническое |
 | updated_at | timestamptz | Да | Системное | Техническое |
 
@@ -88,7 +89,8 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 - participation_type — USER;
 - state — PENDING / ACTIVE / TERMINATED;
 - effective_from / effective_to — период действия;
-- activated_at / terminated_at — временные отметки фиксации переходов.
+- activated_at / terminated_at — временные отметки фиксации переходов;
+- version — положительная bigint, увеличивается при изменении периода в транзакции с Outbox.
 
 effective_to отсутствует до TERMINATED. Исторические периоды не перезаписываются; повторная команда активации идемпотентна. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
 
@@ -155,6 +157,7 @@ operation_id, tenant_id, состояние, started_at/completed_at и безо
 | email | Строка | Да | Контакт, подтверждение не требуется |
 | phone | Строка | Да | Контакт, подтверждение не требуется |
 | person_id | UUID | Нет | Связь с Person при наличии |
+| version | bigint | Да | Положительная, увеличивается при изменении Employee в транзакции с Outbox |
 | created_at / updated_at | timestamptz | Да | UTC |
 
 Статус Employee вычисляется по действующему Employment и не хранится как отдельно редактируемый атрибут.
@@ -165,7 +168,7 @@ position_id, organization_id, name, created_at, updated_at. Переименов
 
 ### Employment
 
-employment_id, employee_id, organization_id, position_id, effective_from, effective_to (nullable), created_at. Повторное трудоустройство создаёт новый Employment, прежний период сохраняется. Не вводить уникальность одного текущего Employment без прямого основания FR/ADR.
+employment_id, employee_id, organization_id, position_id, effective_from, effective_to (nullable), created_at, version (положительная bigint, увеличивается в транзакции изменения периода с Outbox). Повторное трудоустройство создаёт новый Employment, прежний период сохраняется. Не вводить уникальность одного текущего Employment без прямого основания FR/ADR.
 
 ### User
 
@@ -177,7 +180,7 @@ Keycloak владеет внешней Account, паролями, OIDC-сесс�
 
 ExternalIdentityLink: identity_link_id, user_id, issuer, subject, account_reference_id (nullable до завершения связывания), linked_at. issuer+subject уникальны; кардинальность User–Account сверх подтверждённых FR/ADR не устанавливается. subject принимается только после проверки OIDC-токена.
 
-FR-009: у одного Person не более одной текущей Account (ACTIVE или BLOCKED). Account reference хранит внешний account identifier, ссылку на Person, состояния ACTIVE/BLOCKED/TERMINATED/REPLACED и системные даты. В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется. Это не устанавливает правило один Person — один User.
+FR-009: у одного Person не более одной текущей Account (ACTIVE или BLOCKED). Account reference хранит внешний account identifier, ссылку на Person, состояния ACTIVE/BLOCKED/TERMINATED/REPLACED, системные даты и version (положительная bigint, увеличивается в транзакции подтверждённого изменения с Outbox). В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется. Это не устанавливает правило один Person — один User.
 
 Пароли, password hashes, access/refresh tokens и session data в предметной БД не хранятся.
 

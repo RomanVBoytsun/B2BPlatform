@@ -115,7 +115,7 @@ DDL для всех 12 сервисов представлен отдельны�
 
 ## JSON Schema событий
 
-В каталоге 06.25 — 42 события (39 межсервисных и 3 внутренних); 12 межсервисных событий имеют payload-схемы, 27 требуют схем. JSON Schema проверяются по Draft 2020-12; совместимость producer/consumer подтверждается отдельными контрактными испытаниями по 06.34.
+В каталоге 06.25 — 42 события (39 межсервисных и 3 внутренних); 28 межсервисных событий имеют payload-схемы, 11 требуют схем. JSON Schema проверяются по Draft 2020-12; совместимость producer/consumer подтверждается отдельными контрактными испытаниями по 06.34.
 
 - [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
 - [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
@@ -131,6 +131,22 @@ DDL для всех 12 сервисов представлен отдельны�
 - [DocumentRegistered v1](schemas/document-registered-v1.schema.json)
 - [ChatMessageCreated v1](schemas/chat-message-created-v1.schema.json)
 - [NotificationCreated v1](schemas/notification-created-v1.schema.json)
+- [organization.details-changed.v1](schemas/organization-details-changed-v1.schema.json)
+- [organization.identity-match-confirmed.v1](schemas/organization-identity-match-confirmed-v1.schema.json)
+- [organization.verification-recorded.v1](schemas/organization-verification-recorded-v1.schema.json)
+- [accession.agreement-registered.v1](schemas/accession-agreement-registered-v1.schema.json)
+- [participation.activated.v1](schemas/participation-activated-v1.schema.json)
+- [participation.terminated.v1](schemas/participation-terminated-v1.schema.json)
+- [tenant.provisioning-started.v1](schemas/tenant-provisioning-started-v1.schema.json)
+- [tenant.type-changed.v1](schemas/tenant-type-changed-v1.schema.json)
+- [tenant.state-changed.v1](schemas/tenant-state-changed-v1.schema.json)
+- [workforce.employee-changed.v1](schemas/workforce-employee-changed-v1.schema.json)
+- [workforce.employment-started.v1](schemas/workforce-employment-started-v1.schema.json)
+- [workforce.employment-ended.v1](schemas/workforce-employment-ended-v1.schema.json)
+- [workforce.user-created.v1](schemas/workforce-user-created-v1.schema.json)
+- [workforce.account-state-changed.v1](schemas/workforce-account-state-changed-v1.schema.json)
+- [access.role-revoked.v1](schemas/access-role-revoked-v1.schema.json)
+- [access.client-revoking.v1](schemas/access-client-revoking-v1.schema.json)
 
 ## Интерактивные UI-прототипы
 

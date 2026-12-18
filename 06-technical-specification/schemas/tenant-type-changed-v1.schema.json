@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/tenant-type-changed-v1.schema.json",
+  "title": "tenant.type-changed.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId",
+        "tenantId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "tenant.type-changed.v1"
+        },
+        "producerService": {
+          "const": "tenant-lifecycle-service"
+        },
+        "aggregateType": {
+          "const": "Tenant"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tenantId",
+            "organizationId",
+            "previousType",
+            "currentType"
+          ],
+          "properties": {
+            "tenantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "previousType": {
+              "type": "string",
+              "enum": [
+                "CLIENT",
+                "USER"
+              ]
+            },
+            "currentType": {
+              "type": "string",
+              "enum": [
+                "CLIENT",
+                "USER"
+              ]
+            }
+          },
+          "allOf": [
+            {
+              "not": {
+                "properties": {
+                  "previousType": {
+                    "const": "CLIENT"
+                  },
+                  "currentType": {
+                    "const": "CLIENT"
+                  }
+                }
+              }
+            },
+            {
+              "not": {
+                "properties": {
+                  "previousType": {
+                    "const": "USER"
+                  },
+                  "currentType": {
+                    "const": "USER"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -67,6 +67,7 @@ CREATE INDEX ix_accession_joining_org
 
 CREATE TABLE app.participation (
     participation_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     organization_id uuid NOT NULL,
     accession_agreement_id uuid NOT NULL
         REFERENCES app.accession_agreement(accession_agreement_id) ON DELETE RESTRICT,

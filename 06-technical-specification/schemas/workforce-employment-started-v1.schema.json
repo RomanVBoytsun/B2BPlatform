@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/workforce-employment-started-v1.schema.json",
+  "title": "workforce.employment-started.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "workforce.employment-started.v1"
+        },
+        "producerService": {
+          "const": "workforce-identity-link-service"
+        },
+        "aggregateType": {
+          "const": "Employment"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "employmentId",
+            "employeeId",
+            "organizationId",
+            "effectiveFrom"
+          ],
+          "properties": {
+            "employmentId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "employeeId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "effectiveFrom": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

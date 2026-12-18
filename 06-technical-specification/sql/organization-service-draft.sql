@@ -4,6 +4,7 @@ CREATE SCHEMA IF NOT EXISTS infra;
 
 CREATE TABLE app.organization (
     organization_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     subject_type text NOT NULL,
     country_code char(2) NOT NULL,
     registration_key varchar(20) NOT NULL,

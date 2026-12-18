@@ -139,7 +139,7 @@ Workforce — producer:
 - workforce.employment-started.v1 — начало периода Employment;
 - workforce.employment-ended.v1 — прекращение периода Employment;
 - workforce.user-created.v1 — создан внутренний User;
-- workforce.account-state-changed.v1 — изменено состояние внешней Account после подтверждения Keycloak.
+- workforce.account-state-changed.v1 — изменено состояние внешней Account после подтверждения Keycloak; событие не является командой и не инициирует повторный вызов изменения состояния в Keycloak. Employee, Employment и AccountReference используют собственную положительную version, увеличиваемую при изменении в транзакции с Outbox. Факт создания User имеет версию события 1. Payload — по 06.25.
 
 События не содержат пароли, токены, данные сессий или избыточные персональные данные. Access Management потребляет employment-ended для прекращения прав, основанных именно на этом Employment. Блокировка Account распространяется на последующие входы и сессии через Keycloak; событие не отзывает независимые клиентские связи.
 

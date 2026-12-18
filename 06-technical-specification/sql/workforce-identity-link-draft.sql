@@ -11,6 +11,7 @@ CREATE TABLE app.person (
 
 CREATE TABLE app.employee (
     employee_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     organization_id uuid NOT NULL,
     surname text NOT NULL,
     given_name text NOT NULL,
@@ -48,6 +49,7 @@ CREATE TABLE app.position (
 
 CREATE TABLE app.employment (
     employment_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     employee_id uuid NOT NULL,
     organization_id uuid NOT NULL,
     position_id uuid NOT NULL,
@@ -86,6 +88,7 @@ CREATE INDEX ix_user_person_link_person ON app.user_person_link (person_id);
 
 CREATE TABLE app.account_reference (
     account_reference_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
     external_account_id text NOT NULL,
     account_state text NOT NULL
