@@ -82,6 +82,15 @@
 | DOC-48 | Проверить отсутствие подтверждённого сценария подписки Contract/Counterparty на document.registered.v1 | В каталоге событий отсутствуют эти потребители; доступ к карточке выполняется через API Document Registry |
 | DOC-49 | Повторить регистрацию внешнего номера с тем же Idempotency-Key и тем же содержимым | Возвращается исходный ExternalLegalNumber без повторного эффекта |
 | DOC-50 | Зарегистрировать дополнительный внешний номер для того же объекта и организации с новым Idempotency-Key | Новая запись допускается, если не нарушает уникальность FR-049; ранее зарегистрированные номера сохраняются |
+| DOC-51 | Вызвать createDocumentCard напрямую с пользовательским bearerAuth без Contract Service service identity | Доступ запрещён; карточка не создаётся, единственный разрешённый путь FR-047 проходит через Contract coordinator |
+| DOC-52 | Прочитать карточку/список в собственной организационной области | Проверяется document.read и локальный scope; Operation Permit не запрашивается |
+| DOC-53 | Прочитать защищённую карточку другой организации по активному ClientGrant | До доступа к данным получен permit по ADR-131; permit удерживается до завершения ответа и явно освобождается |
+| DOC-54 | Access Management недоступен при защищённом межорганизационном чтении | Отказ до чтения данных; permit не имитируется и доступ не предоставляется |
+| DOC-55 | Выполнить verifyDocumentCardReference в собственной организационной области | Проверяется service identity, Actor Context и scope; чужой Operation Permit не требуется |
+| DOC-56 | Выполнить verifyDocumentCardReference в защищённой межорганизационной операции Contract | Contract получает собственный permit по ADR-131; Document Registry не переиспользует permit другого сервиса |
+| DOC-57 | Проверить каждую документированную ошибку Document Registry | Возвращается стабильный code из ApiError enum; message не используется для ветвления |
+| DOC-58 | Повторить команду после 503 DEPENDENCY_UNAVAILABLE | После восстановления зависимости повтор с тем же Idempotency-Key не создаёт повторного бизнес-эффекта |
+| DOC-59 | Проверить DDL индексы для реестра карточек и party-scoped внешних номеров | Есть индексы owner_organization_id + document_type и registered_object_type + registered_object_id + registering_organization_id; лишняя уникальность не вводится |
 
 ## 4. Workflow & Approval
 
