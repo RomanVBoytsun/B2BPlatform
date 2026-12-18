@@ -105,7 +105,7 @@ components:
     AuditEventEnvelope:
       type: object
       additionalProperties: false
-      required: [eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, result]
+      required: [eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
       properties:
         eventId: { type: string, format: uuid }
         producerServiceId: { type: string }
