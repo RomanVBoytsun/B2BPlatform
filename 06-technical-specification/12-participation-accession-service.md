@@ -87,16 +87,16 @@ Participation проверяет основание и готовность че
 
 Машинно-читаемый проект: [participation-accession-service.v1.yaml](openapi/participation-accession-service.v1.yaml).
 
-| operationId | Назначение | FR/AC |
-|---|---|---|
-| registerAccessionAgreement | Создать договор присоединения; внутренний номер до подписания необязателен | FR-018/AC-18, FR-048/AC-48 |
-| updateAccessionAgreement | Указать/исправить внутренний номер до подписания; только Владелец платформы | FR-018/AC-18, FR-048/AC-48 |
-| markAccessionAgreementSigned | Зафиксировать подписание; номер обязателен | FR-018/AC-18, FR-048/AC-48 |
-| getAccessionAgreement | Получить договор и его состояние | FR-018/019 |
-| getAccessionRegistrationReference | Закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: agreementId, подтверждённый тип, ownerOrganizationId и joiningOrganizationId; остальные реквизиты не раскрываются | FR-049 |
-| activateParticipation | Активировать новый период при effective_date, действующем договоре и TenantReady | FR-020/AC-20 |
-| terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 |
-| getOrganizationParticipation | Получить текущий и исторические периоды участия | FR-019/020 |
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| registerAccessionAgreement | Создать договор присоединения; внутренний номер до подписания необязателен | FR-018/AC-18, FR-048/AC-48 | ACC-01, ACC-08 |
+| updateAccessionAgreement | Указать/исправить внутренний номер до подписания; только Владелец платформы | FR-018/AC-18, FR-048/AC-48 | ACC-08–10, ACC-14, ACC-18–19 |
+| markAccessionAgreementSigned | Зафиксировать подписание; номер обязателен | FR-018/AC-18, FR-048/AC-48 | ACC-11–12, ACC-15–18 |
+| getAccessionAgreement | Получить договор и его состояние | FR-018/AC-18, FR-019/AC-19 | ACC-01, ACC-08–12 |
+| getAccessionRegistrationReference | Закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: agreementId, подтверждённый тип, ownerOrganizationId и joiningOrganizationId; остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
+| activateParticipation | Активировать новый период при effective_date, действующем договоре и TenantReady | FR-020/AC-20 | ACC-02–05 |
+| terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 | ACC-06–07, ACC-20–21 |
+| getOrganizationParticipation | Получить текущий и исторический периоды участия | FR-019/AC-19, FR-020/AC-20 | ACC-04–07 |
 
 Команды проверяют service identity, Actor Context, permission и scope по 06.03/06.07. owner_organization_id договора присоединения назначается сервером из платформенного контура и не принимается от клиента. updateAccessionAgreement и markAccessionAgreementSigned требуют If-Match по version; версия integer увеличивается при каждом успешном изменении, включая фиксацию signed_at; её итоговое значение передаётся в Event Envelope как aggregateVersion. Идемпотентность применяется по общим правилам. Внешний юридический номер регистрируется непосредственно в Document Registry; при формировании представления договора его номер, источник и дата читаются из Document Registry и не становятся собственными данными Participation. Tenant Lifecycle вызывается для подтверждения готовности; его данные не читаются напрямую.
 
