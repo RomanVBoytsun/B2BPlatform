@@ -265,14 +265,14 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 
 ## 9. Фактические результаты автоматической проверки
 
-- **19.12.2026 — успешно:** GitHub Actions `Technical contract validation`, run `50394576812`, commit `212587dedf2437fda1ea395e7b0a4755feb6ce8f`. 
+- **19.12.2026 — успешно:** GitHub Actions `Technical contract validation`, run `50394861237`, commit `580c717a4afb2dee75f9ad1a0a1dd0c6ddea141b`. 
 - Все 12 OpenAPI 3.1 drafts прошли проверку спецификации, включая разрешение локальных ссылок.
 - Все 40 JSON Schema прошли проверку метасхемой Draft 2020-12.
-- Проверено 102 значения `operationId`; дубликатов не обнаружено. Набор полностью совпадает с 06.34 API inventory: отсутствующих и лишних operationId нет.
+- Проверено 102 значения `operationId`; дубликатов не обнаружено. Набор полностью совпадает с 06.34 API inventory: отсутствующих и лишних operationId нет. Это соответствие проверяется автоматически как API-V07.
 - Каталог событий автоматически сверяется со схемами: 41 eventType (38 межсервисных, 3 внутренних), 39 payload-схем и 1 общий envelope; все межсервисные события покрыты, два события без отдельной схемы явно классифицированы как внутренние.
 - Все 18 SQL-файлов из каталога `sql` прошли синтаксический разбор PostgreSQL parser `pglast`. В ходе проверки исправлено некорректное dollar quoting двух PL/pgSQL-функций Communication DDL.
 - Все 12 активных сервисных DDL drafts успешно выполнены на PostgreSQL 18.7: для каждого сервиса создана отдельная тестовая БД, применён `shared-infrastructure-v1.0.2.sql`, затем доменный DDL соответствующего сервиса. После применения проверено наличие всех ожидаемых предметных таблиц и четырёх инфраструктурных таблиц Outbox/OutboxDelivery/Inbox/Idempotency в каждой БД. Устаревшие объединённые drafts и upgrade scripts в этот прогон не включались. Результат: GitHub Actions `Technical contract validation`, run `50393899792`, commit `3c91b2ca28b413eb07c9cb746750ae865c2b6cc5`.
-- **19.12.2026 — успешно:** GitHub Actions `Markdown links`, run `50394576845`, commit `212587dedf2437fda1ea395e7b0a4755feb6ce8f`; проверено 2 501 Markdown-ссылок, ошибок нет.
+- **19.12.2026 — успешно:** GitHub Actions `Markdown links`, run `50394861179`, commit `580c717a4afb2dee75f9ad1a0a1dd0c6ddea141b`; проверено 2 501 Markdown-ссылок, ошибок нет.
 - **Отдельно не проверено:** EF Core Migration Bundles и upgrade path существующих БД, seed data, предметные проверки ограничений/триггеров, соответствие payload реальным примерам событий, producer/consumer compatibility, интеграционные/E2E, нагрузочные и отказные испытания.
 
 ## 10. Что не подтверждено настоящим документом
