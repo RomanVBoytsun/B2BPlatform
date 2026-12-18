@@ -118,6 +118,10 @@ DECLARE
     v_contract_id uuid;
     v_status text;
 BEGIN
+    IF TG_TABLE_NAME = 'contract_party' AND TG_OP IN ('UPDATE', 'DELETE') THEN
+        RAISE EXCEPTION 'Contract parties are immutable after creation'
+            USING ERRCODE = '23514';
+    END IF;
     v_contract_id := COALESCE(NEW.contract_id, OLD.contract_id);
     SELECT status INTO v_status
       FROM app.contract
@@ -140,6 +144,10 @@ FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 CREATE TRIGGER trg_contract_party_approval_frozen
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
 FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
+
+CREATE TRIGGER trg_contract_party_no_truncate
+BEFORE TRUNCATE ON app.contract_party
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
 
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
@@ -170,6 +178,10 @@ CREATE TRIGGER trg_contract_party_snapshot_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party_snapshot
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
+CREATE TRIGGER trg_contract_party_snapshot_no_truncate
+BEFORE TRUNCATE ON app.contract_party_snapshot
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
+
 CREATE TABLE app.contract_representative (
     representative_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
@@ -183,6 +195,10 @@ CREATE INDEX ix_contract_representative_party
 CREATE TRIGGER trg_contract_representative_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_representative
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
+CREATE TRIGGER trg_contract_representative_no_truncate
+BEFORE TRUNCATE ON app.contract_representative
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
 
 CREATE TRIGGER trg_contract_representative_approval_frozen
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_representative
@@ -202,6 +218,10 @@ CREATE TRIGGER trg_contract_signatory_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_signatory
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
+CREATE TRIGGER trg_contract_signatory_no_truncate
+BEFORE TRUNCATE ON app.contract_signatory
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
+
 CREATE TRIGGER trg_contract_signatory_approval_frozen
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_signatory
 FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
@@ -215,6 +235,10 @@ CREATE TABLE app.contract_terms (
 CREATE TRIGGER trg_contract_terms_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_terms
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
+CREATE TRIGGER trg_contract_terms_no_truncate
+BEFORE TRUNCATE ON app.contract_terms
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
 
 CREATE TRIGGER trg_contract_terms_approval_frozen
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_terms
@@ -254,6 +278,17 @@ CREATE TABLE app.contract_history (
 CREATE INDEX ix_contract_history_contract_time
     ON app.contract_history (contract_id, occurred_at DESC);
 
+CREATE OR REPLACE FUNCTION app.prevent_contract_content_truncate()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+BEGIN
+    RAISE EXCEPTION 'Contract content tables cannot be truncated'
+        USING ERRCODE = '23514';
+    RETURN NULL;
+END;
+$;
+
 CREATE OR REPLACE FUNCTION app.prevent_contract_history_mutation()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -268,6 +303,10 @@ $;
 CREATE TRIGGER trg_contract_history_append_only
 BEFORE UPDATE OR DELETE ON app.contract_history
 FOR EACH ROW EXECUTE FUNCTION app.prevent_contract_history_mutation();
+
+CREATE TRIGGER trg_contract_history_no_truncate
+BEFORE TRUNCATE ON app.contract_history
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_history_mutation();
 
 
 
