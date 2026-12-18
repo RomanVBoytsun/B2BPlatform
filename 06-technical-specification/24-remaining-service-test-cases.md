@@ -117,6 +117,7 @@
 | DOC-83 | Проверить security и Actor Context parameters для listDocumentCards, createDocumentCard и verifyDocumentCardReference | listDocumentCards доступна пользователю по bearerAuth без Actor headers; createDocumentCard и verifyDocumentCardReference доступны только доверенному serviceAuth и требуют X-Actor-Id/X-Organization-Id при пользовательской инициативе |
 | DOC-84 | Проверить аудиторские сообщения выдачи внутреннего и регистрации внешнего номера | Эти факты не публикуются под `document.registered.v1`; до закрытия S08-Q04 их eventType/envelope/payload mapping не считается утверждённым и не реализуется по предположению |
 | DOC-85 | Сверить межсервисную матрицу registration-reference API с FR-048/FR-049 | Вызовы getContractRegistrationReference и getAccessionRegistrationReference трассируются на FR-048 для внутренней нумерации и FR-049 для внешней регистрации |
+| DOC-86 | Сверить инвентаризацию operationId в 06.34 с 12 актуальными OpenAPI drafts | Все operationId перечислены без пропусков и устаревших операций; общее число соответствует фактическим YAML-контрактам (100 на момент проверки) |
 
 ## 4. Workflow & Approval
 
