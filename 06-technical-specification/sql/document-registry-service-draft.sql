@@ -1,6 +1,5 @@
 -- Document Registry Service database: draft DDL for review, not a migration.
--- NumberSeries is a DDD aggregate. Its physical sequence/counter representation
--- is intentionally not defined until fixed number formats/rules are approved (S08-Q01).
+-- Internal contract numbers are manually entered and owned by Contract / Participation & Accession.
 -- DocumentCard field requiredness is not specified by FR-047; user-supplied fields
 -- remain nullable in this draft pending confirmation (S08-Q02).
 CREATE SCHEMA IF NOT EXISTS app;
