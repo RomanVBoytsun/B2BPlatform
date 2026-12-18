@@ -35,6 +35,29 @@ paths:
         '409':
           $ref: '#/components/responses/Conflict'
   /api/v1/accession-agreements/{agreementId}:
+    patch:
+      operationId: updateAccessionAgreement
+      summary: Указать или исправить внутренний номер до подписания
+      description: Только уполномоченный сотрудник организации-владельца договора (Владелец платформы) может изменить internalNumber. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
+      parameters:
+        - $ref: '#/components/parameters/AgreementId'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AccessionAgreementUpdate' }
+      responses:
+        '200':
+          description: Договор обновлён
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccessionAgreement' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
     parameters:
       - $ref: '#/components/parameters/AgreementId'
     get:
@@ -54,6 +77,35 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+  /api/v1/accession-agreements/{agreementId}/mark-signed:
+    post:
+      operationId: markAccessionAgreementSigned
+      summary: Зафиксировать факт подписания договора присоединения
+      description: Подписание допускается только при наличии внутреннего номера. После подписания номер неизменяем.
+      parameters:
+        - $ref: '#/components/parameters/AgreementId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [signedAt]
+              properties:
+                signedAt: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Подписание зафиксировано
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AccessionAgreement' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
   /internal/api/v1/accession-agreements/{agreementId}/registration-reference:
     get:
       operationId: getAccessionRegistrationReference
@@ -180,7 +232,7 @@ components:
     AccessionAgreementCreate:
       type: object
       additionalProperties: false
-      required: [joiningOrganizationId, effectiveDate, internalNumber]
+      required: [joiningOrganizationId, effectiveDate]
       properties:
         joiningOrganizationId:
           type: string
@@ -191,18 +243,26 @@ components:
         internalNumber:
           type: string
           minLength: 1
-          description: Внутренний номер, вручную указанный Владельцем.
+          description: Необязателен до подписания; изменяется только Владельцем платформы.
+    AccessionAgreementUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      required: [internalNumber]
+      properties:
+        internalNumber: { type: [string, 'null'], minLength: 1, description: Только владелец; допускается до подписания }
     AccessionAgreement:
       type: object
       additionalProperties: false
-      required: [agreementId, ownerOrganizationId, joiningOrganizationId, effectiveDate, internalNumber, state]
+      required: [agreementId, ownerOrganizationId, joiningOrganizationId, effectiveDate, state]
       properties:
         agreementId: { type: string, format: uuid, readOnly: true }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         joiningOrganizationId: { type: string, format: uuid, readOnly: true }
         effectiveDate: { type: string, format: date }
         terminationDate: { type: [string, 'null'], format: date }
-        internalNumber: { type: string, minLength: 1, description: Внутренний номер Владельца, указанный вручную }
+        internalNumber: { type: [string, 'null'], minLength: 1, description: Может отсутствовать до подписания; после signedAt обязателен и неизменяем }
+        signedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         externalLegalNumbers:
           type: array
           readOnly: true
