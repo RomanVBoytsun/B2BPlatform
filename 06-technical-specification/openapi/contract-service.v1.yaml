@@ -435,7 +435,6 @@ components:
         conclusionDate: { type: [string, 'null'], format: date }
         registrationDate: { type: [string, 'null'], format: date }
         effectiveDate: { type: [string, 'null'], format: date }
-        internalNumber: { type: string, minLength: 1 }
         terms: { $ref: '#/components/schemas/ContractTerms' }
         representatives:
           type: array
