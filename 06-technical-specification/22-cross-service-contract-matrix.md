@@ -27,7 +27,8 @@
 | Access Management | Counterparty | Согласовать отображаемый признак Клиент с ClientGrant | Command/event; схема подлежит утверждению | FR-026–027 |
 | Contract | Workflow & Approval | Запустить процесс и получить итог | Command + result event | FR-046, 050–051 |
 | Workflow & Approval | Workspace | Создать/обновить/закрыть задачи | Outbox event | FR-040, 052–055 |
-| Workflow & Approval | Contract | Передать итог независимого маршрута | Internal command/event | FR-046, 050–051 |
+| Workflow & Approval | Independent Audit | Передать обязательный аудиторский факт итогового решения | Outbox → `acceptAuditEvent`; синхронный ACK после устойчивой фиксации | FR-030, FR-046, FR-050–051, ADR-132 |
+| Workflow & Approval | Contract | Передать итог независимых маршрутов обеих сторон только после ACK Independent Audit | Internal HTTPS command `applyApprovalResult` с approvalRevision; Contract повторно проверяет ревизию и меняет статус в собственной БД | FR-046, 050–051, ADR-132 |
 | Contract | Document Registry | `registerDocumentForContract`: создать DocumentCard с Idempotency-Key, получить document_id; затем сохранить ContractDocumentReference в собственной БД | HTTPS API с bearer/service identity и Actor Context по API-012; две локальные транзакции, безопасный повтор | FR-047 |
 | Document Registry | Contract | Проверить договор организации перевозок и получить обе стороны перед регистрацией/чтением внешнего юридического номера | Закрытый HTTPS GET `getContractRegistrationReference`; возвращает customerOrganizationId и executorOrganizationId; service identity + Actor Context по API-012 при пользовательской инициативе | FR-044, FR-049 |
 | Contract | Document Registry | Зарегистрировать/получить список внешних юридических номеров договора организации перевозок от имени стороны, определённой Actor Context; уникальность по организация-регистратор + вид документа + номер | HTTPS API; service identity + проверенный Actor Context | FR-044, FR-049 |
@@ -40,7 +41,7 @@
 
 ## Обязательные свойства
 
-Workflow запускает и возвращает результаты по approvalRevision, не contractVersion. Contract применяет итог только своей текущей ревизии; события и локальные FK обеспечивают идентичность экземпляра.
+Workflow запускает и возвращает результаты по approvalRevision, не contractVersion. Перед окончательным результатом Workflow получает устойчивый ACK Independent Audit по ADR-132. До ACK Contract остаётся ON_APPROVAL. После ACK Contract применяет итог только своей текущей ревизии; события и локальные FK обеспечивают идентичность экземпляра. `approval.route-completed.v1` передаёт routeState COMPLETED или REJECTED согласно модели ProcessRoute.
 
 1. Producer владеет семантикой события и версией схемы.
 2. Consumer не изменяет данные producer напрямую.
@@ -62,6 +63,10 @@ Workflow запускает и возвращает результаты по ap
 - События задач и восстановление TaskProjection.
 - Каталог AuditEvent и классификация критических операций.
 
+
+### Завершение согласования и аудиторское подтверждение
+
+Workflow фиксирует завершение независимых маршрутов обеих сторон и формирует обязательный аудиторский факт. До устойчивого ACK от `acceptAuditEvent` окончательный результат не передаётся Contract. После ACK Workflow вызывает `applyApprovalResult` с `approvalRevision`; Contract проверяет актуальную ревизию и самостоятельно меняет статус. Повторная доставка и ACK идемпотентны. При недоступности Independent Audit договор остаётся ON_APPROVAL.
 
 ### Прекращение участия организации
 
