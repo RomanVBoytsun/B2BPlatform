@@ -103,6 +103,7 @@
 | DOC-69 | Передать неподдерживаемый registeredObjectType в команды/запросы Document Registry | OpenAPI schema отклоняет значение; сервер дополнительно сверяет тип с owner reference API; данные не создаются и не читаются |
 | DOC-70 | Проверить retry после 500/503 для Query и Command | Query повторяется после безопасной проверки/восстановления без Idempotency-Key; Command при неизвестном исходе сверяется по operation_id и повторяется только с прежним Idempotency-Key |
 | DOC-71 | Передать malformed UUID/неподдерживаемый фильтр в list/get/reference/listExternal операции | OpenAPI возвращает 400 VALIDATION_ERROR; невалидный запрос не обращается к данным и не раскрывает наличие объекта |
+| DOC-72 | Проверить registration-reference API Contract и Participation при malformed UUID, внутренней ошибке и недоступности зависимости | Оба owner API документируют 400/401/403/404/500/503 с соответствующими общими схемами ошибок |
 
 ## 4. Workflow & Approval
 
