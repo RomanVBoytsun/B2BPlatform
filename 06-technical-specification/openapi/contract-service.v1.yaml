@@ -67,10 +67,7 @@ paths:
     get:
       operationId: getContract
       summary: Получить карточку договора
-      description: Пользовательское чтение проверяет contract.read и scope. Для доверенного вызова от Document Registry при проверке целевого объекта допускается serviceAuth; вызывающий передаёт проверяемый Actor Context по API-012, Contract самостоятельно подтверждает существование, тип и ownerOrganizationId.
-      security:
-        - bearerAuth: []
-        - serviceAuth: []
+      description: Пользовательское чтение проверяет contract.read и scope.
       responses:
         '200':
           description: Карточка в разрешённом scope
@@ -101,6 +98,31 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /internal/api/v1/contracts/{contractId}/registration-reference:
+    get:
+      operationId: getContractRegistrationReference
+      summary: Подтвердить договорный объект для регистрации внешнего номера
+      description: Закрытый вызов Document Registry. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются только contractId, contractType и ownerOrganizationId, без остальных реквизитов договора.
+      security:
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+      responses:
+        '200':
+          description: Подтверждённый объект договора
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [contractId, contractType, ownerOrganizationId]
+                properties:
+                  contractId: { type: string, format: uuid }
+                  contractType: { type: string, const: TRANSPORT_ORGANIZATION }
+                  ownerOrganizationId: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /api/v1/contracts/{contractId}/submit-for-approval:
     post:
       operationId: submitContractForApproval
