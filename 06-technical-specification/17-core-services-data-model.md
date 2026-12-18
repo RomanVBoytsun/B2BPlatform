@@ -219,7 +219,7 @@ Keycloak владеет внешней Account, паролями, OIDC-сесс�
 
 ExternalIdentityLink: identity_link_id, user_id, issuer, subject, linked_at. issuer+subject уникальны. subject принимается только после проверки OIDC-токена.
 
-FR-009: у одного Person не более одной действующей Account. В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на активную Account для Person. Прекращённая Account сохраняется; повторная действующая Account допускается после прекращения предыдущей. Это не устанавливает правило один Person — один User.
+FR-009: у одного Person не более одной действующей Account. В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется; повторная действующая Account допускается после прекращения предыдущей. Это не устанавливает правило один Person — один User.
 
 Пароли, password hashes, access/refresh tokens и session data в предметной БД не хранятся.
 
