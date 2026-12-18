@@ -31,7 +31,7 @@
 | Tenant Lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
 | Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; resolveUserByExternalIdentity; getAccountState; getAccountOperation; initiateAccountRecovery |
 | Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit |
-| Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization |
+| Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization; listCounterpartyContracts; listCounterpartyDocuments |
 | Contract | listContracts; createTransportContract; getContract; updateContractDraft; submitContractForApproval; markContractSigned; completeContract |
 | Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; assignInternalDocumentNumber; registerExternalLegalNumber; linkDocumentToContract |
 | Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
@@ -39,7 +39,18 @@
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 88 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 90 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+
+### Дополнительные проверки Counterparty
+
+- Создание локальной карточки не создаёт Organization, Tenant или ClientGrant.
+- Связывание допускается только после успешного чтения существующей Organization через Organization Service; случайный UUID и несуществующая запись отклоняются.
+- Уникальность локальной карточки по паре owner_organization_id + organization_id не предполагается до закрытия Q-010.
+- Две карточки разных Исполнителей, связанные с одной Organization, сохраняют независимые локальные данные.
+- Связи Contract/Document Registry содержат только внешние ID; прямой доступ к чужим БД и изменение чужих объектов запрещены.
+- Дубликаты и запоздавшие access.client-granted/revoking/revoked события не должны восстанавливать устаревший ClientFlag; проверяется access_version и Inbox deduplication.
+- clientFlag не используется как источник авторизации; после отзыва защищённый запрос отклоняется Access Management независимо от состояния локальной проекции.
+- Q-010 поля контактов и локальных хозяйственных сведений не добавляются в реализацию до отдельного решения.
 
 ## 3. Универсальная матрица тестов для каждой операции
 
