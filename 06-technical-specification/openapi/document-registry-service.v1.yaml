@@ -286,7 +286,18 @@ components:
       additionalProperties: false
       required: [code, message, correlationId]
       properties:
-        code: { type: string }
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - AUTHENTICATION_REQUIRED
+            - PERMISSION_DENIED
+            - RESOURCE_NOT_FOUND
+            - IDEMPOTENCY_KEY_REUSED
+            - EXTERNAL_NUMBER_CONFLICT
+            - INTERNAL_NUMBER_CONFLICT
+            - INTERNAL_ERROR
+            - DEPENDENCY_UNAVAILABLE
         message: { type: string }
         correlationId: { type: string, format: uuid }
   responses:
