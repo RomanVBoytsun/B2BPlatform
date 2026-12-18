@@ -11,7 +11,8 @@ paths:
     post:
       operationId: registerAccessionAgreement
       summary: Зарегистрировать договор присоединения
-      description: Действие уполномоченного сотрудника Владельца. ownerOrganizationId определяется сервером из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок.
+      description: Действие уполномоченного сотрудника Владельца с accession.manage. ownerOrganizationId определяется сервером из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок.
+      x-required-permissions: [accession.manage]
       tags: [Accession]
       requestBody:
         required: true
@@ -38,7 +39,8 @@ paths:
     patch:
       operationId: updateAccessionAgreement
       summary: Указать или исправить внутренний номер до подписания
-      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context может изменить internalNumber. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
+      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context с accession.internal_number.update может изменить internalNumber. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
+      x-required-permissions: [accession.internal_number.update]
       parameters:
         - $ref: '#/components/parameters/AgreementId'
         - $ref: '#/components/parameters/IfMatch'
@@ -81,7 +83,8 @@ paths:
     post:
       operationId: markAccessionAgreementSigned
       summary: Зафиксировать факт подписания договора присоединения
-      description: Только уполномоченный пользователь Владельца платформы из проверенного Actor Context может подписать договор. Требуются актуальный If-Match/version и непустой internalNumber; signedAt и Outbox фиксируются атомарно.
+      description: Только уполномоченный пользователь Владельца платформы из проверенного Actor Context с accession.mark_signed может подписать договор. Требуются актуальный If-Match/version и непустой internalNumber; signedAt и Outbox фиксируются атомарно.
+      x-required-permissions: [accession.mark_signed]
       description: Подписание допускается только при наличии внутреннего номера. После подписания номер неизменяем.
       parameters:
         - $ref: '#/components/parameters/AgreementId'
