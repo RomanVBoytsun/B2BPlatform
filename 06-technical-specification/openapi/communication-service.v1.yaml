@@ -90,6 +90,7 @@ paths:
     get:
       operationId: listChatMessages
       summary: Получить доступную текстовую историю
+      description: "Cursor-based выдача в стабильном хронологическом порядке по createdAt, messageId; cursor продолжает выборку после последнего элемента предыдущей страницы. Размер страницы не настраивается клиентом. Доступ к диалогу повторно проверяется на каждом запросе."
       parameters:
         - name: cursor
           in: query
