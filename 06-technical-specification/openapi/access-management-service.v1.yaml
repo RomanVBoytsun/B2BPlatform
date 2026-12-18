@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Access Management Service API
   version: 1.0.0-draft
-  description: Проект API для согласования. Permission matrix должна быть утверждена отдельно.
+  description: API прототипа. Только три системные роли; организационные роли и редактирование их permissions не входят в Этап 0. Permission matrix утверждается отдельно.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -14,7 +14,7 @@ paths:
       tags: [Roles]
       responses:
         '200':
-          description: Фиксированные роли
+          description: Фиксированные системные роли
           content:
             application/json:
               schema:
@@ -114,6 +114,106 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /api/v1/roles/{roleCode}/permissions:
+    parameters:
+      - name: roleCode
+        in: path
+        required: true
+        schema: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+    get:
+      operationId: listRolePermissions
+      summary: Получить системные permissions фиксированной роли
+      responses:
+        '200':
+          description: Фиксированный набор разрешений системной роли
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [roleCode, permissions]
+                properties:
+                  roleCode: { type: string }
+                  permissions:
+                    type: array
+                    items: { $ref: '#/components/schemas/Permission' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/users/{userId}/effective-permissions:
+    get:
+      operationId: getEffectivePermissions
+      summary: Получить эффективные permissions пользователя в своей организации
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+    responses:
+      '200':
+        description: Объединение разрешений действующих назначений
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [userId, permissions]
+              properties:
+                userId: { type: string, format: uuid }
+                permissions:
+                  type: array
+                  items: { $ref: '#/components/schemas/Permission' }
+      '401': { $ref: '#/components/responses/Unauthorized' }
+      '403': { $ref: '#/components/responses/Forbidden' }
+  /internal/api/v1/permissions/evaluate:
+    post:
+      operationId: evaluatePermission
+      summary: Проверить permission для пользователя, ресурса и действия
+      description: Только доверенный backend/service identity. Переданный Actor Context проверяется и не заменяет permission evaluation.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [userId, organizationId, resourceCode, actionCode]
+              properties:
+                userId: { type: string, format: uuid }
+                organizationId: { type: string, format: uuid }
+                resourceCode: { type: string }
+                actionCode: { type: string }
+                objectId: { type: [string, 'null'] }
+      responses:
+        '200':
+          description: Результат проверки
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [allowed]
+                properties:
+                  allowed: { type: boolean }
+                  reasonCode: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/role-assignments/{assignmentId}:
+    get:
+      operationId: getRoleAssignment
+      summary: Получить назначение роли
+      parameters:
+        - name: assignmentId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Назначение роли
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RoleAssignment' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /api/v1/client-grants:
     post:
       operationId: grantClientAccess
@@ -266,15 +366,27 @@ components:
       properties:
         roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
         displayName: { type: string, readOnly: true }
+    Permission:
+      type: object
+      additionalProperties: false
+      required: [permissionCode, resourceCode, actionCode]
+      properties:
+        permissionCode: { type: string }
+        resourceCode: { type: string }
+        actionCode: { type: string }
+        description: { type: string }
     RoleAssignment:
       type: object
       additionalProperties: false
-      required: [assignmentId, userId, roleCode, state]
+      required: [assignmentId, userId, roleCode, state, version]
       properties:
         assignmentId: { type: string, format: uuid, readOnly: true }
         userId: { type: string, format: uuid, readOnly: true }
         roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
-        state: { type: string, enum: [ACTIVE, REVOKED] }
+        state: { type: string, enum: [PENDING_AUDIT, ACTIVE, REVOKING, REVOKED] }
+        version: { type: integer, minimum: 1, readOnly: true }
+        auditAcknowledgedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        revocationStartedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         assignedAt: { type: string, format: date-time, readOnly: true }
         revokedAt: { type: [string, 'null'], format: date-time, readOnly: true }
     ClientGrantCreate:
@@ -293,12 +405,15 @@ components:
     ClientGrant:
       type: object
       additionalProperties: false
-      required: [grantId, executorOrganizationId, clientOrganizationId, state, accessVersion]
+      required: [grantId, executorOrganizationId, clientOrganizationId, state, accessVersion, version]
       properties:
         grantId: { type: string, format: uuid, readOnly: true }
         executorOrganizationId: { type: string, format: uuid, readOnly: true }
         clientOrganizationId: { type: string, format: uuid }
-        state: { type: string, enum: [ACTIVE, REVOKING, REVOKED] }
+        state: { type: string, enum: [PENDING_AUDIT, ACTIVE, REVOKING, REVOKED] }
+        version: { type: integer, minimum: 1, readOnly: true }
+        auditAcknowledgedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        revocationStartedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         accessVersion: { type: integer, minimum: 1, readOnly: true }
         grantedAt: { type: string, format: date-time, readOnly: true }
         revokedAt: { type: [string, 'null'], format: date-time, readOnly: true }
@@ -321,6 +436,9 @@ components:
         state: { type: string, enum: [ACQUIRED, RELEASED] }
         acquiredAt: { type: string, format: date-time }
         releasedAt: { type: [string, 'null'], format: date-time }
+        reconciliationState: { type: string, enum: [NOT_REQUIRED, PENDING, CONFIRMED_COMPLETED, CONFIRMED_CANCELLED] }
+        reconciledAt: { type: [string, 'null'], format: date-time }
+        reconciliationEvidenceId: { type: [string, 'null'] }
     ApiError:
       type: object
       required: [code, message, correlationId]
