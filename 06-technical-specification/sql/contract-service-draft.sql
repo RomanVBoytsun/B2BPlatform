@@ -6,6 +6,7 @@ CREATE TABLE app.contract (
     contract_id uuid PRIMARY KEY,
     contract_type text NOT NULL CHECK (contract_type = 'TRANSPORT_ORGANIZATION'),
     internal_number text NOT NULL,
+    CONSTRAINT ck_contract_internal_number_nonempty CHECK (char_length(internal_number) >= 1),
     name text NOT NULL,
     subject text NOT NULL,
     conclusion_date date,
