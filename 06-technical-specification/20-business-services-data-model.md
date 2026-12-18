@@ -14,7 +14,7 @@ ContractPartySnapshot хранит реквизиты стороны, отраж
 
 AccessionAgreement содержит идентификатор, owner_organization_id, joining_organization_id, даты и состояние договора. Внутренние номера принадлежат Document Registry и представлены в Participation как коллекция AccessionInternalNumber (numbering_organization_id + assigned_number); в рамках Б3 каждая организационная БД Participation & Accession хранит номер своей организации. Внешние юридические номера, источники и даты принадлежат Document Registry и возвращаются коллекцией текущей стороны без авторитетного хранения в Participation.
 
-## 2. Document Registry Service
+## 3. Document Registry Service
 
 DocumentCard — агрегат учётной карточки. Содержит идентификатор, вид документа, номер исходного документа (если применимо), дату, автора/отправителя, организацию-владельца, статус и ответственного сотрудника. FR-047 перечисляет состав реквизитов, но не устанавливает обязательность каждого пользовательского поля; до уточнения по S08-Q02 их nullable/required не выводится из чернового DDL. Идентификатор и владелец задаются системой.
 
@@ -26,7 +26,7 @@ ExternalLegalNumber — зарегистрированное значение, �
 
 Файлы, сканы, содержание, версии и вложения не входят в прототип.
 
-## 3. Workflow & Approval
+## 4. Workflow & Approval
 
 ProcessInstance содержит process_instance_id, contract_id, contract_version, process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome.
 
@@ -38,13 +38,13 @@ ApprovalDecision содержит decision_id, step_id, process_instance_id, con
 
 Точные состояния процесса/шага и фиксированные маршруты требуют утверждения; пользовательский конструктор не создаётся.
 
-## 4. Workspace
+## 5. Workspace
 
 TaskProjection содержит устойчивый task_id, source_step_id, process_instance_id, contract_id, organization_id, assigned_user_id/role reference, task_state, created_at, updated_at. Workspace не владеет решением: authoritative state принадлежит Workflow.
 
 Dashboard хранит только настройки, прямо предусмотренные FR-052; произвольный конструктор и виджеты не вводятся.
 
-## 5. Communication
+## 6. Communication
 
 Chat: chat_id, chat_type (internal/interorganization), organizational scope или pair scope, created_at, state, basis_reference.
 
@@ -54,10 +54,10 @@ Message: message_id, chat_id, sender_user_id, sender_organization_id, text, crea
 
 Notification: notification_id, recipient_user_id, event_category W190–W197, source_reference, occurred_at, importance, relevance, delivery_state, read_at, processed_state. Состояние прочтения персонально адресату; доставка и прочтение раздельны.
 
-## 6. Independent Audit
+## 7. Independent Audit
 
 AuditEvent содержит audit_event_id, event_id, producer_service_id, category, actor_reference, organization_id, object_type, object_id, occurred_at, operation_id/correlation_id, result. FR-030 требует категорию, субъекта, организацию, объект, время и результат. Дополнительные поля нужны для аутентификации источника и дедупликации. Пароли, токены, секреты и полное содержимое чатов не включаются.
 
-## 7. Нерешённые детали
+## 8. Нерешённые детали
 
 Q-010 уточняет локальные хозяйственные сведения и контактные данные контрагента. Состояния ProcessInstance/Route/Step и фиксированные маршруты должны быть утверждены до выпуска миграций Workflow. Лимиты текста и сроки хранения сообщений/уведомлений требуют решения.
