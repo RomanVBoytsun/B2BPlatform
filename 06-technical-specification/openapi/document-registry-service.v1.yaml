@@ -290,8 +290,8 @@ components:
           enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
           description: Target object type; must be confirmed by the owner service reference API.
         registeredObjectId: { type: string, format: uuid }
-        externalNumber: { type: string, minLength: 1 }
-        source: { type: string, minLength: 1 }
+        externalNumber: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        source: { type: string, minLength: 1, pattern: '.*\\S.*' }
         externalNumberDate: { type: string, format: date }
     ExternalLegalNumber:
       type: object
