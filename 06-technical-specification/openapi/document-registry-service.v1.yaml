@@ -153,7 +153,7 @@ paths:
           schema: { type: string, format: uuid }
       responses:
         '200':
-          description: Внешние юридические номера, источник и дата, зарегистрированные текущей стороной
+          description: Полный набор внешних юридических номеров, источников и дат текущей стороны; пагинация в прототипе не применяется
           content:
             application/json:
               schema:
