@@ -77,7 +77,7 @@
 | Сервисные спецификации | 12/12 | Есть; требуют финальной детализации |
 | OpenAPI 3.1 drafts | 12/12 | Counterparty ограничен подтверждёнными FR полями; все требуют lint/review |
 | DDL drafts | 12/12 сервисных контуров | Отдельные черновики; не EF Core migrations и не проверены на целевых БД |
-| JSON Schema | 11 payload + 1 envelope | JSON синтаксис проверен; полный каталог событий не покрыт |
+| JSON Schema | 13 payload + 1 envelope | JSON синтаксис проверен; каталог содержит 41 eventType, payload-схемы покрывают только 13; полная валидация и producer/consumer compatibility не выполнены |
 | Каталог API-операций | 12/12 | Не все операции имеют окончательные DTO и operation-level AC |
 | Тестовые сценарии | 12/12 | Не все преобразованы в исполняемые contract/integration tests |
 | Permission catalog | Базовая матрица согласована | Специальные полномочия подписания и audit.read scope требуют отдельного решения |
