@@ -60,7 +60,8 @@ paths:
           $ref: '#/components/responses/NotFound'
     post:
       operationId: assignUserRole
-      summary: Назначить фиксированную роль
+      summary: Назначить фиксированную системную роль
+      description: Для критического назначения права вступают в силу только после обязательного подтверждения Independent Audit по ADR-132; до этого состояние PENDING_AUDIT.
       tags: [Roles]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -75,8 +76,8 @@ paths:
               properties:
                 roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
       responses:
-        '201':
-          description: Роль назначена
+        '202':
+          description: Назначение принято и ожидает обязательного подтверждения аудита; права ещё не предоставлены
           content:
             application/json:
               schema:
@@ -98,10 +99,11 @@ paths:
     post:
       operationId: revokeRoleAssignment
       summary: Отозвать назначение роли
+      description: Переход в REVOKING немедленно прекращает права, обеспечиваемые только этим назначением; REVOKED фиксируется после обязательного подтверждения аудита.
       tags: [Roles]
       responses:
-        '200':
-          description: Назначение отозвано
+        '202':
+          description: Отзыв начат; назначение находится в REVOKING
           content:
             application/json:
               schema:
@@ -147,21 +149,21 @@ paths:
           in: path
           required: true
           schema: { type: string, format: uuid }
-    responses:
-      '200':
-        description: Объединение разрешений действующих назначений
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [userId, permissions]
-              properties:
-                userId: { type: string, format: uuid }
-                permissions:
-                  type: array
-                  items: { $ref: '#/components/schemas/Permission' }
-      '401': { $ref: '#/components/responses/Unauthorized' }
-      '403': { $ref: '#/components/responses/Forbidden' }
+      responses:
+        '200':
+          description: Объединение разрешений действующих назначений
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [userId, permissions]
+                properties:
+                  userId: { type: string, format: uuid }
+                  permissions:
+                    type: array
+                    items: { $ref: '#/components/schemas/Permission' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /internal/api/v1/permissions/evaluate:
     post:
       operationId: evaluatePermission
@@ -218,7 +220,7 @@ paths:
     post:
       operationId: grantClientAccess
       summary: Предоставить доступ организации-Клиенту
-      description: Только уполномоченный Исполнитель. Требуется заключённый договор. Клиент не выдаёт доступ самому себе.
+      description: Только уполномоченный Исполнитель. Contract и Tenant Lifecycle должны подтвердить основание и готовность тенанта. До обязательного Audit acknowledgement Grant находится в PENDING_AUDIT и не предоставляет доступ. Клиент не выдаёт доступ самому себе.
       tags: [ClientAccess]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -229,8 +231,8 @@ paths:
             schema:
               $ref: '#/components/schemas/ClientGrantCreate'
       responses:
-        '201':
-          description: Доступ предоставлен
+        '202':
+          description: Решение о выдаче принято; ожидается обязательное подтверждение Independent Audit, Grant пока не ACTIVE
           content:
             application/json:
               schema:
@@ -275,6 +277,7 @@ paths:
     post:
       operationId: beginClientGrantRevocation
       summary: Начать отзыв клиентского доступа
+      description: Атомарно переводит Grant в REVOKING и увеличивает access_version; новые permit запрещаются. REVOKED возможен после завершения/сверки всех permit и обязательного Audit acknowledgement.
       tags: [ClientAccess]
       responses:
         '202':
