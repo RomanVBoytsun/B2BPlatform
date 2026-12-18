@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Contract Service API
   version: 1.0.0-draft
-  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. Внутренний номер выдаёт Document Registry.
+  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. Внутренний номер вручную указывает пользователь своей организации и хранит Contract Service.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -53,7 +53,7 @@ paths:
             schema: { $ref: '#/components/schemas/ContractCreate' }
       responses:
         '201':
-          description: Проект создан; внутренний номер получен от Document Registry
+          description: Проект создан; вручную указанный внутренний номер сохранён
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -403,11 +403,12 @@ components:
     ContractCreate:
       type: object
       additionalProperties: false
-      required: [contractType, customerOrganizationId, executorOrganizationId, name, subject, validFrom]
+      required: [contractType, customerOrganizationId, executorOrganizationId, internalNumber, name, subject, validFrom]
       properties:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
+        internalNumber: { type: string, minLength: 1, description: Внутренний номер, вручную указанный текущей организацией }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
         validFrom: { type: string, format: date }
@@ -415,6 +416,7 @@ components:
         conclusionDate: { type: [string, 'null'], format: date }
         registrationDate: { type: [string, 'null'], format: date }
         effectiveDate: { type: [string, 'null'], format: date }
+        internalNumber: { type: string, minLength: 1 }
         terms: { $ref: '#/components/schemas/ContractTerms' }
         representatives:
           type: array
@@ -472,22 +474,11 @@ components:
     Contract:
       type: object
       additionalProperties: false
-      required: [contractId, contractType, internalNumbers, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status, contractVersion]
+      required: [contractId, contractType, internalNumber, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status, contractVersion]
       properties:
         contractId: { type: string, format: uuid, readOnly: true }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        internalNumbers:
-          type: array
-          minItems: 1
-          readOnly: true
-          description: Обязательная коллекция внутренних номеров в контексте текущей организации; после регистрации содержит номер этой организации. В каждой отдельной БД Contract по ADR-127 хранится только номер этой организации; межорганизационная агрегация не выполняется.
-          items:
-            type: object
-            additionalProperties: false
-            required: [numberingOrganizationId, assignedNumber]
-            properties:
-              numberingOrganizationId: { type: string, format: uuid }
-              assignedNumber: { type: string }
+        internalNumber: { type: string, minLength: 1, description: Внутренний номер текущей организации }
         externalLegalNumbers:
           type: array
           readOnly: true
