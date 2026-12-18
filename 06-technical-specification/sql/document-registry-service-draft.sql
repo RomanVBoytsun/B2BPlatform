@@ -46,9 +46,7 @@ CREATE TABLE app.external_legal_number (
     registered_at date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT uq_external_number_scope
-        UNIQUE (owner_organization_id, registered_object_type, external_number),
-    CONSTRAINT uq_external_number_object
-        UNIQUE (registered_object_type, registered_object_id)
+        UNIQUE (owner_organization_id, registered_object_type, external_number)
 );
 
 -- Cross-service references (object IDs and employee IDs) have no cross-database FK.
