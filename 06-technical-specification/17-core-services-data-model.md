@@ -168,12 +168,12 @@ ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preser
 | tenant_id | UUID | Да | Тенант |
 | organization_id | UUID | Да | Организация |
 | service_id | Строковый код сервиса | Да | Сервис-владелец БД |
-| database_key | Внутренний ключ размещения | Да | Не connection string |
-| placement_state | Enum | Да | Состояние provisioning |
-| schema_version | Строка | После миграции | Версия схемы |
+| database_name | Физическое имя БД, вычисленное сервером | Да | Не принимается от клиента |
+| placement_state | Enum | Да | PROVISIONING / READY / MAINTENANCE / FAILED |
+| last_operation_id | UUID | Да | Последняя операция provisioning |
 | last_operation_id | UUID | Да | Последняя операция provisioning |
 
-Уникальность: одна актуальная запись размещения на пару organization_id + service_id. Реальное имя БД и секреты не передаются в пользовательские API и не отображаются клиенту. Конкретная структура каталога сверяется с ADR-127 и документом provisioning.
+Уникальность: одна актуальная запись размещения на пару organization_id + service_id. Каталог не хранит секреты, connection strings, адреса серверов или версию схемы. Источник версии миграций — история EF Core внутри соответствующей БД. Реальное имя БД не передаётся пользовательскому клиенту.
 
 ## 5. Workforce & Identity Link Service
 
