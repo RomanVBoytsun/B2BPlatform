@@ -57,7 +57,7 @@ CREATE INDEX ix_chat_message_history
 -- Participant organization must be one of the chat's permitted parties. This cross-row rule
 -- is enforced by a local trigger because a CHECK constraint cannot inspect app.chat.
 CREATE OR REPLACE FUNCTION app.enforce_chat_participant_scope()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
     c app.chat%ROWTYPE;
 BEGIN
@@ -71,7 +71,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER trg_chat_participant_scope
 BEFORE INSERT OR UPDATE OF chat_id, organization_id ON app.chat_participant
@@ -79,7 +79,7 @@ FOR EACH ROW EXECUTE FUNCTION app.enforce_chat_participant_scope();
 
 -- A message sender must be an active participant in the same chat and organization.
 CREATE OR REPLACE FUNCTION app.enforce_chat_message_sender()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     IF NOT EXISTS (
         SELECT 1 FROM app.chat_participant p
@@ -92,7 +92,7 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER trg_chat_message_sender
 BEFORE INSERT ON app.chat_message
