@@ -24,7 +24,6 @@
 | accession.manage | Договор присоединения | Регистрация/прекращение | Owner control plane |
 | accession.internal_number.update | Договор присоединения | Ввод/изменение внутреннего номера до подписания | Platform owner control plane / unsigned agreement |
 | accession.mark_signed | Договор присоединения | Фиксация факта подписания | Platform owner control plane / current version |
-| accession.mark_signed | Договор присоединения | Фиксация факта подписания | Platform owner control plane / current version |
 | tenant.read | Тенант | Просмотр состояния | Authorized Owner/own organization |
 | tenant.initialize | Тенант | Первичная настройка | Owner process / own organization in assigned steps |
 | counterparty.read | Контрагенты | Просмотр локальной карточки | Own organization |
