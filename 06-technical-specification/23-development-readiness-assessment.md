@@ -49,20 +49,20 @@
 
 ## 4. Оценка по микросервисам
 
-| № | Микросервис | Предыдущая оценка | Текущая оценка | Основной остаток |
+| № | Микросервис | Оценка готовности | Основной остаток |
 |---:|---|---:|---:|---|
-| 1 | Organization Service | — | 80% | Нормализация регистрационных данных, permissions, OpenAPI/DDL validation |
-| 2 | Participation & Accession Service | — | 78% | Финальные реквизиты, события, интеграции и миграции |
-| 3 | Tenant Lifecycle Service | — | 82% | Provisioning dependencies, failure/recovery и PostgreSQL validation |
-| 4 | Workforce & Identity Link Service | — | 78% | Account lifecycle, Keycloak compensation/recovery и permissions |
-| 5 | Access Management Service | — | 76% | Матрица ролей, Audit acknowledgement и concurrency/reconciliation tests |
-| 6 | Counterparty Service | — | 65% | Q-010 блокирует полный DTO и правила локальных карточек |
-| 7 | Contract Service | — | 75% | Snapshot model, Workflow contract и DDL/API validation |
-| 8 | Document Registry Service | — | 75% | S08-Q02–Q04 и проверка контрактов/DDL |
-| 9 | Workflow & Approval Service | — | 55% | Фиксированные маршруты, шаги, роли, состояния и точные контракты |
-| 10 | Workspace Service | — | 55% | TaskProjection, модель задач, события и фильтрация/пагинация |
-| 11 | Communication Service | — | 60% | Участники чатов, уведомления, события, лимиты, retention и retry |
-| 12 | Independent Audit Service | — | 55% | AuditEvent schema, полный каталог, permissions и retention |
+| 1 | Organization Service | 80% | Нормализация регистрационных данных, permissions, OpenAPI/DDL validation |
+| 2 | Participation & Accession Service | 78% | Финальные реквизиты, события, интеграции и миграции |
+| 3 | Tenant Lifecycle Service | 82% | Provisioning dependencies, failure/recovery и PostgreSQL validation |
+| 4 | Workforce & Identity Link Service | 78% | Account lifecycle, Keycloak compensation/recovery и permissions |
+| 5 | Access Management Service | 76% | Матрица ролей, Audit acknowledgement и concurrency/reconciliation tests |
+| 6 | Counterparty Service | 65% | Q-010 блокирует полный DTO и правила локальных карточек |
+| 7 | Contract Service | 75% | Snapshot model, Workflow contract и DDL/API validation |
+| 8 | Document Registry Service | 75% | S08-Q02–Q04 и проверка контрактов/DDL |
+| 9 | Workflow & Approval Service | 55% | Фиксированные маршруты, шаги, роли, состояния и точные контракты |
+| 10 | Workspace Service | 55% | TaskProjection, модель задач, события и фильтрация/пагинация |
+| 11 | Communication Service | 60% | Участники чатов, уведомления, события, лимиты, retention и retry |
+| 12 | Independent Audit Service | 55% | AuditEvent schema, полный каталог, permissions и retention |
 
 Оценки показывают полноту документации сервиса, не фактическую готовность его кода. Ни один draft не считается утверждённым контрактом без проверки.
 
