@@ -131,7 +131,18 @@ Operation Permit не применяется ко всем операциям Do
 
 ## 7. API
 
-OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml). Поле `externalNumberDate` передаётся пользователем и отражает дату внешнего номера по FR-049; системная дата создания записи (`created_at`) не подменяет это значение. Registration-reference операции принадлежат Contract и Participation & Accession и описаны в их OpenAPI; в Document Registry это исходящие вызовы, а не собственные endpoints. Внутренние вызовы используют общий transport-контракт ADR-133/06.7: `X-Request-Id`, `X-Correlation-Id`, при применимости `X-Causation-Id`, а для вызова по инициативе пользователя — `X-Actor-Id` и `X-Organization-Id` вместе с service identity. `calling_service` определяется по проверенному service token.
+OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml).
+
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| listDocumentCards | Получить полные разрешённые карточки документов без пагинации | FR-045/AC-45, FR-047/AC-47 | DOC-01, DOC-04, DOC-08 |
+| createDocumentCard | Создать карточку по команде Contract Service в рамках FR-047 | FR-047/AC-47 | DOC-01–31 |
+| getDocumentCard | Получить карточку в разрешённом scope | FR-045/AC-45, FR-047/AC-47 | DOC-04, DOC-08 |
+| registerExternalLegalNumber | Зарегистрировать внешний юридический номер, источник и пользовательскую дату | FR-049/AC-49 | DOC-34–50, DOC-98–104 |
+| listExternalLegalNumbers | Получить полную коллекцию номеров текущей стороны в разрешённом scope | FR-049/AC-49 | DOC-34–42, DOC-102–103 |
+| verifyDocumentCardReference | Проверить существование и доступность карточки для Contract Service | FR-045/AC-45 | DOC-08, DOC-51–56 |
+
+Поле `externalNumberDate` передаётся пользователем и отражает дату внешнего номера по FR-049; системная дата создания записи (`created_at`) не подменяет это значение. Registration-reference операции принадлежат Contract и Participation & Accession и описаны в их OpenAPI; в Document Registry это исходящие вызовы, а не собственные endpoints. Внутренние вызовы используют общий transport-контракт ADR-133/06.7: `X-Request-Id`, `X-Correlation-Id`, при применимости `X-Causation-Id`, а для вызова по инициативе пользователя — `X-Actor-Id` и `X-Organization-Id` вместе с service identity. `calling_service` определяется по проверенному service token.
 
 Пользовательские операции используют HTTPS. Межсервисные операции используют закрытый внутренний HTTPS API с отдельной service identity; внутренние endpoints не публикуются через Caddy. Если вызов выполняется по инициативе пользователя, вызывающий сервис передаёт Actor Context в соответствии с API-012 и разделом «Аутентификация, Service identity и Actor Context» документа 06.03. Получатель проверяет его связь с service identity, внутренним User, организационным scope и полномочием; Actor Context не является самостоятельным разрешением. Идентификаторы организации и субъекта не принимаются как доказательство полномочий из тела запроса.
 
