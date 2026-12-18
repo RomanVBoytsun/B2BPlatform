@@ -39,7 +39,7 @@ Document Registry не владеет:
 
 ## 3. Акторы и сценарии
 
-Акторы — уполномоченные пользователи организации-владельца карточки и доверенные сервисы Contract и Participation & Accession. Конкретные роли и permissions определяются общей моделью авторизации и не расширяются этой спецификацией.
+Акторы — уполномоченные пользователи организации-владельца карточки и доверенные сервисы Contract и Participation & Accession. Для сквозной регистрации карточки по FR-047 координатором является Contract Service, поскольку он владеет связью ContractDocumentReference. Конкретные роли и permissions определяются общей моделью авторизации и не расширяются этой спецификацией.
 
 ### 3.1 Регистрация карточки (FR-047)
 
@@ -71,7 +71,7 @@ Contract Service проверяет обе стороны связи и фикс
 |---|---|---|---|
 | listDocumentCards | Query | Пользователь | Реестр в разрешённой области; permission `document.read` |
 | getDocumentCard | Query | Пользователь / доверенный сервис | Получить карточку в разрешённой области; permission `document.read` |
-| createDocumentCard | Command | Пользователь | Создать карточку; permission `document.register` |
+| createDocumentCard | Command | Contract Service — координатор FR-047; прямой пользовательский вызов только по разрешённому сценарию | Создать карточку; permission `document.register`; идемпотентность обязательна |
 | assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер; проверить исходное полномочие `contract.create` или `accession.manage` по Actor Context |
 | registerExternalLegalNumber | Command | Уполномоченный пользователь / доверенный backend с Actor Context | Зарегистрировать внешний номер, источник и дату; permission `document.register` и право на целевой договорный объект |
 | getExternalLegalNumber | Query | Пользователь / доверенный сервис | Получить зарегистрированный внешний номер для договорного объекта; permission `document.read` |
