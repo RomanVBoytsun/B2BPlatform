@@ -20,7 +20,7 @@ CREATE TABLE app.audit_event (
     object_type text NOT NULL,
     object_id uuid NOT NULL,
     occurred_at timestamptz NOT NULL,
-    operation_id uuid,
+    operation_id uuid NOT NULL,
     correlation_id uuid NOT NULL,
     result text NOT NULL,
     accepted_at timestamptz NOT NULL DEFAULT now()
