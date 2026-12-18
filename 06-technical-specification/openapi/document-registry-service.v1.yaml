@@ -2,26 +2,23 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Document Registry Service API
   version: 1.0.0-draft
-  description: Учётные карточки и номера без файлов, сканов, версий и ЭДО.
+  description: Учётные карточки и регистрационные номера без файлов, сканов, версий и ЭДО. Пагинация и отдельные каталоги documentType/status остаются открытыми.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
 paths:
   /api/v1/documents:
     get:
       operationId: listDocumentCards
-      summary: Реестр учётных карточек документов
+      summary: Реестр учётных карточек в разрешённой организационной области
       parameters:
-        - name: contractId
-          in: query
-          required: false
-          schema: { type: string, format: uuid }
         - name: documentType
           in: query
           required: false
           schema: { type: string }
       responses:
         '200':
-          description: Реестр
+          description: Карточки в разрешённой области; формат пагинации не утверждён
           content:
             application/json:
               schema:
@@ -55,13 +52,10 @@ paths:
         '409': { $ref: '#/components/responses/Conflict' }
   /api/v1/documents/{documentId}:
     parameters:
-      - name: documentId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/DocumentId'
     get:
       operationId: getDocumentCard
-      summary: Получить учётную карточку
+      summary: Получить карточку в разрешённой организационной области
       responses:
         '200':
           description: Карточка
@@ -71,93 +65,94 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
-  /api/v1/documents/{documentId}/internal-number:
-    parameters:
-      - name: documentId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+  /internal/api/v1/registration-numbers/assign:
     post:
-      operationId: assignInternalDocumentNumber
-      summary: Выдать внутренний регистрационный номер
+      operationId: assignInternalRegistrationNumber
+      summary: Идемпотентно выдать внутренний номер договорному объекту
+      description: Только для доверенных Contract Service и Participation & Accession Service. Формат номера остаётся предметом отдельного решения.
+      security:
+        - serviceAuth: []
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/InternalNumberAssignment' }
       responses:
         '200':
-          description: Номер назначен
+          description: Ранее выданный номер либо результат повторной команды
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/DocumentCard' }
+              schema: { $ref: '#/components/schemas/InternalRegistrationNumber' }
+        '201':
+          description: Номер выдан
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/InternalRegistrationNumber' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
   /api/v1/documents/{documentId}/external-number:
     parameters:
-      - name: documentId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/DocumentId'
     post:
       operationId: registerExternalLegalNumber
-      summary: Зарегистрировать внешний юридический номер
+      summary: Зарегистрировать внешний юридический номер, источник и дату
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [externalNumber, source, registeredAt]
-              properties:
-                externalNumber: { type: string, minLength: 1 }
-                source: { type: string, minLength: 1 }
-                registeredAt: { type: string, format: date }
+            schema: { $ref: '#/components/schemas/ExternalLegalNumberRegistration' }
       responses:
         '200':
+          description: Ранее зарегистрированное значение возвращено без повторного эффекта
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
+        '201':
           description: Внешний номер зарегистрирован
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/DocumentCard' }
+              schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
         '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
-  /api/v1/documents/{documentId}/contract-link:
-    parameters:
-      - name: documentId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
-    post:
-      operationId: linkDocumentToContract
-      summary: Связать карточку с договором
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [contractId]
-              properties:
-                contractId: { type: string, format: uuid }
-      responses:
-        '200':
-          description: Связь установлена
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/DocumentCard' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /internal/api/v1/documents/{documentId}/reference-check:
+    parameters:
+      - $ref: '#/components/parameters/DocumentId'
+    get:
+      operationId: verifyDocumentCardReference
+      summary: Проверить существование и доступность карточки для Contract Service
+      security:
+        - serviceAuth: []
+      responses:
+        '204':
+          description: Карточка существует и доступна в переданном доверенном контексте
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    serviceAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: service-token
   parameters:
+    DocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
@@ -170,12 +165,11 @@ components:
       required: [documentType, documentDate, status]
       properties:
         documentType: { type: string }
-        number: { type: [string, 'null'] }
+        documentNumber: { type: [string, 'null'] }
         documentDate: { type: string, format: date }
         authorSender: { type: [string, 'null'] }
         status: { type: string }
         responsibleEmployeeId: { type: [string, 'null'], format: uuid }
-        contractId: { type: [string, 'null'], format: uuid }
     DocumentCard:
       type: object
       additionalProperties: false
@@ -183,19 +177,51 @@ components:
       properties:
         documentId: { type: string, format: uuid, readOnly: true }
         documentType: { type: string }
-        number: { type: [string, 'null'] }
+        documentNumber: { type: [string, 'null'] }
         documentDate: { type: string, format: date }
         authorSender: { type: [string, 'null'] }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         status: { type: string }
         responsibleEmployeeId: { type: [string, 'null'], format: uuid }
-        contractId: { type: [string, 'null'], format: uuid }
-        internalNumber: { type: [string, 'null'], readOnly: true }
-        externalNumber: { type: [string, 'null'] }
-        externalNumberSource: { type: [string, 'null'] }
-        externalNumberDate: { type: [string, 'null'], format: date }
+    InternalNumberAssignment:
+      type: object
+      additionalProperties: false
+      required: [registeredObjectType, registeredObjectId, documentType]
+      properties:
+        registeredObjectType:
+          type: string
+          enum: [TRANSPORT_CONTRACT, ACCESSION_AGREEMENT]
+        registeredObjectId: { type: string, format: uuid }
+        documentType: { type: string }
+    InternalRegistrationNumber:
+      type: object
+      additionalProperties: false
+      required: [registrationId, registeredObjectType, registeredObjectId, assignedNumber]
+      properties:
+        registrationId: { type: string, format: uuid }
+        registeredObjectType: { type: string }
+        registeredObjectId: { type: string, format: uuid }
+        assignedNumber: { type: string }
+    ExternalLegalNumberRegistration:
+      type: object
+      additionalProperties: false
+      required: [externalNumber, source, registeredAt]
+      properties:
+        externalNumber: { type: string, minLength: 1 }
+        source: { type: string, minLength: 1 }
+        registeredAt: { type: string, format: date }
+    ExternalLegalNumber:
+      type: object
+      additionalProperties: false
+      required: [externalNumberId, externalNumber, source, registeredAt]
+      properties:
+        externalNumberId: { type: string, format: uuid }
+        externalNumber: { type: string }
+        source: { type: string }
+        registeredAt: { type: string, format: date }
     ApiError:
       type: object
+      additionalProperties: false
       required: [code, message, correlationId]
       properties:
         code: { type: string }
@@ -223,7 +249,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
-      description: Конфликт состояния или уникальности
+      description: Конфликт состояния, идемпотентности или уникальности
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
