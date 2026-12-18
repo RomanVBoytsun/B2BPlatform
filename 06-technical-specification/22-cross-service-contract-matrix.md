@@ -29,6 +29,7 @@
 | Workflow & Approval | Contract | Передать итог независимого маршрута | Internal command/event | FR-046, 050–051 |
 | Contract | Document Registry | Проверить существование и доступность карточки; получить/создать карточку в рамках договорного сценария | HTTPS API; Contract владеет ContractDocumentReference | FR-045, 047–049 |
 | Contract | Document Registry | Получить внутренний номер договора организации перевозок по FR-048 с идемпотентной выдачей | Закрытая HTTPS command + result, service identity | FR-044, FR-048 |
+| Contract | Document Registry | Зарегистрировать/получить внешний юридический номер договора организации перевозок, источник и дату; Document Registry — единственный владелец | HTTPS API в проверенном Actor Context по API-012; service identity при backend-вызове | FR-044, FR-049 |
 | Contract | Workforce | Проверить Employee и его принадлежность соответствующей стороне при назначении ответственного | HTTPS internal API | FR-044/W141, FR-007 |
 | Workflow & Approval | Contract | Передать подтверждённый итог независимых маршрутов обеих сторон | Internal HTTPS API/event; Contract применяет итог и меняет статус | FR-046, FR-050–051 |
 | Business services | Communication | События для уведомлений | Outbox events | FR-058–061 |
