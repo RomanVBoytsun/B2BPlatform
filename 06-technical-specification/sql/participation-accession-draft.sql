@@ -14,7 +14,7 @@ CREATE TABLE app.accession_agreement (
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
     registered_at timestamptz NOT NULL DEFAULT now(),
-    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+    version integer NOT NULL DEFAULT 1 CHECK (version > 0),
     terminated_at timestamptz,
     CONSTRAINT ck_accession_different_parties
         CHECK (owner_organization_id <> joining_organization_id),
