@@ -354,7 +354,6 @@ components:
         conclusionDate: { type: [string, 'null'], format: date }
         registrationDate: { type: [string, 'null'], format: date }
         effectiveDate: { type: [string, 'null'], format: date }
-        contractNumber: { type: [string, 'null'] }
         terms: { $ref: '#/components/schemas/ContractTerms' }
         representatives:
           type: array
@@ -417,7 +416,10 @@ components:
         contractId: { type: string, format: uuid, readOnly: true }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         internalNumber: { type: string, readOnly: true }
-        contractNumber: { type: [string, 'null'] }
+        contractNumber:
+          type: [string, 'null']
+          readOnly: true
+          description: Внешний юридический номер, источник и дата представляются из Document Registry; Contract Service не владеет ими.
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         name: { type: string }
