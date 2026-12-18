@@ -332,4 +332,4 @@ FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_history_mutation();
 -- Contract terms contain W140 subject and main terms only; no unapproved structured logistics schema.
 -- Workflow owns approval routes/steps; Contract applies its confirmed result and owns contract status.
 -- Contract completion does not revoke ClientGrant.
--- Snapshot rows are immutable after SIGNED; history rows are append-only.
+-- Contract terms, parties, representatives, signatories, responsible assignments and snapshots are frozen after approval submission or signing as defined by their guards; history rows are append-only.
