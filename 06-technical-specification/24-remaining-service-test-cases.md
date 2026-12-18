@@ -116,6 +116,7 @@
 | DOC-82 | Вызвать user-facing Document Registry API с bearerAuth и поддельными X-Actor-Id/X-Organization-Id | Actor Context формируется самим Document Registry из проверенного пользовательского токена и серверных данных; переданные клиентом Actor headers не меняют пользователя или организационный scope |
 | DOC-83 | Проверить security и Actor Context parameters для listDocumentCards, createDocumentCard и verifyDocumentCardReference | listDocumentCards доступна пользователю по bearerAuth без Actor headers; createDocumentCard и verifyDocumentCardReference доступны только доверенному serviceAuth и требуют X-Actor-Id/X-Organization-Id при пользовательской инициативе |
 | DOC-84 | Проверить аудиторские сообщения выдачи внутреннего и регистрации внешнего номера | Эти факты не публикуются под `document.registered.v1`; до закрытия S08-Q04 их eventType/envelope/payload mapping не считается утверждённым и не реализуется по предположению |
+| DOC-85 | Сверить межсервисную матрицу registration-reference API с FR-048/FR-049 | Вызовы getContractRegistrationReference и getAccessionRegistrationReference трассируются на FR-048 для внутренней нумерации и FR-049 для внешней регистрации |
 
 ## 4. Workflow & Approval
 
