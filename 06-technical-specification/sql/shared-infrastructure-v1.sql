@@ -1,5 +1,6 @@
--- Shared infrastructure DDL model v1.0.0.
--- Canonical schema component for service-owned PostgreSQL databases.
+-- Historical shared infrastructure DDL model v1.0.0.
+-- Superseded as the current baseline by shared-infrastructure-v1.0.1.sql.
+-- Retained as the prior version for traceability; new bundles use v1.0.1.
 -- Apply the complete template independently to each organization_id + service_id service database.
 -- This creates local tables in that database; it does NOT create shared runtime
 -- tables or a shared database across services/organizations (ADR-127/128/144).
