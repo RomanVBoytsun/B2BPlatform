@@ -108,7 +108,7 @@ Notification: notification_id, recipient_user_id, event_category W190–W197, so
 
 ## 7. Independent Audit
 
-AuditEvent содержит audit_event_id, event_id, producer_service_id, category, actor_reference, organization_id, object_type, object_id, occurred_at, operation_id/correlation_id, result. FR-030 требует категорию, субъекта, организацию, объект, время и результат. Дополнительные поля нужны для аутентификации источника и дедупликации. Пароли, токены, секреты и полное содержимое чатов не включаются.
+AuditEvent содержит audit_event_id, event_id, producer_service_id, category, actor_reference, organization_id, object_type, object_id, occurred_at, operation_id/correlation_id, result. `category` ограничена пятью кодами ADR-069: ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE. FR-030 требует категорию, субъекта, организацию, объект, время и результат. Дополнительные поля нужны для аутентификации источника и дедупликации. Пароли, токены, секреты и полное содержимое чатов не включаются.
 
 ## 8. Нерешённые детали
 
