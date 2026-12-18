@@ -302,37 +302,37 @@ components:
         correlationId: { type: string, format: uuid }
   responses:
     InternalServerError:
-      description: Необработанная внутренняя ошибка без внутренних деталей
+      description: Необработанная внутренняя ошибка без внутренних деталей; code = INTERNAL_ERROR
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Unavailable:
-      description: Обязательная зависимость временно недоступна
+      description: Обязательная зависимость временно недоступна; code = DEPENDENCY_UNAVAILABLE
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     BadRequest:
-      description: Ошибка валидации
+      description: Ошибка валидации; code = VALIDATION_ERROR
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Unauthorized:
-      description: Не аутентифицирован
+      description: Не аутентифицирован; code = AUTHENTICATION_REQUIRED
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Forbidden:
-      description: Недостаточно полномочий
+      description: Недостаточно полномочий или не совпадает организационный scope; code = PERMISSION_DENIED
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     NotFound:
-      description: Объект отсутствует или недоступен
+      description: Объект отсутствует или недоступен в текущем scope; code = RESOURCE_NOT_FOUND
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
-      description: Конфликт состояния, идемпотентности или уникальности
+      description: Конфликт; code = IDEMPOTENCY_KEY_REUSED, EXTERNAL_NUMBER_CONFLICT или INTERNAL_NUMBER_CONFLICT
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
