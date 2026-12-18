@@ -105,8 +105,9 @@
 | DOC-71 | Передать malformed UUID/неподдерживаемый фильтр в list/get/reference/listExternal операции | OpenAPI возвращает 400 VALIDATION_ERROR; невалидный запрос не обращается к данным и не раскрывает наличие объекта |
 | DOC-72 | Проверить registration-reference API Contract и Participation при malformed UUID, внутренней ошибке и недоступности зависимости | Оба owner API документируют 400/401/403/404/500/503 с соответствующими общими схемами ошибок |
 | DOC-73 | Зарегистрировать DocumentCard, выдать внутренний номер и зарегистрировать внешний юридический номер | Все три действия относятся к существующей категории FR-030/ADR-069 «создание и изменение договоров»; Outbox фиксируется атомарно; синхронный audit ACK не требуется по ADR-132; новые доменные eventType не вводятся |
-| DOC-74 | Проверить физическую схему Document Registry для Outbox и Idempotency-Key после решения S08-Q05 | Инфраструктурные записи размещены в той же БД и локальной транзакции с бизнес-изменением согласно ADR-128/06.7; схема проверена на PostgreSQL 18.7 |
+| DOC-74 | Применить `document-registry-service-bundle.psql` на пустой PostgreSQL 18.7 | Bundle последовательно применяет shared-infrastructure-v1.sql и Document Registry DDL; таблицы Outbox/Outbox delivery/Inbox/Idempotency-Key создаются в той же БД, где фиксируются бизнес-изменения; проверяются все ограничения и индексы |
 | DOC-75 | Получить DocumentCard через getDocumentCard от имени доверенного backend | OpenAPI разрешает serviceAuth; вызывающий передаёт проверяемый Actor Context по API-012, permission и scope проверяются независимо; bearerAuth остаётся пользовательским вариантом |
+| DOC-76 | Развернуть shared-infrastructure-v1.sql в двух отдельных БД разных сервисов/организаций | В каждой БД создаётся собственный набор infra-таблиц; данные и delivery state не пересекаются; общей runtime-БД или общей таблицы нет согласно ADR-127/128/144 |
 
 ## 4. Workflow & Approval
 
