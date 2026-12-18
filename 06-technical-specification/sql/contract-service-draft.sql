@@ -31,6 +31,22 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL),
     CONSTRAINT ck_contract_signed_at_consistency CHECK ((status IN ('SIGNED', 'COMPLETED')) = (signed_at IS NOT NULL))
 );
+CREATE OR REPLACE FUNCTION app.bump_contract_version()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+BEGIN
+    NEW.contract_version := OLD.contract_version + 1;
+    NEW.updated_at := now();
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_contract_bump_version
+BEFORE UPDATE ON app.contract
+FOR EACH ROW
+EXECUTE FUNCTION app.bump_contract_version();
+
 CREATE OR REPLACE FUNCTION app.enforce_contract_signed_number_immutability()
 RETURNS trigger
 LANGUAGE plpgsql
