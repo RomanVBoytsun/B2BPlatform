@@ -153,8 +153,6 @@ components:
         effectiveDate:
           type: string
           format: date
-        externalNumber:
-          type: [string, 'null']
     AccessionAgreement:
       type: object
       additionalProperties: false
@@ -166,7 +164,19 @@ components:
         effectiveDate: { type: string, format: date }
         terminationDate: { type: [string, 'null'], format: date }
         internalNumber: { type: string, readOnly: true }
-        externalNumber: { type: [string, 'null'] }
+        externalNumber:
+          type: [string, 'null']
+          readOnly: true
+          description: Значение представляется из Document Registry; Participation не хранит и не изменяет его.
+        externalNumberSource:
+          type: [string, 'null']
+          readOnly: true
+          description: Источник представляется из Document Registry.
+        externalNumberDate:
+          type: [string, 'null']
+          format: date
+          readOnly: true
+          description: Дата регистрации представляется из Document Registry.
         state: { type: string, enum: [REGISTERED, TERMINATED] }
     Participation:
       type: object
