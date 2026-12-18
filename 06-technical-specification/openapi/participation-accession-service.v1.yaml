@@ -54,6 +54,31 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+  /internal/api/v1/accession-agreements/{agreementId}/registration-reference:
+    get:
+      operationId: getAccessionRegistrationReference
+      summary: Подтвердить договор присоединения для регистрации внешнего номера
+      description: Закрытый вызов Document Registry. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются только agreementId, тип объекта и ownerOrganizationId, без остальных реквизитов договора.
+      security:
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/AgreementId'
+      responses:
+        '200':
+          description: Подтверждённый договор присоединения
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [agreementId, registeredObjectType, ownerOrganizationId]
+                properties:
+                  agreementId: { type: string, format: uuid }
+                  registeredObjectType: { type: string, const: ACCESSION_AGREEMENT }
+                  ownerOrganizationId: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /api/v1/accession-agreements/{agreementId}/activate-participation:
     parameters:
       - $ref: '#/components/parameters/AgreementId'
@@ -133,6 +158,12 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
   parameters:
     AgreementId:
       name: agreementId
