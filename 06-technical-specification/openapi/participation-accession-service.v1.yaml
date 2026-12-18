@@ -60,7 +60,7 @@ paths:
     post:
       operationId: activateParticipation
       summary: Активировать участие организации
-      description: Разрешено только после даты вступления в силу и подтверждения TenantReady. Не создаёт тенант самостоятельно.
+      description: Создаёт/активирует отдельный период участия только после effective_date, при незавершённом договоре, подтверждённом TenantReady и полномочии Владельца. Не создаёт и не изменяет тенант самостоятельно.
       tags: [Participation]
       responses:
         '200':
@@ -84,7 +84,8 @@ paths:
       - $ref: '#/components/parameters/AgreementId'
     post:
       operationId: terminateAccessionAgreement
-      summary: Зафиксировать прекращение договора присоединения
+      summary: Прекратить договор присоединения и связанный период участия
+      description: Событие прекращения инициирует отзыв ClientGrant, предоставленных организацией как Исполнителем, через Access Management. Полученные клиентские доступы сохраняются. Tenant Lifecycle самостоятельно оценивает оставшиеся основания тенанта.
       tags: [Accession]
       responses:
         '200':
@@ -115,11 +116,11 @@ paths:
             format: uuid
       responses:
         '200':
-          description: Состояние участия
+          description: Текущий и исторические периоды участия
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/Participation'
+                $ref: '#/components/schemas/ParticipationHistory'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -144,7 +145,7 @@ components:
     AccessionAgreementCreate:
       type: object
       additionalProperties: false
-      required: [joiningOrganizationId, effectiveDate, internalNumber]
+      required: [joiningOrganizationId, effectiveDate]
       properties:
         joiningOrganizationId:
           type: string
@@ -152,9 +153,8 @@ components:
         effectiveDate:
           type: string
           format: date
-        internalNumber:
-          type: string
-          readOnly: true
+        externalNumber:
+          type: [string, 'null']
         externalNumber:
           type: [string, 'null']
     AccessionAgreement:
@@ -169,17 +169,28 @@ components:
         terminationDate: { type: [string, 'null'], format: date }
         internalNumber: { type: string, readOnly: true }
         externalNumber: { type: [string, 'null'] }
-        state: { type: string, enum: [REGISTERED, ACTIVE, TERMINATED] }
+        state: { type: string, enum: [REGISTERED, TERMINATED] }
     Participation:
       type: object
       additionalProperties: false
       required: [organizationId, state]
       properties:
         organizationId: { type: string, format: uuid }
+        accessionAgreementId: { type: string, format: uuid }
+        participationId: { type: string, format: uuid }
         state: { type: string, enum: [PENDING, ACTIVE, TERMINATED] }
         effectiveFrom: { type: [string, 'null'], format: date }
         effectiveTo: { type: [string, 'null'], format: date }
         tenantId: { type: [string, 'null'], format: uuid, readOnly: true }
+    ParticipationHistory:
+      type: object
+      additionalProperties: false
+      required: [organizationId, periods]
+      properties:
+        organizationId: { type: string, format: uuid }
+        periods:
+          type: array
+          items: { $ref: '#/components/schemas/Participation' }
     ApiError:
       type: object
       additionalProperties: false
