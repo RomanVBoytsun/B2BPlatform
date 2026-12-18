@@ -54,6 +54,22 @@
 
 Содержит идентификатор решения, исходную локальную карточку (ID Counterparty Service), выбранный organization_id при сопоставлении либо результат «зарегистрировать новую», сотрудника Владельца и время решения. Решение о новой регистрации вызывает создание Organization по FR-001. Никакая локальная карточка не ссылается на Organization до подтверждения.
 
+### IdentityRegistrationRequest
+
+Владелец: Organization Service. Сохраняет регистрационные сведения, представленные для ручного рассмотрения: request_id, subject_type, country_code, registration_key, inn, legal_name, legal_address, created_at. Не содержит неподтверждённых дополнительных контактных данных.
+
+### VerificationRecord
+
+verification_id, registration_request_id, result, responsible_user_id, checked_at. Ответственный — ссылка на внутренний User ID; FK к Workforce DB отсутствует. Проверка не создаёт Organization и не является решением о сопоставлении.
+
+### IdentityMatchDecision
+
+decision_id, registration_request_id, decision_type, matched_organization_id (только при сопоставлении), resulting_organization_id (после успешного применения решения), responsible_user_id, decided_at. Запись решения сохраняется отдельно; решение о регистрации новой Organization требует основания FR-001. Неоднозначность не преобразуется в автоматическую привязку.
+
+### IdentityMatchCandidate
+
+Формируемый по запросу результат поиска по регистрационному ключу. Кандидат не является подтверждённой связью и не становится глобальной записью до ручного решения.
+
 ## 3. Participation & Accession Service
 
 ### AccessionAgreement
