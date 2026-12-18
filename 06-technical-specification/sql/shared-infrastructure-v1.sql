@@ -2,7 +2,7 @@
 -- Canonical schema component for service-owned PostgreSQL databases.
 -- Apply the complete template independently to each organization_id + service_id service database.
 -- This creates local tables in that database; it does NOT create shared runtime
--- tables or a shared database across services/organizations (ADR-127/128/142).
+-- tables or a shared database across services/organizations (ADR-127/128/144).
 -- Retention periods, retry intervals, worker concurrency and claim algorithms
 -- remain service/operation configuration and are not prescribed here.
 
