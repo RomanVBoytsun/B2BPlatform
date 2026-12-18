@@ -17,6 +17,7 @@
 ## Текущий результат этапа 6 — Техническое задание
 
 - Сквозная матрица 06.22 проверена: устаревшего открытого вопроса о ClientFlag нет; удалена дублирующая запись Workflow & Approval → Contract. Сохранён единый контракт `applyApprovalResult` с `approvalRevision` и обязательным ACK Independent Audit по ADR-132. Текущий контракт Workflow/Contract согласован; повторного согласования не требуется.
+- Списки API синхронизированы: полные разрешённые коллекции без пагинации для Document Registry, Counterparty, Access Management, Workspace, списков диалогов и уведомлений; `listChatMessages` использует стабильную cursor/nextCursor выдачу с повторной проверкой доступа. `subjectType` в поиске Counterparty берётся из подтверждённой Organization, не дублируется в локальной карточке. Проверка API-V08 и тесты ACM-23/CP-13–14/WS-07/COM-09 добавлены; универсальный формат пагинации не вводится.
 
 - Z-06-125–133 применены: Access Management получил взаимно согласованные ограничения состояний RoleAssignment/ClientGrant и аудиторских временных отметок; Tenant Lifecycle — точные наборы lifecycle timestamp; Communication — проверку организации участника и активного отправителя чата, согласование membership_state/left_at и отдельное processed_state/processed_at уведомления; Workspace — правило игнорирования повторных и устаревших source_version. Добавлены DB-V06–DB-V10. Эти проверки включены в план; фактическое исполнение PostgreSQL-тестов не заявляется.
 
