@@ -507,6 +507,7 @@ components:
         validTo: { type: [string, 'null'], format: date }
         actualTerminationDate: { type: [string, 'null'], format: date }
         status: { type: string, enum: [DRAFT, ON_APPROVAL, APPROVED, SIGNED, COMPLETED, CANCELLED] }
+        signedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         representatives:
           type: array
           items: { $ref: '#/components/schemas/ContractRepresentative' }
