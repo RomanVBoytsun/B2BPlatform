@@ -50,11 +50,11 @@ Contract Service проверяет статус и права. Workflow не о
 
 Для FR-047 Contract Service координирует сквозную регистрацию: проверяет договор и права, вызывает POST `/internal/api/v1/documents` с Idempotency-Key и проверяемым Actor Context, получает document_id, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после сохранения связи. При частичном сбое повторяется незавершённый шаг; повтор создания с тем же ключом возвращает исходный document_id. Распределённая транзакция и компенсационное удаление карточки не используются.
 
-Перед выдачей внутреннего номера и регистрацией/чтением внешнего номера Document Registry подтверждает целевой объект через минимальные внутренние операции владельцев:
+Перед регистрацией/чтением внешнего номера Document Registry подтверждает целевой объект через минимальные внутренние операции владельцев:
 - Contract: `GET /internal/api/v1/contracts/{contractId}/registration-reference`;
 - Participation & Accession: `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`.
 
-Владелец возвращает только идентификатор объекта, подтверждённый тип и обе стороны договора: Contract — customerOrganizationId/executorOrganizationId; Participation & Accession — ownerOrganizationId/joiningOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Document Registry проверяет, что организация Actor Context совпадает с одной из сторон; она становится организацией нумерации/регистрации. Клиентский documentType для внутренних/внешних номеров не принимается.
+Владелец возвращает только идентификатор объекта, подтверждённый тип и обе стороны договора: Contract — customerOrganizationId/executorOrganizationId; Participation & Accession — ownerOrganizationId/joiningOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Document Registry проверяет, что организация Actor Context совпадает с одной из сторон; она становится организацией-регистратором внешнего номера. Клиентский documentType для внешнего номера не принимается.
 
 Document Registry владеет карточками и регистрационными номерами. Contract Service владеет ContractDocumentReference; Participation & Accession и Contract не хранят авторитетную копию внешнего юридического номера.
 ## 4. Workflow & Approval Service
