@@ -14,15 +14,15 @@ paths:
         - $ref: '#/components/parameters/XRequestId'
         - $ref: '#/components/parameters/XCorrelationId'
         - $ref: '#/components/parameters/XCausationId'
-        - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
             schema: { $ref: '#/components/schemas/AuditEventEnvelope' }
+      description: Идемпотентность определяется исключительно eventId из тела Event Envelope. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется.
       responses:
         '202':
-          description: Событие устойчиво принято
+          description: Событие устойчиво принято или ранее принято с тем же eventId и содержимым
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AuditReceipt' }
@@ -95,11 +95,6 @@ components:
       in: header
       required: false
       description: Указывается при наличии причинной команды или события.
-      schema: { type: string }
-    IdempotencyKey:
-      name: Idempotency-Key
-      in: header
-      required: true
       schema: { type: string }
   schemas:
     AuditEventEnvelope:
