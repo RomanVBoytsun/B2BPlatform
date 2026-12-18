@@ -15,10 +15,12 @@ CREATE TABLE app.chat (
     CONSTRAINT ck_chat_state CHECK (state IN ('ACTIVE', 'CLOSED')),
     CONSTRAINT ck_chat_scope CHECK (
         (chat_type = 'INTERNAL' AND owner_organization_id IS NOT NULL
-          AND executor_organization_id IS NULL AND client_organization_id IS NULL) OR
-        (chat_type = 'INTERORGANIZATIONAL' AND executor_organization_id IS NOT NULL
-          AND client_organization_id IS NOT NULL)
-    )
+          AND executor_organization_id IS NULL AND client_organization_id IS NULL AND client_grant_id IS NULL) OR
+        (chat_type = 'INTERORGANIZATIONAL' AND owner_organization_id IS NULL
+          AND executor_organization_id IS NOT NULL AND client_organization_id IS NOT NULL
+          AND executor_organization_id <> client_organization_id AND client_grant_id IS NOT NULL)
+    ),
+    CONSTRAINT uq_chat_party_scope UNIQUE (chat_id, owner_organization_id, executor_organization_id, client_organization_id)
 );
 CREATE INDEX ix_chat_owner_state ON app.chat (owner_organization_id, state);
 CREATE INDEX ix_chat_pair_state ON app.chat (executor_organization_id, client_organization_id, state);
@@ -31,8 +33,10 @@ CREATE TABLE app.chat_participant (
     joined_at timestamptz NOT NULL DEFAULT now(),
     left_at timestamptz,
     PRIMARY KEY (chat_id, user_id),
-    CONSTRAINT ck_chat_participant_state
-        CHECK (membership_state IN ('ACTIVE', 'LEFT', 'REMOVED'))
+    CONSTRAINT ck_chat_participant_state CHECK (
+        (membership_state = 'ACTIVE' AND left_at IS NULL)
+        OR (membership_state IN ('LEFT', 'REMOVED') AND left_at IS NOT NULL AND left_at >= joined_at)
+    )
 );
 
 CREATE TABLE app.chat_message (
@@ -50,6 +54,50 @@ CREATE TABLE app.chat_message (
 CREATE INDEX ix_chat_message_history
     ON app.chat_message (chat_id, message_sequence DESC);
 
+-- Participant organization must be one of the chat's permitted parties. This cross-row rule
+-- is enforced by a local trigger because a CHECK constraint cannot inspect app.chat.
+CREATE OR REPLACE FUNCTION app.enforce_chat_participant_scope()
+RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE
+    c app.chat%ROWTYPE;
+BEGIN
+    SELECT * INTO STRICT c FROM app.chat WHERE chat_id = NEW.chat_id FOR KEY SHARE;
+    IF c.chat_type = 'INTERNAL' THEN
+        IF NEW.organization_id <> c.owner_organization_id THEN
+            RAISE EXCEPTION 'Participant organization is outside internal chat scope';
+        END IF;
+    ELSIF NEW.organization_id NOT IN (c.executor_organization_id, c.client_organization_id) THEN
+        RAISE EXCEPTION 'Participant organization is outside interorganizational chat scope';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_chat_participant_scope
+BEFORE INSERT OR UPDATE OF chat_id, organization_id ON app.chat_participant
+FOR EACH ROW EXECUTE FUNCTION app.enforce_chat_participant_scope();
+
+-- A message sender must be an active participant in the same chat and organization.
+CREATE OR REPLACE FUNCTION app.enforce_chat_message_sender()
+RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+    IF NOT EXISTS (
+        SELECT 1 FROM app.chat_participant p
+        WHERE p.chat_id = NEW.chat_id
+          AND p.user_id = NEW.sender_user_id
+          AND p.organization_id = NEW.sender_organization_id
+          AND p.membership_state = 'ACTIVE'
+    ) THEN
+        RAISE EXCEPTION 'Message sender must be an active participant of the chat';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_chat_message_sender
+BEFORE INSERT ON app.chat_message
+FOR EACH ROW EXECUTE FUNCTION app.enforce_chat_message_sender();
+
 CREATE TABLE app.notification (
     notification_id uuid PRIMARY KEY,
     recipient_user_id uuid NOT NULL,
@@ -61,7 +109,12 @@ CREATE TABLE app.notification (
     occurred_at timestamptz NOT NULL,
     delivered_at timestamptz,
     read_at timestamptz,
+    processed_state text NOT NULL DEFAULT 'PENDING',
     processed_at timestamptz,
+    CONSTRAINT ck_notification_processed_state CHECK (
+        (processed_state = 'PENDING' AND processed_at IS NULL)
+        OR (processed_state = 'PROCESSED' AND processed_at IS NOT NULL)
+    ),
     CONSTRAINT ck_notification_category
         CHECK (category IN ('W190','W191','W192','W193','W194','W195','W196','W197')),
     CONSTRAINT ck_notification_delivery
@@ -75,4 +128,5 @@ CREATE INDEX ix_notification_recipient
     ON app.notification (recipient_user_id, occurred_at DESC);
 
 -- No chat attachment table: attachments are outside the prototype.
+-- Notification processing is distinct from delivery and read state; PENDING has no processed_at, PROCESSED requires it.
 -- Text limits, retention, participant change permissions and retry policy require approval.
