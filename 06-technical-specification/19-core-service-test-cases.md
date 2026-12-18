@@ -31,6 +31,7 @@
 | ACC-12 | Проверить `accession.agreement-signed.v1` после подписания договора присоединения | Событие публикуется через Outbox в той же транзакции, что и signed_at; повторная доставка не повторяет эффект |
 | ACC-13 | Передать ownerOrganizationId при создании договора присоединения или изменить его после регистрации | Поле не принимается от клиента; ownerOrganizationId назначается сервером и не может быть изменён |
 | ACC-14 | Одновременно изменить internalNumber и выполнить markAccessionAgreementSigned с одной версией If-Match | Только одна команда фиксируется; вторая получает 409; подписанное событие содержит последнее подтверждённое значение номера |
+| ACC-15 | Проверить payload `accession.agreement-signed.v1` по JSON Schema | Envelope и payload проходят Draft 2020-12 validation; обязательны agreementId, ownerOrganizationId, непустой internalNumber и signedAt; лишние поля запрещены |
 
 ## 3. Tenant Lifecycle
 
