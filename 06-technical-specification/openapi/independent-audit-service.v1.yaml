@@ -121,13 +121,22 @@ components:
         acceptedAt: { type: string, format: date-time }
         duplicate: { type: boolean }
     AuditEvent:
-      allOf:
-        - $ref: '#/components/schemas/AuditEventSubmission'
-        - type: object
-          required: [auditEventId, producerServiceId]
-          properties:
-            auditEventId: { type: string, format: uuid, readOnly: true }
-            producerServiceId: { type: string, readOnly: true, description: Derived by Independent Audit from the authenticated service identity; never supplied by the producer. }
+      type: object
+      additionalProperties: false
+      required: [auditEventId, eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
+      properties:
+        auditEventId: { type: string, format: uuid, readOnly: true }
+        eventId: { type: string, format: uuid }
+        producerServiceId: { type: string, readOnly: true, description: Derived by Independent Audit from the authenticated service identity; never supplied by the producer. }
+        category: { type: string }
+        actorReference: { type: string }
+        organizationId: { type: string, format: uuid }
+        objectType: { type: string }
+        objectId: { type: string, format: uuid }
+        occurredAt: { type: string, format: date-time }
+        operationId: { type: [string, 'null'], format: uuid }
+        correlationId: { type: string, format: uuid }
+        result: { type: string }
     ApiError:
       type: object
       required: [code, message, correlationId]
