@@ -136,7 +136,7 @@ Event payloads, подлежащие контрактной верификаци
 - ChatMessageCreated v1;
 - NotificationCreated v1.
 
-Дополнительно обязательны 16 отдельных payload-схем базовых сервисов из [06.25](25-event-catalog-and-schemas.md#29-контракты-событий-базовых-сервисов).
+Дополнительно обязательны все 38 отдельных межсервисных payload-схем из [06.25](25-event-catalog-and-schemas.md#29-контракты-событий-базовых-сервисов).
 
 Для каждого eventType обязательны:
 - положительный пример;
@@ -153,7 +153,7 @@ Event payloads, подлежащие контрактной верификаци
 
 | ID | Проверка Z-06-82–89 | Ожидаемый результат |
 |---|---|---|
-| EVT-V01 | Draft 2020-12, все существующие схемы с локальным разрешением ссылок; v1 с schemaVersion 2, иным producer/eventType/aggregateType, лишним полем или отсутствующим required | Некорректные события отклоняются; общий envelope допускает версии от 1, каждая схема v1 — только 1 |
+| EVT-V01 | Draft 2020-12, все 38 межсервисных payload-схем с локальным разрешением ссылок; v1 с schemaVersion 2, иным producer/eventType/aggregateType, лишним полем или отсутствующим required | Некорректные события отклоняются; общий envelope допускает версии от 1, каждая схема v1 — только 1 |
 | EVT-V02 | События ClientGrant для Counterparty и Tenant Lifecycle | Counterparty получает GRANTED/REVOKING/REVOKED; Tenant Lifecycle получает GRANTED/REVOKED и переоценивает основания |
 | EVT-V03 | tenant.created и tenant.ready; отсутствие organizationId/tenantId в ready, отличие от payload | Создание внутреннее; ready требует оба идентификатора и проверку соответствия payload до обработки |
 | EVT-V04 | approval.task-created без назначенного пользователя и роли, с каждой допустимой формой назначения, с произвольной ролью; approval.decision-recorded без organizationId | Отсутствие назначения и неизвестная роль отклоняются; контекст стороны решения обязателен; роль не даёт права принять решение вместо конкретного участника FR-040 |
