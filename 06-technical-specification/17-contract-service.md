@@ -110,7 +110,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 
 Операции:
 - listContracts, createTransportContract, getContract, updateContractDraft;
-- getContractRegistrationReference — закрытый минимальный ответ Document Registry: подтверждённые contract_id, тип, customerOrganizationId и executorOrganizationId; остальные реквизиты договора не раскрываются;
+- getContractRegistrationReference — закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: подтверждённые contract_id, тип, customerOrganizationId и executorOrganizationId; остальные реквизиты договора не раскрываются;
 - submitContractForApproval;
 - applyApprovalResult — закрытая операция для подтверждённого результата Workflow;
 - markContractSigned;
