@@ -168,10 +168,11 @@ Event payloads, подлежащие контрактной верификаци
 | EVT-V10 | Подтверждённое изменение состояния Account и повторная доставка; неподтверждённая команда Keycloak | Событие только о подтверждённом результате, повторная команда Keycloak не отправляется, неподтверждённое изменение не публикуется |
 | EVT-V11 | Изменение типа/состояния Tenant и запуск provisioning | Различные previous/current значения, переход соответствует 06.14; IN_PROGRESS не означает READY |
 
-Общий Event Envelope не заменяет payload schema конкретного события. Каталог событий должен быть сверён с матрицей межсервисных контрактов; этот документ не добавляет новые события.
-
 | EVT-V12 | Counterparty: counterparty.created/updated/organization-linked; Contract: contract.created/completed/cancelled/document-linked/document-unlinked/submitted-for-approval; Workflow: approval.route-completed. Проверить все десять payload-схем, producer, aggregateType/aggregateId, organization scope, approvalRevision, routeState и aggregateVersion | Каждая схема соответствует каталогу и DDL; `routeState` только COMPLETED/REJECTED; aggregateVersion принадлежит версии соответствующего агрегата и не подменяется approvalRevision |
 | EVT-V13 | Завершить оба независимых маршрута; принять итог аудита; повторить ACK и доставку; смоделировать недоступность Audit Service и устаревшую approvalRevision | До устойчивого ACK Contract остаётся ON_APPROVAL; после ACK Contract применяет результат только к текущей approvalRevision; повтор не создаёт второй эффект; недоступность аудита не приводит к окончательному статусу |
+
+Общий Event Envelope не заменяет payload schema конкретного события. Каталог событий должен быть сверён с матрицей межсервисных контрактов; этот документ не добавляет новые события.
+
 
 ## 6. Проверки DDL и миграций
 
