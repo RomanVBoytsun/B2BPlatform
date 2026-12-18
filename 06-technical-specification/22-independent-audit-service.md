@@ -43,7 +43,7 @@ Worker Document Registry преобразует локальные Outbox-фак
 
 ### Приём и чтение
 
-- acceptAuditEvent доступен только доверенной service identity producer; событие проверяется по общему envelope и согласованной схеме payload. `correlationId` в `AuditEventSubmission` обязателен и должен совпадать с `X-Correlation-Id`; отсутствие или несовпадение приводит к `400 Bad Request` до записи Inbox/AuditEvent.
+- acceptAuditEvent доступен только доверенной service identity producer; событие проверяется по общему envelope и согласованной схеме payload. `correlationId` в `AuditEventSubmission` обязателен и должен совпадать с `X-Correlation-Id`; отсутствие или несовпадение приводит к `400 Bad Request` до записи Inbox/AuditEvent. `correlationId` в `AuditEventSubmission` обязателен и должен совпадать с `X-Correlation-Id`; отсутствие или несовпадение приводит к `400 Bad Request` до записи Inbox/AuditEvent.
 - `eventId` — единственный ключ идемпотентности `acceptAuditEvent`; отдельный `Idempotency-Key` не используется. Повтор с тем же `eventId` и идентичным содержимым возвращает исходное подтверждение без повторной записи. Тот же `eventId` с другим содержимым возвращает `409 Conflict`. Уникальность `event_id` обеспечивается БД; содержимое принятого события сверяется с исходным фактом. Успешный `acceptAuditEvent` возвращает синхронный ACK после атомарной фиксации Inbox и AuditEvent; ACK подтверждает устойчивый приём идентифицированного `eventId` и не публикуется как отдельное доменное событие.
 - Inbox и сохранение записи фиксируются атомарно в Audit DB.
 - queryAuditEvents требует отдельного audit.read/разрешения чтения и ограничивается допустимой организационной областью и разрешёнными фильтрами.
