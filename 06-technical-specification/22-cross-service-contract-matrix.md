@@ -17,6 +17,7 @@
 | Workforce | Access Management | Передать состояние Account для применения политики доступа; Workforce не изменяет RoleAssignment | Outbox event workforce.account-state-changed.v1 | FR-010, FR-016 |
 | Backend services | Access Management | Проверить разрешение и получить operation permit | HTTPS internal API | FR-013–016, 026–028, ADR-131 |
 | Access Management | Independent Audit | Критическое событие доступа | Outbox → internal API | FR-030, ADR-132 |
+| Access Management | Workforce | Проверить User, действующее Employment и организационную принадлежность для назначения роли | HTTPS internal API | FR-008–016 |
 | Counterparty | Organization | Читать глобальные реквизиты и подтвердить ссылку | HTTPS API | FR-002–004, 033–034 |
 | Access Management | Counterparty | Согласовать отображаемый признак Клиент с ClientGrant | Command/event; схема подлежит утверждению | FR-026–027 |
 | Contract | Workflow & Approval | Запустить процесс и получить итог | Command + result event | FR-046, 050–051 |
@@ -53,3 +54,13 @@
 ### Прекращение участия организации
 
 Participation & Accession фиксирует прекращение договора и периода участия, затем публикует participation.terminated.v1. Access Management отзывает все выданные этой организацией ClientGrant, сохраняя полученные ею grants. Tenant Lifecycle независимо оценивает оставшиеся клиентские основания и определяет тип/состояние тенанта. Participation не изменяет ClientGrant или Tenant напрямую. Событие означает факт прекращения участия, но не подтверждение завершения downstream-операций; результаты обрабатываются и подтверждаются владельцами соответствующих данных.
+
+
+### Access Management: назначение ролей, ClientGrant и permit
+
+- Workforce подтверждает User и кадровое основание; Access Management самостоятельно принимает решение о RoleAssignment. Роли и permissions не назначаются Workforce.
+- Access Management проверяет договорное основание через Contract, готовность тенанта Клиента через Tenant Lifecycle и глобальные идентичности через Organization до создания ClientGrant.
+- Для критических операций выдачи/отзыва и изменения полномочий Access Management ожидает Audit acknowledgement в случаях, определённых ADR-132. До подтверждения выдача не становится ACTIVE; при отзыве новые права/permit блокируются в безопасной последовательности.
+- При отзыве Grant Access Management сериализует acquire/release по access_version и operation_id. Сервис-владелец защищённой операции подтверждает её результат; TTL не является доказательством завершения.
+- После подтверждённого завершения Access Management публикует доменные события; Counterparty обновляет отображаемый признак «Клиент», но Access Management остаётся единственным владельцем Grant.
+- В Этапе 0 используются только системные роли. Создание организационных ролей и индивидуальное назначение permissions — перспектива последующих этапов, не часть текущего контракта.
