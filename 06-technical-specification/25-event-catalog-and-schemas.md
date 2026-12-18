@@ -56,12 +56,12 @@
 | counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Создана локальная карточка контрагента |
 | counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Изменены разрешённые локальные сведения карточки |
 | counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Локальная карточка связана с подтверждённой Organization |
-| contract.created.v1 | Contract | Document Registry, Communication, Audit | Создан договор |
-| contract.signed.v1 | Contract | Counterparty, Document Registry, Communication, Audit | Зафиксирован факт внешнего подписания договора |
+| contract.created.v1 | Contract | Communication, Audit | Создан договор |
+| contract.signed.v1 | Contract | Counterparty, Communication, Audit | Зафиксирован факт внешнего подписания договора |
 | contract.completed.v1 | Contract | Counterparty, Communication, Audit | Договор завершён |
 | contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Договор отменён до подписания |
-| contract.document-linked.v1 | Contract | Document Registry, Counterparty | Существующая карточка документа связана с договором |
-| contract.document-unlinked.v1 | Contract | Document Registry, Counterparty | Связь договора с карточкой документа удалена |
+| contract.document-linked.v1 | Contract | Counterparty | Существующая карточка документа связана с договором |
+| contract.document-unlinked.v1 | Contract | Counterparty | Связь договора с карточкой документа удалена |
 | contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование |
 | approval.task-created.v1 | Workflow | Workspace, Communication | Назначена задача |
 | approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Зафиксировано решение шага |
