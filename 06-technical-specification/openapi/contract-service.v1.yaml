@@ -44,6 +44,7 @@ paths:
     post:
       operationId: createTransportContract
       summary: Создать проект договора организации перевозок
+      description: ownerOrganizationId назначается сервером из проверенного Actor Context инициатора; организация инициатора должна совпадать с одной из сторон. Внутренний номер при создании необязателен.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -174,6 +175,7 @@ paths:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
+      description: Только пользователь организации ownerOrganizationId может подписать договор. Допускается только состояние APPROVED; требуются актуальный If-Match/contractVersion и непустой internalNumber. Подписание и Outbox фиксируются атомарно.
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
