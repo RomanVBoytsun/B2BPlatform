@@ -40,20 +40,22 @@ Contract Service проверяет статус и права. Workflow не о
 | Method | Path | Операция |
 |---|---|---|
 | GET | /api/v1/documents | Реестр/поиск карточек в разрешённой области |
-| POST | /api/v1/documents | Создать учётную карточку |
+| POST | /api/v1/documents | Создать учётную карточку; для FR-047 вызывается Contract Service как координатор |
 | GET | /api/v1/documents/{documentId} | Получить карточку |
-| POST | /internal/api/v1/registration-numbers/assign | Выдать внутренний номер доверенному Contract или Participation & Accession |
-| POST | /api/v1/external-legal-numbers | Зарегистрировать внешний номер, источник и дату для договорного объекта по его типу и ID |
-| GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить внешний номер, источник и дату в разрешённом scope |
+| POST | /internal/api/v1/registration-numbers/assign | Идемпотентно выдать внутренний номер по подтверждённому типу договорного объекта |
+| POST | /api/v1/external-legal-numbers | Зарегистрировать внешний номер, источник и дату для договорного объекта |
 | GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить внешний номер, источник и дату в разрешённом scope |
 | GET | /internal/api/v1/documents/{documentId}/reference-check | Проверить существование и доступность карточки для Contract |
 
-Для FR-047 Contract Service координирует регистрацию: вызывает POST `/api/v1/documents` с Idempotency-Key и Actor Context, затем фиксирует собственную ContractDocumentReference. Для проверки договорных объектов Document Registry использует `GET /internal/api/v1/contracts/{contractId}/registration-reference` и `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`; возвращаются только ID, подтверждённый тип и ownerOrganizationId.
+Для FR-047 Contract Service координирует сквозную регистрацию: проверяет договор и права, вызывает POST `/api/v1/documents` с Idempotency-Key и проверяемым Actor Context, получает document_id, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после сохранения связи. При частичном сбое повторяется незавершённый шаг; повтор создания с тем же ключом возвращает исходный document_id. Распределённая транзакция и компенсационное удаление карточки не используются.
 
-Document Registry проверяет договорный объект перед регистрацией/чтением внешнего номера через минимальные внутренние операции владельцев: `GET /internal/api/v1/contracts/{contractId}/registration-reference` и `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`. Владелец возвращает только идентификатор, тип и ownerOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся Actor Context по API-012.
+Перед выдачей внутреннего номера и регистрацией/чтением внешнего номера Document Registry подтверждает целевой объект через минимальные внутренние операции владельцев:
+- Contract: `GET /internal/api/v1/contracts/{contractId}/registration-reference`;
+- Participation & Accession: `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`.
 
-Связь документа с договором и получение списка карточек договора принадлежат Contract Service; Document Registry не предоставляет операцию создания/удаления такой связи. Внутренний номер выдаётся идемпотентно по фиксированным правилам организации и вида договорного объекта. Внешний юридический номер регистрируется в Document Registry непосредственно для договора организации перевозок или договора присоединения; Participation & Accession не хранит его авторитетную копию. Внутренние маршруты доступны только доверенным service identity. Если вызов выполняется по инициативе пользователя, передаётся проверяемый Actor Context по API-012. Формат номера остаётся открытым до решения Заказчика.
+Владелец возвращает только идентификатор объекта, подтверждённый тип и ownerOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Document Registry самостоятельно сопоставляет подтверждённую организацию с контекстом пользователя и выводит допустимую область нумерации из типа объекта. Клиентский documentType для внутренних/внешних номеров не принимается.
 
+Document Registry владеет карточками и регистрационными номерами. Contract Service владеет ContractDocumentReference; Participation & Accession и Contract не хранят авторитетную копию внешнего юридического номера.
 ## 4. Workflow & Approval Service
 
 | Method | Path | Операция |
