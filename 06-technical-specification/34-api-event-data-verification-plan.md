@@ -219,6 +219,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 | DB-V11 | Independent Audit: применить shared `infra.inbox_event`; принять новое событие, повторить тот же eventId с тем же и изменённым содержимым, смоделировать rollback между Inbox и AuditEvent | Inbox и AuditEvent фиксируются атомарно; rollback не оставляет частичной записи; идентичный повтор не создаёт дубль; изменённое содержимое с тем же eventId даёт 409; `event_id` UNIQUE сохраняется |
 | DB-V12 | Проверить заполнение `infra.inbox_event` при `acceptAuditEvent` | event_type=`audit.event-submission.v1`, schema_version=1, producer_service_id из service identity, operation_id/correlation_id из запроса, causation_id из заголовка при наличии; обязательные поля не NULL |
 | DB-V13 | Передать `internalNumber` пустым и состоящим только из пробелов для Contract и AccessionAgreement; проверить SQL и OpenAPI | Пустые/пробельные значения отклоняются; NULL допустим до SIGNED; внутренние пробелы и исходное значение не нормализуются |
+| DB-V14 | `acceptAuditEvent`: пустые/пробельные actorReference, objectType, result и producer identity | Пустые/пробельные значения отклоняются OpenAPI/DDL; обязательные реквизиты аудиторского факта не сохраняются пустыми |
 
 ## 7. Gate перед началом реализации сервиса
 
