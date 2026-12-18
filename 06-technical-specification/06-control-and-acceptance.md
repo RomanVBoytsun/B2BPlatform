@@ -30,7 +30,7 @@
 - PG-01–PG-12 — [PostgreSQL](01-postgresql-roles-and-database-provisioning.md).
 - PB-01–PB-10 — [PgBouncer](02-pgbouncer-runtime-connections.md).
 - PR-01–PR-12 — [Tenant provisioning](03-tenant-database-provisioning-and-catalog.md).
-- OP-01–OP-11 — [Operation permit и отзыв](04-operation-permit-and-access-revocation.md).
+- OP-01–OP-11 — [Operation Permit и отзыв](04-operation-permit-and-access-revocation.md).
 - MIG-01–MIG-08 — [EF Core migration bundle](05-ef-core-migration-bundle-execution.md).
 - BK-01–BK-10 — [pgBackRest](06-pgbackrest-backup-and-restore.md).
 - S2S-01–S2S-08 — [межсервисная аутентификация](07-service-to-service-authentication.md).
