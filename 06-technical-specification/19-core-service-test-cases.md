@@ -34,6 +34,7 @@
 | ACC-15 | Проверить payload `accession.agreement-signed.v1` по JSON Schema и envelope contract | Envelope и payload проходят Draft 2020-12 validation; обязательны agreementId, ownerOrganizationId, непустой internalNumber и signedAt; envelope.organizationId совпадает с ownerOrganizationId; лишние поля запрещены |
 | ACC-16 | После подписания договора присоединения изменить effective_date, owner_organization_id, joining_organization_id или internal_number прямым DML | Изменение отклоняется DDL-триггером; допускается только прекращение договора без изменения подписанных реквизитов |
 | ACC-17 | Зафиксировать signed_at и Outbox, затем сделать Independent Audit недоступным до доставки | signed_at и Outbox остаются зафиксированными одной транзакцией; событие доставляется повторно с тем же eventId, Inbox предотвращает повторный эффект |
+| ACC-18 | Выполнить updateAccessionAgreement, затем markAccessionAgreementSigned и сверить версии | version integer увеличивается на 1 при каждом успешном изменении; accession.agreement-signed.v1 aggregateVersion равен итоговому version |
 
 ## 3. Tenant Lifecycle
 
