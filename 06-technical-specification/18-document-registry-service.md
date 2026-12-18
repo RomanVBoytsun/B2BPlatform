@@ -145,7 +145,7 @@ FR-047–049 не задают исчерпывающий каталог все�
 
 ## 7. API
 
-OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml). Registration-reference операции принадлежат Contract и Participation & Accession и описаны в их OpenAPI; в Document Registry это исходящие вызовы, а не собственные endpoints.
+OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml). Registration-reference операции принадлежат Contract и Participation & Accession и описаны в их OpenAPI; в Document Registry это исходящие вызовы, а не собственные endpoints. Внутренние вызовы используют общий transport-контракт ADR-133/06.7: `X-Request-Id`, `X-Correlation-Id`, при применимости `X-Causation-Id`, а для вызова по инициативе пользователя — `X-Actor-Id` и `X-Organization-Id` вместе с service identity. `calling_service` определяется по проверенному service token.
 
 Пользовательские операции используют HTTPS. Межсервисные операции используют закрытый внутренний HTTPS API с отдельной service identity; внутренние endpoints не публикуются через Caddy. Если вызов выполняется по инициативе пользователя, вызывающий сервис передаёт Actor Context в соответствии с API-012 и разделом «Аутентификация, Service identity и Actor Context» документа 06.03. Получатель проверяет его связь с service identity, внутренним User, организационным scope и полномочием; Actor Context не является самостоятельным разрешением. Идентификаторы организации и субъекта не принимаются как доказательство полномочий из тела запроса.
 
