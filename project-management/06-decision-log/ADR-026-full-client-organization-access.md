@@ -30,5 +30,5 @@
 - [Журнал решений](README.md)
 - [Участники и бизнес-модель](../../01-task-statement/03-participants-and-business-model.md)
 - [Индивидуальные права Клиента](../../01-task-statement/05-platform-functionality/01-yadro/08-klientskii-i-gostevoy-dostup/02-individualnye-prava-klienta.md)
-- [Договорный доступ](../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/04-upravlenie-dogovorami/10-dogovornyi-dostup.md)
+- [Договорный доступ](../../06-technical-specification/15-access-management-service.md)
 - [ADR-022. Предоставление клиентского доступа всей организации](ADR-022-client-access-and-profile-ownership.md)
