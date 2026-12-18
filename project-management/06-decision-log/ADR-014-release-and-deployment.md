@@ -51,4 +51,4 @@
 
 - [Журнал решений](README.md)
 - [Управление жизненным циклом версий платформы](../../01-task-statement/05-platform-functionality/01-yadro/01-upravlenie-platformoi/README.md)
-- [Управление разработкой и развёртыванием](../../08-future-stage-inputs/17-technology-enablement/08-upravlenie-razrabotkoi-i-razvyortyvaniem/README.md)
+- [Управление разработкой и развёртыванием](../08-future-stage-inputs/17-technology-enablement/08-upravlenie-razrabotkoi-i-razvyortyvaniem/README.md)
