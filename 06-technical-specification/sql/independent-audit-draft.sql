@@ -7,7 +7,7 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.audit_event (
     audit_event_id uuid PRIMARY KEY,
     event_id uuid NOT NULL UNIQUE,
-    producer_service_id text NOT NULL,
+    producer_service_id text NOT NULL CHECK (char_length(btrim(producer_service_id)) > 0),
     category text NOT NULL CHECK (category IN (
         'ORGANIZATION_LIFECYCLE',
         'IDENTITY_ACCESS_MANAGEMENT',
@@ -15,14 +15,14 @@ CREATE TABLE app.audit_event (
         'CONTRACT_APPROVAL',
         'CLIENT_ACCESS_LIFECYCLE'
     )),
-    actor_reference text NOT NULL,
+    actor_reference text NOT NULL CHECK (char_length(btrim(actor_reference)) > 0),
     organization_id uuid NOT NULL,
-    object_type text NOT NULL,
+    object_type text NOT NULL CHECK (char_length(btrim(object_type)) > 0),
     object_id uuid NOT NULL,
     occurred_at timestamptz NOT NULL,
     operation_id uuid NOT NULL,
     correlation_id uuid NOT NULL,
-    result text NOT NULL,
+    result text NOT NULL CHECK (char_length(btrim(result)) > 0),
     accepted_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX ix_audit_event_org_time
