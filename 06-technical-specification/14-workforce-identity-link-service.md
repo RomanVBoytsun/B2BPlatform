@@ -155,7 +155,7 @@ Workforce — producer:
 ## 8. Безопасность и аудит
 
 - Кадровые операции доступны только уполномоченным сотрудникам своей организации.
-- User/Account операции доступны в пределах утверждённых permissions; точная матрица ролей остаётся отдельным решением.
+- User/Account операции доступны в пределах permissions согласованной матрицы 06.27 и организационного scope; Workforce не назначает permissions и делегирует их проверку Access Management.
 - Внешняя организация не управляет Employee, User или Account другой организации.
 - issuer/subject принимаются только после проверки OIDC-токена; произвольный subject от клиента не разрешает User.
 - Keycloak Admin API credentials и client secrets хранятся только в защищённом secret store.
