@@ -53,6 +53,9 @@
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit | Предоставлен доступ пары |
 | access.client-revoking.v1 | Access Management | Communication, Audit | Начат отзыв |
 | access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit | Доступ отозван |
+| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Создана локальная карточка контрагента |
+| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Изменены разрешённые локальные сведения карточки |
+| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Локальная карточка связана с подтверждённой Organization |
 | contract.created.v1 | Contract | Document Registry, Communication, Audit | Создан договор |
 | contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование |
 | approval.task-created.v1 | Workflow | Workspace, Communication | Назначена задача |
@@ -66,6 +69,15 @@
 | audit.event-accepted.v1 | Independent Audit | Producer worker | Аудит-событие принято |
 
 До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
+
+## 2.5. Семантика событий Counterparty
+
+- counterparty.created.v1 публикуется после создания локальной карточки. Событие не создаёт глобальную Organization, Tenant или ClientGrant.
+- counterparty.updated.v1 публикуется после изменения разрешённых локальных сведений. Глобальные юридические реквизиты в Counterparty не изменяются.
+- counterparty.organization-linked.v1 публикуется после успешного подтверждения существования Organization через Organization Service и фиксации organization_id. Событие не означает предоставление клиентского доступа.
+- access.client-granted.v1 обновляет ClientGrantProjection как ACTIVE; access.client-revoking.v1 переводит проекцию в неактивное отображение; access.client-revoked.v1 фиксирует окончательный отзыв.
+- Consumer применяет события идемпотентно и сравнивает access_version/aggregateVersion. Запоздалое событие не может восстановить более старое состояние Grant.
+- clientFlag — только UI/read projection; для авторизации всегда требуется проверка Access Management.
 
 ## 2.4. Семантика событий Access Management
 
