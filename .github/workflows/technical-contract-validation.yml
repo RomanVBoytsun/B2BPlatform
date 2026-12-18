@@ -156,6 +156,22 @@ jobs:
               "workspace": "workspace-service-draft.sql",
           }
 
+          expected_tables = {
+              "access_management": ["permission", "role", "role_permission", "role_assignment", "client_grant", "operation_permit"],
+              "communication": ["chat", "chat_participant", "chat_message", "notification"],
+              "contract": ["contract", "contract_party", "contract_party_snapshot", "contract_representative", "contract_signatory", "contract_terms", "contract_responsible", "contract_document_reference", "contract_history"],
+              "counterparty": ["local_counterparty", "contact_person", "counterparty_contract_reference", "counterparty_document_reference", "client_grant_projection"],
+              "document_registry": ["document_card", "external_legal_number"],
+              "independent_audit": ["audit_event"],
+              "organization": ["organization", "identity_registration_request", "identity_verification", "identity_match_decision"],
+              "participation_accession": ["accession_agreement", "participation"],
+              "tenant_lifecycle": ["tenant", "tenant_database_placement", "provisioning_operation"],
+              "workflow_approval": ["process_instance", "process_route", "process_step", "approval_decision"],
+              "workforce_identity_link": ["person", "employee", "position", "employment", "platform_user", "user_person_link", "account_reference", "external_identity_link"],
+              "workspace": ["task_projection"],
+          }
+          expected_infra_tables = ["outbox_event", "outbox_delivery", "inbox_event", "idempotency_record"]
+
           with psycopg.connect(dbname="postgres", autocommit=True) as admin:
               server_version = admin.execute("SHOW server_version").fetchone()[0]
               if not server_version.startswith("18.7"):
@@ -171,7 +187,17 @@ jobs:
                       service_db.execute(shared_infrastructure, prepare=False)
                       service_db.execute(domain_ddl, prepare=False)
 
-                  print(f"PASS: {service_name} ({filename})")
+                      required_tables = [f"infra.{name}" for name in expected_infra_tables]
+                      required_tables.extend(f"app.{name}" for name in expected_tables[service_name])
+                      missing_tables = []
+                      for table_name in required_tables:
+                          exists = service_db.execute("SELECT to_regclass(%s)", (table_name,)).fetchone()[0]
+                          if exists is None:
+                              missing_tables.append(table_name)
+                      if missing_tables:
+                          raise RuntimeError(f"{service_name}: missing tables after DDL execution: {', '.join(missing_tables)}")
+
+                  print(f"PASS: {service_name} ({filename}; {len(expected_tables[service_name])} domain tables + 4 infra tables)")
 
           print(f"Executed shared infrastructure v1.0.2 and {len(service_ddls)} service DDL drafts.")
           PY
