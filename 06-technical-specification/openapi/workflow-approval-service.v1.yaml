@@ -234,13 +234,17 @@ components:
         approverAssigned: { type: boolean, const: true }
     ApprovalStep:
       type: object
-      required: [stepId, state]
+      required: [stepId, stepCode, state, sequence, assignedToCurrentUser, allowedDecisionTypes]
       properties:
         stepId: { type: string, format: uuid }
-        state: { type: string }
+        stepCode: { type: string, enum: [PARTY_REVIEW, PARTY_APPROVAL] }
+        state: { type: string, enum: [PENDING, ACTIVE, CONFIRMED, APPROVED, REJECTED, CANCELLED] }
         sequence: { type: integer, minimum: 1 }
         parallelGroup: { type: [string, 'null'] }
         assignedToCurrentUser: { type: boolean }
+        allowedDecisionTypes:
+          type: array
+          items: { type: string, enum: [CONFIRM, APPROVE, REJECT] }
     ApprovalDecision:
       type: object
       required: [decisionId, stepId, decisionType, decidedAt, approvalRevision]
