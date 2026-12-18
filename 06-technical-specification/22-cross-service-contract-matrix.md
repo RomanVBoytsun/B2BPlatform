@@ -7,6 +7,7 @@
 | Participation & Accession | Organization | Найти/подтвердить global identity | HTTPS API | FR-001–004, 018 |
 | Participation & Accession | Tenant Lifecycle | Запросить создание/получить подтверждение готовности; изменение типа и состояния остаётся у Tenant Lifecycle | HTTPS command + result | FR-020–023 |
 | Participation & Accession | Document Registry | Получить внутренний номер договора присоединения по FR-048 с идемпотентной выдачей | Закрытая HTTPS command + result, service identity | FR-018, FR-048 |
+| Participation & Accession | Document Registry | Зарегистрировать/прочитать внешний юридический номер договора присоединения; Document Registry — единственный владелец номера, источника и даты | HTTPS API в проверенном Actor Context по API-012; service identity при backend-вызове | FR-049 |
 | Participation & Accession | Access Management | Инициировать отзыв ClientGrant, предоставленных прекращающей участие организацией как Исполнителем | Outbox event participation.terminated.v1 → обработка Access Management | FR-019, FR-027, ADR-131 |
 | Tenant Lifecycle | Provisioner | Создать БД/роли/размещение | Закрытый внутренний API | ADR-127, PR |
 | Tenant Lifecycle | Workforce | Проверить принадлежность и действительность первого администратора | HTTPS API | FR-022 |
