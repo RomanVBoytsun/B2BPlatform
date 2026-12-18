@@ -252,6 +252,34 @@ client_grant_id, executor_organization_id, client_organization_id, contract_basi
 operation_id, client_grant_id, access_version, caller_service_id, operation_kind, state (ACQUIRED/RELEASED), acquired_at, released_at, reconciliation_state, reconciled_at, reconciliation_evidence_id. Reconciliation requires confirmed completion or safe cancellation from the service that owns the operation; TTL or caller unavailability is not proof.
 
 
+## 6A. Counterparty Service
+
+### LocalCounterparty
+
+counterparty_id, owner_organization_id, organization_id (nullable until confirmed link), local_name, country_code, registration_numbers, legal_address, postal_address, responsible_employee_id, internal_comment, created_at, updated_at, version.
+
+- owner_organization_id is assigned from verified server-side context.
+- organization_id is set only after successful Organization Service lookup; Organization exists only after manual identity decision FR-003.
+- after linking, global legal/registration details are read-only from Organization Service.
+- local uniqueness by owner_organization_id + organization_id is not imposed until Q-010 is resolved.
+- no bank details.
+
+### CounterpartyContractReference
+
+counterparty_contract_reference_id, counterparty_id, contract_id, created_at. contract_id is an external Contract Service identifier; no cross-service FK.
+
+### CounterpartyDocumentReference
+
+counterparty_document_reference_id, counterparty_id, document_card_id, created_at. document_card_id is an external Document Registry identifier; no cross-service FK.
+
+### ContactPerson
+
+FR-033 confirms contact-person management, but field composition, cardinality and lifecycle are unresolved by Q-010. No physical columns or DTO are prescribed until that decision.
+
+### ClientGrantProjection
+
+owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. This is a read-only projection of Access Management. Only ACTIVE projects clientFlag=true; REVOKING/REVOKED/PENDING_AUDIT project false. It is never an authorization source.
+
 ## 7. Неразрешённые детали физической модели
 
 До выпуска миграций для каждого сервиса остаётся определить точные длины строк, SQL enum/check constraints, индексы поиска, политику soft/hard delete, аудит изменений, индексы истории и физические имена таблиц. Q-003 и Q-010 остаются открытыми; не блокировать ими несвязанные части базовых сервисов.
