@@ -122,7 +122,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 - registerDocumentForContract — координированная регистрация карточки по FR-047: создание в Document Registry и сохранение ContractDocumentReference;
 - linkDocumentToContract, unlinkDocumentFromContract — связывание/отвязка существующей карточки документа.
 
-При создании договора owner_organization_id указывает организацию-владельца; internal_number может отсутствовать. До SIGNED только владелец передаёт/изменяет номер через updateContractDraft. markContractSigned требует непустой internal_number. Публичные команды проверяют service identity, Actor Context, permission, сторону договора и scope. Внутренний applyApprovalResult доступен только доверенному Workflow service identity. Все endpoints используют HTTPS. Изменяющие команды идемпотентны и проверяют contract_version/If-Match; markContractSigned также требует If-Match, чтобы конкурентное изменение номера не прошло незамеченным.
+При создании договора owner_organization_id указывает организацию-владельца; internal_number может отсутствовать. До SIGNED только владелец передаёт/изменяет номер через updateContractDraft. markContractSigned требует непустой internal_number. Публичные команды проверяют service identity, Actor Context, permission, сторону договора и scope. Внутренний applyApprovalResult доступен только доверенному Workflow service identity. Все endpoints используют HTTPS. Изменяющие команды идемпотентны и проверяют contract_version/If-Match; markContractSigned также требует If-Match по contract_version; версия увеличивается при каждом успешном изменении, включая фиксацию signed_at, чтобы конкурентное изменение номера не прошло незамеченным.
 
 ## 5. Интеграции
 
