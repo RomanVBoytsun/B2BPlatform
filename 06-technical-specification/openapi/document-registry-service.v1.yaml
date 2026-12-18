@@ -11,7 +11,7 @@ paths:
     get:
       operationId: listDocumentCards
       summary: Реестр учётных карточек в разрешённой организационной области
-      description: Требуется permission document.read; проверяется организационный scope и актуальный ClientGrant, если применимо.
+      description: Требуется permission document.read. Чтение в собственной организационной области выполняется без Operation Permit. Если запрос обращается к защищённым данным другой организации на основании ClientGrant, до чтения обязателен permit по ADR-131; он удерживается до завершения ответа и затем освобождается.
       parameters:
         - name: documentType
           in: query
@@ -36,9 +36,8 @@ paths:
     post:
       operationId: createDocumentCard
       summary: Создать учётную карточку документа
-      description: Требуется permission document.register. При прямом пользовательском вызове используется bearerAuth; при вызове Contract Service как координатора используется serviceAuth с проверяемым Actor Context по API-012. ownerOrganizationId определяется сервером из подтверждённого Actor Context, а не из тела запроса.
+      description: Внутренняя операция только для Contract Service как координатора FR-047. Требуется serviceAuth и проверяемый Actor Context по API-012 с полномочием document.register. ownerOrganizationId определяется сервером из Actor Context, а не из тела запроса. Прямой пользовательский вызов запрещён.
       security:
-        - bearerAuth: []
         - serviceAuth: []
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -65,7 +64,7 @@ paths:
     get:
       operationId: getDocumentCard
       summary: Получить карточку в разрешённой организационной области
-      description: Требуется permission document.read; недоступный объект не раскрывается.
+      description: Требуется permission document.read; недоступный объект не раскрывается. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131 на время защищённой операции.
       responses:
         '200':
           description: Карточка
@@ -145,7 +144,7 @@ paths:
     get:
       operationId: listExternalLegalNumbers
       summary: Получить внешние юридические номера договорного объекта для стороны из Actor Context
-      description: Требуется permission document.read. При вызове от backend по инициативе пользователя применяется serviceAuth и передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец, проверяет, что организация из Actor Context является одной из сторон, и возвращает все номера этого объекта, зарегистрированные именно этой организацией. Номера другой стороны не возвращаются.
+      description: Требуется permission document.read. Для чтения в собственной организационной области permit не требуется; если чтение основано на межорганизационном ClientGrant, до доступа к данным обязателен Operation Permit по ADR-131, удерживаемый до завершения ответа. При вызове от backend передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец, проверяет, что организация из Actor Context является одной из сторон, и возвращает все номера этого объекта, зарегистрированные именно этой организацией. Номера другой стороны не возвращаются.
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -177,7 +176,7 @@ paths:
     get:
       operationId: verifyDocumentCardReference
       summary: Проверить существование и доступность карточки для Contract Service
-      description: Требуется permission document.read в переданном пользовательском контексте. При вызове по инициативе пользователя вызывающий сервис передаёт проверяемый Actor Context по API-012; получатель проверяет его связь с service identity и scope. Контекст не заменяет проверку полномочий.
+      description: Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции; Document Registry не переиспользует чужой permit. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.
       security:
         - serviceAuth: []
       responses:
