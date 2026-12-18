@@ -19,6 +19,9 @@
         "aggregateType": {
           "const": "DocumentCard"
         },
+        "aggregateVersion": {
+          "const": 1
+        },
         "causationId": {
           "type": [
             "string",
