@@ -255,6 +255,7 @@
 | contract.completed.v1 / contract.cancelled.v1 | Contract | contractId | contractId, ownerOrganizationId |
 | contract.document-linked.v1 / contract.document-unlinked.v1 | Contract | contractId | contractId, documentCardId, contractDocumentReferenceId |
 | contract.submitted-for-approval.v1 | Contract | contractId | contractId, processInstanceId, approvalRevision |
+| document.registered.v1 | DocumentCard | documentId | documentId, ownerOrganizationId, actorReference |
 | approval.route-completed.v1 | ProcessRoute | routeId | routeId, processInstanceId, contractId, organizationId, approvalRevision, routeState, completedAt |
 
 
