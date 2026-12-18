@@ -70,9 +70,9 @@ Contract хранит связь с существующей учётной ка
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. ContractInternalNumber хранит отдельные записи numbering_organization_id + assigned_number для сторон договора.
 
-Внутренний номер получается от Document Registry по FR-048 от имени стороны, указанной в Actor Context, и сохраняется в Contract. При проверке объекта Document Registry получает обе стороны договора через getContractRegistrationReference. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
+Внутренние номера получаются от Document Registry по FR-048 отдельно от имени каждой стороны и сохраняются в ContractInternalNumber. В рамках Б3 каждая организационная БД Contract хранит номер своей организации; API представляет значения коллекцией internalNumbers с numberingOrganizationId. При проверке объекта Document Registry получает обе стороны договора через getContractRegistrationReference. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
 
 ### ContractParty
 
