@@ -34,7 +34,10 @@ paths:
     post:
       operationId: createDocumentCard
       summary: Создать учётную карточку документа
-      description: Требуется permission document.register; ownerOrganizationId определяется сервером из проверенного Actor Context.
+      description: Требуется permission document.register. При прямом пользовательском вызове используется bearerAuth; при вызове Contract Service как координатора используется serviceAuth с проверяемым Actor Context по API-012. ownerOrganizationId определяется сервером из подтверждённого Actor Context, а не из тела запроса.
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -267,6 +270,16 @@ components:
         message: { type: string }
         correlationId: { type: string, format: uuid }
   responses:
+    InternalServerError:
+      description: Необработанная внутренняя ошибка без внутренних деталей
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость временно недоступна
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
     BadRequest:
       description: Ошибка валидации
       content:
