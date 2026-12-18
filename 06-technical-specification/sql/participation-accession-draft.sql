@@ -7,7 +7,6 @@ CREATE TABLE app.accession_agreement (
     owner_organization_id uuid NOT NULL,
     joining_organization_id uuid NOT NULL,
     internal_number text NOT NULL,
-    external_number text,
     effective_date date NOT NULL,
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
