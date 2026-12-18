@@ -70,7 +70,7 @@ Contract хранит связь с существующей учётной ка
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. internal_number хранит одно вручную введённое значение текущей организации.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. internal_number хранит одно вручную введённое значение текущей организации.
 
 Внутренний номер по FR-048 вручную указывает пользователь от имени своей организации при создании договора. Contract Service хранит одно значение internal_number в своей БД; в рамках Б3 каждая организационная БД Contract содержит только номер своей организации. Document Registry не выдаёт, не хранит и не изменяет внутренние номера. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Автоматическая генерация, шаблоны и нумераторы не входят в этап 0 (ADR-145).
 
