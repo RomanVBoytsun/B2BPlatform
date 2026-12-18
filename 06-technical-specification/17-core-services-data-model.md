@@ -229,17 +229,28 @@ RoleAssignment, каталог ролей и permissions принадлежат 
 
 ## 6. Access Management Service
 
+### Permission catalog
+
+**Role** — platform-managed system role. For Stage 0: ADMINISTRATOR, MANAGER, EMPLOYEE.
+
+**Permission** — permission_code, resource_code, action_code, description. The platform owns the catalog; organizations cannot modify it.
+
+**RolePermission** — role_code + permission_code. The mapping is platform-managed and must be approved by the Customer before implementation.
+
+For Stage 0 no organization-defined roles or individual permissions are implemented. Future stages may add an organization-scoped RoleDefinition and mapping to the platform Permission catalog. This is a future extension point, not a prototype capability; system roles and platform security constraints remain platform-owned.
+
 ### RoleAssignment
 
-role_assignment_id, organization_id, user_id, role_code, effective_from, effective_to, assigned_by_user_id. role_code принимает только три фиксированных значения: ADMINISTRATOR, MANAGER, EMPLOYEE. Несколько ролей одному пользователю допускаются. Нельзя хранить индивидуальные permissions вне роли.
+role_assignment_id, organization_id, user_id, role_code, assigned_by_user_id, state (PENDING_AUDIT/ACTIVE/REVOKING/REVOKED), assigned_at, audit_acknowledged_at, revocation_started_at, revoked_at, version. The prototype permits only three system role codes. Assignment history is retained. Effective permissions are the union of permissions attached to all ACTIVE assignments.
 
 ### ClientGrant
 
-client_grant_id, executor_organization_id, client_organization_id, contract_basis_reference, state, access_version, granted_by_user_id, granted_at, revoked_at. Направленная пара уникальна для одного активного grant; повторная выдача после Revoked создаёт новый ID. Точный контракт истории Grant согласуется с ADR-029/131.
+client_grant_id, executor_organization_id, client_organization_id, contract_basis_id (cross-service Contract ID), state (PENDING_AUDIT/ACTIVE/REVOKING/REVOKED), access_version, version, granted_by_user_id, granted_at, audit_acknowledged_at, revocation_started_at, revoked_at. One current Grant per directed pair across PENDING_AUDIT/ACTIVE/REVOKING. A re-grant after REVOKED creates a new ID and history period.
 
 ### OperationPermit
 
-operation_id, client_grant_id, access_version, caller_service_id, operation_kind, state, acquired_at, released_at. Permit удерживается до фактического завершения/отмены защищённой операции. Нельзя автоматически освобождать по короткому TTL при неизвестном исходе (ADR-131).
+operation_id, client_grant_id, access_version, caller_service_id, operation_kind, state (ACQUIRED/RELEASED), acquired_at, released_at, reconciliation_state, reconciled_at, reconciliation_evidence_id. Reconciliation requires confirmed completion or safe cancellation from the service that owns the operation; TTL or caller unavailability is not proof.
+
 
 ## 7. Неразрешённые детали физической модели
 
