@@ -79,7 +79,7 @@
 
 ## 2.6. Семантика событий Contract
 
-События contract.submitted-for-approval.v1, approval.task-created.v1, approval.decision-recorded.v1 и approval.route-completed.v1 несут положительную integer approvalRevision согласуемого содержания. Для task-created/decision-recorded это обязательное поле существующих payload-схем; для двух остальных — требование к ещё отсутствующим схемам. Envelope aggregateVersion сохраняет семантику версии собственного агрегата, не подменяется approvalRevision. `approval.decision-recorded.v1` обязательно содержит envelope.organizationId стороны, принявшей решение. `approval.task-created.v1` передаёт назначенного пользователя и/или системную роль (assignedUserId, assignedRoleCode); оба поля не могут одновременно отсутствовать или быть null. Роль не заменяет конкретное назначение сотруднику в FR-040 или проверку активного назначения при принятии решения; назначение роли само по себе не предоставляет права принять решение.
+События contract.submitted-for-approval.v1, approval.task-created.v1, approval.decision-recorded.v1 и approval.route-completed.v1 несут положительную integer approvalRevision согласуемого содержания. Для всех четырёх событий это обязательное поле payload-схем. Envelope aggregateVersion сохраняет семантику версии собственного агрегата, не подменяется approvalRevision. `approval.decision-recorded.v1` обязательно содержит envelope.organizationId стороны, принявшей решение. `approval.task-created.v1` передаёт назначенного пользователя и/или системную роль (assignedUserId, assignedRoleCode); оба поля не могут одновременно отсутствовать или быть null. Роль не заменяет конкретное назначение сотруднику в FR-040 или проверку активного назначения при принятии решения; назначение роли само по себе не предоставляет права принять решение.
 
 - contract.created.v1 публикуется после устойчивого создания проекта договора. Внутренний номер на этом этапе может отсутствовать; если он указан, принадлежит owner_organization_id. Автоматическая выдача внутреннего номера Document Registry не выполняется (ADR-145).
 - contract.submitted-for-approval.v1 публикуется после фиксации состояния ON_APPROVAL и успешного запуска процесса Workflow с корреляцией operation_id.
@@ -182,19 +182,19 @@
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-granted-v1.schema.json |
 | access.client-revoking.v1 | Access Management | Counterparty, Communication, Audit | Payload-схема есть | access-client-revoking-v1.schema.json |
 | access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-revoked-v1.schema.json |
-| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-created-v1.schema.json |
-| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-updated-v1.schema.json |
-| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-organization-linked-v1.schema.json |
-| contract.created.v1 | Contract | Communication, Audit | Требуется payload-схема | contract-created-v1.schema.json |
+| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-created-v1.schema.json |
+| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-updated-v1.schema.json |
+| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-organization-linked-v1.schema.json |
+| contract.created.v1 | Contract | Communication, Audit | Payload-схема есть | contract-created-v1.schema.json |
 | contract.signed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-signed-v1.schema.json |
-| contract.completed.v1 | Contract | Counterparty, Communication, Audit | Требуется payload-схема | contract-completed-v1.schema.json |
-| contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Требуется payload-схема | contract-cancelled-v1.schema.json |
-| contract.document-linked.v1 | Contract | Counterparty | Требуется payload-схема | contract-document-linked-v1.schema.json |
-| contract.document-unlinked.v1 | Contract | Counterparty | Требуется payload-схема | contract-document-unlinked-v1.schema.json |
-| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Требуется payload-схема | contract-submitted-for-approval-v1.schema.json |
+| contract.completed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-completed-v1.schema.json |
+| contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Payload-схема есть | contract-cancelled-v1.schema.json |
+| contract.document-linked.v1 | Contract | Counterparty | Payload-схема есть | contract-document-linked-v1.schema.json |
+| contract.document-unlinked.v1 | Contract | Counterparty | Payload-схема есть | contract-document-unlinked-v1.schema.json |
+| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Payload-схема есть | contract-submitted-for-approval-v1.schema.json |
 | approval.task-created.v1 | Workflow | Workspace, Communication | Payload-схема есть | approval-task-created-v1.schema.json |
 | approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Payload-схема есть | approval-decision-recorded-v1.schema.json |
-| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Требуется payload-схема | approval-route-completed-v1.schema.json |
+| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Payload-схема есть | approval-route-completed-v1.schema.json |
 | contract.status-changed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-status-changed-v1.schema.json |
 | document.registered.v1 | Document Registry | Independent Audit | Payload-схема есть | document-registered-v1.schema.json |
 | chat.message-created.v1 | Communication | Communication Notification module | Внутреннее событие; схема есть | — |
