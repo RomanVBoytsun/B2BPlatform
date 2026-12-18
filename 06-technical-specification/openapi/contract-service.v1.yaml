@@ -190,7 +190,7 @@ paths:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
-      description: Только пользователь организации ownerOrganizationId с contract.mark_signed может подписать договор. Допускается только состояние APPROVED; требуются актуальный If-Match/contractVersion и непустой internalNumber. Подписание и Outbox фиксируются атомарно.
+      description: Только пользователь организации ownerOrganizationId с contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести его из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion и непустой internalNumber. signedAt устанавливается сервером как время перехода; ручная регистрация даты/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106). Изменение и Outbox фиксируются атомарно.
       x-required-permissions: [contract.mark_signed]
       parameters:
         - $ref: '#/components/parameters/ContractId'
@@ -205,7 +205,7 @@ paths:
               additionalProperties: false
               required: [signedAt]
               properties:
-                signedAt: { type: string, format: date-time }
+                signedAt: { type: string, format: date-time, description: System timestamp of the transition to SIGNED; not a user-entered external signing date. }
       responses:
         '200':
           description: Статус SIGNED зафиксирован только при наличии internalNumber; снимки реквизитов сторон и окончательный внутренний номер сохранены
