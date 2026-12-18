@@ -346,6 +346,138 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}:
+    get:
+      operationId: getGrantByPair
+      summary: Получить текущее состояние доступа направленной пары
+      parameters:
+        - name: executorOrganizationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: clientOrganizationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Текущий Grant пары, если существует
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClientGrant' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}/history:
+    get:
+      operationId: getGrantHistory
+      summary: Получить историю периодов доступа пары в разрешённом scope
+      parameters:
+        - name: executorOrganizationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: clientOrganizationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: История Grant пары
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/ClientGrant' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/client-grants/{grantId}/revocation-operation:
+    get:
+      operationId: getRevocationOperation
+      summary: Получить состояние процедуры отзыва ClientGrant
+      parameters:
+        - name: grantId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Состояние отзыва, permit и audit acknowledgement
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [grantId, state, activePermitCount, auditAcknowledged]
+                properties:
+                  grantId: { type: string, format: uuid }
+                  state: { type: string, enum: [PENDING_AUDIT, ACTIVE, REVOKING, REVOKED] }
+                  activePermitCount: { type: integer, minimum: 0 }
+                  auditAcknowledged: { type: boolean }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /internal/api/v1/operation-permits:
+    get:
+      operationId: listActivePermits
+      summary: Получить незавершённые permit для восстановления и сверки
+      description: Только доверенные service identities с отдельным permission; не публикуется через Caddy.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: grantId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Список permit со state ACQUIRED
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/OperationPermit' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /internal/api/v1/operation-permits/{operationId}/reconciliation:
+    post:
+      operationId: reconcileOperationPermit
+      summary: Зафиксировать подтверждённый исход незавершённой операции
+      description: Permit освобождается только при подтверждённом завершении или безопасной отмене от сервиса-владельца операции. TTL или недоступность вызывающего сервиса не являются доказательством.
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [outcome, evidenceId]
+              properties:
+                outcome: { type: string, enum: [CONFIRMED_COMPLETED, CONFIRMED_CANCELLED] }
+                evidenceId: { type: string, minLength: 1 }
+      responses:
+        '200':
+          description: Подтверждённый результат сверки
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/OperationPermit' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 components:
   securitySchemes:
     bearerAuth:
