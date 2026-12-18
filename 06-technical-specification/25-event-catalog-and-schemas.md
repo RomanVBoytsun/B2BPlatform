@@ -65,6 +65,16 @@
 
 До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
 
+## 2.2. Семантика событий Tenant Lifecycle
+
+- tenant.created.v1 — создана запись Tenant в состоянии CREATING; само событие не означает готовность.
+- tenant.provisioning-started.v1 — начата координация подготовки обязательных размещений.
+- tenant.ready.v1 — все обязательные размещения имеют состояние READY, первоначальная настройка завершена, первый администратор проверен Workforce и назначен Access Management; событие не заменяет проверку договорного основания в Participation.
+- tenant.type-changed.v1 — Tenant Lifecycle изменил CLIENT/USER после проверки подтверждённого основания. tenant_id и organization_id сохраняются.
+- tenant.state-changed.v1 — изменено состояние CREATING/ACTIVE/TERMINATED/DECOMMISSIONED. TERMINATED сохраняет Tenant и данные; DECOMMISSIONED не означает физическое удаление.
+
+События Access Management о предоставлении/отзыве ClientGrant обновляют подтверждённые основания, необходимые Tenant Lifecycle для определения типа/состояния. participation.terminated.v1 инициирует повторную оценку оснований, но не является командой удалить Tenant. Все события обрабатываются идемпотентно, а Tenant Lifecycle не объявляет Tenant ACTIVE до успешного завершения всех условий готовности и наличия основания.
+
 ## 2.1. Семантика событий Participation & Accession
 
 - accession.agreement-registered.v1 публикуется после регистрации договора присоединения в состоянии REGISTERED. Наступление effective_date не означает активацию участия.
