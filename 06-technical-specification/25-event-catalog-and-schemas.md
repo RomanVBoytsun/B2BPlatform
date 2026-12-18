@@ -37,6 +37,7 @@
 | organization.identity-match-confirmed.v1 | Organization | Counterparty | Подтверждено сопоставление |
 | organization.verification-recorded.v1 | Organization | Participation | Зафиксирована первичная проверка |
 | accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Зарегистрировано основание присоединения |
+| accession.agreement-signed.v1 | Participation | Independent Audit | Зафиксирован факт подписания договора присоединения; внутренний номер обязателен и после события неизменяем |
 | participation.activated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя активировано |
 | participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя прекращено |
 | tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Запущено provisioning |
@@ -128,6 +129,7 @@
 ## 2.1. Семантика событий Participation & Accession
 
 - accession.agreement-registered.v1 публикуется после регистрации договора присоединения в состоянии REGISTERED. Наступление effective_date не означает активацию участия.
+- accession.agreement-signed.v1 публикуется после фиксации signed_at и обязательного internal_number в локальной транзакции Participation & Accession; повторная доставка идемпотентна.
 - participation.activated.v1 публикуется после фиксации отдельного периода Participation в состоянии ACTIVE при наступившей effective_date, незавершённом договоре, подтверждённом TenantReady и решении уполномоченного сотрудника Владельца.
 - participation.terminated.v1 публикуется после прекращения связанного периода участия. Access Management использует событие для отзыва только ClientGrant, предоставленных организацией как Исполнителем; полученные ею ClientGrant сохраняются. Tenant Lifecycle оценивает оставшиеся основания использования тенанта и самостоятельно принимает решение о типе/состоянии тенанта.
 - Событие прекращения участия не означает, что отзыв всех выданных ClientGrant и изменение типа/состояния тенанта уже завершены. Эти сервисы выполняют собственные транзакции и обеспечивают идемпотентную обработку.
