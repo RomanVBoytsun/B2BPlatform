@@ -287,7 +287,6 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
-  /api/v1/contracts/{contractId}/documents:
     get:
       operationId: listContractDocuments
       summary: Получить связанные карточки документов в разрешённой области
