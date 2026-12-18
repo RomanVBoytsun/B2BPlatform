@@ -72,7 +72,7 @@ Contract хранит связь с существующей учётной ка
 
 contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date (nullable), status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
 
-Внутренний номер получается от Document Registry по FR-048 и сохраняется в Contract. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
+Внутренний номер получается от Document Registry по FR-048 от имени стороны, указанной в Actor Context, и сохраняется в Contract. При проверке объекта Document Registry получает обе стороны договора через getContractRegistrationReference. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает их как собственные поля записи. Нумератор принадлежит Document Registry; пользовательская настройка нумерации в прототип не входит. Выдача номера должна быть идемпотентной и конкурентно безопасной.
 
 ### ContractParty
 
@@ -108,7 +108,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 
 Операции:
 - listContracts, createTransportContract, getContract, updateContractDraft;
-- getContractRegistrationReference — закрытый минимальный ответ Document Registry: подтверждённые contract_id, тип и owner_organization_id;
+- getContractRegistrationReference — закрытый минимальный ответ Document Registry: подтверждённые contract_id, тип, customerOrganizationId и executorOrganizationId; остальные реквизиты договора не раскрываются;
 - submitContractForApproval;
 - applyApprovalResult — закрытая операция для подтверждённого результата Workflow;
 - markContractSigned;
