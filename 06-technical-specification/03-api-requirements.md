@@ -34,7 +34,7 @@
 | Participation & Accession | Учёт договора присоединения; активация/прекращение участия |
 | Tenant Lifecycle | Идемпотентное создание; состояние и тип тенанта; закрытый provisioning; каталог размещений |
 | Workforce & Identity Link | Person/Employee/Employment/User; связь с Keycloak subject; состояние учётной записи |
-| Access Management | Назначение ролей; проверка прав; ClientGrant; access_version; получение/освобождение operation permit |
+| Access Management | Назначение ролей; проверка прав; ClientGrant; access_version; получение/освобождение Operation Permit |
 | Counterparty | Реестр и карточки локальных контрагентов; поиск; связь с глобальной Organization |
 | Contract | Реестр; карточка договора организации перевозок; допустимые переходы жизненного цикла; поиск |
 | Document Registry | Учётная карточка; внутренний и внешний юридический номер; связь с договором |
