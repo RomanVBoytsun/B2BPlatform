@@ -24,6 +24,7 @@
 | accession.manage | Договор присоединения | Регистрация/прекращение | Owner control plane |
 | accession.internal_number.update | Договор присоединения | Ввод/изменение внутреннего номера до подписания | Platform owner control plane / unsigned agreement |
 | accession.mark_signed | Договор присоединения | Фиксация факта подписания | Platform owner control plane / current version |
+| accession.mark_signed | Договор присоединения | Фиксация факта подписания | Platform owner control plane / current version |
 | tenant.read | Тенант | Просмотр состояния | Authorized Owner/own organization |
 | tenant.initialize | Тенант | Первичная настройка | Owner process / own organization in assigned steps |
 | counterparty.read | Контрагенты | Просмотр локальной карточки | Own organization |
@@ -33,7 +34,7 @@
 | client_access.revoke | Клиентский доступ | Отзыв | Executor organization for pair |
 | contract.read | Договоры | Просмотр | Own organization / active ClientGrant |
 | contract.create | Договоры | Создание проекта | Contract party in own scope |
-| contract.owner.assign | Договоры | Явное назначение организации-владельца при создании | Initiating party; selected owner must be one of contract parties |
+| contract.owner.assign | Договоры | Явное назначение организации-владельца при создании | Initiating party must be a party; selected owner must be one of contract parties |
 | contract.internal_number.update | Договоры | Ввод/изменение внутреннего номера до подписания | owner_organization_id / unsigned contract |
 | contract.update | Договоры | Изменение разрешённых полей | Own party / allowed state |
 | contract.submit | Договоры | Запуск согласования | Authorized contract party |
