@@ -463,7 +463,7 @@ components:
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         ownerOrganizationId: { type: string, format: uuid, description: Явно назначенная организация-владелец; одна из сторон договора }
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*', description: Необязателен до подписания; изменяется только владельцем договора }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; изменяется только владельцем договора }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
         validFrom: { type: string, format: date }
@@ -483,7 +483,7 @@ components:
       additionalProperties: false
       minProperties: 1
       properties:
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*', description: Может быть изменён только владельцем договора до подписания }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Может быть изменён только владельцем договора до подписания }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
         validFrom: { type: string, format: date }
@@ -533,7 +533,7 @@ components:
       properties:
         contractId: { type: string, format: uuid, readOnly: true }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*', description: Необязателен до подписания; после подписания обязателен и неизменяем }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; после подписания обязателен и неизменяем }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         externalLegalNumbers:
           type: array
