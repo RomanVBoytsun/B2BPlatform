@@ -13,16 +13,24 @@ paths:
   /api/v1/counterparties:
     get:
       operationId: listLocalCounterparties
-      summary: Получить локальные карточки контрагентов текущего Исполнителя
+      summary: Получить локальные карточки контрагентов текущей организации
+      description: "Возвращает полный локальный реестр в scope владельца без пагинации. search ищет по local_name и registration_numbers; linked фильтрует по наличию подтверждённой связи с Organization; subjectType фильтрует связанные карточки по подтверждённому Organization.subjectType и не сохраняется в LocalCounterparty. При subjectType несвязанные карточки не возвращаются."
       parameters:
         - name: search
           in: query
           required: false
+          description: Поиск по локальному наименованию и регистрационным номерам.
           schema: { type: string }
         - name: linked
           in: query
           required: false
+          description: Фильтр по наличию подтверждённой связи с Organization.
           schema: { type: boolean }
+        - name: subjectType
+          in: query
+          required: false
+          description: Классификация связанной Organization; при использовании фильтра несвязанные карточки исключаются.
+          schema: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
       responses:
         '200':
           description: Локальный реестр без данных карточек других Исполнителей
