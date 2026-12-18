@@ -36,7 +36,9 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    IF NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
+    IF NEW.contract_id IS DISTINCT FROM OLD.contract_id
+       OR NEW.contract_type IS DISTINCT FROM OLD.contract_type
+       OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
        OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
        OR NEW.executor_organization_id IS DISTINCT FROM OLD.executor_organization_id THEN
         RAISE EXCEPTION 'Contract owner and parties are immutable'
