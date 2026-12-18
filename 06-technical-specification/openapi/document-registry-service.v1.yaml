@@ -96,43 +96,6 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '500': { $ref: '#/components/responses/InternalServerError' }
         '503': { $ref: '#/components/responses/Unavailable' }
-  /internal/api/v1/registration-numbers/assign:
-    post:
-      operationId: assignInternalRegistrationNumber
-      summary: Идемпотентно выдать внутренний номер договорному объекту
-      description: Трассировка: FR-048 / AC-48. Только для доверенных Contract Service и Participation & Accession Service. До выдачи Document Registry проверяет целевой объект через registration-reference API владельца и получает обе стороны договора. При пользовательской инициативе вызывающий сервис передаёт Actor Context с исходным полномочием contract.create или accession.manage. Организация из Actor Context должна совпадать с одной из сторон и становится numberingOrganizationId. Service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
-      security:
-        - serviceAuth: []
-      parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - $ref: '#/components/parameters/CausationId'
-        - $ref: '#/components/parameters/ActorId'
-        - $ref: '#/components/parameters/OrganizationId'
-        - $ref: '#/components/parameters/IdempotencyKey'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema: { $ref: '#/components/schemas/InternalNumberAssignment' }
-      responses:
-        '200':
-          description: Ранее выданный номер либо результат повторной команды
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/InternalRegistrationNumber' }
-        '201':
-          description: Номер выдан
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/InternalRegistrationNumber' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-        '500': { $ref: '#/components/responses/InternalServerError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/external-legal-numbers:
     post:
       operationId: registerExternalLegalNumber
@@ -321,27 +284,6 @@ components:
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         status: { type: [string, 'null'] }
         responsibleEmployeeId: { type: [string, 'null'], format: uuid }
-    InternalNumberAssignment:
-      type: object
-      additionalProperties: false
-      required: [registeredObjectType, registeredObjectId]
-      description: The target owner service confirms the object type and organization. The numbering domain is derived from that confirmed type; caller-supplied documentType is not accepted.
-      properties:
-        registeredObjectType:
-          type: string
-          enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
-          description: Target object type; accepted values are confirmed by the owner reference API, not trusted from this field alone.
-        registeredObjectId: { type: string, format: uuid }
-    InternalRegistrationNumber:
-      type: object
-      additionalProperties: false
-      required: [registrationId, registeredObjectType, registeredObjectId, numberingOrganizationId, assignedNumber]
-      properties:
-        registrationId: { type: string, format: uuid }
-        registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
-        registeredObjectId: { type: string, format: uuid }
-        numberingOrganizationId: { type: string, format: uuid }
-        assignedNumber: { type: string }
     ExternalLegalNumberRegistration:
       type: object
       additionalProperties: false
