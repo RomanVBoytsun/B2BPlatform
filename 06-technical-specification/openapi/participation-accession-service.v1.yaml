@@ -11,7 +11,7 @@ paths:
     post:
       operationId: registerAccessionAgreement
       summary: Зарегистрировать договор присоединения
-      description: Действие уполномоченного сотрудника Владельца. Договор присоединения не является хозяйственным договором организации перевозок.
+      description: Действие уполномоченного сотрудника Владельца. ownerOrganizationId определяется сервером из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок.
       tags: [Accession]
       requestBody:
         required: true
@@ -38,7 +38,7 @@ paths:
     patch:
       operationId: updateAccessionAgreement
       summary: Указать или исправить внутренний номер до подписания
-      description: Только уполномоченный сотрудник организации-владельца договора (Владелец платформы) может изменить internalNumber. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
+      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context может изменить internalNumber. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
       parameters:
         - $ref: '#/components/parameters/AgreementId'
         - $ref: '#/components/parameters/IfMatch'
@@ -85,6 +85,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/AgreementId'
         - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
         content:
@@ -228,6 +229,16 @@ components:
       schema:
         type: string
         format: uuid
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema: { type: string }
   schemas:
     AccessionAgreementCreate:
       type: object
@@ -278,6 +289,7 @@ components:
               source: { type: string }
               registeredAt: { type: string, format: date }
         state: { type: string, enum: [REGISTERED, TERMINATED] }
+        version: { type: integer, minimum: 1, readOnly: true }
     Participation:
       type: object
       additionalProperties: false
