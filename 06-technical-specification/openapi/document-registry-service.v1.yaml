@@ -11,13 +11,11 @@ paths:
     get:
       operationId: listDocumentCards
       summary: Реестр учётных карточек в разрешённой организационной области
-      description: Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. При serviceAuth доверенный backend передаёт X-Actor-Id и X-Organization-Id по API-012. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по ADR-131.
+      description: Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по ADR-131.
       parameters:
         - $ref: '#/components/parameters/RequestId'
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CausationId'
-        - $ref: '#/components/parameters/ActorId'
-        - $ref: '#/components/parameters/OrganizationId'
         - name: documentType
           in: query
           required: false
@@ -50,8 +48,8 @@ paths:
         - $ref: '#/components/parameters/RequestId'
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CausationId'
-        - $ref: '#/components/parameters/ActorId'
-        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/ActorIdRequired'
+        - $ref: '#/components/parameters/OrganizationIdRequired'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
@@ -222,8 +220,8 @@ paths:
         - $ref: '#/components/parameters/RequestId'
         - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/CausationId'
-        - $ref: '#/components/parameters/ActorId'
-        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/ActorIdRequired'
+        - $ref: '#/components/parameters/OrganizationIdRequired'
       responses:
         '204':
           description: Карточка существует и доступна в переданном доверенном контексте
@@ -275,6 +273,18 @@ components:
       in: header
       required: false
       description: Организационный scope; только для доверенного serviceAuth-вызова по инициативе пользователя. Не является самостоятельным доказательством доступа.
+      schema: { type: string, format: uuid }
+    ActorIdRequired:
+      name: X-Actor-Id
+      in: header
+      required: true
+      description: Внутренний User ID из проверенного контекста; обязателен для serviceAuth-операции по инициативе пользователя.
+      schema: { type: string, format: uuid }
+    OrganizationIdRequired:
+      name: X-Organization-Id
+      in: header
+      required: true
+      description: Организационный scope из проверенного контекста; обязателен для serviceAuth-операции по инициативе пользователя.
       schema: { type: string, format: uuid }
     DocumentId:
       name: documentId
