@@ -6,8 +6,10 @@ CREATE TABLE app.accession_agreement (
     accession_agreement_id uuid PRIMARY KEY,
     owner_organization_id uuid NOT NULL,
     joining_organization_id uuid NOT NULL,
-    internal_number text NOT NULL,
-    CONSTRAINT ck_accession_internal_number_nonempty CHECK (char_length(internal_number) >= 1),
+    internal_number text,
+    signed_at timestamptz,
+    CONSTRAINT ck_accession_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(internal_number) >= 1),
+    CONSTRAINT ck_accession_signed_internal_number CHECK (signed_at IS NULL OR internal_number IS NOT NULL),
     effective_date date NOT NULL,
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
@@ -27,7 +29,7 @@ CREATE TABLE app.accession_agreement (
         )
 );
 -- The manually entered internal_number is stored directly on app.accession_agreement.
--- It is immutable after registration in the Stage 0 prototype (ADR-145).
+-- Only owner_organization_id may set/change it before signed_at; signed agreements require a non-empty value.
 
 CREATE INDEX ix_accession_joining_org
     ON app.accession_agreement (joining_organization_id, effective_date DESC);
