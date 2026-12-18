@@ -81,7 +81,7 @@ paths:
     post:
       operationId: assignInternalRegistrationNumber
       summary: Идемпотентно выдать внутренний номер договорному объекту
-      description: Только для доверенных Contract Service и Participation & Accession Service. До выдачи Document Registry проверяет целевой объект через registration-reference API владельца и получает подтверждённые тип и ownerOrganizationId. При пользовательской инициативе Contract передаёт Actor Context с исходным полномочием contract.create, Participation & Accession — accession.manage. Document Registry проверяет service identity и Actor Context; service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
+      description: Только для доверенных Contract Service и Participation & Accession Service. До выдачи Document Registry проверяет целевой объект через registration-reference API владельца и получает обе стороны договора. При пользовательской инициативе вызывающий сервис передаёт Actor Context с исходным полномочием contract.create или accession.manage. Организация из Actor Context должна совпадать с одной из сторон и становится numberingOrganizationId. Service identity сама по себе не предоставляет пользовательское полномочие. Формат номера остаётся предметом отдельного решения.
       security:
         - serviceAuth: []
       parameters:
@@ -112,7 +112,7 @@ paths:
     post:
       operationId: registerExternalLegalNumber
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry вызывает минимальный registration-reference endpoint сервиса-владельца с service identity; если исходная операция инициирована пользователем, передаёт проверяемый Actor Context по API-012. Подтверждённые тип и ownerOrganizationId сверяются с Actor Context. Не доверять организации из тела запроса.
+      description: Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry вызывает минимальный registration-reference endpoint сервиса-владельца с service identity и получает обе стороны договора. Организация из Actor Context должна совпадать с одной из сторон и становится registeringOrganizationId. documentType определяется сервером из подтверждённого типа объекта. Не доверять организации или типу документа из тела запроса.
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -145,7 +145,7 @@ paths:
     get:
       operationId: getExternalLegalNumber
       summary: Получить внешний юридический номер договорного объекта
-      description: Требуется permission document.read. При вызове от backend по инициативе пользователя применяется serviceAuth и передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец и проверяет организационный scope.
+      description: Требуется permission document.read. При вызове от backend по инициативе пользователя применяется serviceAuth и передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец, проверяет, что организация из Actor Context является одной из сторон, и возвращает номер, зарегистрированный именно этой организацией.
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -247,11 +247,12 @@ components:
     InternalRegistrationNumber:
       type: object
       additionalProperties: false
-      required: [registrationId, registeredObjectType, registeredObjectId, assignedNumber]
+      required: [registrationId, registeredObjectType, registeredObjectId, numberingOrganizationId, assignedNumber]
       properties:
         registrationId: { type: string, format: uuid }
         registeredObjectType: { type: string }
         registeredObjectId: { type: string, format: uuid }
+        numberingOrganizationId: { type: string, format: uuid }
         assignedNumber: { type: string }
     ExternalLegalNumberRegistration:
       type: object
@@ -269,11 +270,13 @@ components:
     ExternalLegalNumber:
       type: object
       additionalProperties: false
-      required: [externalNumberId, registeredObjectType, registeredObjectId, externalNumber, source, registeredAt]
+      required: [externalNumberId, registeredObjectType, registeredObjectId, registeringOrganizationId, documentType, externalNumber, source, registeredAt]
       properties:
         externalNumberId: { type: string, format: uuid }
         registeredObjectType: { type: string }
         registeredObjectId: { type: string, format: uuid }
+        registeringOrganizationId: { type: string, format: uuid, readOnly: true }
+        documentType: { type: string, readOnly: true, description: Derived by Document Registry from the owner-confirmed object type. }
         externalNumber: { type: string }
         source: { type: string }
         registeredAt: { type: string, format: date }
