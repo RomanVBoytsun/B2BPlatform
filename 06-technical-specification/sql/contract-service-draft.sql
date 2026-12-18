@@ -16,6 +16,7 @@ CREATE TABLE app.contract (
     valid_to date,
     actual_termination_date date,
     status text NOT NULL CHECK (status IN ('DRAFT','ON_APPROVAL','APPROVED','SIGNED','COMPLETED','CANCELLED')),
+    signed_at timestamptz,
     customer_organization_id uuid NOT NULL,
     executor_organization_id uuid NOT NULL,
     contract_version bigint NOT NULL DEFAULT 1 CHECK (contract_version > 0),
@@ -26,7 +27,8 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_parties_different CHECK (customer_organization_id <> executor_organization_id),
     CONSTRAINT ck_contract_owner_is_party CHECK (owner_organization_id IN (customer_organization_id, executor_organization_id)),
     CONSTRAINT ck_contract_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(internal_number) >= 1),
-    CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL)
+    CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL),
+    CONSTRAINT ck_contract_signed_at_consistency CHECK ((status IN ('SIGNED', 'COMPLETED')) = (signed_at IS NOT NULL))
 );
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
