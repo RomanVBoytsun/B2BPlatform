@@ -290,7 +290,7 @@ components:
           enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
           description: Target object type; must be confirmed by the owner service reference API.
         registeredObjectId: { type: string, format: uuid }
-        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*' }
+        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: Юридический номер или явное значение б/н }
         source: { type: string, minLength: 1, pattern: '.*\S.*' }
         externalNumberDate: { type: string, format: date }
     ExternalLegalNumber:
@@ -356,7 +356,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
-      description: Конфликт; code = IDEMPOTENCY_KEY_REUSED или EXTERNAL_NUMBER_CONFLICT
+      description: Конфликт; EXTERNAL_NUMBER_CONFLICT означает полное совпадение юридического ключа FR-049 у разных договоров; IDEMPOTENCY_KEY_REUSED означает повтор ключа с другим телом
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }

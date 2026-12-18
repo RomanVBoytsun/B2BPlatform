@@ -30,7 +30,7 @@ CREATE INDEX ix_document_card_owner_organization_id_document_type
 -- External legal number is registered by one of the confirmed contracting parties.
 -- registered_object_type is confirmed by the owner service; document_type is derived
 -- server-side from the confirmed contract/document kind, never supplied by the caller.
--- FR-049 uniqueness: registering organization + document type + external number.
+-- FR-049: legal identity uses both parties, type, legal date and number (explicit б/н).
 -- No additional one-number-per-contract constraint is imposed.
 CREATE TABLE app.external_legal_number (
     external_number_id uuid NOT NULL,
@@ -39,6 +39,8 @@ CREATE TABLE app.external_legal_number (
     registered_object_id uuid NOT NULL,
     registering_organization_id uuid NOT NULL,
     document_type text NOT NULL,
+    customer_organization_id uuid NOT NULL,
+    executor_organization_id uuid NOT NULL,
     external_number text NOT NULL,
     source text NOT NULL,
     external_number_date date NOT NULL,
@@ -48,7 +50,7 @@ CREATE TABLE app.external_legal_number (
     CONSTRAINT ck_external_legal_number_object_type
         CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
     CONSTRAINT uq_external_legal_number_scope
-        UNIQUE (registering_organization_id, document_type, external_number)
+        UNIQUE (customer_organization_id, executor_organization_id, document_type, external_number_date, external_number)
 );
 
 -- Supports party-scoped retrieval of external numbers for a confirmed contract object.
