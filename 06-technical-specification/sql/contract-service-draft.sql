@@ -259,6 +259,7 @@ AS $
 BEGIN
     RAISE EXCEPTION 'Contract history is append-only'
         USING ERRCODE = '23514';
+    RETURN NULL;
 END;
 $;
 
