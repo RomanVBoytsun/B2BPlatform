@@ -5,7 +5,6 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.contract (
     contract_id uuid PRIMARY KEY,
     contract_type text NOT NULL CHECK (contract_type = 'TRANSPORT_ORGANIZATION'),
-    contract_number text,
     internal_number text NOT NULL UNIQUE,
     name text NOT NULL,
     subject text NOT NULL,
@@ -27,7 +26,7 @@ CREATE TABLE app.contract (
 );
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
-CREATE INDEX ix_contract_number ON app.contract (internal_number, contract_number);
+CREATE INDEX ix_contract_internal_number ON app.contract (internal_number);
 
 CREATE TABLE app.contract_party (
     contract_party_id uuid PRIMARY KEY,
@@ -110,6 +109,7 @@ CREATE INDEX ix_contract_history_contract_time
 
 -- Organization, Employee, User, DocumentCard and Workflow IDs are cross-service references; no cross-database FKs.
 -- Internal number is issued by Document Registry; it is not accepted as user-supplied input.
+-- External legal number, source and date are owned by Document Registry and are not persisted here.
 -- Representatives/signatories and party snapshots store only details actually present in the contract;
 -- exact JSON attributes must be mapped from approved W138-W139 content, not invented.
 -- Contract terms contain W140 subject and main terms only; no unapproved structured logistics schema.
