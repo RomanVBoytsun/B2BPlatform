@@ -40,7 +40,8 @@
 | CON-20 | Создать договор от имени Заказчика, явно назначив Исполнителя владельцем | Создание допускается при contract.owner.assign; ownerOrganizationId сохраняет выбранного Исполнителя, инициатор создания не становится владельцем автоматически |
 | CON-21 | После SIGNED напрямую изменить Contract, ContractTerms, ContractParty, ContractRepresentative, ContractSignatory или ContractPartySnapshot | Все изменения подписанного содержания отклоняются DDL-триггерами; допускается только SIGNED → COMPLETED и отдельные операции, не меняющие подписанный состав |
 | CON-22 | Изменить только internalNumber в ON_APPROVAL или APPROVED после положительных решений обеих сторон | Изменение доступно только владельцу; contract_version увеличивается, approval_revision не меняется, результаты маршрутов сохраняются и договор остаётся APPROVED |
-| CON-23 | После запуска согласования попытаться изменить subject, terms, representatives или signatories | Изменение отклоняется; после запуска согласования меняется только internalNumber, согласуемое содержание заморожено
+| CON-23 | После запуска согласования попытаться изменить subject, terms, representatives или signatories | Изменение отклоняется; после запуска согласования меняется только internalNumber, согласуемое содержание заморожено |
+| CON-24 | Попытаться изменить или удалить ContractHistory после записи изменения номера | UPDATE/DELETE отклоняются триггером `trg_contract_history_append_only`; история изменений номера сохраняется append-only |
 
 ## 3. Document Registry
 
