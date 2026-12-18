@@ -45,7 +45,7 @@
 | tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Тенант готов |
 | tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Изменён тип тенанта |
 | tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Изменено состояние тенанта |
-| workforce.employee-changed.v1 | Workforce | Workspace, Independent Audit | Создана или изменена кадровая карточка сотрудника |
+| workforce.employee-changed.v1 | Workforce | Workspace | Создана или изменена кадровая карточка сотрудника |
 | workforce.employment-started.v1 | Workforce | Access Management | Начат период трудовой принадлежности |
 | workforce.employment-ended.v1 | Workforce | Access Management | Прекращён конкретный период трудовой принадлежности |
 | workforce.user-created.v1 | Workforce | Access Management, Independent Audit, Communication | Создан внутренний User |
@@ -55,9 +55,9 @@
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Предоставлен доступ пары |
 | access.client-revoking.v1 | Access Management | Counterparty, Communication, Audit | Начат отзыв |
 | access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Доступ отозван |
-| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-created-v1.schema.json |
-| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-updated-v1.schema.json |
-| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-organization-linked-v1.schema.json |
+| counterparty.created.v1 | Counterparty | Workspace | Payload-схема есть | counterparty-created-v1.schema.json |
+| counterparty.updated.v1 | Counterparty | Workspace | Payload-схема есть | counterparty-updated-v1.schema.json |
+| counterparty.organization-linked.v1 | Counterparty | Workspace | Payload-схема есть | counterparty-organization-linked-v1.schema.json |
 | contract.created.v1 | Contract | Communication, Audit | Payload-схема есть | contract-created-v1.schema.json |
 | contract.signed.v1 | Contract | Counterparty, Communication, Audit | Зафиксирован переход договора в SIGNED после подтверждения внешнего подписания; signedAt — системное время перехода, без регистрации способа/доказательств подписания; payload содержит итоговый internalNumber владельца |
 | contract.completed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-completed-v1.schema.json |
