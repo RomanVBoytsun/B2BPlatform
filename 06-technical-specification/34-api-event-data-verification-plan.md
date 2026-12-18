@@ -39,7 +39,7 @@
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 102 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 102 operationId в 12 OpenAPI drafts.** Набор совпадает один к одному с инвентаризацией 06.15. Для всех 102 операций FR/AC и диапазоны проверочных сценариев указаны в API-таблицах 06.S01–06.S12. Это проектная трассировка, а не подтверждение автоматизации или выполнения тестов; field-level mapping, producer/consumer и исполняемые тестовые методы остаются в остатке 06.31.
 
 ### Дополнительные проверки Contract
 
