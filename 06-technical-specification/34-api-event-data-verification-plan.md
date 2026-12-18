@@ -227,6 +227,7 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 | DB-V15 | Проверить `process_instance` и `process_step` против `CONTRACT_PARTY_APPROVAL_V1`: definition/version, обязательные sequence и assigned_user_id, шаги PARTY_REVIEW/PARTY_APPROVAL, уникальность одного approver | В БД нельзя сохранить другой шаблон, шаг без конкретного сотрудника/порядка, некорректную группу или более одного финального approver на маршрут |
 | DB-V16 | Сохранить ContractPartySnapshot с полным, неполным, неверно типизированным и расширенным `snapshot_data` | Принимаются только семь полей Organization API с корректными типами; пропущенное, пустое или лишнее поле отклоняется CHECK; для CUSTOMER/EXECUTOR допускается ровно один снимок |
 | DB-V17 | При `markContractSigned` получить Organization details с organizationId, не совпадающим с party_organization_id стороны | Команда отклоняется до commit; статус, signed_at, snapshots и Outbox не изменяются |
+| DB-V18 | На чистом PostgreSQL 18.7 создать отдельные БД для 12 сервисов; применить shared-infrastructure-v1.0.2 и соответствующий доменный DDL | Все 12 DDL выполняются успешно; инфраструктурные таблицы локальны каждой БД; общих runtime-БД и cross-service FK не создаётся |
 
 ## 7. Gate перед началом реализации сервиса
 
@@ -267,13 +268,14 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 - Все 40 JSON Schema прошли проверку метасхемой Draft 2020-12.
 - Проверено 102 значения `operationId`; дубликатов не обнаружено.
 - Все 18 SQL-файлов из каталога `sql` прошли синтаксический разбор PostgreSQL parser `pglast`. В ходе проверки исправлено некорректное dollar quoting двух PL/pgSQL-функций Communication DDL.
+- Все 12 активных сервисных DDL drafts успешно выполнены на PostgreSQL 18.7: для каждого сервиса создана отдельная тестовая БД, применён `shared-infrastructure-v1.0.2.sql`, затем доменный DDL соответствующего сервиса. Устаревшие объединённые drafts и upgrade scripts в этот прогон не включались.
 - **19.12.2026 — успешно:** GitHub Actions `Markdown links`, commit `a89616e22430db90f099835de78c2236a76c55ab`; проверено 2 501 Markdown-ссылок, ошибок нет.
-- **Отдельно не проверено:** выполнение DDL на целевой PostgreSQL 18.7, семантическая корректность ограничений и триггеров в реальной БД, EF Core Migration Bundles, соответствие payload реальным примерам событий, producer/consumer compatibility, интеграционные/E2E, нагрузочные и отказные испытания.
+- **Отдельно не проверено:** EF Core Migration Bundles и upgrade path существующих БД, seed data, предметные проверки ограничений/триггеров, соответствие payload реальным примерам событий, producer/consumer compatibility, интеграционные/E2E, нагрузочные и отказные испытания.
 
 ## 9. Что не подтверждено настоящим документом
 
-- Полный OpenAPI lint и стендовые producer/consumer испытания не выполнены. В каталоге 06.25 — 38 межсервисных событий и 3 внутренних; все 38 межсервисных событий имеют отдельные payload-схемы, использующие общий `$defs.envelope` через `allOf`. Полная OpenAPI validation, producer/consumer и стендовые испытания не выполнены.
-- Не выполнялись DDL на PostgreSQL 18.7.
+- OpenAPI 3.1 validation пройдена; отдельные style/lint правила и стендовые producer/consumer испытания не выполнены. В каталоге 06.25 — 38 межсервисных событий и 3 внутренних; все 38 межсервисных событий имеют отдельные payload-схемы, использующие общий `$defs.envelope` через `allOf`. Проверка экземпляров payload и producer/consumer compatibility не выполнена.
+- Все 12 активных сервисных DDL успешно выполнены на чистых PostgreSQL 18.7 БД с shared infrastructure v1.0.2. EF Core Migration Bundles, upgrade path и фактические runtime/permission проверки не выполнены.
 - Не создавались и не запускались EF Core Migration Bundles.
 - Не выполнялись contract, integration, load или Playwright tests.
 - Не проверялись реальные права Keycloak и PostgreSQL.
