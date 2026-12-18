@@ -87,6 +87,8 @@ Contract Service проверяет обе стороны связи и фикс
 - чтение карточек и внешних номеров — `document.read`;
 - регистрация карточки и внешнего юридического номера — `document.register`.
 
+При пользовательском bearerAuth-вызове Document Registry сам формирует Actor Context из проверенного subject Keycloak и доверенных внутренних данных пользователя/организации; заголовки `X-Actor-Id` и `X-Organization-Id` от браузера не являются доверенными и не используются как источник полномочия. При serviceAuth-вызове по инициативе пользователя вызывающий сервис передаёт эти заголовки по общему контракту API-012/ADR-133; получатель связывает их с проверенной service identity и самостоятельно проверяет пользователя и организационный scope. `calling_service` всегда определяется из service token.
+
 Document Registry не вводит собственную матрицу ролей и не назначает permissions. Их распределение по ролям остаётся предметом общей матрицы полномочий.
 
 Выдача внутреннего номера вызывается из уже авторизованной операции создания договора: Contract передаёт Actor Context с полномочием `contract.create`, Participation & Accession — с полномочием `accession.manage`. Document Registry проверяет service identity и переданный Actor Context; сервисная идентичность сама по себе не предоставляет пользовательское полномочие. При вызове без пользовательской инициативы проверяются только разрешённые service identity и допустимая системная операция.
@@ -232,7 +234,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 - атомарность Outbox, повтор доставки и дедупликация;
 - отсутствие файловых, версионных, корреспондентских и ЭДО-операций.
 
-Детальные проверочные сценарии Document Registry: [DOC-01–DOC-81](24-remaining-service-test-cases.md#3-document-registry).
+Детальные проверочные сценарии Document Registry: [DOC-01–DOC-82](24-remaining-service-test-cases.md#3-document-registry).
 
 ## 15. Трассировка
 
