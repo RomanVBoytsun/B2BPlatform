@@ -43,6 +43,7 @@
 - 18.12.2026: согласованы P-S08-27–P-S08-29. Единый HTTP transport Actor Context, request_id и correlation_id определён в 06.03, 06.7 и ADR-133; OpenAPI Document Registry синхронизирован с общими заголовками, снято неподтверждённое minLength для Idempotency-Key, добавлены ссылки FR/AC для всех семи операций. Добавлены DOC-78–DOC-83; дополнительно уточнено формирование Actor Context для bearerAuth-запросов и обязательность Actor headers для внутренних user-initiated операций.
 - 18.12.2026: сквозная проверка уточнила S08-Q04: `document.registered.v1` используется только для создания DocumentCard; выдача внутреннего и регистрация внешнего номера требуют отображения в общий AuditEvent-контракт без переиспользования этого eventType. EventType/envelope/payload mapping остаётся открытым; добавлен DOC-84.
 - 18.12.2026: межсервисная матрица уточнена: вызовы registration-reference Contract и Participation трассируются на FR-048 для внутренней нумерации и FR-049 для внешней регистрации; добавлен DOC-85.
+- 18.12.2026: инвентаризация operationId в 06.34 сверена с актуальными 12 OpenAPI drafts; исправлены строки Participation & Accession, Contract и Document Registry. Актуальный итог — 100 operationId; добавлен DOC-86.
 
 - 18.12.2026: начат аудит 06.S08 Document Registry Service. Согласованные уточнения внесены в спецификацию и связанные модели данных, API, DDL draft, межсервисную матрицу и каталог событий. Аудит продолжается; блокирующие вопросы остаются открытыми.
 
