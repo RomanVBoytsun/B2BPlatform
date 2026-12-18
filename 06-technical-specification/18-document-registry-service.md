@@ -135,7 +135,7 @@ Operation Permit не применяется ко всем операциям Do
 
 ### Физическая инфраструктурная модель
 
-Инфраструктурные таблицы Outbox/Inbox/Idempotency-Key определены общим шаблоном [shared-infrastructure-v1.0.1.sql](sql/shared-infrastructure-v1.0.1.sql) версии 1.0.1 по [ADR-144](../project-management/06-decision-log/ADR-144-shared-versioned-infrastructure-ddl.md) и [стандарту 06.26](26-postgresql-physical-model-standard.md). Для Document Registry шаблон включён в проверочный комплект [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql) и применяется в собственной БД сервиса; общих runtime-таблиц нет.
+Инфраструктурные таблицы Outbox/Inbox/Idempotency-Key определены общим шаблоном [shared-infrastructure-v1.0.2.sql](sql/shared-infrastructure-v1.0.2.sql) версии 1.0.1 по [ADR-144](../project-management/06-decision-log/ADR-144-shared-versioned-infrastructure-ddl.md) и [стандарту 06.26](26-postgresql-physical-model-standard.md). Для Document Registry шаблон включён в проверочный комплект [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql) и применяется в собственной БД сервиса; общих runtime-таблиц нет.
 
 ### ContractDocumentReference
 
@@ -163,7 +163,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 
 ## 9. Транзакции и конкурентность
 
-Каждая локальная команда фиксирует собственное бизнес-изменение и соответствующую Outbox-запись одной транзакцией. Идемпотентность команды и бизнес-уникальность защищаются независимо: Idempotency-Key предотвращает повтор бизнес-эффекта запроса, уникальные ограничения защищают предметную область. Физические структуры Outbox/Inbox/Idempotency-Key определены каноническим шаблоном [shared-infrastructure-v1.0.1.sql](sql/shared-infrastructure-v1.0.1.sql) по ADR-144. Полный шаблон v1.0.1 применяется в собственной БД Document Registry в составе миграционного комплекта; общих runtime-таблиц нет. Проверочный комплект — [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql); фактическое применение на PostgreSQL 18.7 проверяется по DOC-74.
+Каждая локальная команда фиксирует собственное бизнес-изменение и соответствующую Outbox-запись одной транзакцией. Идемпотентность команды и бизнес-уникальность защищаются независимо: Idempotency-Key предотвращает повтор бизнес-эффекта запроса, уникальные ограничения защищают предметную область. Физические структуры Outbox/Inbox/Idempotency-Key определены каноническим шаблоном [shared-infrastructure-v1.0.2.sql](sql/shared-infrastructure-v1.0.2.sql) по ADR-144. Полный шаблон v1.0.1 применяется в собственной БД Document Registry в составе миграционного комплекта; общих runtime-таблиц нет. Проверочный комплект — [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql); фактическое применение на PostgreSQL 18.7 проверяется по DOC-74.
 
 Сквозная регистрация карточки по FR-047 координируется Contract Service, который владеет ContractDocumentReference:
 1. Contract Service принимает команду регистрации карточки и проверяет договор/права.
@@ -253,7 +253,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 | S08-Q02 | Каков исчерпывающий набор document_type и status для карточек, необходимых этапу 0, и какие реквизиты обязательны? | Блокирует окончательные enum/nullable/required в модели и OpenAPI | Заказчик | Открыт |
 | S08-Q03 | Какой формат пагинации применяется к коллекциям listDocumentCards и listExternalLegalNumbers? | Блокирует завершение контрактов коллекций; общий формат не утверждён | Заказчик | Открыт |
 | S08-Q04 | Как представлены в общем AuditEvent-контракте факты регистрации DocumentCard, выдачи внутреннего номера и регистрации внешнего номера: eventType/envelope, payload и mapping полей? | Блокирует окончательную фиксацию аудиторских Outbox-сообщений и contract validation; категория FR-030/ADR-069 уже согласована | Заказчик / ответственный за Independent Audit | Открыт |
-| S08-Q05 | Где определяется физическая схема `infra` для Outbox и хранения Idempotency-Key? | Канонический шаблон v1.0.1 по ADR-144 применяется отдельно в каждой БД сервиса; фактическая проверка — DOC-74 | Архитектор платформы / Заказчик | Закрыт P-S08-25 |
+| S08-Q05 | Где определяется физическая схема `infra` для Outbox и хранения Idempotency-Key? | Канонический шаблон v1.0.2 по ADR-144 применяется отдельно в каждой БД сервиса; фактическая проверка — DOC-74 | Архитектор платформы / Заказчик | Закрыт P-S08-25 |
 
 Регистрация учётной карточки, выдача внутреннего номера и регистрация внешнего юридического номера отнесены согласованием P-S08-24 к существующей категории FR-030/ADR-069 «создание и изменение договоров». Новая категория аудита и отдельные доменные eventType не вводятся; по ADR-132 доставка выполняется асинхронно через Outbox без обязательного синхронного ACK.
 
