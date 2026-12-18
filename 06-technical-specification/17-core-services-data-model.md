@@ -110,7 +110,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 - accession_agreement_id — UUID, PK;
 - owner_organization_id — Владелец/Исполнитель;
 - joining_organization_id — присоединяемая организация/Заказчик;
-- internal_number — уникальный номер, присваиваемый сервисом;
+- internal_number — уникальный номер, получаемый от Document Registry Service по FR-048;
 - external_number — внешний юридический номер, если представлен;
 - effective_date — календарная дата вступления в силу;
 - termination_date — nullable, дата прекращения;
