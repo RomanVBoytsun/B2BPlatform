@@ -2,115 +2,83 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://b2bplatform.local/schemas/access-role-assigned-v1.schema.json",
   "title": "access.role-assigned.v1",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "eventId",
-    "eventType",
-    "schemaVersion",
-    "occurredAt",
-    "producerService",
-    "aggregateType",
-    "aggregateId",
-    "aggregateVersion",
-    "operationId",
-    "correlationId",
-    "payload"
-  ],
-  "properties": {
-    "eventId": {
-      "type": "string",
-      "format": "uuid"
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
     },
-    "eventType": {
-      "const": "access.role-assigned.v1"
-    },
-    "schemaVersion": {
-      "const": 1
-    },
-    "occurredAt": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "producerService": {
-      "const": "access-management-service"
-    },
-    "aggregateType": {
-      "const": "RoleAssignment"
-    },
-    "aggregateId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "aggregateVersion": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "operationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "correlationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "causationId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "organizationId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "tenantId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "payload": {
+    {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "roleAssignmentId",
-        "organizationId",
-        "userId",
-        "roleCode",
-        "assignedAt"
-      ],
+      "required": [],
       "properties": {
-        "roleAssignmentId": {
-          "type": "string",
+        "eventType": {
+          "const": "access.role-assigned.v1"
+        },
+        "producerService": {
+          "const": "access-management-service"
+        },
+        "aggregateType": {
+          "const": "RoleAssignment"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
         "organizationId": {
-          "type": "string",
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
-        "userId": {
-          "type": "string",
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
-        "roleCode": {
-          "type": "string",
-          "enum": [
-            "ADMINISTRATOR",
-            "MANAGER",
-            "EMPLOYEE"
-          ]
-        },
-        "assignedAt": {
-          "type": "string",
-          "format": "date-time"
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "roleAssignmentId",
+            "organizationId",
+            "userId",
+            "roleCode",
+            "assignedAt"
+          ],
+          "properties": {
+            "roleAssignmentId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "roleCode": {
+              "type": "string",
+              "enum": [
+                "ADMINISTRATOR",
+                "MANAGER",
+                "EMPLOYEE"
+              ]
+            },
+            "assignedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
         }
       }
     }
-  }
+  ],
+  "unevaluatedProperties": false
 }
