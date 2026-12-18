@@ -48,6 +48,10 @@
 | DOC-14 | Передать неизвестный ID или неверный тип договорного объекта | Владелец возвращает отсутствие/несовпадение; внешний номер не регистрируется |
 | DOC-15 | Вызвать регистрацию номера только с service identity без требуемого Actor Context при пользовательской инициативе | Запрос отклонён; service identity не заменяет пользовательское полномочие |
 | DOC-16 | Передать Actor Context с недостаточным исходным permission | Запрос отклонён; для внутренней нумерации проверяется contract.create либо accession.manage, для пользовательской регистрации — document.register |
+| DOC-17 | Проверить договор через getContractRegistrationReference | Contract возвращает только ID, тип TRANSPORT_ORGANIZATION и ownerOrganizationId; остальные реквизиты не раскрываются |
+| DOC-18 | Проверить договор присоединения через getAccessionRegistrationReference | Participation возвращает только ID, тип ACCESSION_AGREEMENT и ownerOrganizationId; остальные реквизиты не раскрываются |
+| DOC-19 | Передать объект с неверным registeredObjectType или ownerOrganizationId, не совпадающим с Actor Context | Document Registry отклоняет регистрацию; запись внешнего номера не создаётся |
+| DOC-20 | Запросить внешний номер без document.read или вне разрешённого scope | Ответ не раскрывает наличие или значение недоступной записи |
 
 ## 4. Workflow & Approval
 
