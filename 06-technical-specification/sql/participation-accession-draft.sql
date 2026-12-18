@@ -22,7 +22,7 @@ CREATE TABLE app.accession_agreement (
             (state = 'REGISTERED' AND termination_date IS NULL AND terminated_at IS NULL)
             OR
             (state = 'TERMINATED' AND termination_date IS NOT NULL AND terminated_at IS NOT NULL)
-        ),
+        )
 );
 -- One internal number per accession agreement and numbering organization.
 -- Each organization has a separate Participation & Accession DB under ADR-127.
