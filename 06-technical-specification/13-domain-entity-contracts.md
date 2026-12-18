@@ -42,21 +42,23 @@
 
 Временный результат поиска по регистрационному ключу для ручного рассмотрения. Кандидат не является подтверждённой связью и не создаёт Organization.
 
-## LocalCounterparty — локальный контрагент
+## LocalCounterparty, references и ClientGrantProjection
 
-Владелец: Counterparty Service; scope конкретного Исполнителя.
+Владелец локальных карточек: Counterparty Service; каждая карточка принадлежит конкретному owner_organization_id.
 
-Подтверждённые группы:
-- до глобального сопоставления: наименование, страна, регистрационные номера, юридический и почтовый адреса;
-- после сопоставления: подтверждённые глобальные юридические/регистрационные сведения только для чтения из Organization Service;
-- локальные сведения: основные хозяйственные сведения, необходимые для представления в договорных отношениях;
-- контактные лица;
-- ответственный сотрудник;
-- внутренние комментарии;
-- ссылки на договоры и учётные карточки документов;
-- отображаемый признак «Клиент», управляемый процессом Access Management.
+**LocalCounterparty** содержит подтверждённые FR-032–034 сведения: counterparty_id, owner_organization_id, nullable organization_id после подтверждённого связывания, local_name, country_code, registration_numbers, legal_address, postal_address, responsible_employee_id, internal_comment и системные даты/версию. Банковские реквизиты исключены.
 
-Банковские реквизиты в прототип не входят. Локальные данные разных Исполнителей не объединяются. Точный состав «основных локальных хозяйственных сведений» и детализация контактного лица требуют решения Q-010.
+После связывания глобальные юридические/регистрационные сведения читаются из Organization Service и не становятся независимой редактируемой копией. Точный состав дополнительных локальных хозяйственных сведений и контактных лиц остаётся в Q-010.
+
+**CounterpartyContractReference** — связь counterparty_id ↔ contract_id. Статус и содержание договора принадлежат Contract Service; межсервисного FK нет.
+
+**CounterpartyDocumentReference** — связь counterparty_id ↔ document_card_id. Карточка документа принадлежит Document Registry; межсервисного FK нет.
+
+**ContactPerson** — предметная область подтверждена FR-033, но поля, множественность и жизненный цикл не определены. Не материализовать неподтверждённые атрибуты до решения Q-010.
+
+**ClientGrantProjection** — read-only проекция Access Management: owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. Counterparty не владеет Grant и не использует проекцию как разрешение. clientFlag отображается как действующий только при ACTIVE.
+
+Уникальность локальной карточки по паре owner_organization_id + organization_id не устанавливается до решения Q-010. Карточки разных Исполнителей независимы даже при одной глобальной Organization.
 
 ## Person, Employee, Employment и Position
 
