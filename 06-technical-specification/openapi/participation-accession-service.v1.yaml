@@ -77,9 +77,12 @@ paths:
                   registeredObjectType: { type: string, const: ACCESSION_AGREEMENT }
                   ownerOrganizationId: { type: string, format: uuid }
                   joiningOrganizationId: { type: string, format: uuid }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/accession-agreements/{agreementId}/activate-participation:
     parameters:
       - $ref: '#/components/parameters/AgreementId'
@@ -279,6 +282,11 @@ components:
           schema: { $ref: '#/components/schemas/ApiError' }
     Unavailable:
       description: Обязательная зависимость недоступна
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    InternalServerError:
+      description: Необработанная внутренняя ошибка без внутренних деталей
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
