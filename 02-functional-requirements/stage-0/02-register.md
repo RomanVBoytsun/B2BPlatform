@@ -129,7 +129,7 @@
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
 | <a name="fr-047"></a>[FR-047](03-requirements/FR-047.md) | Регистрация учётной карточки документа | [W153–W155](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/01-reestr-dokumentov.md#L15-L17) | Согласовано |
-| <a name="fr-048"></a>[FR-048](03-requirements/FR-048.md) | Автоматическая выдача внутреннего номера | [W156](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#L25) | Согласовано |
+| <a name="fr-048"></a>[FR-048](03-requirements/FR-048.md) | Ручной ввод внутреннего номера договора | [W156](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#L25) | Согласовано |
 | <a name="fr-049"></a>[FR-049](03-requirements/FR-049.md) | Регистрация внешнего юридического номера | [W157–W160](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#L39-L42) | Согласовано |
 
 ### 03.03. Согласование и утверждение
