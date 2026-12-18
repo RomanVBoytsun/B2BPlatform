@@ -97,13 +97,6 @@
         "documentDate": {
           "type": ["string", "null"],
           "format": "date"
-        },
-        "contractId": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "format": "uuid"
         }
       }
     }
