@@ -78,10 +78,10 @@
 
 ## 2.6. Семантика событий Contract
 
-- contract.created.v1 публикуется после устойчивого создания проекта договора с сохранением вручную введённого внутреннего номера в Contract Service. Автоматическая выдача внутреннего номера Document Registry не выполняется (ADR-145).
+- contract.created.v1 публикуется после устойчивого создания проекта договора. Внутренний номер на этом этапе может отсутствовать; если он указан, принадлежит owner_organization_id. Автоматическая выдача внутреннего номера Document Registry не выполняется (ADR-145).
 - contract.submitted-for-approval.v1 публикуется после фиксации состояния ON_APPROVAL и успешного запуска процесса Workflow с корреляцией operation_id.
 - contract.status-changed.v1 публикуется после изменения статуса самим Contract Service. Workflow не публикует событие, которое напрямую изменяет статус договора.
-- contract.signed.v1 публикуется после фиксации внешнего факта подписания и проверки обязательного internal_number; в той же транзакционной границе сохраняются signed_at, итоговый номер, снимки реквизитов обеих сторон и Outbox. Платформа не удостоверяет подпись.
+- contract.signed.v1 публикуется после фиксации внешнего факта подписания и проверки обязательного internal_number; payload валидируется по [contract-signed-v1.schema.json](schemas/contract-signed-v1.schema.json). В одной транзакции сохраняются signed_at, итоговый номер, снимки реквизитов обеих сторон и Outbox. Платформа не удостоверяет подпись.
 - contract.completed.v1 публикуется после перехода SIGNED → COMPLETED по valid_to или подтверждённому досрочному завершению.
 - contract.cancelled.v1 публикуется после допустимой отмены до SIGNED и закрытия оставшихся шагов Workflow.
 - contract.document-linked.v1 / contract.document-unlinked.v1 отражают только изменение ссылки на существующую карточку Document Registry; карточка документа не создаётся и не удаляется.
@@ -129,7 +129,7 @@
 ## 2.1. Семантика событий Participation & Accession
 
 - accession.agreement-registered.v1 публикуется после регистрации договора присоединения в состоянии REGISTERED. Наступление effective_date не означает активацию участия.
-- accession.agreement-signed.v1 публикуется после фиксации signed_at и обязательного internal_number в локальной транзакции Participation & Accession; payload содержит идентификатор договора, owner_organization_id, итоговый internal_number и signed_at; повторная доставка идемпотентна.
+- accession.agreement-signed.v1 публикуется после фиксации signed_at и обязательного internal_number в локальной транзакции Participation & Accession; payload валидируется по [accession-agreement-signed-v1.schema.json](schemas/accession-agreement-signed-v1.schema.json) и содержит agreementId, ownerOrganizationId, итоговый internalNumber и signedAt; повторная доставка идемпотентна.
 - participation.activated.v1 публикуется после фиксации отдельного периода Participation в состоянии ACTIVE при наступившей effective_date, незавершённом договоре, подтверждённом TenantReady и решении уполномоченного сотрудника Владельца.
 - participation.terminated.v1 публикуется после прекращения связанного периода участия. Access Management использует событие для отзыва только ClientGrant, предоставленных организацией как Исполнителем; полученные ею ClientGrant сохраняются. Tenant Lifecycle оценивает оставшиеся основания использования тенанта и самостоятельно принимает решение о типе/состоянии тенанта.
 - Событие прекращения участия не означает, что отзыв всех выданных ClientGrant и изменение типа/состояния тенанта уже завершены. Эти сервисы выполняют собственные транзакции и обеспечивают идемпотентную обработку.
