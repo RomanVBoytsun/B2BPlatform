@@ -74,7 +74,7 @@ paths:
     get:
       operationId: getDocumentCard
       summary: Получить карточку в разрешённой организационной области
-      description: Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. При serviceAuth доверенный backend передаёт X-Actor-Id и X-Organization-Id по API-012. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131.
+      description: Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. При serviceAuth доверенный backend Contract или Counterparty передаёт проверяемый Actor Context по API-012; Counterparty использует операцию только для чтения связанных карточек по W108 и не получает прав на создание карточек или регистрационные команды. Получатель проверяет service identity, пользователя и организационный scope. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131.
       security:
         - bearerAuth: []
         - serviceAuth: []
