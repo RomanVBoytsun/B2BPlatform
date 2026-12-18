@@ -2,111 +2,79 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://b2bplatform.local/schemas/chat-message-created-v1.schema.json",
   "title": "chat.message-created.v1",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "eventId",
-    "eventType",
-    "schemaVersion",
-    "occurredAt",
-    "producerService",
-    "aggregateType",
-    "aggregateId",
-    "aggregateVersion",
-    "operationId",
-    "correlationId",
-    "payload"
-  ],
-  "properties": {
-    "eventId": {
-      "type": "string",
-      "format": "uuid"
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
     },
-    "eventType": {
-      "const": "chat.message-created.v1"
-    },
-    "schemaVersion": {
-      "const": 1
-    },
-    "occurredAt": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "producerService": {
-      "const": "communication-service"
-    },
-    "aggregateType": {
-      "const": "Message"
-    },
-    "aggregateId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "aggregateVersion": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "operationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "correlationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "causationId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "organizationId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "tenantId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "payload": {
+    {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "messageId",
-        "chatId",
-        "senderUserId",
-        "senderOrganizationId",
-        "createdAt"
-      ],
+      "required": [],
       "properties": {
-        "messageId": {
-          "type": "string",
+        "eventType": {
+          "const": "chat.message-created.v1"
+        },
+        "producerService": {
+          "const": "communication-service"
+        },
+        "aggregateType": {
+          "const": "Message"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
-        "chatId": {
-          "type": "string",
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
-        "senderUserId": {
-          "type": "string",
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
-        "senderOrganizationId": {
-          "type": "string",
-          "format": "uuid"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "messageId",
+            "chatId",
+            "senderUserId",
+            "senderOrganizationId",
+            "createdAt"
+          ],
+          "properties": {
+            "messageId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "chatId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "senderUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "senderOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
         }
       }
     }
-  }
+  ],
+  "unevaluatedProperties": false
 }
