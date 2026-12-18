@@ -25,7 +25,7 @@ paths:
               required: [contractId, approvalRevision, customerOrganizationId, executorOrganizationId]
               properties:
                 contractId: { type: string, format: uuid }
-                contractVersion: { type: integer, minimum: 1 }
+                approvalRevision: { type: integer, minimum: 1 }
                 customerOrganizationId: { type: string, format: uuid }
                 executorOrganizationId: { type: string, format: uuid }
       responses:
