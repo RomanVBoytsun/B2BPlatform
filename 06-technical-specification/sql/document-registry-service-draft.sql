@@ -31,7 +31,7 @@ CREATE INDEX ix_document_card_owner_organization_id_document_type
 -- registered_object_type is confirmed by the owner service; document_type is derived
 -- server-side from the confirmed contract/document kind, never supplied by the caller.
 -- FR-049: legal identity uses both parties, type, legal date and number (explicit б/н).
--- No additional one-number-per-contract constraint is imposed.
+-- ADR-146: apply in authoritative owner database only. Same key and same object returns existing row; different object conflicts. Application must resolve conflict atomically and authorize reads. Canonical no-number value is б/н.
 CREATE TABLE app.external_legal_number (
     external_number_id uuid NOT NULL,
     CONSTRAINT pk_external_legal_number PRIMARY KEY (external_number_id),
@@ -42,6 +42,7 @@ CREATE TABLE app.external_legal_number (
     customer_organization_id uuid NOT NULL,
     executor_organization_id uuid NOT NULL,
     external_number text NOT NULL,
+    -- Application canonicalizes explicit no-number marker to б/н; blank is invalid.
     source text NOT NULL,
     external_number_date date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),

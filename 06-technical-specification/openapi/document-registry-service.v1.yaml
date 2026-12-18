@@ -99,6 +99,7 @@ paths:
   /api/v1/external-legal-numbers:
     post:
       operationId: registerExternalLegalNumber
+      description: ADR-146. Маршрутизация в БД владельца договора; стороны и вид определяются сервером. Полный ключ того же объекта возвращает существующую запись, другого объекта — конфликт. б/н является явным каноническим значением.
       summary: Зарегистрировать внешний юридический номер для договорного объекта
       description: "Трассировка: FR-049 / AC-49. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
       security:
@@ -117,6 +118,12 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/ExternalLegalNumberRegistration' }
       responses:
+        '200':
+          description: Существующая регистрация того же юридического ключа и договорного объекта
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalLegalNumber'
         '201':
           description: Внешний номер зарегистрирован; повтор с тем же Idempotency-Key и содержимым возвращает исходные статус 201 и тело ответа
           content:
