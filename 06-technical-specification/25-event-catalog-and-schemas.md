@@ -247,6 +247,17 @@
 - `ProcessInstance`, `ProcessRoute` и `ProcessStep` имеют собственную положительную монотонную `version`, увеличиваемую в той же локальной транзакции, что и изменение записи. Для публикуемого события версия записывается в Outbox как `aggregateVersion`.
 - `audit.event-accepted.v1` исключено: `acceptAuditEvent` возвращает синхронное подтверждение устойчивого приёма по `eventId`; это API acknowledgement, а не доменное событие.
 
+| Event type | aggregateType | aggregateId | Обязательные payload-поля |
+|---|---|---|---|
+| counterparty.created.v1 / counterparty.updated.v1 | LocalCounterparty | counterpartyId | counterpartyId, ownerOrganizationId |
+| counterparty.organization-linked.v1 | LocalCounterparty | counterpartyId | counterpartyId, ownerOrganizationId, organizationId |
+| contract.created.v1 | Contract | contractId | contractId, ownerOrganizationId, customerOrganizationId, executorOrganizationId |
+| contract.completed.v1 / contract.cancelled.v1 | Contract | contractId | contractId, ownerOrganizationId |
+| contract.document-linked.v1 / contract.document-unlinked.v1 | Contract | contractId | contractId, documentCardId, contractDocumentReferenceId |
+| contract.submitted-for-approval.v1 | Contract | contractId | contractId, processInstanceId, approvalRevision |
+| approval.route-completed.v1 | ProcessRoute | routeId | routeId, processInstanceId, contractId, organizationId, approvalRevision, routeState, completedAt |
+
+
 ## 3. Композиция общего envelope и payload-схем
 
 Общие поля события определяются централизованно в `event-envelope-v1.schema.json` внутри `$defs.envelope`. Каждая существующая payload-схема использует `allOf` со ссылкой на `event-envelope-v1.schema.json#/$defs/envelope` и добавляет только event-specific ограничения: `eventType`, `producerService`, `aggregateType`, специальные поля envelope и структуру `payload`. На внешнем уровне применяется `unevaluatedProperties: false`; вложенный `payload` сохраняет собственные `required`, `properties` и `additionalProperties: false`. Ссылки относительные и разрешаются в пределах каталога `schemas`. Версия Draft 2020-12 и бизнес-семантика событий не меняются.
