@@ -105,7 +105,7 @@ components:
       required: [eventId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
       properties:
         eventId: { type: string, format: uuid }
-        category: { type: string }
+        category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
         actorReference: { type: string }
         organizationId: { type: string, format: uuid }
         objectType: { type: string }
@@ -130,7 +130,7 @@ components:
         auditEventId: { type: string, format: uuid, readOnly: true }
         eventId: { type: string, format: uuid }
         producerServiceId: { type: string, readOnly: true, description: Derived by Independent Audit from the authenticated service identity; never supplied by the producer. }
-        category: { type: string }
+        category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
         actorReference: { type: string }
         organizationId: { type: string, format: uuid }
         objectType: { type: string }
