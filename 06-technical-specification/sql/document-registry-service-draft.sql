@@ -1,6 +1,6 @@
 -- Document Registry Service database: draft DDL for review, not a migration.
 -- NumberSeries is a DDD aggregate. Its physical sequence/counter representation
--- is intentionally not defined until the fixed number format/rules are approved (S08-Q01).
+-- is intentionally not defined until fixed number formats/rules are approved (S08-Q01).
 -- DocumentCard field requiredness is not specified by FR-047; user-supplied fields
 -- remain nullable in this draft pending confirmation (S08-Q02).
 CREATE SCHEMA IF NOT EXISTS app;
@@ -19,34 +19,37 @@ CREATE TABLE app.document_card (
 );
 
 -- Immutable result of NumberSeries allocation.
--- The allocation scope is organization + confirmed registered object type.
+-- Each contracting party may have its own number for the same contract object.
 CREATE TABLE app.internal_registration_number (
     registration_id uuid PRIMARY KEY,
     registered_object_type text NOT NULL,
     registered_object_id uuid NOT NULL,
-    owner_organization_id uuid NOT NULL,
+    numbering_organization_id uuid NOT NULL,
     assigned_number text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT uq_internal_number_object
-        UNIQUE (registered_object_type, registered_object_id),
+    CONSTRAINT uq_internal_number_object_party
+        UNIQUE (registered_object_type, registered_object_id, numbering_organization_id),
     CONSTRAINT uq_internal_number_scope
-        UNIQUE (owner_organization_id, registered_object_type, assigned_number)
+        UNIQUE (numbering_organization_id, registered_object_type, assigned_number)
 );
 
--- External legal number is registered for a confirmed contract object.
--- Its document/contract kind is derived by Document Registry from the owner-confirmed
--- registered_object_type, not accepted as caller-supplied document_type.
+-- External legal number is registered by one of the confirmed contracting parties.
+-- registered_object_type is confirmed by the owner service; document_type is derived
+-- server-side from the confirmed contract/document kind, never supplied by the caller.
+-- FR-049 uniqueness: registering organization + document type + external number.
+-- No additional one-number-per-contract constraint is imposed.
 CREATE TABLE app.external_legal_number (
     external_number_id uuid PRIMARY KEY,
     registered_object_type text NOT NULL,
     registered_object_id uuid NOT NULL,
-    owner_organization_id uuid NOT NULL,
+    registering_organization_id uuid NOT NULL,
+    document_type text NOT NULL,
     external_number text NOT NULL,
     source text NOT NULL,
     registered_at date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT uq_external_number_scope
-        UNIQUE (owner_organization_id, registered_object_type, external_number)
+        UNIQUE (registering_organization_id, document_type, external_number)
 );
 
 -- Cross-service references (object IDs and employee IDs) have no cross-database FK.
