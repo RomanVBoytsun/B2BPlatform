@@ -21,7 +21,7 @@ Independent Audit Service — единственный владелец прин
 
 ### Mapping Document Registry
 
-Worker Document Registry преобразует локальные Outbox-факты в `AuditEventEnvelope` и вызывает `acceptAuditEvent`. Преобразование не меняет исходный `eventId`; повторная доставка использует тот же идентификатор.
+Worker Document Registry преобразует локальные Outbox-факты в `AuditEventSubmission` по mapping ниже и вызывает `acceptAuditEvent`. Преобразование не меняет исходный `eventId`; повторная доставка использует тот же идентификатор.
 
 | Поле AuditEvent | `document.registered.v1` (DocumentCard) | Outbox-факт регистрации ExternalLegalNumber |
 |---|---|---|
