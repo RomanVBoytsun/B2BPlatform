@@ -30,7 +30,7 @@ ClientGrant действует на пару организаций и все х
 
 ## API и события
 
-Логические API: assign/revoke role; evaluate permission; grant client access; begin revocation; issue/release permit; read access state; reconcile in-flight operations. Точные DTO, коды ошибок, атомарность и контракт permit должны соответствовать [06.4](04-operation-permit-and-access-revocation.md).
+Логические API: assign/revoke role; evaluate permission; grant client access; begin revocation; issue/release permit; read access state; reconcile in-flight operations. Точные DTO, коды ошибок, атомарность и контракт permit должны соответствовать [06.4](06-technical-specification/15-access-management-service.md).
 
 ## Аудит и отказоустойчивость
 
