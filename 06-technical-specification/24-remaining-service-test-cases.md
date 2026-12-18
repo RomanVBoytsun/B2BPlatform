@@ -99,6 +99,7 @@
 | DOC-65 | Проверить отказ чтения при недоступности Access Management для ClientGrant-защищённого объекта | Возвращается DEPENDENCY_UNAVAILABLE; permit не выдаётся, доступ к защищённым данным не начинается |
 | DOC-66 | Применить DDL drafts Document Registry, Contract и Participation & Accession к пустой PostgreSQL 18.7 | Все CREATE TABLE/INDEX и ограничения выполняются без синтаксических ошибок; миграции не считаются проверенными до фактического прогона |
 | DOC-67 | Сверить каталог операций Document Registry с его OpenAPI | Все собственные HTTP endpoints имеют operationId в OpenAPI; registration-reference вызовы к Contract/Participation явно классифицированы как исходящие зависимости, а не endpoints Document Registry |
+| DOC-68 | Получить зарегистрированный договор Contract/Accession через API организации | `internalNumbers` присутствует и содержит номер текущей организации; отсутствие номера не допускается после успешной регистрации договора |
 
 ## 4. Workflow & Approval
 
