@@ -62,9 +62,9 @@
 | 5 | Access Management Service | 76% | Матрица ролей, Audit acknowledgement и concurrency/reconciliation tests |
 | 6 | Counterparty Service | 84% | Исполняемая проверка OpenAPI/DDL и интеграция с Workforce/Organization |
 | 7 | Contract Service | 84% | Проверка OpenAPI/DDL и транзакции снимков при SIGNED |
-| 8 | Document Registry Service | 88% | Проверка OpenAPI/DDL и тесты DOC-V01–V02; каталоги типов/статусов и пагинация сознательно отложены за пределы прототипа |
+| 8 | Document Registry Service | 85% | OpenAPI/DDL проверены; enum-каталоги отложены, S08-Q03 по применимым list operations и пагинации остаётся открытым |
 | 9 | Workflow & Approval Service | 88% | Проверка OpenAPI/DDL и реализация/испытание фиксированного маршрута обеих сторон |
-| 10 | Workspace Service | 76% | Проверка TaskProjection, обработки событий и полного набора задач без пагинации в прототипе |
+| 10 | Workspace Service | 76% | Проверка TaskProjection, обработки событий и согласование применимых list filters/sort/pagination по общим API-правилам |
 | 11 | Communication Service | 74% | Получатели W190–W197, лимиты, retention и retry policy |
 | 12 | Independent Audit Service | 86% | Проверка атомарной Inbox/AuditEvent записи, OpenAPI/DDL и политики хранения |
 
@@ -127,7 +127,7 @@
 
 **Можно реализовывать по согласованным спецификациям:** Counterparty, фиксированный Workflow, Document Registry и Independent Audit. Бизнес-решения и сервисные контракты прототипа закреплены; OpenAPI/JSON Schema проверены, все 12 сервисных DDL выполнены на PostgreSQL 18.7. Выпуск и сквозной допуск зависят от EF Core Migration Bundles, payload/producer-consumer и фактических интеграционных испытаний, а не от новых бизнес-согласований. Backend enforcement и реальные права Keycloak требуют отдельной проверки.
 
-**Условия допуска полного сквозного прототипа:** EF Core Migration Bundles и upgrade path; payload instance/producer-consumer validation; integration, security, concurrency, failure и E2E тесты; NFR measurement baseline прототипа. OpenAPI/JSON Schema validation и выполнение 12 сервисных DDL на PostgreSQL 18.7 уже пройдены. Численные SLA/RPS/RTO/RPO и сроки хранения не являются блокером прототипа и определяются до пилота. Q-003, Q-010 и S08-Q02–Q04 закрыты; пагинация и enum-каталоги DocumentCard отложены за пределы прототипа.
+**Условия допуска полного сквозного прототипа:** EF Core Migration Bundles и upgrade path; payload instance/producer-consumer validation; integration, security, concurrency, failure и E2E тесты; NFR measurement baseline прототипа. OpenAPI/JSON Schema validation и выполнение 12 сервисных DDL на PostgreSQL 18.7 уже пройдены. Численные SLA/RPS/RTO/RPO и сроки хранения не являются блокером прототипа и определяются до пилота. Q-003, Q-010, S08-Q02 и S08-Q04 закрыты; S08-Q03 остаётся открытым до согласования применимых list operations и формата пагинации. Enum-каталоги DocumentCard не вводятся в прототип.
 
 ## 8. Вывод
 
