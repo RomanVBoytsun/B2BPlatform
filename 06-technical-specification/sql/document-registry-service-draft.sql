@@ -25,23 +25,8 @@ CREATE TABLE app.document_card (
 CREATE INDEX ix_document_card_owner_organization_id_document_type
     ON app.document_card (owner_organization_id, document_type);
 
--- Immutable result of NumberSeries allocation.
--- Each contracting party may have its own number for the same contract object.
-CREATE TABLE app.internal_registration_number (
-    registration_id uuid NOT NULL,
-    CONSTRAINT pk_internal_registration_number PRIMARY KEY (registration_id),
-    registered_object_type text NOT NULL,
-    registered_object_id uuid NOT NULL,
-    numbering_organization_id uuid NOT NULL,
-    assigned_number text NOT NULL,
-    created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT ck_internal_registration_object_type
-        CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
-    CONSTRAINT uq_internal_registration_number_object_party
-        UNIQUE (registered_object_type, registered_object_id, numbering_organization_id),
-    CONSTRAINT uq_internal_registration_number_scope
-        UNIQUE (numbering_organization_id, registered_object_type, assigned_number)
-);
+-- Internal contract numbers are entered manually and owned by Contract / Participation & Accession.
+-- Document Registry does not generate, allocate or persist internal contract numbers.
 
 -- External legal number is registered by one of the confirmed contracting parties.
 -- registered_object_type is confirmed by the owner service; document_type is derived
@@ -72,5 +57,5 @@ CREATE INDEX ix_external_legal_number_object_party
 
 -- Cross-service references (object IDs and employee IDs) have no cross-database FK.
 -- ContractDocumentReference is owned and persisted by Contract Service, not here.
--- NumberSeries has no physical sequence table until S08-Q01 is resolved.
+-- Internal contract numbering is outside Document Registry; no NumberSeries or internal number table exists.
 -- No files, contents, attachments, versions, correspondence, or EDI are stored.
