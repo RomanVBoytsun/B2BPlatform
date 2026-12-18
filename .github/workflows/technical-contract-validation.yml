@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   validate-contracts:
-    name: Validate OpenAPI and JSON Schema contracts
+    name: Validate OpenAPI, JSON Schema and PostgreSQL DDL
     runs-on: ubuntu-24.04
     services:
       postgres:
@@ -125,7 +125,7 @@ jobs:
           print("All OpenAPI, JSON Schema, and SQL static validations passed.")
           PY
 
-      - name: Execute service DDL against PostgreSQL 18.7
+      - name: Execute all 12 service DDL drafts against PostgreSQL 18.7
         env:
           PGHOST: localhost
           PGPORT: 5432
