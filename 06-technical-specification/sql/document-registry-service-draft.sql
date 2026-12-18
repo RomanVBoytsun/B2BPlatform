@@ -1,7 +1,7 @@
 -- Document Registry Service database: draft DDL for review, not a migration.
 -- Internal contract numbers are manually entered and owned by Contract / Participation & Accession.
 -- DocumentCard field requiredness is not specified by FR-047; user-supplied fields
--- remain nullable in this draft pending confirmation (S08-Q02).
+-- remain nullable text fields in the prototype; no enum catalog/status machine is introduced.
 CREATE SCHEMA IF NOT EXISTS app;
 -- Infrastructure schema/tables are supplied by shared-infrastructure-v1.0.2.sql (ADR-144).
 -- Apply this domain DDL through document-registry-service-bundle.psql.
