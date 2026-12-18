@@ -12,6 +12,9 @@
 | Tenant Lifecycle | Workforce | Проверить принадлежность и действительность первого администратора | HTTPS API | FR-022 |
 | Tenant Lifecycle | Access Management | Назначить фиксированную роль «Администратор» первому сотруднику после подтверждения Workforce | HTTPS command + result | FR-022, FR-015 |
 | Workforce | Keycloak | Создать/связать/блокировать внешнюю учётную запись в разрешённом объёме | Admin API / OIDC | FR-009–012, 016–017 |
+| Workforce | Access Management | Передать факт начала/прекращения Employment для управления правами по соответствующему кадровому основанию | Outbox event workforce.employment-started.v1 / workforce.employment-ended.v1 | FR-007, FR-014, FR-016 |
+| Workforce | Access Management | Получить read-only проекцию назначенных ролей для карточки User | HTTPS internal API | FR-008, FR-013, FR-015 |
+| Workforce | Access Management | Передать состояние Account для применения политики доступа; Workforce не изменяет RoleAssignment | Outbox event workforce.account-state-changed.v1 | FR-010, FR-016 |
 | Backend services | Access Management | Проверить разрешение и получить operation permit | HTTPS internal API | FR-013–016, 026–028, ADR-131 |
 | Access Management | Independent Audit | Критическое событие доступа | Outbox → internal API | FR-030, ADR-132 |
 | Counterparty | Organization | Читать глобальные реквизиты и подтвердить ссылку | HTTPS API | FR-002–004, 033–034 |
