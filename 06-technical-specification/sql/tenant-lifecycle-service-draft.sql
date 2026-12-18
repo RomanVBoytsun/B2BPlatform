@@ -18,12 +18,17 @@ CREATE TABLE app.tenant (
     CONSTRAINT uq_tenant_id_organization UNIQUE (tenant_id, organization_id),
     CONSTRAINT ck_tenant_active_ready
         CHECK (tenant_state <> 'ACTIVE' OR setup_state = 'READY'),
-    CONSTRAINT ck_tenant_activated_timestamp
-        CHECK ((tenant_state = 'ACTIVE' AND activated_at IS NOT NULL) OR tenant_state <> 'ACTIVE'),
-    CONSTRAINT ck_tenant_terminated_timestamp
-        CHECK ((tenant_state = 'TERMINATED' AND terminated_at IS NOT NULL) OR tenant_state <> 'TERMINATED'),
-    CONSTRAINT ck_tenant_decommissioned_timestamp
-        CHECK ((tenant_state = 'DECOMMISSIONED' AND decommissioned_at IS NOT NULL) OR tenant_state <> 'DECOMMISSIONED')
+    CONSTRAINT ck_tenant_lifecycle_timestamps CHECK (
+        (tenant_state = 'CREATING' AND activated_at IS NULL AND terminated_at IS NULL AND decommissioned_at IS NULL)
+        OR
+        (tenant_state = 'ACTIVE' AND activated_at IS NOT NULL AND terminated_at IS NULL AND decommissioned_at IS NULL)
+        OR
+        (tenant_state = 'TERMINATED' AND activated_at IS NOT NULL AND terminated_at IS NOT NULL AND decommissioned_at IS NULL
+            AND activated_at <= terminated_at)
+        OR
+        (tenant_state = 'DECOMMISSIONED' AND activated_at IS NOT NULL AND terminated_at IS NOT NULL AND decommissioned_at IS NOT NULL
+            AND activated_at <= terminated_at AND terminated_at <= decommissioned_at)
+    )
 );
 
 CREATE TABLE app.tenant_database_placement (
