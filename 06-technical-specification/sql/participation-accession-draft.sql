@@ -10,12 +10,21 @@ CREATE TABLE app.accession_agreement (
     external_number text,
     effective_date date NOT NULL,
     termination_date date,
+    state text NOT NULL DEFAULT 'REGISTERED',
     registered_at timestamptz NOT NULL DEFAULT now(),
     terminated_at timestamptz,
     CONSTRAINT ck_accession_different_parties
         CHECK (owner_organization_id <> joining_organization_id),
     CONSTRAINT ck_accession_termination_date
         CHECK (termination_date IS NULL OR termination_date >= effective_date),
+    CONSTRAINT ck_accession_state
+        CHECK (state IN ('REGISTERED', 'TERMINATED')),
+    CONSTRAINT ck_accession_termination_consistency
+        CHECK (
+            (state = 'REGISTERED' AND termination_date IS NULL AND terminated_at IS NULL)
+            OR
+            (state = 'TERMINATED' AND termination_date IS NOT NULL AND terminated_at IS NOT NULL)
+        ),
     CONSTRAINT uq_accession_internal_number
         UNIQUE (internal_number)
 );
@@ -28,7 +37,7 @@ CREATE TABLE app.participation (
     accession_agreement_id uuid NOT NULL
         REFERENCES app.accession_agreement(accession_agreement_id) ON DELETE RESTRICT,
     participation_type text NOT NULL CHECK (participation_type = 'USER'),
-    state text NOT NULL,
+    state text NOT NULL DEFAULT 'PENDING',
     effective_from date NOT NULL,
     effective_to date,
     activated_at timestamptz,
@@ -36,13 +45,26 @@ CREATE TABLE app.participation (
     CONSTRAINT ck_participation_state
         CHECK (state IN ('PENDING', 'ACTIVE', 'TERMINATED')),
     CONSTRAINT ck_participation_period
-        CHECK (effective_to IS NULL OR effective_to >= effective_from)
+        CHECK (effective_to IS NULL OR effective_to >= effective_from),
+    CONSTRAINT ck_participation_activation
+        CHECK (
+            (state = 'PENDING' AND activated_at IS NULL AND terminated_at IS NULL)
+            OR
+            (state = 'ACTIVE' AND activated_at IS NOT NULL AND effective_to IS NULL AND terminated_at IS NULL)
+            OR
+            (state = 'TERMINATED' AND terminated_at IS NOT NULL AND effective_to IS NOT NULL)
+        )
 );
 CREATE UNIQUE INDEX uq_participation_active_org_type
     ON app.participation (organization_id, participation_type)
     WHERE state = 'ACTIVE';
 CREATE INDEX ix_participation_org_state
     ON app.participation (organization_id, state);
+CREATE INDEX ix_participation_agreement
+    ON app.participation (accession_agreement_id, effective_from DESC);
 
 -- Tenant readiness is verified through Tenant Lifecycle API/event, not a cross-DB FK.
--- Agreement party snapshots, exact additional agreement fields and full state model must be checked against FR-018/019 before migration.
+-- Access Management owns ClientGrant revocation; Tenant Lifecycle owns tenant type/state.
+-- Internal number is assigned by the service and is not accepted from client input.
+-- Historical participation periods are retained; repeat participation uses a new period record.
+-- responsible organization/user references are cross-service references; no cross-database FKs.
