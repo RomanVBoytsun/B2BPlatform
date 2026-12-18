@@ -30,6 +30,28 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL),
     CONSTRAINT ck_contract_signed_at_consistency CHECK ((status IN ('SIGNED', 'COMPLETED')) = (signed_at IS NOT NULL))
 );
+CREATE OR REPLACE FUNCTION app.enforce_contract_signed_number_immutability()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+BEGIN
+    IF OLD.signed_at IS NOT NULL
+       AND (
+           NEW.internal_number IS DISTINCT FROM OLD.internal_number
+           OR NEW.signed_at IS DISTINCT FROM OLD.signed_at
+       ) THEN
+        RAISE EXCEPTION 'Signed contract internal number and signed_at are immutable'
+            USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_contract_signed_number_immutability
+BEFORE UPDATE OF internal_number, signed_at ON app.contract
+FOR EACH ROW
+EXECUTE FUNCTION app.enforce_contract_signed_number_immutability();
+
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
 
