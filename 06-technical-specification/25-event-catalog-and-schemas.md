@@ -43,9 +43,11 @@
 | tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Тенант готов |
 | tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Изменён тип тенанта |
 | tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Изменено состояние тенанта |
-| workforce.employee-changed.v1 | Workforce | Workspace, Audit | Изменены сведения сотрудника |
-| workforce.employment-ended.v1 | Workforce | Access Management | Прекращена трудовая принадлежность |
-| workforce.user-state-changed.v1 | Workforce | Access Management, Keycloak adapter | Изменено состояние учётной записи |
+| workforce.employee-changed.v1 | Workforce | Workspace, Independent Audit | Создана или изменена кадровая карточка сотрудника |
+| workforce.employment-started.v1 | Workforce | Access Management | Начат период трудовой принадлежности |
+| workforce.employment-ended.v1 | Workforce | Access Management | Прекращён конкретный период трудовой принадлежности |
+| workforce.user-created.v1 | Workforce | Access Management, Independent Audit | Создан внутренний User |
+| workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit | Подтверждено изменение состояния внешней Account в Keycloak |
 | access.role-assigned.v1 | Access Management | Workspace, Audit | Назначена роль |
 | access.role-revoked.v1 | Access Management | Workspace, Audit | Отозвана роль |
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit | Предоставлен доступ пары |
@@ -64,6 +66,16 @@
 | audit.event-accepted.v1 | Independent Audit | Producer worker | Аудит-событие принято |
 
 До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
+
+## 2.3. Семантика событий Workforce & Identity Link
+
+- workforce.employee-changed.v1 публикуется после создания/изменения кадровой карточки Employee; payload содержит только минимальные идентификаторы и изменённые безопасные атрибуты, необходимые потребителям.
+- workforce.employment-started.v1 публикуется после фиксации нового периода Employment. Access Management использует событие для оценки/предоставления прав только по этому кадровому основанию; событие само не назначает роли.
+- workforce.employment-ended.v1 публикуется после завершения конкретного Employment. Access Management прекращает только права, полученные через соответствующее основание; независимые основания и другие действующие клиентские связи сохраняются.
+- workforce.user-created.v1 публикуется после создания внутреннего User.
+- workforce.account-state-changed.v1 публикуется только после подтверждения соответствующего изменения внешней Account со стороны Keycloak. При неизвестном исходе команды событие об успешном изменении не публикуется; операция остаётся в состоянии сверки.
+- События не содержат пароли, хеши, access/refresh tokens, session identifiers или данные recovery flow. Персональные данные передаются только в минимальном объёме, необходимом согласованному потребителю.
+- Workforce не публикует события назначения/отзыва ролей: RoleAssignment принадлежит Access Management.
 
 ## 2.2. Семантика событий Tenant Lifecycle
 
