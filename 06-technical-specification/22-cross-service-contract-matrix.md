@@ -32,7 +32,6 @@
 | Document Registry | Contract | Проверить договор организации перевозок и получить обе стороны перед регистрацией/чтением внешнего юридического номера | Закрытый HTTPS GET `getContractRegistrationReference`; возвращает customerOrganizationId и executorOrganizationId; service identity + Actor Context по API-012 при пользовательской инициативе | FR-044, FR-049 |
 | Contract | Document Registry | Зарегистрировать/получить список внешних юридических номеров договора организации перевозок от имени стороны, определённой Actor Context; уникальность по организация-регистратор + вид документа + номер | HTTPS API; service identity + проверенный Actor Context | FR-044, FR-049 |
 | Contract | Workforce | Проверить Employee и его принадлежность соответствующей стороне при назначении ответственного | HTTPS internal API | FR-044/W141, FR-007 |
-| Workflow & Approval | Contract | Передать подтверждённый итог независимых маршрутов обеих сторон | Internal HTTPS API/event; Contract применяет итог и меняет статус | FR-046, FR-050–051 |
 | Business services | Communication | События для уведомлений; маршрутизация W190/W191/W195 по [06.12](12-notification-event-catalog.md) | Outbox events | FR-058–061 |
 | Access Management | Tenant Lifecycle | Факты предоставления и окончательного отзыва ClientGrant для повторной оценки оснований | Outbox events access.client-granted.v1 / access.client-revoked.v1 | FR-020–023, 026–027 |
 | Communication | Access Management | Проверить актуальность доступа к чату/уведомлению | HTTPS internal API | FR-027, 057, 060 |
