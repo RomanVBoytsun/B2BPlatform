@@ -44,7 +44,10 @@ Contract Service проверяет статус и права. Workflow не о
 | GET | /api/v1/documents/{documentId} | Получить карточку |
 | POST | /internal/api/v1/registration-numbers/assign | Выдать внутренний номер доверенному Contract или Participation & Accession |
 | POST | /api/v1/external-legal-numbers | Зарегистрировать внешний номер, источник и дату для договорного объекта по его типу и ID |
+| GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить внешний номер, источник и дату в разрешённом scope |
 | GET | /internal/api/v1/documents/{documentId}/reference-check | Проверить существование и доступность карточки для Contract |
+
+Document Registry проверяет договорный объект перед регистрацией/чтением внешнего номера через минимальные внутренние операции владельцев: `GET /internal/api/v1/contracts/{contractId}/registration-reference` и `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`. Владелец возвращает только идентификатор, тип и ownerOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся Actor Context по API-012.
 
 Связь документа с договором и получение списка карточек договора принадлежат Contract Service; Document Registry не предоставляет операцию создания/удаления такой связи. Внутренний номер выдаётся идемпотентно по фиксированным правилам организации и вида договорного объекта. Внешний юридический номер регистрируется в Document Registry непосредственно для договора организации перевозок или договора присоединения; Participation & Accession не хранит его авторитетную копию. Внутренние маршруты доступны только доверенным service identity. Если вызов выполняется по инициативе пользователя, передаётся проверяемый Actor Context по API-012. Формат номера остаётся открытым до решения Заказчика.
 
