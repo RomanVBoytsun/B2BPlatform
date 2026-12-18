@@ -90,7 +90,7 @@ EXECUTE FUNCTION app.enforce_contract_signed_number_immutability();
 CREATE OR REPLACE FUNCTION app.prevent_signed_contract_child_mutation()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $fn$
 DECLARE
     v_contract_id uuid;
     v_signed_at timestamptz;
@@ -108,12 +108,12 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$fn$;
 
 CREATE OR REPLACE FUNCTION app.prevent_approved_contract_content_mutation()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $fn$
 DECLARE
     v_contract_id uuid;
     v_status text;
@@ -135,19 +135,18 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$fn$;
 
-CREATE TRIGGER trg_contract_party_signed_immutable
-BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
-FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
-
-CREATE TRIGGER trg_contract_party_approval_frozen
-BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
-FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
-
-CREATE TRIGGER trg_contract_party_no_truncate
-BEFORE TRUNCATE ON app.contract_party
-FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
+CREATE OR REPLACE FUNCTION app.prevent_contract_content_truncate()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $fn$
+BEGIN
+    RAISE EXCEPTION 'Contract content tables cannot be truncated'
+        USING ERRCODE = '23514';
+    RETURN NULL;
+END;
+$fn$;
 
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
@@ -161,6 +160,18 @@ CREATE TABLE app.contract_party (
     CONSTRAINT uq_contract_party_role UNIQUE (contract_id, party_role),
     CONSTRAINT uq_contract_party_org UNIQUE (contract_id, party_organization_id)
 );
+
+CREATE TRIGGER trg_contract_party_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
+CREATE TRIGGER trg_contract_party_approval_frozen
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_party
+FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
+
+CREATE TRIGGER trg_contract_party_no_truncate
+BEFORE TRUNCATE ON app.contract_party
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
 
 -- The manually entered internal_number is stored directly on app.contract.
 -- It may be absent/edited by owner_organization_id until SIGNED; signing requires a non-empty value.
@@ -278,27 +289,16 @@ CREATE TABLE app.contract_history (
 CREATE INDEX ix_contract_history_contract_time
     ON app.contract_history (contract_id, occurred_at DESC);
 
-CREATE OR REPLACE FUNCTION app.prevent_contract_content_truncate()
-RETURNS trigger
-LANGUAGE plpgsql
-AS $
-BEGIN
-    RAISE EXCEPTION 'Contract content tables cannot be truncated'
-        USING ERRCODE = '23514';
-    RETURN NULL;
-END;
-$;
-
 CREATE OR REPLACE FUNCTION app.prevent_contract_history_mutation()
 RETURNS trigger
 LANGUAGE plpgsql
-AS $
+AS $fn$
 BEGIN
     RAISE EXCEPTION 'Contract history is append-only'
         USING ERRCODE = '23514';
     RETURN NULL;
 END;
-$;
+$fn$;
 
 CREATE TRIGGER trg_contract_history_append_only
 BEFORE UPDATE OR DELETE ON app.contract_history
