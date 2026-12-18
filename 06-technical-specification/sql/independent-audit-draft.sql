@@ -1,0 +1,28 @@
+-- Independent Audit Service database. Draft only; not a migration bundle.
+CREATE SCHEMA IF NOT EXISTS app;
+CREATE SCHEMA IF NOT EXISTS infra;
+
+CREATE TABLE app.audit_event (
+    audit_event_id uuid PRIMARY KEY,
+    event_id uuid NOT NULL UNIQUE,
+    producer_service_id text NOT NULL,
+    category text NOT NULL,
+    actor_reference text NOT NULL,
+    organization_id uuid NOT NULL,
+    object_type text NOT NULL,
+    object_id uuid NOT NULL,
+    occurred_at timestamptz NOT NULL,
+    operation_id uuid,
+    correlation_id uuid NOT NULL,
+    result text NOT NULL,
+    accepted_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX ix_audit_event_org_time
+    ON app.audit_event (organization_id, occurred_at DESC);
+CREATE INDEX ix_audit_event_object
+    ON app.audit_event (object_type, object_id, occurred_at DESC);
+CREATE INDEX ix_audit_event_actor_time
+    ON app.audit_event (actor_reference, occurred_at DESC);
+
+-- No UPDATE/DELETE API is defined. Database role grants must enforce append-only access.
+-- Retention, partitioning and audit read matrix require approval; do not invent a retention period.
