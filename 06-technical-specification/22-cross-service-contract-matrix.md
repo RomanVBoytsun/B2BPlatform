@@ -19,6 +19,9 @@
 | Access Management | Independent Audit | Критическое событие доступа | Outbox → internal API | FR-030, ADR-132 |
 | Access Management | Workforce | Проверить User, действующее Employment и организационную принадлежность для назначения роли | HTTPS internal API | FR-008–016 |
 | Counterparty | Organization | Читать глобальные реквизиты и подтвердить ссылку | HTTPS API | FR-002–004, 033–034 |
+| Counterparty | Contract | Получить разрешённые сведения договоров, связанных с локальной карточкой | HTTPS API; Contract остаётся владельцем договора | FR-033, FR-043–046 |
+| Counterparty | Document Registry | Получить разрешённые сведения связанных карточек документов | HTTPS API; Document Registry остаётся владельцем карточки | FR-033, FR-047–049 |
+| Access Management | Counterparty | Передать события выдачи, начала отзыва и окончательного отзыва ClientGrant для read-only проекции | Outbox events access.client-granted.v1 / access.client-revoking.v1 / access.client-revoked.v1 | FR-026–027, ADR-029/131/132 |
 | Access Management | Counterparty | Согласовать отображаемый признак Клиент с ClientGrant | Command/event; схема подлежит утверждению | FR-026–027 |
 | Contract | Workflow & Approval | Запустить процесс и получить итог | Command + result event | FR-046, 050–051 |
 | Workflow & Approval | Workspace | Создать/обновить/закрыть задачи | Outbox event | FR-040, 052–055 |
@@ -64,3 +67,12 @@ Participation & Accession фиксирует прекращение догово
 - При отзыве Grant Access Management сериализует acquire/release по access_version и operation_id. Сервис-владелец защищённой операции подтверждает её результат; TTL не является доказательством завершения.
 - После подтверждённого завершения Access Management публикует доменные события; Counterparty обновляет отображаемый признак «Клиент», но Access Management остаётся единственным владельцем Grant.
 - В Этапе 0 используются только системные роли. Создание организационных ролей и индивидуальное назначение permissions — перспектива последующих этапов, не часть текущего контракта.
+
+
+### Counterparty: локальные карточки и ClientGrant projection
+
+- Counterparty проверяет существование глобальной Organization синхронным HTTPS-вызовом Organization Service. Успешное чтение подтверждает зарегистрированную идентичность, поскольку Organization создаётся только после ручного решения FR-003.
+- Связи с Contract и Document Registry хранят только внешние ID; статусы и содержимое остаются у сервисов-владельцев.
+- Access Management публикует ClientGrant lifecycle events. Counterparty обновляет read-only проекцию с grant_id/access_version/source_event_id и игнорирует дубликаты/устаревшие события.
+- clientFlag не является разрешением. Для каждой защищённой операции вызывающий сервис проверяет актуальный ClientGrant через Access Management.
+- Локальная карточка и её сведения не объединяются с карточками других Исполнителей, даже если они связаны с одной Organization.
