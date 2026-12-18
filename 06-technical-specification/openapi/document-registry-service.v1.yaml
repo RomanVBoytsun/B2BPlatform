@@ -153,7 +153,7 @@ paths:
         - name: registeredObjectType
           in: path
           required: true
-          schema: { type: string, description: Поддерживаются договор организации перевозок и договор присоединения. }
+          schema: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
         - name: registeredObjectId
           in: path
           required: true
@@ -244,7 +244,8 @@ components:
       properties:
         registeredObjectType:
           type: string
-          description: Target object type; accepted values are determined by the owner reference API, not trusted from this field alone.
+          enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
+          description: Target object type; accepted values are confirmed by the owner reference API, not trusted from this field alone.
         registeredObjectId: { type: string, format: uuid }
     InternalRegistrationNumber:
       type: object
@@ -264,6 +265,7 @@ components:
       properties:
         registeredObjectType:
           type: string
+          enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
           description: Target object type; must be confirmed by the owner service reference API.
         registeredObjectId: { type: string, format: uuid }
         externalNumber: { type: string, minLength: 1 }
