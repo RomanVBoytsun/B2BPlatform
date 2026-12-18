@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Access Management Service API
   version: 1.0.0-draft
-  description: API прототипа. Только три системные роли; организационные роли и редактирование их permissions не входят в Этап 0. Permission matrix утверждается отдельно.
+  description: API прототипа. Только три системные роли; организационные роли и редактирование их permissions не входят в Этап 0. Базовая матрица Администратор/Руководитель/Сотрудник согласована и описана в 06.27; object-level scope и специальные полномочия проверяются отдельно.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
