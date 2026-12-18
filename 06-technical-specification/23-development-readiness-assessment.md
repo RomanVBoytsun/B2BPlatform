@@ -102,7 +102,7 @@
 
 ### 6.4. Автоматическая валидация
 
-12 OpenAPI прошли OpenAPI 3.1 validation; 40 JSON Schema прошли Draft 2020-12 meta-schema validation; 18 SQL-файлов прошли статический синтаксический разбор pglast. Эти проверки не подтверждают выполнение DDL на PostgreSQL 18.7, миграции, соответствие реальных payload и producer/consumer compatibility. План 06.34 инвентаризирует 102 operationId и задаёт уровни L1–L10; интеграционные и стендовые испытания ещё не выполнены.
+12 OpenAPI прошли OpenAPI 3.1 validation; 40 JSON Schema прошли Draft 2020-12 meta-schema validation; 18 SQL-файлов прошли статический синтаксический разбор pglast; все 12 активных сервисных DDL успешно выполнены на PostgreSQL 18.7 в отдельных тестовых БД. Эти проверки не подтверждают EF Core Migration Bundles, upgrade path, seed data, соответствие реальных payload и producer/consumer compatibility. План 06.34 инвентаризирует 102 operationId и задаёт уровни L1–L10; интеграционные и стендовые испытания ещё не выполнены.
 
 ### 6.5. NFR
 
