@@ -79,7 +79,63 @@
               ],
               "format": "date"
             }
-          }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "DRAFT"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "ON_APPROVAL",
+                    "CANCELLED"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "ON_APPROVAL"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "APPROVED",
+                    "CANCELLED"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "APPROVED"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "SIGNED",
+                    "CANCELLED"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "SIGNED"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "COMPLETED"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
         }
       }
     }

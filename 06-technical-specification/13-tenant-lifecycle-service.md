@@ -128,7 +128,7 @@ DECOMMISSIONED — отдельное состояние окончательн�
 ## 9. События и взаимодействия
 
 Tenant Lifecycle — producer:
-- tenant.created.v1 — Tenant создан в CREATING;
+- tenant.created.v1 — внутреннее событие Tenant Lifecycle: Tenant создан в CREATING, без межсервисной подписки;
 - tenant.provisioning-started.v1 — начата подготовка;
 - tenant.ready.v1 — setup_state READY и обязательные размещения готовы;
 - tenant.type-changed.v1 — изменён tenant_type;

@@ -13,7 +13,7 @@
 |---|---|---|---|
 | eventId | UUID | Да | Уникален для события, сохраняется при повторной доставке |
 | eventType | string | Да | Имя события из каталога |
-| schemaVersion | integer | Да | Начальная версия 1 |
+| schemaVersion | integer | Да | В схеме конкретного события v1 — строго 1; общий envelope допускает положительную версию |
 | occurredAt | date-time | Да | UTC, ISO 8601 |
 | producerService | string | Да | Код сервиса-источника |
 | aggregateType | string | Да | Тип предметного агрегата |
@@ -38,22 +38,23 @@
 | organization.verification-recorded.v1 | Organization | Participation | Зафиксирована первичная проверка |
 | accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Зарегистрировано основание присоединения |
 | accession.agreement-signed.v1 | Participation | Independent Audit | Зафиксирован факт подписания договора присоединения; payload содержит итоговый internalNumber и signedAt; номер после события неизменяем |
-| participation.activated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя активировано |
-| participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management | Участие Пользователя прекращено |
+| participation.activated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Участие Пользователя активировано |
+| participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Участие Пользователя прекращено |
+| tenant.created.v1 | Tenant Lifecycle | Tenant Lifecycle (внутреннее) | Создана запись Tenant в CREATING; не означает готовность |
 | tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Запущено provisioning |
 | tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Тенант готов |
-| tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Изменён тип тенанта |
-| tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Изменено состояние тенанта |
+| tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Изменён тип тенанта |
+| tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Изменено состояние тенанта |
 | workforce.employee-changed.v1 | Workforce | Workspace, Independent Audit | Создана или изменена кадровая карточка сотрудника |
 | workforce.employment-started.v1 | Workforce | Access Management | Начат период трудовой принадлежности |
 | workforce.employment-ended.v1 | Workforce | Access Management | Прекращён конкретный период трудовой принадлежности |
-| workforce.user-created.v1 | Workforce | Access Management, Independent Audit | Создан внутренний User |
-| workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit | Подтверждено изменение состояния внешней Account в Keycloak |
-| access.role-assigned.v1 | Access Management | Workspace, Audit | Назначена роль |
-| access.role-revoked.v1 | Access Management | Workspace, Audit | Отозвана роль |
-| access.client-granted.v1 | Access Management | Counterparty, Communication, Audit | Предоставлен доступ пары |
-| access.client-revoking.v1 | Access Management | Communication, Audit | Начат отзыв |
-| access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit | Доступ отозван |
+| workforce.user-created.v1 | Workforce | Access Management, Independent Audit, Communication | Создан внутренний User |
+| workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit, Communication | Подтверждено изменение состояния внешней Account в Keycloak |
+| access.role-assigned.v1 | Access Management | Workspace, Audit, Communication | Назначена роль |
+| access.role-revoked.v1 | Access Management | Workspace, Audit, Communication | Отозвана роль |
+| access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Предоставлен доступ пары |
+| access.client-revoking.v1 | Access Management | Counterparty, Communication, Audit | Начат отзыв |
+| access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Доступ отозван |
 | counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Создана локальная карточка контрагента |
 | counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Изменены разрешённые локальные сведения карточки |
 | counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Локальная карточка связана с подтверждённой Organization |
@@ -74,15 +75,15 @@
 | notification.delivered.v1 | Communication | Communication | Уведомление доступно адресату |
 | audit.event-accepted.v1 | Independent Audit | Producer worker | Аудит-событие принято |
 
-До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
+До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Communication использует правила соответствия W190–W197 в [06.12](12-notification-event-catalog.md); техническое событие не обязательно является пользовательским уведомлением.
 
 ## 2.6. Семантика событий Contract
 
-События contract.submitted-for-approval.v1, approval.task-created.v1, approval.decision-recorded.v1 и approval.route-completed.v1 несут положительную integer approvalRevision согласуемого содержания. Для task-created/decision-recorded это обязательное поле существующих payload-схем; для двух остальных — требование к ещё отсутствующим схемам. Envelope aggregateVersion сохраняет семантику версии собственного агрегата, не подменяется approvalRevision.
+События contract.submitted-for-approval.v1, approval.task-created.v1, approval.decision-recorded.v1 и approval.route-completed.v1 несут положительную integer approvalRevision согласуемого содержания. Для task-created/decision-recorded это обязательное поле существующих payload-схем; для двух остальных — требование к ещё отсутствующим схемам. Envelope aggregateVersion сохраняет семантику версии собственного агрегата, не подменяется approvalRevision. `approval.decision-recorded.v1` обязательно содержит envelope.organizationId стороны, принявшей решение. `approval.task-created.v1` передаёт назначенного пользователя и/или системную роль (assignedUserId, assignedRoleCode); оба поля не могут одновременно отсутствовать или быть null. Роль не заменяет конкретное назначение сотруднику в FR-040 или проверку активного назначения при принятии решения; назначение роли само по себе не предоставляет права принять решение.
 
 - contract.created.v1 публикуется после устойчивого создания проекта договора. Внутренний номер на этом этапе может отсутствовать; если он указан, принадлежит owner_organization_id. Автоматическая выдача внутреннего номера Document Registry не выполняется (ADR-145).
 - contract.submitted-for-approval.v1 публикуется после фиксации состояния ON_APPROVAL и успешного запуска процесса Workflow с корреляцией operation_id.
-- contract.status-changed.v1 публикуется после изменения статуса самим Contract Service. Workflow не публикует событие, которое напрямую изменяет статус договора.
+- contract.status-changed.v1 публикуется после изменения статуса самим Contract Service. JSON Schema допускает только переходы DRAFT → ON_APPROVAL/CANCELLED, ON_APPROVAL → APPROVED/CANCELLED, APPROVED → SIGNED/CANCELLED и SIGNED → COMPLETED по [06.14](14-state-transition-catalog.md). Повтор прежнего статуса и закрытие цикла без изменения статуса не являются изменением статуса. Workflow не публикует событие, которое напрямую изменяет статус договора.
 - contract.signed.v1 публикуется после фиксации внешнего факта подписания и проверки обязательного internal_number; `aggregateVersion` равен итоговому `contract_version` подписанной записи; payload валидируется по [contract-signed-v1.schema.json](schemas/contract-signed-v1.schema.json); envelope.organizationId должен совпадать с ownerOrganizationId в payload. В одной транзакции сохраняются signed_at, итоговый номер, снимки реквизитов обеих сторон и Outbox. Платформа не удостоверяет подпись.
 - contract.completed.v1 публикуется после перехода SIGNED → COMPLETED по valid_to или подтверждённому досрочному завершению.
 - contract.cancelled.v1 публикуется после допустимой отмены до SIGNED и закрытия оставшихся шагов Workflow.
@@ -120,9 +121,9 @@
 
 ## 2.2. Семантика событий Tenant Lifecycle
 
-- tenant.created.v1 — создана запись Tenant в состоянии CREATING; само событие не означает готовность.
+- tenant.created.v1 — внутреннее событие Tenant Lifecycle: создана запись Tenant в состоянии CREATING; само событие не означает готовность, отдельная межсервисная подписка не вводится.
 - tenant.provisioning-started.v1 — начата координация подготовки обязательных размещений.
-- tenant.ready.v1 — все обязательные размещения имеют состояние READY, первоначальная настройка завершена, первый администратор проверен Workforce и назначен Access Management; событие не заменяет проверку договорного основания в Participation.
+- tenant.ready.v1 — envelope.organizationId и envelope.tenantId обязательны и соответствуют одноимённым полям payload; все обязательные размещения имеют состояние READY, первоначальная настройка завершена, первый администратор проверен Workforce и назначен Access Management; событие не заменяет проверку договорного основания в Participation.
 - tenant.type-changed.v1 — Tenant Lifecycle изменил CLIENT/USER после проверки подтверждённого основания. tenant_id и organization_id сохраняются.
 - tenant.state-changed.v1 — изменено состояние CREATING/ACTIVE/TERMINATED/DECOMMISSIONED. TERMINATED сохраняет Tenant и данные; DECOMMISSIONED не означает физическое удаление.
 
@@ -162,22 +163,23 @@
 | organization.verification-recorded.v1 | Organization | Participation | Требуется payload-схема | organization-verification-recorded-v1.schema.json |
 | accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Требуется payload-схема | accession-agreement-registered-v1.schema.json |
 | accession.agreement-signed.v1 | Participation | Independent Audit | Payload-схема есть | accession-agreement-signed-v1.schema.json |
-| participation.activated.v1 | Participation | Tenant Lifecycle, Access Management | Требуется payload-схема | participation-activated-v1.schema.json |
-| participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management | Требуется payload-схема | participation-terminated-v1.schema.json |
+| participation.activated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Требуется payload-схема | participation-activated-v1.schema.json |
+| participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Требуется payload-схема | participation-terminated-v1.schema.json |
+| tenant.created.v1 | Tenant Lifecycle | Tenant Lifecycle (внутреннее) | Внутреннее событие; отдельная межсервисная схема не требуется | — |
 | tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Требуется payload-схема | tenant-provisioning-started-v1.schema.json |
 | tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Payload-схема есть | tenant-ready-v1.schema.json |
-| tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Требуется payload-схема | tenant-type-changed-v1.schema.json |
-| tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace | Требуется payload-схема | tenant-state-changed-v1.schema.json |
+| tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Требуется payload-схема | tenant-type-changed-v1.schema.json |
+| tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Требуется payload-схема | tenant-state-changed-v1.schema.json |
 | workforce.employee-changed.v1 | Workforce | Workspace, Independent Audit | Требуется payload-схема | workforce-employee-changed-v1.schema.json |
 | workforce.employment-started.v1 | Workforce | Access Management | Требуется payload-схема | workforce-employment-started-v1.schema.json |
 | workforce.employment-ended.v1 | Workforce | Access Management | Требуется payload-схема | workforce-employment-ended-v1.schema.json |
-| workforce.user-created.v1 | Workforce | Access Management, Independent Audit | Требуется payload-схема | workforce-user-created-v1.schema.json |
-| workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit | Требуется payload-схема | workforce-account-state-changed-v1.schema.json |
-| access.role-assigned.v1 | Access Management | Workspace, Audit | Payload-схема есть | access-role-assigned-v1.schema.json |
-| access.role-revoked.v1 | Access Management | Workspace, Audit | Требуется payload-схема | access-role-revoked-v1.schema.json |
-| access.client-granted.v1 | Access Management | Counterparty, Communication, Audit | Payload-схема есть | access-client-granted-v1.schema.json |
-| access.client-revoking.v1 | Access Management | Communication, Audit | Требуется payload-схема | access-client-revoking-v1.schema.json |
-| access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit | Payload-схема есть | access-client-revoked-v1.schema.json |
+| workforce.user-created.v1 | Workforce | Access Management, Independent Audit, Communication | Требуется payload-схема | workforce-user-created-v1.schema.json |
+| workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit, Communication | Требуется payload-схема | workforce-account-state-changed-v1.schema.json |
+| access.role-assigned.v1 | Access Management | Workspace, Audit, Communication | Payload-схема есть | access-role-assigned-v1.schema.json |
+| access.role-revoked.v1 | Access Management | Workspace, Audit, Communication | Требуется payload-схема | access-role-revoked-v1.schema.json |
+| access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-granted-v1.schema.json |
+| access.client-revoking.v1 | Access Management | Counterparty, Communication, Audit | Требуется payload-схема | access-client-revoking-v1.schema.json |
+| access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-revoked-v1.schema.json |
 | counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-created-v1.schema.json |
 | counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-updated-v1.schema.json |
 | counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Требуется payload-схема | counterparty-organization-linked-v1.schema.json |
@@ -200,8 +202,8 @@
 
 ### Итог покрытия
 
-- Всего записей каталога: 41.
-- Внутренние события одного сервиса/его модулей: 2 (`chat.message-created.v1`, `notification.delivered.v1`); отдельный межсервисный payload-контракт для них не требуется. Существующая схема chat-message-created сохраняется как контракт между внутренними модулями.
+- Всего записей каталога: 42.
+- Внутренние события одного сервиса/его модулей: 3 (`tenant.created.v1`, `chat.message-created.v1`, `notification.delivered.v1`); отдельный межсервисный payload-контракт для них не требуется. Существующая схема chat-message-created сохраняется как контракт между внутренними модулями.
 - Межсервисные события: 39.
 - Межсервисные payload-схемы, существующие в репозитории: 12.
 - Межсервисные события без отдельной payload-схемы: 27.
@@ -213,38 +215,7 @@
 
 Общие поля события определяются централизованно в `event-envelope-v1.schema.json` внутри `$defs.envelope`. Каждая существующая payload-схема использует `allOf` со ссылкой на `event-envelope-v1.schema.json#/$defs/envelope` и добавляет только event-specific ограничения: `eventType`, `producerService`, `aggregateType`, специальные поля envelope и структуру `payload`. На внешнем уровне применяется `unevaluatedProperties: false`; вложенный `payload` сохраняет собственные `required`, `properties` и `additionalProperties: false`. Ссылки относительные и разрешаются в пределах каталога `schemas`. Версия Draft 2020-12 и бизнес-семантика событий не меняются.
 
-## 3. Пример JSON Schema envelope
-
-```json
-{
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://b2bplatform.local/schemas/event-envelope-v1.schema.json",
-  "title": "B2BPlatform Event Envelope v1",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "eventId", "eventType", "schemaVersion", "occurredAt",
-    "producerService", "aggregateType", "aggregateId",
-    "aggregateVersion", "operationId", "correlationId", "payload"
-  ],
-  "properties": {
-    "eventId": { "type": "string", "format": "uuid" },
-    "eventType": { "type": "string", "minLength": 1 },
-    "schemaVersion": { "type": "integer", "minimum": 1 },
-    "occurredAt": { "type": "string", "format": "date-time" },
-    "producerService": { "type": "string", "minLength": 1 },
-    "aggregateType": { "type": "string", "minLength": 1 },
-    "aggregateId": { "type": "string", "format": "uuid" },
-    "aggregateVersion": { "type": "integer", "minimum": 1 },
-    "operationId": { "type": "string", "format": "uuid" },
-    "correlationId": { "type": "string", "format": "uuid" },
-    "causationId": { "type": ["string", "null"], "format": "uuid" },
-    "organizationId": { "type": ["string", "null"], "format": "uuid" },
-    "tenantId": { "type": ["string", "null"], "format": "uuid" },
-    "payload": { "type": "object" }
-  }
-}
-```
+Основной машинно-читаемый источник общих полей: [Event Envelope v1](schemas/event-envelope-v1.schema.json). Схемы отдельных событий v1 дополнительно фиксируют `schemaVersion: 1`.
 
 ## 4. Правила обработки
 

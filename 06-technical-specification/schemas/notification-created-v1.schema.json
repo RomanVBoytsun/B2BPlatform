@@ -90,6 +90,9 @@
               ]
             }
           }
+        },
+        "schemaVersion": {
+          "const": 1
         }
       }
     }

@@ -115,7 +115,7 @@ DDL для всех 12 сервисов представлен отдельны�
 
 ## JSON Schema событий
 
-JSON-синтаксис файлов проверен. В каталоге 06.25 — 41 событие (39 межсервисных и 2 внутренних); 12 межсервисных событий имеют payload-схемы, 27 требуют схем. Полная проверка JSON Schema и совместимости producer/consumer ещё требуется.
+В каталоге 06.25 — 42 события (39 межсервисных и 3 внутренних); 12 межсервисных событий имеют payload-схемы, 27 требуют схем. JSON Schema проверяются по Draft 2020-12; совместимость producer/consumer подтверждается отдельными контрактными испытаниями по 06.34.
 
 - [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
 - [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
@@ -124,6 +124,8 @@ JSON-синтаксис файлов проверен. В каталоге 06.25
 - [ClientAccessRevoked v1](schemas/access-client-revoked-v1.schema.json)
 - [RoleAssigned v1](schemas/access-role-assigned-v1.schema.json)
 - [ContractStatusChanged v1](schemas/contract-status-changed-v1.schema.json)
+- [ContractSigned v1](schemas/contract-signed-v1.schema.json)
+- [AccessionAgreementSigned v1](schemas/accession-agreement-signed-v1.schema.json)
 - [ApprovalDecisionRecorded v1](schemas/approval-decision-recorded-v1.schema.json)
 - [ApprovalTaskCreated v1](schemas/approval-task-created-v1.schema.json)
 - [DocumentRegistered v1](schemas/document-registered-v1.schema.json)

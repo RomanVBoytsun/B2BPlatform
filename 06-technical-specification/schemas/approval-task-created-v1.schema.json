@@ -82,8 +82,45 @@
             "approvalRevision": {
               "type": "integer",
               "minimum": 1
+            },
+            "assignedRoleCode": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ADMINISTRATOR",
+                "MANAGER",
+                "EMPLOYEE",
+                null
+              ]
             }
-          }
+          },
+          "anyOf": [
+            {
+              "required": [
+                "assignedUserId"
+              ],
+              "properties": {
+                "assignedUserId": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "required": [
+                "assignedRoleCode"
+              ],
+              "properties": {
+                "assignedRoleCode": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
         }
       }
     }

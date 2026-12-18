@@ -66,6 +66,9 @@
               "minLength": 1
             }
           }
+        },
+        "schemaVersion": {
+          "const": 1
         }
       }
     }
