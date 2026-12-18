@@ -26,7 +26,7 @@ ExternalLegalNumber — зарегистрированное значение, �
 
 ## 4. Workflow & Approval
 
-ProcessInstance содержит process_instance_id, contract_id, approval_revision, process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome. ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
+ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome. ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
 
 ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута и route_state. У сторон независимые маршруты.
 
