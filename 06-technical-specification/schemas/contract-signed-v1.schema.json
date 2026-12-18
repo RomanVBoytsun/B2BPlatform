@@ -4,30 +4,101 @@
   "title": "ContractSigned v1",
   "type": "object",
   "additionalProperties": false,
-  "required": ["eventId", "eventType", "schemaVersion", "occurredAt", "producerService", "aggregateType", "aggregateId", "aggregateVersion", "operationId", "correlationId", "payload"],
+  "required": [
+    "eventId",
+    "eventType",
+    "schemaVersion",
+    "occurredAt",
+    "producerService",
+    "aggregateType",
+    "aggregateId",
+    "aggregateVersion",
+    "operationId",
+    "correlationId",
+    "payload",
+    "organizationId"
+  ],
   "properties": {
-    "eventId": { "type": "string", "format": "uuid" },
-    "eventType": { "const": "contract.signed.v1" },
-    "schemaVersion": { "const": 1 },
-    "occurredAt": { "type": "string", "format": "date-time" },
-    "producerService": { "const": "contract-service" },
-    "aggregateType": { "const": "Contract" },
-    "aggregateId": { "type": "string", "format": "uuid" },
-    "aggregateVersion": { "type": "integer", "minimum": 1 },
-    "operationId": { "type": "string", "format": "uuid" },
-    "correlationId": { "type": "string", "format": "uuid" },
-    "causationId": { "type": ["string", "null"], "format": "uuid" },
-    "organizationId": { "type": "string", "format": "uuid" },
-    "tenantId": { "type": ["string", "null"], "format": "uuid" },
+    "eventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "eventType": {
+      "const": "contract.signed.v1"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "producerService": {
+      "const": "contract-service"
+    },
+    "aggregateType": {
+      "const": "Contract"
+    },
+    "aggregateId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "aggregateVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "operationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "correlationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "causationId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
+    "organizationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tenantId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uuid"
+    },
     "payload": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["contractId", "ownerOrganizationId", "internalNumber", "signedAt"],
+      "required": [
+        "contractId",
+        "ownerOrganizationId",
+        "internalNumber",
+        "signedAt"
+      ],
       "properties": {
-        "contractId": { "type": "string", "format": "uuid" },
-        "ownerOrganizationId": { "type": "string", "format": "uuid" },
-        "internalNumber": { "type": "string", "minLength": 1 },
-        "signedAt": { "type": "string", "format": "date-time" }
+        "contractId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "ownerOrganizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "internalNumber": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
       }
     }
   }
