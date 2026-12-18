@@ -45,7 +45,7 @@
 1. Уполномоченный сотрудник Владельца выбирает присоединяемую Organization.
 2. Сервис проверяет доступность глобальной идентичности и полномочия инициатора.
 3. Сервис регистрирует стороны, основные реквизиты и effective_date.
-4. Внутренний номер запрашивается у Document Registry Service и присваивается по фиксированному правилу FR-048; Participation сохраняет полученный номер в карточке договора. Внешние юридические номера, их источники и даты регистрируются только через Document Registry по FR-049 от имени одной из сторон договора; при чтении карточки возвращается список номеров текущей стороны, организация-регистратор определяется по Actor Context и проверяется по ownerOrganizationId/joiningOrganizationId. Participation не принимает эти реквизиты как собственные данные и не хранит их авторитетную копию.
+4. Внутренние номера запрашиваются у Document Registry Service по FR-048 отдельно от имени каждой стороны. Participation хранит в AccessionInternalNumber номер своей организации в собственной БД; API представляет значения коллекцией internalNumbers с numberingOrganizationId. Внешние юридические номера, их источники и даты регистрируются только через Document Registry по FR-049 от имени одной из сторон договора; при чтении карточки возвращается список номеров текущей стороны, организация-регистратор определяется по Actor Context и проверяется по ownerOrganizationId/joiningOrganizationId. Participation не принимает эти реквизиты как собственные данные и не хранит их авторитетную копию.
 5. Регистрация не активирует участие и не создаёт/не активирует тенант.
 
 ### 3.2. Активация участия — FR-020
@@ -79,9 +79,9 @@ Participation проверяет основание и готовность че
 | accession_agreement_id | Постоянный идентификатор |
 | owner_organization_id | Организация-Владелец, Исполнитель |
 | joining_organization_id | Присоединяемая организация, Заказчик |
-| internal_number | Получается от Document Registry по FR-048 и сохраняется в договоре |
-| external_number | Не принадлежит Participation; при чтении карточки договора отображается из Document Registry, если зарегистрирован |
-| external_number_source / external_number_date | Не хранятся в Participation; отображаются из Document Registry при чтении, если зарегистрированы |
+| internal_numbers | Коллекция AccessionInternalNumber (numbering_organization_id + assigned_number); в БД организации хранится номер этой организации, выданный Document Registry по FR-048 |
+| external_legal_numbers | Коллекция внешних номеров текущей стороны; читается из Document Registry и не хранится в Participation |
+
 | effective_date | Дата вступления в силу |
 | termination_date | Дата прекращения, отсутствует до прекращения |
 | state | REGISTERED / TERMINATED |
