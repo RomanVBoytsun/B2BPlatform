@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Workflow & Approval Service API
   version: 1.0.0-draft
-  description: Проект контракта предопределённых маршрутов. Точные route definitions подлежат согласованию.
+  description: Контракт фиксированного маршрута CONTRACT_PARTY_APPROVAL_V1: параллельное согласование назначенными сотрудниками стороны, затем последовательное утверждение одним назначенным сотрудником; два независимых маршрута Заказчика и Исполнителя.
 security:
   - bearerAuth: []
 paths:
