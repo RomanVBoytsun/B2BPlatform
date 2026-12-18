@@ -27,6 +27,9 @@
 | Workflow & Approval | Workspace | Создать/обновить/закрыть задачи | Outbox event | FR-040, 052–055 |
 | Workflow & Approval | Contract | Передать итог независимого маршрута | Internal command/event | FR-046, 050–051 |
 | Contract | Document Registry | Создать/связать учётную карточку | HTTPS API | FR-045, 047–049 |
+| Contract | Document Registry | Получить внутренний номер договора по FR-048 с идемпотентной выдачей | HTTPS command + result | FR-044, FR-048 |
+| Contract | Workforce | Проверить Employee и его принадлежность соответствующей стороне при назначении ответственного | HTTPS internal API | FR-044/W141, FR-007 |
+| Workflow & Approval | Contract | Передать подтверждённый итог независимых маршрутов обеих сторон | Internal HTTPS API/event; Contract применяет итог и меняет статус | FR-046, FR-050–051 |
 | Business services | Communication | События для уведомлений | Outbox events | FR-058–061 |
 | Communication | Access Management | Проверить актуальность доступа к чату/уведомлению | HTTPS internal API | FR-027, 057, 060 |
 | All services | Independent Audit | Значимые действия | Outbox → Audit API | FR-030, ADR-128/129/132 |
@@ -76,3 +79,12 @@ Participation & Accession фиксирует прекращение догово
 - Access Management публикует ClientGrant lifecycle events. Counterparty обновляет read-only проекцию с grant_id/access_version/source_event_id и игнорирует дубликаты/устаревшие события.
 - clientFlag не является разрешением. Для каждой защищённой операции вызывающий сервис проверяет актуальный ClientGrant через Access Management.
 - Локальная карточка и её сведения не объединяются с карточками других Исполнителей, даже если они связаны с одной Organization.
+
+
+### Contract Service: владение договором и межсервисные границы
+
+- Contract получает внутренний номер от Document Registry; внутренний номер не вводится пользователем и не генерируется Contract самостоятельно.
+- Contract проверяет назначаемого ответственного через Workforce. Workforce подтверждает Employee, принадлежность организации и действующее кадровое основание.
+- Workflow владеет маршрутами и шагами, но не меняет Contract DB. Он передаёт итог обеих сторон; Contract самостоятельно применяет результат и меняет статус.
+- Contract связывает существующую Document Card через Document Registry; связь не создаёт карточку и не расширяет права.
+- Contract публикует события только после локальной фиксации состояния через Outbox. Завершение договора не меняет ClientGrant.
