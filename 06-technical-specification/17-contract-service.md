@@ -76,7 +76,7 @@ contract_id, contract_type=TRANSPORT_ORGANIZATION, name, subject, conclusion_dat
 
 ### ContractInternalNumber
 
-Party-scoped запись внутреннего номера: contract_internal_number_id, contract_id, numbering_organization_id, assigned_number, assigned_at. Document Registry является источником номера. В каждой отдельной БД Contract по ADR-127 хранится номер только своей организации; API возвращает коллекцию `internalNumbers` с идентификатором numberingOrganizationId. Межорганизационная агрегация не выполняется.
+Party-scoped запись внутреннего номера: contract_internal_number_id, contract_id, numbering_organization_id, assigned_number, assigned_at. Document Registry является источником номера. В каждой отдельной БД Contract по ADR-127 хранится номер только своей организации; для зарегистрированного договора запись обязательна. API возвращает непустую коллекцию `internalNumbers` с идентификатором numberingOrganizationId. Межорганизационная агрегация не выполняется.
 
 ### ContractParty
 
