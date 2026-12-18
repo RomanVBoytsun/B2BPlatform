@@ -11,18 +11,18 @@
 | FR-018–020 | Договор присоединения и активация участия | Participation & Accession; Tenant Lifecycle | 12-participation-accession-service.md; 17-core-services-data-model.md; Participation/Tenant OpenAPI; DDL | ACC-01–21; TEN-01–09 |
 | FR-021–025 | Создание, настройка, состояние и тип тенанта | Tenant Lifecycle | 13-tenant-lifecycle-service.md; 17-core-services-data-model.md; Tenant OpenAPI/DDL | TEN-01–09 |
 | FR-026–028 | Предоставление, контроль и отзыв клиентского доступа | Access Management | 15-access-management-service.md; 10-authorization-and-access-matrix.md; Access OpenAPI/DDL; ADR-131 | ACM-04–12, ACM-13–ACM-22 |
-| FR-029–031 | Настройки, независимый аудит и общие справочники | Владельцы соответствующих функций; Independent Audit | 22-independent-audit-service.md; 27-permission-catalog-proposal.md; 16-nfr-verification-matrix.md | AUD-01–08; отдельные тесты справочников после решения Q-003 |
-| FR-032–034, FR-062 | Локальные контрагенты и глобальная связь | Counterparty; Organization | 16-counterparty-service.md; 13-domain-entity-contracts.md; Counterparty OpenAPI/DDL; Q-010 proposal | CP-01–09 |
-| FR-035–042 | Исполнение процессов, ветвление, формы, запуск, задачи, предметные действия, изоляция | Workflow & Approval; Workspace; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 20-workspace-service.md; 17-contract-service.md; Workflow/Workspace/Contract OpenAPI and DDL | WF-01–12; WS-01–06 |
+| FR-029–031 | Настройки, независимый аудит и общие справочники | Владельцы соответствующих функций; Independent Audit | 22-independent-audit-service.md; 27-permission-catalog-proposal.md; 16-nfr-verification-matrix.md | AUD-01–08; минимальный состав справочников по 06.28 |
+| FR-032–034, FR-062 | Локальные контрагенты и глобальная связь | Counterparty; Organization | 16-counterparty-service.md; 13-domain-entity-contracts.md; Counterparty OpenAPI/DDL; решения 06.28 | CP-01–12 |
+| FR-035–042 | Исполнение процессов, ветвление, формы, запуск, задачи, предметные действия, изоляция | Workflow & Approval; Workspace; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 20-workspace-service.md; 17-contract-service.md; Workflow/Workspace/Contract OpenAPI and DDL | WF-01–17; WS-01–06 |
 | FR-043–046 | Карточка договора и жизненный цикл | Contract | 17-contract-service.md; 13/14/20 docs; Contract OpenAPI/DDL | CON-01–09, CON-12–CON-30 |
 | FR-047 | Регистрация учётной карточки документа | Document Registry; Contract coordinator | 18-document-registry-service.md; 17-contract-service.md; Document Registry/Contract OpenAPI and DDL | DOC-01–DOC-104 |
 | FR-048 | Ручной ввод внутреннего номера договора | Contract Service; Participation & Accession Service | 17-contract-service.md; 12-participation-accession-service.md; Contract/Participation OpenAPI | CON-01, CON-10–CON-30, ACC-08–ACC-21 |
 | FR-049 | Регистрация внешнего юридического номера | Document Registry | 18-document-registry-service.md; Document Registry OpenAPI/DDL; 24 remaining service test cases | DOC-04–DOC-06, DOC-34–DOC-41, DOC-49–DOC-50, DOC-98–DOC-104 |
-| FR-050–051 | Независимые маршруты и решения сторон | Workflow & Approval; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 17-contract-service.md; Workflow/Contract OpenAPI and DDL | WF-01–13; CON-05–07 |
+| FR-050–051 | Независимые маршруты и решения сторон | Workflow & Approval; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 17-contract-service.md; Workflow/Contract OpenAPI and DDL | WF-01–17; CON-05–07 |
 | FR-052–055 | Стартовая страница, очередь, исполнение и контекст задач | Workspace; Workflow | 20-workspace-service.md; 19-workflow-approval-service.md; 30-ui-form-and-state-specification.md; Workspace/Workflow OpenAPI and DDL | WS-01–06 |
 | FR-056–057 | Внутренние и межорганизационные чаты | Communication; Access Management | 21-communication-service.md; 15-access-management-service.md; 25-event-catalog-and-schemas.md; Communication OpenAPI and DDL | COM-01–08 |
 | FR-058–061 | Пользовательские уведомления и повторная доставка | Communication; Independent Audit | 21-communication-service.md; 22-independent-audit-service.md; 25-event-catalog-and-schemas.md; Communication/Audit OpenAPI and DDL | NOT-01–08; AUD-03, AUD-07 |
-| FR-062 | Дополнительная связь/поиск локального контрагента | Counterparty; Organization | Counterparty Service specification and API; Q-010 | CP-01–09 |
+| FR-062 | Дополнительная связь/поиск локального контрагента | Counterparty; Organization | Counterparty Service specification and API; 06.28 | CP-01–12 |
 
 ## 1. Правила использования матрицы
 
