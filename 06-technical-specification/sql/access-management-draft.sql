@@ -38,12 +38,13 @@ CREATE TABLE app.role_assignment (
     assigned_at timestamptz NOT NULL DEFAULT now(),
     audit_acknowledged_at timestamptz,
     revocation_started_at timestamptz,
+    revocation_audit_acknowledged_at timestamptz,
     revoked_at timestamptz,
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     CONSTRAINT ck_role_assignment_audit
         CHECK (state <> 'ACTIVE' OR audit_acknowledged_at IS NOT NULL),
     CONSTRAINT ck_role_assignment_revoked
-        CHECK (state <> 'REVOKED' OR (revocation_started_at IS NOT NULL AND revoked_at IS NOT NULL))
+        CHECK (state <> 'REVOKED' OR (revocation_started_at IS NOT NULL AND revocation_audit_acknowledged_at IS NOT NULL AND revoked_at IS NOT NULL))
 );
 CREATE UNIQUE INDEX uq_role_assignment_current
     ON app.role_assignment (organization_id, user_id, role_code)
@@ -62,12 +63,15 @@ CREATE TABLE app.client_grant (
     granted_at timestamptz NOT NULL DEFAULT now(),
     audit_acknowledged_at timestamptz,
     revocation_started_at timestamptz,
+    revocation_audit_acknowledged_at timestamptz,
     revoked_at timestamptz,
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     CONSTRAINT ck_client_grant_different_parties
         CHECK (executor_organization_id <> client_organization_id),
     CONSTRAINT ck_client_grant_audit
-        CHECK (state <> 'ACTIVE' OR audit_acknowledged_at IS NOT NULL)
+        CHECK (state <> 'ACTIVE' OR audit_acknowledged_at IS NOT NULL),
+    CONSTRAINT ck_client_grant_revoked_audit
+        CHECK (state <> 'REVOKED' OR (revocation_started_at IS NOT NULL AND revocation_audit_acknowledged_at IS NOT NULL AND revoked_at IS NOT NULL))
 );
 CREATE UNIQUE INDEX uq_client_grant_current_pair
     ON app.client_grant (executor_organization_id, client_organization_id)
