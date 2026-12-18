@@ -27,7 +27,7 @@
 | Сервис | operationId |
 |---|---|
 | Organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch |
-| Participation & Accession | registerAccessionAgreement; getAccessionAgreement; getAccessionRegistrationReference; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
+| Participation & Accession | registerAccessionAgreement; updateAccessionAgreement; getAccessionAgreement; markAccessionAgreementSigned; getAccessionRegistrationReference; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
 | Tenant Lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
 | Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; resolveUserByExternalIdentity; getAccountState; getAccountOperation; initiateAccountRecovery |
 | Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit |
@@ -39,7 +39,7 @@
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 99 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
+**Инвентаризировано: 101 operationId в 12 OpenAPI drafts.** Это число описывает текущие YAML-файлы, а не окончательный объём API. Каждая операция подлежит сверке с каталогом API-операций и FR/AC; неподтверждённые операции удаляются или выносятся на решение.
 
 ### Дополнительные проверки Contract
 
