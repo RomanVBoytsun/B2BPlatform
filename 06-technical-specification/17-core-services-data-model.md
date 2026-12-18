@@ -81,11 +81,12 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | accession_agreement_id | UUID | Да |
 | owner_organization_id | UUID | Да |
 | joining_organization_id | UUID | Да |
-| internal_number | Строка | Да, вручную вводится уполномоченным сотрудником Владельца; неизменяем после регистрации на этапе 0 |
+| internal_number | Строка или NULL | Может отсутствовать до подписания; изменяется только Владельцем платформы; обязателен и неизменяем после подписания |
 | effective_date | date | Да |
 | termination_date | date | До прекращения отсутствует |
 | state | Состояние по FR-018/019 | Да |
 | registered_at | timestamptz | Да, системная отметка регистрации |
+| signed_at | timestamptz или NULL | NULL до подписания; фиксирует подписание |
 | terminated_at | timestamptz | До прекращения отсутствует |
 
 Полный набор статусов и реквизитов, включая дату заключения/регистрации, необходимо подтвердить по FR-018/019 и соответствующему документу карточки договора. Договор присоединения не является договором перевозки.
@@ -273,7 +274,7 @@ owner_organization_id, client_organization_id, grant_id, grant_state, access_ver
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number (manually entered by the current organization), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (one of the parties; usually executor), internal_number (nullable until signing; owner-editable), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
 
 ### ContractParty и ContractPartySnapshot
 
