@@ -75,7 +75,7 @@ Contract Service проверяет обе стороны связи и фикс
 | createDocumentCard | Command | Contract Service — координатор FR-047; прямой пользовательский вызов только по разрешённому сценарию | Создать карточку; permission `document.register`; идемпотентность обязательна |
 | assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер; проверить исходное полномочие `contract.create` или `accession.manage` по Actor Context |
 | registerExternalLegalNumber | Command | Уполномоченный пользователь / доверенный backend с Actor Context | Зарегистрировать внешний номер, источник и дату; permission `document.register` и право на целевой договорный объект |
-| getExternalLegalNumber | Query | Пользователь / доверенный сервис | Получить зарегистрированный внешний номер для договорного объекта; permission `document.read` |
+| listExternalLegalNumbers | Query | Пользователь / доверенный сервис | Получить все внешние номера договорного объекта, зарегистрированные организацией из Actor Context; permission `document.read` |
 | verifyRegistrationTarget | Query | Document Registry → Contract / Participation & Accession | Получить подтверждённый тип и обе стороны договорного объекта для проверки Actor Context |
 | verifyDocumentCardReference | Query | Contract Service | Проверить существование и доступность карточки для связывания; permission `document.read` |
 
@@ -99,7 +99,7 @@ Document Registry не вводит собственную матрицу рол
 
 Оба вызова выполняются с service identity. Если исходная операция инициирована пользователем, передаётся проверяемый Actor Context по API-012. Contract возвращает идентификатор, подтверждённый тип, customerOrganizationId и executorOrganizationId; Participation & Accession возвращает идентификатор, подтверждённый тип, ownerOrganizationId и joiningOrganizationId. Document Registry проверяет, что организация из Actor Context совпадает с одной из двух сторон. Для внутренней нумерации эта организация становится numbering_organization_id; для внешнего номера — registering_organization_id. Сведения о сторонах не принимаются из тела запроса. Допустимый вид нумерации выводится из подтверждённого registeredObjectType по фиксированным правилам прототипа; documentType не принимается от потребителя. Для карточек DocumentCard допустимые document_type и status проверяются по серверному каталогу; полный состав каталога остаётся S08-Q02. Идентификатор и организация из тела запроса не считаются доказательством существования или владения объектом. При отсутствии объекта, несовпадении типа или организации регистрация отклоняется; межсервисный FK и прямое чтение чужой БД не используются.
 
-При чтении внешнего номера используется тот же тип и идентификатор объекта; возвращается только запись, принадлежащая подтверждённой организации и доступная в текущем scope.
+При чтении внешних номеров используется тот же тип и идентификатор объекта; возвращаются все записи, принадлежащие организации из Actor Context и доступные в текущем scope. Номера другой стороны не раскрываются.
 
 ## 5. Логическая модель данных
 
@@ -207,7 +207,7 @@ Document Registry публикует document.registered.v1 после усто�
 | FR-045/AC-45 | Связать существующую карточку с договором | Contract Service linkDocumentToContract; Document Registry verifyDocumentCardReference | ContractDocumentReference, DocumentCard | Связь конкретна для договора; повтор не создаёт копию; доступ не расширяется |
 | FR-047/AC-47 | Зарегистрировать карточку и связать с договором | Contract Service coordinator → createDocumentCard → ContractDocumentReference | DocumentCard, ContractDocumentReference | Полный успех только после обеих локальных фиксаций; повтор после частичного сбоя не создаёт дубликат |
 | FR-048/AC-48 | Выдать внутренний номер от имени стороны | assignInternalRegistrationNumber через NumberSeries | NumberSeries, InternalRegistrationNumber | Уникальность в пределах организации нумерации и подтверждённого типа; каждая сторона имеет собственную область; параллельность и повторы безопасны |
-| FR-049/AC-49 | Зарегистрировать внешний номер | registerExternalLegalNumber | ExternalLegalNumber | Уникальность организация + вид + номер |
+| FR-049/AC-49 | Зарегистрировать и просмотреть внешние номера | registerExternalLegalNumber, listExternalLegalNumbers | ExternalLegalNumber | Уникальность организация-регистратор + вид документа + номер; несколько номеров объекта допускаются в пределах правила FR-049 |
 
 ## 16. Открытые вопросы и блокеры
 
