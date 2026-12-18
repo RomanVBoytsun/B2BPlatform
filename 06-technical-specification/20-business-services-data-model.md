@@ -2,7 +2,9 @@
 
 ## 1. Contract Service
 
-Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); number; internal_number; name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; executor_organization_id; customer_organization_id; created_at; updated_at.
+Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); internal_number; name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; executor_organization_id; customer_organization_id; created_at; updated_at.
+
+Внешний юридический номер договора, его источник и дата принадлежат Document Registry по FR-049. Contract Service не хранит их авторитетную копию; значение для карточки договора получает как read-only представление из Document Registry. Внутренний номер, выданный Document Registry по FR-048, сохраняется в Contract.
 
 Дополнительно обязательны договорные роли сторон Заказчик/Исполнитель, представители, подписанты, снимки реквизитов обеих сторон на момент подписания, предмет и основные условия, основной ответственный сотрудник каждой стороны (FR-044). Вложенные группы данных моделируются структурированными объектами; не сохранять их как произвольный JSON без отдельного обоснования.
 
