@@ -86,6 +86,7 @@ paths:
       x-required-permissions: [contract.update]
       x-conditional-permissions: internalNumber requires contract.internal_number.update and Actor Context organization_id = ownerOrganizationId
       parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
@@ -126,7 +127,6 @@ paths:
                   registeredObjectType: { type: string, const: TRANSPORT_ORGANIZATION }
                   customerOrganizationId: { type: string, format: uuid }
                   executorOrganizationId: { type: string, format: uuid }
-        ownerOrganizationId: { type: string, format: uuid, description: Явно выбранная организация-владелец; должна быть одной из сторон }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
