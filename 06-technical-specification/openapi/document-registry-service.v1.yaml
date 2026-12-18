@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Document Registry Service API
   version: 1.0.0-draft
-  description: Учётные карточки и регистрационные номера без файлов, сканов, версий и ЭДО. Пагинация и отдельные каталоги documentType/status остаются открытыми.
+  description: Учётные карточки и внешние юридические номера без файлов, сканов, версий и ЭДО. Пагинация и отдельные каталоги documentType/status остаются открытыми.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
