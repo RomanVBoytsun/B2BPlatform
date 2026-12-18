@@ -2,7 +2,7 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Document Registry Service API
   version: 1.0.0-draft
-  description: Учётные карточки и внешние юридические номера без файлов, сканов, версий и ЭДО. Пагинация и отдельные каталоги documentType/status остаются открытыми.
+  description: Учётные карточки и внешние юридические номера без файлов, сканов, версий и ЭДО. В прототипе documentType и status — необязательные nullable-строки без enum-каталогов и статусной машины. Пагинация остаётся открытой.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
   - bearerAuth: []
@@ -258,7 +258,7 @@ components:
     DocumentCardCreate:
       type: object
       additionalProperties: false
-      description: FR-047 перечисляет состав реквизитов, но не устанавливает обязательность каждого поля. Required/nullable уточняются по S08-Q02; ownerOrganizationId и documentId назначаются сервером.
+      description: FR-047 перечисляет состав реквизитов, но не устанавливает обязательность пользовательских полей. documentType и status — необязательные nullable-строки без enum; ownerOrganizationId и documentId назначаются сервером.
       properties:
         documentType: { type: [string, 'null'] }
         documentNumber: { type: [string, 'null'] }
