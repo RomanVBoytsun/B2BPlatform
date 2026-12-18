@@ -135,7 +135,7 @@ Operation Permit не применяется ко всем операциям Do
 
 ### Физическая инфраструктурная модель
 
-Инфраструктурные таблицы Outbox/Inbox/Idempotency-Key определены общим шаблоном [shared-infrastructure-v1.sql](sql/shared-infrastructure-v1.sql) версии 1.0.0 по [ADR-144](../project-management/06-decision-log/ADR-144-shared-versioned-infrastructure-ddl.md) и [стандарту 06.26](26-postgresql-physical-model-standard.md). Для Document Registry шаблон включён в проверочный комплект [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql) и применяется в собственной БД сервиса; общих runtime-таблиц нет.
+Инфраструктурные таблицы Outbox/Inbox/Idempotency-Key определены общим шаблоном [shared-infrastructure-v1.0.1.sql](sql/shared-infrastructure-v1.0.1.sql) версии 1.0.1 по [ADR-144](../project-management/06-decision-log/ADR-144-shared-versioned-infrastructure-ddl.md) и [стандарту 06.26](26-postgresql-physical-model-standard.md). Для Document Registry шаблон включён в проверочный комплект [document-registry-service-bundle.psql](sql/document-registry-service-bundle.psql) и применяется в собственной БД сервиса; общих runtime-таблиц нет.
 
 ### ContractDocumentReference
 
