@@ -55,6 +55,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/documents/{documentId}:
     parameters:
       - $ref: '#/components/parameters/DocumentId'
@@ -71,6 +73,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /internal/api/v1/registration-numbers/assign:
     post:
       operationId: assignInternalRegistrationNumber
@@ -100,6 +104,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/external-legal-numbers:
     post:
       operationId: registerExternalLegalNumber
@@ -131,6 +137,8 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}:
     get:
       operationId: getExternalLegalNumber
@@ -157,6 +165,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /internal/api/v1/documents/{documentId}/reference-check:
     parameters:
       - $ref: '#/components/parameters/DocumentId'
@@ -179,9 +189,11 @@ components:
       scheme: bearer
       bearerFormat: JWT
     serviceAuth:
-      type: http
-      scheme: bearer
-      bearerFormat: service-token
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
   parameters:
     DocumentId:
       name: documentId
