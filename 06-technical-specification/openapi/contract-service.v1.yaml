@@ -261,6 +261,32 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/contracts/{contractId}/documents:
+    get:
+      operationId: listContractDocuments
+      summary: Получить связанные карточки документов в разрешённой области
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+      responses:
+        '200':
+          description: Список существующих карточек, связанных с этим экземпляром договора
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [documentCardId]
+                      properties:
+                        documentCardId: { type: string, format: uuid }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /api/v1/contracts/{contractId}/documents/{documentCardId}:
     delete:
       operationId: unlinkDocumentFromContract
