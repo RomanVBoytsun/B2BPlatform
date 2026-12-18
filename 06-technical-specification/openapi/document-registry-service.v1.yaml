@@ -176,7 +176,7 @@ paths:
     get:
       operationId: verifyDocumentCardReference
       summary: Проверить существование и доступность карточки для Contract Service
-      description: Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции; Document Registry не переиспользует чужой permit. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.
+      description: Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.
       security:
         - serviceAuth: []
       responses:
