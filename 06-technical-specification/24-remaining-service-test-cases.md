@@ -53,6 +53,7 @@
 | CON-25 | Зафиксировать SIGNED и Outbox, затем сделать получателя события недоступным до доставки | SIGNED и Outbox остаются зафиксированными одной транзакцией; доставка повторяется с тем же eventId, Inbox исключает повторный downstream-эффект |
 | CON-29 | Прямым UPDATE перенести terms, representative, signatory, responsible или snapshot подписанного/согласуемого договора в другой DRAFT contract_id | Изменение принадлежности отклоняется на уровне DDL, исходный состав сохранён |
 | CON-30 | Передать applyApprovalResult с отсутствующей либо устаревшей approvalRevision, затем с текущей | Отсутствующая ревизия не проходит схему; устаревшая отклоняется без смены статуса; текущая допустима при выполнении остальных условий |
+| CON-31 | Подписать договор с двумя сторонами, проверить ContractPartySnapshot для CUSTOMER/EXECUTOR, затем изменить legalName/legalAddress в Organization Service | Создано ровно два неизменяемых снимка; snapshot_data содержит только organizationId, subjectType, countryCode, registrationKey, inn, legalName, legalAddress; последующее изменение Organization не меняет снимки |
 
 ## 3. Document Registry
 
