@@ -55,41 +55,34 @@
 
 | Документ | Назначение |
 |---|---|
-| [07. Правила проектирования API](07-api-contract-design.md) | Полнота OpenAPI-операций, ошибки, авторизация, конкурентность и версионирование |
-| [08. Модель данных и целостность](08-data-dictionary-and-integrity.md) | Подтверждённые поля, идентификаторы, владение и ограничения данных |
-| [09. Сквозные процессы и межсервисные границы](09-lifecycle-and-cross-service-flows.md) | Последовательности подключения, выдачи/отзыва доступа, договоров, чатов и аудита |
-| [10. Модель полномочий](10-authorization-and-access-matrix.md) | Роли организаций, внутренние роли, ClientGrant и проверки доступа |
-| [11. Каталог UI](11-ui-screen-and-state-catalog.md) | Пользовательские области, экраны, состояния и негативные проверки |
-| [12. Каталог уведомлений](12-notification-event-catalog.md) | W190–W197, адресаты, проверка прав и повторная доставка |
-| [13. Контракты предметных сущностей](13-domain-entity-contracts.md) | Логические поля Organization, Employee, Contract, DocumentCard и других сущностей |
-| [14. Каталог состояний](14-state-transition-catalog.md) | Состояния Tenant, ClientGrant, Contract, Approval и Notification |
-| [15. Каталог API-операций](15-api-operation-inventory.md) | Трассировка FR к операциям каждого сервиса |
-| [16. Матрица проверки NFR](16-nfr-verification-matrix.md) | Методы и доказательства проверки безопасности, надёжности, производительности и эксплуатации |
-
-## Детализация моделей, API и испытаний
-
-| Документ | Содержание |
-|---|---|
-| [17. Модель данных базовых сервисов](17-core-services-data-model.md) | Поля и правила Organization, Participation, Tenant, Workforce и Access Management |
-| [18. API-контракты базовых сервисов](18-core-services-api-contracts.md) | Проект REST API для первых пяти сервисов |
-| [19. Тесты базовых сервисов](19-core-service-test-cases.md) | Проверяемые сценарии Organization, Participation, Tenant, Workforce и Access |
-| [20. Модель данных хозяйственных сервисов](20-business-services-data-model.md) | Contract, Document Registry, Workflow, Workspace, Communication и Audit |
-| [21. API-контракты хозяйственных сервисов](21-business-services-api-contracts.md) | Проект REST API остальных семи сервисов |
-| [22. Матрица межсервисных контрактов](22-cross-service-contract-matrix.md) | Взаимодействия, владельцы и открытые контрактные блокеры |
-| [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Проверяемые сценарии Counterparty, Contract, Document, Workflow, Workspace, Communication и Audit |
-
-## Контракты событий, физическая модель и права
-
-| Документ | Содержание |
-|---|---|
-| [25. Каталог межсервисных событий](25-event-catalog-and-schemas.md) | Event envelope, каталог событий, правила доставки и дедупликации |
-| [26. Стандарт физической модели PostgreSQL](26-postgresql-physical-model-standard.md) | Типы, ограничения, индексы, транзакции, миграции и пример DDL |
-| [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Коды разрешений и вопросы распределения по трём фиксированным ролям |
-| [28. Предложения по Q-003 и Q-010](28-q003-q010-proposals.md) | Минимальные справочники и предлагаемая детализация локальной карточки контрагента |
+| [07. Правила проектирования API](07-api-contract-design.md) | Общие правила OpenAPI, ошибок, авторизации, конкурентности и версионирования |
+| [08. Модель данных и целостность](08-data-dictionary-and-integrity.md) | Владение данными, идентификаторы и ограничения |
+| [09. Сквозные процессы](09-lifecycle-and-cross-service-flows.md) | Межсервисные процессы и границы |
+| [10. Модель полномочий](10-authorization-and-access-matrix.md) | Организационные роли и базовые правила доступа |
+| [11. Каталог UI](11-ui-screen-and-state-catalog.md) | Области, экраны и общие состояния |
+| [12. Каталог уведомлений](12-notification-event-catalog.md) | Категории W190–W197 и правила доставки |
+| [13. Контракты предметных сущностей](13-domain-entity-contracts.md) | Логические модели |
+| [14. Каталог состояний](14-state-transition-catalog.md) | Жизненные циклы и переходы |
+| [15. Каталог API-операций](15-api-operation-inventory.md) | Трассировка FR к операциям |
+| [16. Матрица NFR](16-nfr-verification-matrix.md) | Методы проверки нефункциональных требований |
+| [17. Модель данных базовых сервисов](17-core-services-data-model.md) | Organization, Participation, Tenant, Workforce, Access |
+| [18. API базовых сервисов](18-core-services-api-contracts.md) | Проектные маршруты первых пяти сервисов |
+| [19. Тесты базовых сервисов](19-core-service-test-cases.md) | Сценарии первых пяти сервисов |
+| [20. Модель данных хозяйственных сервисов](20-business-services-data-model.md) | Contract, Document, Workflow, Workspace, Communication, Audit |
+| [21. API хозяйственных сервисов](21-business-services-api-contracts.md) | Проектные маршруты остальных сервисов |
+| [22. Матрица межсервисных контрактов](22-cross-service-contract-matrix.md) | Владельцы данных и взаимодействия |
+| [23. Оценка готовности](23-development-readiness-assessment.md) | Текущая оценка и остаток |
+| [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Сценарии остальных сервисов |
+| [25. Каталог событий](25-event-catalog-and-schemas.md) | Общий envelope и каталог событий |
+| [26. Стандарт физической модели PostgreSQL](26-postgresql-physical-model-standard.md) | Типы, ограничения, индексы и миграции |
+| [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Permission codes и вопросы распределения по ролям |
+| [28. Предложения Q-003/Q-010](28-q003-q010-proposals.md) | Предложения для решения Заказчика |
+| [29. Исполнение процессов согласования](29-workflow-execution-specification.md) | Шаги, решения, маршруты, задачи и транзакционные правила |
+| [30. Формы и состояния UI](30-ui-form-and-state-specification.md) | Поля, состояния и проверяемое поведение frontend |
 
 ## Машинно-читаемые API-контракты
 
-Все файлы — проекты OpenAPI 3.1, не утверждённые действующие API. Перед реализацией обязательны lint, проверка $ref, DTO, security scopes, ошибок, конкурентности и соответствия FR/ADR.
+Все файлы — проекты OpenAPI 3.1, не утверждённые действующие API. Перед реализацией обязательны lint, проверка ссылок, DTO, security scopes, ошибок и соответствия FR/ADR.
 
 | Сервис | OpenAPI draft |
 |---|---|
@@ -98,6 +91,7 @@
 | Tenant Lifecycle | [tenant-lifecycle-service.v1.yaml](openapi/tenant-lifecycle-service.v1.yaml) |
 | Workforce & Identity Link | [workforce-identity-link-service.v1.yaml](openapi/workforce-identity-link-service.v1.yaml) |
 | Access Management | [access-management-service.v1.yaml](openapi/access-management-service.v1.yaml) |
+| Counterparty | [counterparty-service.v1.yaml](openapi/counterparty-service.v1.yaml) |
 | Contract | [contract-service.v1.yaml](openapi/contract-service.v1.yaml) |
 | Document Registry | [document-registry-service.v1.yaml](openapi/document-registry-service.v1.yaml) |
 | Workflow & Approval | [workflow-approval-service.v1.yaml](openapi/workflow-approval-service.v1.yaml) |
@@ -105,26 +99,29 @@
 | Communication | [communication-service.v1.yaml](openapi/communication-service.v1.yaml) |
 | Independent Audit | [independent-audit-service.v1.yaml](openapi/independent-audit-service.v1.yaml) |
 
-Counterparty Service не имеет полного OpenAPI: Q-010 оставляет открытыми состав локальных полей, правила редактирования и уникальности. Неопределённый DTO не заменяется предположением.
+Counterparty OpenAPI ограничен подтверждёнными FR-033/034 полями. Полный DTO и расширенные операции остаются незавершёнными до решения Q-010.
 
 ## Физические модели PostgreSQL (DDL drafts)
 
-Это черновики для ревью, не EF Core migrations и не готовые к применению скрипты. Каждый сервис размещается в собственной БД согласно Б3.
+Это черновики для ревью, не EF Core migrations и не готовые к применению скрипты. Каждый сервис размещается в отдельной БД по модели Б3.
 
 - [Organization и Tenant catalog](sql/core-organization-tenant-draft.sql)
+- [Participation & Accession](sql/participation-accession-draft.sql)
 - [Workforce & Identity Link](sql/workforce-identity-link-draft.sql)
 - [Access Management](sql/access-management-draft.sql)
+- [Counterparty](sql/counterparty-service-draft.sql)
 - [Contract Service](sql/contract-service-draft.sql)
 - [Document Registry Service](sql/document-registry-service-draft.sql)
 - [Workflow & Approval](sql/workflow-approval-draft.sql)
+- [Workspace](sql/workspace-service-draft.sql)
 - [Communication](sql/communication-draft.sql)
 - [Independent Audit](sql/independent-audit-draft.sql)
 
-DDL для Participation & Accession, Counterparty и Workspace ещё не подготовлены. [Объединённый contract-document draft](sql/contract-document-draft.sql) устарел и не должен применяться; использовать отдельные файлы Contract и Document Registry.
+DDL для каждого сервиса теперь представлен как отдельный черновик. Все файлы требуют проверки на целевых PostgreSQL БД, согласования ограничений и подготовки EF Core Migration Bundles. [Старый объединённый Contract/Document DDL](sql/contract-document-draft.sql) устарел и не должен применяться.
 
 ## JSON Schema событий
 
-Все схемы ниже — drafts. JSON-синтаксис проверен; полноценная JSON Schema validation и контрактные проверки producer/consumer ещё требуются.
+JSON-синтаксис файлов проверен. Полная проверка по JSON Schema и совместимости producer/consumer ещё требуется.
 
 - [Общий Event Envelope v1](schemas/event-envelope-v1.schema.json)
 - [OrganizationIdentityRegistered v1](schemas/organization-identity-registered-v1.schema.json)
