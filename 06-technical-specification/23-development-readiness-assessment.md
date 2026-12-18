@@ -76,7 +76,7 @@
 |---|---:|---|
 | Сервисные спецификации | 12/12 | Есть; требуют финальной детализации |
 | OpenAPI 3.1 drafts | 12/12 | Все 12 прошли автоматическую OpenAPI 3.1 validation; operationId уникальны; предметные contract tests ещё не выполнены |
-| DDL drafts | 12/12 сервисных контуров | Все 12 активных сервисных DDL успешно выполнены на PostgreSQL 18.7 в отдельных чистых БД с общей инфраструктурой v1.0.2; EF Core Migration Bundles и upgrade path ещё не проверены |
+| DDL drafts | 12/12 сервисных контуров | Все 12 активных сервисных DDL успешно выполнены на PostgreSQL 18.7 в отдельных чистых БД; ожидаемые предметные таблицы и четыре инфраструктурные таблицы проверены в каждой БД. EF Core Migration Bundles и upgrade path ещё не проверены |
 | JSON Schema | 38 межсервисных payload + 1 внутренняя payload + 1 envelope | Все 40 файлов проходят JSON parse и Draft 2020-12 meta-schema validation; все 38 межсервисных payload-схем присутствуют. Проверка экземпляров payload и producer/consumer compatibility не выполнена |
 | Каталог API-операций | 12/12 | Не все операции имеют окончательные DTO и operation-level AC |
 | Тестовые сценарии | 12/12 | Не все преобразованы в исполняемые contract/integration tests |
