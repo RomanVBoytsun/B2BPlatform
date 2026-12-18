@@ -306,7 +306,7 @@ components:
       minProperties: 1
       required: [internalNumber]
       properties:
-        internalNumber: { type: [string, 'null'], minLength: 1, description: Только владелец; допускается до подписания }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*', description: Только владелец; допускается до подписания }
     AccessionAgreement:
       type: object
       additionalProperties: false
@@ -317,7 +317,7 @@ components:
         joiningOrganizationId: { type: string, format: uuid, readOnly: true }
         effectiveDate: { type: string, format: date }
         terminationDate: { type: [string, 'null'], format: date }
-        internalNumber: { type: [string, 'null'], minLength: 1, description: Может отсутствовать до подписания; после signedAt обязателен и неизменяем }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*', description: Может отсутствовать до подписания; после signedAt обязателен и неизменяем }
         signedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         externalLegalNumbers:
           type: array
