@@ -109,7 +109,7 @@ Operation Permit не применяется ко всем операциям Do
 
 ### DocumentCard — агрегат
 
-Агрегат учётной карточки документа, принадлежащий Document Registry. Детальный состав — [06.20](20-business-services-data-model.md#3-document-registry-service). Идентификатор карточки и owner_organization_id устанавливаются системой. FR-047 перечисляет состав данных, но не задаёт обязательность каждого пользовательского реквизита; поэтому nullable/required для document_type, document_number, document_date, author_sender, status и responsible_employee_id остаётся открытым до подтверждения. Не трактовать техническое NOT NULL в черновике как бизнес-правило.
+Агрегат учётной карточки документа, принадлежащий Document Registry. Детальный состав — [06.20](20-business-services-data-model.md#3-document-registry-service). Идентификатор карточки и owner_organization_id устанавливаются системой. Пользовательские реквизиты document_type, document_number, document_date, author_sender, status и responsible_employee_id допускают отсутствие значения; document_type и status хранятся как nullable-строки без enum и статусной машины. Технические NOT NULL применяются только к системным идентификатору и владельцу.
 
 Внутренний номер договора, хранимый в Contract или Participation, не является document_number учётной карточки DocumentCard. Внешний юридический номер по FR-049 также имеет отдельную семантику и не подменяет номер исходного документа.
 
