@@ -14,6 +14,20 @@ jobs:
   validate-contracts:
     name: Validate OpenAPI and JSON Schema contracts
     runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:18.7
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -24,7 +38,8 @@ jobs:
             openapi-spec-validator==0.7.2 \
             jsonschema==4.23.0 \
             PyYAML==6.0.2 \
-            pglast==7.25
+            pglast==7.25 \
+            psycopg[binary]==3.2.3
 
       - name: Validate all OpenAPI drafts and JSON Schemas
         run: |
@@ -108,4 +123,55 @@ jobs:
               sys.exit(1)
 
           print("All OpenAPI, JSON Schema, and SQL static validations passed.")
+          PY
+
+      - name: Execute service DDL against PostgreSQL 18.7
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: |
+          python3 - <<'PY'
+          import pathlib
+
+          import psycopg
+          from psycopg import sql
+
+          sql_dir = pathlib.Path("06-technical-specification") / "sql"
+          shared_infrastructure = (sql_dir / "shared-infrastructure-v1.0.2.sql").read_text(encoding="utf-8")
+
+          service_ddls = {
+              "access_management": "access-management-draft.sql",
+              "communication": "communication-draft.sql",
+              "contract": "contract-service-draft.sql",
+              "counterparty": "counterparty-service-draft.sql",
+              "document_registry": "document-registry-service-draft.sql",
+              "independent_audit": "independent-audit-draft.sql",
+              "organization": "organization-service-draft.sql",
+              "participation_accession": "participation-accession-draft.sql",
+              "tenant_lifecycle": "tenant-lifecycle-service-draft.sql",
+              "workflow_approval": "workflow-approval-draft.sql",
+              "workforce_identity_link": "workforce-identity-link-draft.sql",
+              "workspace": "workspace-service-draft.sql",
+          }
+
+          with psycopg.connect(dbname="postgres", autocommit=True) as admin:
+              server_version = admin.execute("SHOW server_version").fetchone()[0]
+              if not server_version.startswith("18.7"):
+                  raise RuntimeError(f"Expected PostgreSQL 18.7, got {server_version}")
+
+              print(f"PostgreSQL server: {server_version}")
+              for service_name, filename in service_ddls.items():
+                  database_name = f"b2b_{service_name}"
+                  admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database_name)))
+
+                  domain_ddl = (sql_dir / filename).read_text(encoding="utf-8")
+                  with psycopg.connect(dbname=database_name, autocommit=True) as service_db:
+                      service_db.execute(shared_infrastructure, prepare=False)
+                      service_db.execute(domain_ddl, prepare=False)
+
+                  print(f"PASS: {service_name} ({filename})")
+
+          print(f"Executed shared infrastructure v1.0.2 and {len(service_ddls)} service DDL drafts.")
           PY
