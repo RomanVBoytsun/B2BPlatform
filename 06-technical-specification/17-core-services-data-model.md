@@ -74,14 +74,14 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 
 ### AccessionAgreement
 
-Подтверждённые данные FR-018: стороны (Владелец — Исполнитель; присоединяющаяся организация — Заказчик), основные реквизиты, внутренний и внешний номер, дата вступления в силу. Типы и точный состав реквизитов договора присоединения должны совпадать с его FR/документом карточки договора; не использовать Contract организации перевозок как ту же предметную сущность.
+Подтверждённые данные FR-018: стороны (Владелец — Исполнитель; присоединяющаяся организация — Заказчик), основные реквизиты, внутренний номер, вручную вводимый Владельцем, внешний юридический номер, дата вступления в силу. Типы и точный состав реквизитов договора присоединения должны совпадать с его FR/документом карточки договора; не использовать Contract организации перевозок как ту же предметную сущность.
 
 | Поле | Логический тип | Обязательность |
 |---|---|---|
 | accession_agreement_id | UUID | Да |
 | owner_organization_id | UUID | Да |
 | joining_organization_id | UUID | Да |
-| internal_number | Строка | Да, выдаётся фиксированным нумератором |
+| internal_number | Строка | Да, вручную вводится уполномоченным сотрудником Владельца; неизменяем после регистрации на этапе 0 |
 | external_number | Строка | По данным зарегистрированного договора |
 | effective_date | date | Да |
 | termination_date | date | До прекращения отсутствует |
@@ -110,7 +110,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 - accession_agreement_id — UUID, PK;
 - owner_organization_id — Владелец/Исполнитель;
 - joining_organization_id — присоединяемая организация/Заказчик;
-- internal_number — уникальный номер, получаемый от Document Registry Service по FR-048;
+- internal_number — внутренний номер, вручную введённый уполномоченным сотрудником Владельца по FR-048; автоматическая выдача и изменение после регистрации не входят в этап 0 (ADR-145);
 - external_number — внешний юридический номер, если представлен;
 - effective_date — календарная дата вступления в силу;
 - termination_date — nullable, дата прекращения;
@@ -288,7 +288,7 @@ owner_organization_id, client_organization_id, grant_id, grant_state, access_ver
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number (from Document Registry), contract_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, internal_number (manually entered by the current organization), contract_number, name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version, created_at, updated_at.
 
 ### ContractParty и ContractPartySnapshot
 
