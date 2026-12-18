@@ -50,7 +50,7 @@
 
 | Сервис | Подтверждённые API operationId | События каталога 06.25 | Проверки |
 |---|---|---|---|
-| Workflow & Approval | startApprovalProcess; configureApprovalRouteParticipants; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision | approval.task-created.v1; approval.decision-recorded.v1; approval.route-completed.v1 | WF-01–WF-13 |
+| Workflow & Approval | startApprovalProcess; configureApprovalRouteParticipants; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision | approval.task-created.v1; approval.decision-recorded.v1; approval.route-completed.v1 | WF-01–WF-17 |
 | Workspace | getPersonalDashboard; listMyTasks; getTaskContext | Потребляет approval.task-created.v1, approval.decision-recorded.v1, approval.route-completed.v1 | WS-01–WS-07 |
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead | chat.message-created.v1; notification.created.v1; notification.delivered.v1; потребляет утверждённые события доступа и процессов | COM-01–COM-09; NOT-01–NOT-08 |
 | Independent Audit | acceptAuditEvent; queryAuditEvents | Потребляет аудиторские события producer-сервисов; синхронный ACK возвращается из acceptAuditEvent и не является доменным событием | AUD-01–AUD-08 |
