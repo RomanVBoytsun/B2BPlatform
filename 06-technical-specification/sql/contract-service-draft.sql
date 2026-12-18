@@ -5,8 +5,8 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.contract (
     contract_id uuid PRIMARY KEY,
     contract_type text NOT NULL CHECK (contract_type = 'TRANSPORT_ORGANIZATION'),
-    internal_number text NOT NULL,
-    CONSTRAINT ck_contract_internal_number_nonempty CHECK (char_length(internal_number) >= 1),
+    internal_number text,
+    owner_organization_id uuid NOT NULL,
     name text NOT NULL,
     subject text NOT NULL,
     conclusion_date date,
@@ -23,7 +23,10 @@ CREATE TABLE app.contract (
     updated_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_contract_term CHECK (valid_to IS NULL OR valid_to >= valid_from),
     CONSTRAINT ck_contract_termination CHECK (actual_termination_date IS NULL OR actual_termination_date >= valid_from),
-    CONSTRAINT ck_contract_parties_different CHECK (customer_organization_id <> executor_organization_id)
+    CONSTRAINT ck_contract_parties_different CHECK (customer_organization_id <> executor_organization_id),
+    CONSTRAINT ck_contract_owner_is_party CHECK (owner_organization_id IN (customer_organization_id, executor_organization_id)),
+    CONSTRAINT ck_contract_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(internal_number) >= 1),
+    CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL)
 );
 CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
@@ -39,7 +42,7 @@ CREATE TABLE app.contract_party (
 );
 
 -- The manually entered internal_number is stored directly on app.contract.
--- It is immutable after registration in the Stage 0 prototype (ADR-145).
+-- It may be absent/edited by owner_organization_id until SIGNED; signing requires a non-empty value.
 
 CREATE TABLE app.contract_party_snapshot (
     snapshot_id uuid PRIMARY KEY,
