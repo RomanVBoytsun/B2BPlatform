@@ -64,7 +64,7 @@
 | 7 | Contract Service | 84% | Проверить транзакции снимков при SIGNED, concurrency и межсервисную координацию |
 | 8 | Document Registry Service | 85% | OpenAPI/DDL проверены; enum-каталоги и статусная машина не входят в прототип; полные разрешённые списки без пагинации; остаются payload, audit и интеграционные испытания |
 | 9 | Workflow & Approval Service | 88% | Реализация и испытание фиксированного маршрута обеих сторон, ACK аудита и повторная обработка |
-| 10 | Workspace Service | 76% | Проверка TaskProjection, обработки событий и согласование применимых list filters/sort/pagination по общим API-правилам |
+| 10 | Workspace Service | 76% | Проверка TaskProjection, обработки событий, scope и идемпотентности обновления проекций |
 | 11 | Communication Service | 74% | Получатели W190–W197, лимиты, retention и retry policy |
 | 12 | Independent Audit Service | 86% | Проверка атомарной Inbox/AuditEvent записи, OpenAPI/DDL и политики хранения |
 
