@@ -353,6 +353,10 @@ paths:
     get:
       operationId: getGrantByPair
       summary: Получить текущее состояние доступа направленной пары
+      description: Пользовательский доступ в разрешённом scope. Доверенный Counterparty Service может сверить только направленную пару для read-only проекции по service identity; пользовательская инициатива требует проверяемого Actor Context. Ответ 404 в разрешённом сервисном scope означает отсутствие текущего Grant; отказ в полномочиях не трактуется как отсутствие.
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
       parameters:
         - name: executorOrganizationId
           in: path

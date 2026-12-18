@@ -15,6 +15,7 @@ CREATE TABLE app.tenant (
     terminated_at timestamptz,
     decommissioned_at timestamptz,
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+    CONSTRAINT uq_tenant_id_organization UNIQUE (tenant_id, organization_id),
     CONSTRAINT ck_tenant_active_ready
         CHECK (tenant_state <> 'ACTIVE' OR setup_state = 'READY'),
     CONSTRAINT ck_tenant_activated_timestamp
@@ -27,7 +28,7 @@ CREATE TABLE app.tenant (
 
 CREATE TABLE app.tenant_database_placement (
     placement_id uuid PRIMARY KEY,
-    tenant_id uuid NOT NULL REFERENCES app.tenant(tenant_id) ON DELETE RESTRICT,
+    tenant_id uuid NOT NULL,
     organization_id uuid NOT NULL,
     service_id varchar(32) NOT NULL,
     database_name varchar(63) NOT NULL UNIQUE,
@@ -36,6 +37,8 @@ CREATE TABLE app.tenant_database_placement (
     last_operation_id uuid NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT fk_placement_tenant_org FOREIGN KEY (tenant_id, organization_id)
+        REFERENCES app.tenant(tenant_id, organization_id) ON DELETE RESTRICT,
     CONSTRAINT uq_tenant_database_placement_org_service UNIQUE (organization_id, service_id)
 );
 CREATE INDEX ix_tenant_database_placement_tenant

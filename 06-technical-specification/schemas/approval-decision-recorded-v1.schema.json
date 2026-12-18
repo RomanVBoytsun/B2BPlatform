@@ -47,7 +47,8 @@
             "stepId",
             "decisionType",
             "participantUserId",
-            "decidedAt"
+            "decidedAt",
+            "approvalRevision"
           ],
           "properties": {
             "decisionId": {
@@ -87,6 +88,10 @@
             "decidedAt": {
               "type": "string",
               "format": "date-time"
+            },
+            "approvalRevision": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         }

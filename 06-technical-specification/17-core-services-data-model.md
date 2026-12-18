@@ -90,7 +90,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 - effective_from / effective_to — период действия;
 - activated_at / terminated_at — временные отметки фиксации переходов.
 
-Исторические периоды не перезаписываются; повторная команда активации идемпотентна. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
+effective_to отсутствует до TERMINATED. Исторические периоды не перезаписываются; повторная команда активации идемпотентна. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
 
 ## 4. Tenant Lifecycle Service
 
@@ -127,7 +127,7 @@ ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preser
 | placement_state | Enum | Да | PROVISIONING / READY / MAINTENANCE / FAILED |
 | last_operation_id | UUID | Да | Последняя операция provisioning |
 
-Уникальность: одна актуальная запись размещения на пару organization_id + service_id. Каталог не хранит секреты, connection strings, адреса серверов или версию схемы. Источник версии миграций — история EF Core внутри соответствующей БД. Реальное имя БД не передаётся пользовательскому клиенту. created_at / updated_at — системные временные отметки UTC.
+Уникальность: одна актуальная запись размещения на пару organization_id + service_id; (tenant_id, organization_id) ссылается составным FK на соответствующий Tenant. Каталог не хранит секреты, connection strings, адреса серверов или версию схемы. Источник версии миграций — история EF Core внутри соответствующей БД. Реальное имя БД не передаётся пользовательскому клиенту. created_at / updated_at — системные временные отметки UTC.
 
 ### ProvisioningOperation
 

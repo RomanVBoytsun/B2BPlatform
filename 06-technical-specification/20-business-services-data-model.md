@@ -62,7 +62,7 @@ FR-033 confirms contact-person management, but field composition, cardinality, l
 
 ### ClientGrantProjection
 
-owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. This is a read-only projection of Access Management. Only ACTIVE projects clientFlag=true; REVOKING/REVOKED/PENDING_AUDIT project false. It is never an authorization source.
+owner_organization_id, client_organization_id, grant_id, grant_state, access_version, aggregate_version (версия текущего Grant), source_event_id (событие, инициировавшее обновление/сверку), updated_at. ClientFlag вычисляется из одной строки проекции по паре owner_organization_id + подтверждённая organization_id; локальная карточка не содержит копии флага или Grant ID. This is a read-only projection of Access Management. Only ACTIVE projects clientFlag=true; REVOKING/REVOKED/PENDING_AUDIT project false. It is never an authorization source.
 
 ## 2. Participation & Accession Service
 
@@ -80,13 +80,13 @@ ExternalLegalNumber — зарегистрированное значение: e
 
 ## 4. Workflow & Approval
 
-ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome. ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
+ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer, положительная; UNIQUE(contract_id, approval_revision)), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome. ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
 
 ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута и route_state. У сторон независимые маршруты.
 
-ProcessStep содержит step_id, route_id, sequence или parallel_group, step_definition_code, назначенного пользователя/роль в пределах предусмотренной модели, state, opened_at, closed_at. Назначение не может пересекать границу стороны.
+ProcessStep содержит step_id, route_id, process_instance_id (согласованная локальная ссылка на экземпляр маршрута), sequence или parallel_group, step_definition_code, назначенного пользователя/роль в пределах предусмотренной модели, state, opened_at, closed_at. Назначение не может пересекать границу стороны.
 
-ApprovalDecision содержит decision_id, step_id, process_instance_id, contract_id, decision_type (согласование/утверждение/отказ), participant_user_id, comment, decided_at. Отказ окончательно закрывает текущий цикл; повторное решение по закрытому шагу запрещено.
+ApprovalDecision содержит decision_id, step_id, process_instance_id, contract_id, decision_type (согласование/утверждение/отказ), participant_user_id, comment, decided_at. Шаг, экземпляр и contract_id согласованы локальными составными FK; approval_revision определяется через ProcessInstance. Отказ окончательно закрывает текущий цикл; повторное решение по закрытому шагу запрещено.
 
 Точные состояния процесса/шага и фиксированные маршруты требуют утверждения; пользовательский конструктор не создаётся.
 
@@ -104,7 +104,7 @@ ChatParticipant: chat_id, organization_id, user_id, membership_state, joined_at,
 
 Message: message_id, chat_id, sender_user_id, sender_organization_id, text, created_at. Только текст; вложения не входят. Порядок сообщений детерминирован серверной последовательностью внутри чата; клиент не задаёт sender identity.
 
-Notification: notification_id, recipient_user_id, event_category W190–W197, source_reference, occurred_at, importance, relevance, delivery_state, read_at, processed_state. Состояние прочтения персонально адресату; доставка и прочтение раздельны.
+Notification: notification_id, recipient_user_id, event_category W190–W197, source_reference, occurred_at, importance, relevance, delivery_state, read_at, processed_state. Состояние прочтения персонально адресату; доставка и прочтение раздельны. DELIVERED требует delivered_at, а read_at допускается только после доставленного уведомления.
 
 ## 7. Independent Audit
 

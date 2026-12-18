@@ -12,9 +12,6 @@ CREATE TABLE app.local_counterparty (
     registration_numbers jsonb NOT NULL DEFAULT '[]'::jsonb,
     legal_address text,
     postal_address text,
-    client_flag boolean NOT NULL DEFAULT false,
-    client_grant_id uuid,
-    client_grant_access_version bigint,
     responsible_employee_id uuid,
     internal_comment text,
     created_at timestamptz NOT NULL DEFAULT now(),
@@ -23,13 +20,7 @@ CREATE TABLE app.local_counterparty (
     CONSTRAINT ck_counterparty_local_name
         CHECK (length(trim(local_name)) > 0),
     CONSTRAINT ck_counterparty_registration_numbers_array
-        CHECK (jsonb_typeof(registration_numbers) = 'array'),
-    CONSTRAINT ck_counterparty_client_projection
-        CHECK (
-            (client_flag = false)
-            OR
-            (client_flag = true AND client_grant_id IS NOT NULL AND client_grant_access_version IS NOT NULL)
-        )
+        CHECK (jsonb_typeof(registration_numbers) = 'array')
 );
 CREATE INDEX ix_counterparty_owner_name
     ON app.local_counterparty (owner_organization_id, lower(local_name));
@@ -68,6 +59,7 @@ CREATE TABLE app.client_grant_projection (
     grant_id uuid NOT NULL,
     grant_state text NOT NULL CHECK (grant_state IN ('PENDING_AUDIT', 'ACTIVE', 'REVOKING', 'REVOKED')),
     access_version bigint NOT NULL CHECK (access_version > 0),
+    aggregate_version bigint NOT NULL CHECK (aggregate_version > 0),
     source_event_id uuid NOT NULL,
     updated_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (owner_organization_id, client_organization_id),
@@ -78,9 +70,9 @@ CREATE INDEX ix_client_grant_projection_client
 
 -- ContactPerson fields/cardinality are intentionally not materialized until Q-010 is resolved.
 -- owner_organization_id, organization_id, responsible_employee_id, contract_id, document_card_id and grant_id are cross-service references; no cross-database FKs.
--- client_flag is a read-only projection of Access Management ClientGrant; never use it as authorization.
+-- clientFlag is computed from the single client_grant_projection, joined by owner_organization_id and confirmed organization_id; absent row => false. No duplicate flag or Grant columns in local_counterparty.
 -- Only ACTIVE Grant projection sets client_flag=true. REVOKING/REVOKED/PENDING_AUDIT set it false.
--- Apply access_version/source_event_id ordering and Inbox deduplication to ignore duplicate or stale events.
+-- Compare aggregate_version/access_version only for the same grant_id; a new grant or absent projection requires authoritative reconciliation by pair. Inbox deduplicates events; serialize projection changes per pair.
 -- Organization identity is checked through Organization Service before organization_id is linked.
 -- Global legal/registration details are read-only from Organization Service; no editable duplicate is stored.
 -- No bank details are stored. registration_numbers JSON array remains provisional pending exact multiplicity/search rules.

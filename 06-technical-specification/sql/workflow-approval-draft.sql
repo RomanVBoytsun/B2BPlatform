@@ -5,7 +5,7 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.process_instance (
     process_instance_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL,
-    contract_version bigint NOT NULL,
+    approval_revision integer NOT NULL,
     process_definition_code text NOT NULL,
     process_definition_version integer NOT NULL,
     state text NOT NULL,
@@ -14,7 +14,9 @@ CREATE TABLE app.process_instance (
     completed_at timestamptz,
     outcome text,
     CONSTRAINT ck_process_instance_version
-        CHECK (contract_version > 0 AND process_definition_version > 0),
+        CHECK (approval_revision > 0 AND process_definition_version > 0),
+    CONSTRAINT uq_process_contract_revision UNIQUE (contract_id, approval_revision),
+    CONSTRAINT uq_process_instance_contract UNIQUE (process_instance_id, contract_id),
     CONSTRAINT ck_process_instance_state
         CHECK (state IN ('STARTED', 'RUNNING', 'COMPLETED', 'REJECTED', 'CANCELLED'))
 );
@@ -32,12 +34,14 @@ CREATE TABLE app.process_route (
     CONSTRAINT ck_process_route_state
         CHECK (route_state IN ('PENDING', 'ACTIVE', 'COMPLETED', 'REJECTED', 'CANCELLED')),
     CONSTRAINT uq_process_route_party
-        UNIQUE (process_instance_id, organization_id)
+        UNIQUE (process_instance_id, organization_id),
+    CONSTRAINT uq_process_route_instance UNIQUE (route_id, process_instance_id)
 );
 
 CREATE TABLE app.process_step (
     step_id uuid PRIMARY KEY,
-    route_id uuid NOT NULL REFERENCES app.process_route (route_id) ON DELETE RESTRICT,
+    route_id uuid NOT NULL,
+    process_instance_id uuid NOT NULL,
     step_definition_code text NOT NULL,
     sequence_number integer,
     parallel_group text,
@@ -46,6 +50,9 @@ CREATE TABLE app.process_step (
     state text NOT NULL,
     opened_at timestamptz,
     closed_at timestamptz,
+    CONSTRAINT fk_process_step_route_instance FOREIGN KEY (route_id, process_instance_id)
+        REFERENCES app.process_route (route_id, process_instance_id) ON DELETE RESTRICT,
+    CONSTRAINT uq_process_step_instance UNIQUE (step_id, process_instance_id),
     CONSTRAINT ck_process_step_order
         CHECK (sequence_number IS NULL OR sequence_number > 0),
     CONSTRAINT ck_process_step_state
@@ -56,21 +63,27 @@ CREATE INDEX ix_process_step_route_state
 
 CREATE TABLE app.approval_decision (
     decision_id uuid PRIMARY KEY,
-    step_id uuid NOT NULL REFERENCES app.process_step (step_id) ON DELETE RESTRICT,
-    process_instance_id uuid NOT NULL
-        REFERENCES app.process_instance (process_instance_id) ON DELETE RESTRICT,
+    step_id uuid NOT NULL,
+    process_instance_id uuid NOT NULL,
     contract_id uuid NOT NULL,
     decision_type text NOT NULL,
     participant_user_id uuid NOT NULL,
     comment text,
     decided_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT fk_approval_decision_step_instance FOREIGN KEY (step_id, process_instance_id)
+        REFERENCES app.process_step (step_id, process_instance_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_approval_decision_instance_contract FOREIGN KEY (process_instance_id, contract_id)
+        REFERENCES app.process_instance (process_instance_id, contract_id) ON DELETE RESTRICT,
     CONSTRAINT ck_approval_decision_type
         CHECK (decision_type IN ('APPROVE', 'CONFIRM', 'REJECT')),
     CONSTRAINT uq_approval_decision_per_step
         UNIQUE (step_id)
 );
+CREATE INDEX ix_process_step_instance ON app.process_step (process_instance_id);
+CREATE INDEX ix_approval_decision_instance_contract ON app.approval_decision (process_instance_id, contract_id);
 CREATE INDEX ix_approval_decision_contract
     ON app.approval_decision (contract_id, decided_at);
 
+-- A process is bound to approval_revision, not the mutable contract_version. Local composite FKs enforce step, process and contract consistency.
 -- Contract/user/organization identifiers are cross-service references.
 -- Fixed route definitions, re-decision rules and assignment model require approval before migration.

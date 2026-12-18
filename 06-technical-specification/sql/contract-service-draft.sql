@@ -67,6 +67,7 @@ BEGIN
            OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
            OR NEW.valid_from IS DISTINCT FROM OLD.valid_from
            OR NEW.valid_to IS DISTINCT FROM OLD.valid_to
+           OR NEW.approval_revision IS DISTINCT FROM OLD.approval_revision
            OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
            OR NEW.executor_organization_id IS DISTINCT FROM OLD.executor_organization_id THEN
             RAISE EXCEPTION 'Signed contract terms and parties are immutable'
@@ -95,7 +96,15 @@ DECLARE
     v_contract_id uuid;
     v_signed_at timestamptz;
 BEGIN
-    v_contract_id := COALESCE(NEW.contract_id, OLD.contract_id);
+    IF TG_OP = 'UPDATE' AND NEW.contract_id IS DISTINCT FROM OLD.contract_id THEN
+        RAISE EXCEPTION 'Contract child cannot be reassigned to another contract'
+            USING ERRCODE = '23514';
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        v_contract_id := OLD.contract_id;
+    ELSE
+        v_contract_id := NEW.contract_id;
+    END IF;
     SELECT signed_at INTO v_signed_at
       FROM app.contract
      WHERE contract_id = v_contract_id;
@@ -122,7 +131,15 @@ BEGIN
         RAISE EXCEPTION 'Contract parties are immutable after creation'
             USING ERRCODE = '23514';
     END IF;
-    v_contract_id := COALESCE(NEW.contract_id, OLD.contract_id);
+    IF TG_OP = 'UPDATE' AND NEW.contract_id IS DISTINCT FROM OLD.contract_id THEN
+        RAISE EXCEPTION 'Contract child cannot be reassigned to another contract'
+            USING ERRCODE = '23514';
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        v_contract_id := OLD.contract_id;
+    ELSE
+        v_contract_id := NEW.contract_id;
+    END IF;
     SELECT status INTO v_status
       FROM app.contract
      WHERE contract_id = v_contract_id;

@@ -154,7 +154,7 @@ paths:
     post:
       operationId: applyApprovalResult
       summary: Применить подтверждённый итог маршрутов Workflow
-      description: Только доверенный Workflow service identity. Contract проверяет итог обеих сторон и самостоятельно меняет статус; Workflow не изменяет Contract DB.
+      description: Только доверенный Workflow service identity. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; Workflow не изменяет Contract DB.
       security:
         - serviceAuth: []
       parameters:
@@ -531,8 +531,9 @@ components:
     ApprovalResult:
       type: object
       additionalProperties: false
-      required: [outcome, customerRouteCompleted, executorRouteCompleted, workflowOperationId]
+      required: [approvalRevision, outcome, customerRouteCompleted, executorRouteCompleted, workflowOperationId]
       properties:
+        approvalRevision: { type: integer, minimum: 1 }
         outcome: { type: string, enum: [APPROVED, REFUSED] }
         customerRouteCompleted: { type: boolean }
         executorRouteCompleted: { type: boolean }

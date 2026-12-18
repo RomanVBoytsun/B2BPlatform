@@ -39,6 +39,8 @@
 
 ## Обязательные свойства
 
+Workflow запускает и возвращает результаты по approvalRevision, не contractVersion. Contract применяет итог только своей текущей ревизии; события и локальные FK обеспечивают идентичность экземпляра.
+
 1. Producer владеет семантикой события и версией схемы.
 2. Consumer не изменяет данные producer напрямую.
 3. Синхронная команда применяется только там, где нужен немедленный результат; длительные операции имеют operation ID и состояние.
@@ -79,7 +81,7 @@ Participation & Accession фиксирует прекращение догово
 
 - Counterparty проверяет существование глобальной Organization синхронным HTTPS-вызовом Organization Service. Успешное чтение подтверждает зарегистрированную идентичность, поскольку Organization создаётся только после ручного решения FR-003.
 - Связи с Contract и Document Registry хранят только внешние ID; статусы и содержимое остаются у сервисов-владельцев.
-- Access Management публикует ClientGrant lifecycle events. Counterparty обновляет read-only проекцию с grant_id/access_version/source_event_id и игнорирует дубликаты/устаревшие события.
+- Access Management публикует ClientGrant lifecycle events. Counterparty обновляет единственную read-only проекцию с grant_id/access_version/aggregate_version/source_event_id, сверяет версии внутри одного Grant, при смене Grant использует getGrantByPair согласно 06.S06.
 - clientFlag не является разрешением. Для каждой защищённой операции вызывающий сервис проверяет актуальный ClientGrant через Access Management.
 - Локальная карточка и её сведения не объединяются с карточками других Исполнителей, даже если они связаны с одной Organization.
 

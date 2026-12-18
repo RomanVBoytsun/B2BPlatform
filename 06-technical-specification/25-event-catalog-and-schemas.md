@@ -63,10 +63,10 @@
 | contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Договор отменён до подписания |
 | contract.document-linked.v1 | Contract | Counterparty | Существующая карточка документа связана с договором |
 | contract.document-unlinked.v1 | Contract | Counterparty | Связь договора с карточкой документа удалена |
-| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование |
+| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование конкретной approvalRevision |
 | approval.task-created.v1 | Workflow | Workspace, Communication | Назначена задача |
 | approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Зафиксировано решение шага |
-| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Завершён маршрут одной стороны |
+| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Завершён маршрут одной стороны для конкретной approvalRevision |
 | contract.status-changed.v1 | Contract | Counterparty, Communication, Audit | Изменён статус договора |
 | document.registered.v1 | Document Registry | Independent Audit | Зарегистрирована карточка; аудиторский факт принимается асинхронно по ADR-132 |
 | chat.message-created.v1 | Communication | Communication Notification module | Создано сообщение |
@@ -77,6 +77,8 @@
 До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Техническое событие не обязательно является пользовательским уведомлением.
 
 ## 2.6. Семантика событий Contract
+
+События contract.submitted-for-approval.v1, approval.task-created.v1, approval.decision-recorded.v1 и approval.route-completed.v1 несут положительную integer approvalRevision согласуемого содержания. Для task-created/decision-recorded это обязательное поле существующих payload-схем; для двух остальных — требование к ещё отсутствующим схемам. Envelope aggregateVersion сохраняет семантику версии собственного агрегата, не подменяется approvalRevision.
 
 - contract.created.v1 публикуется после устойчивого создания проекта договора. Внутренний номер на этом этапе может отсутствовать; если он указан, принадлежит owner_organization_id. Автоматическая выдача внутреннего номера Document Registry не выполняется (ADR-145).
 - contract.submitted-for-approval.v1 публикуется после фиксации состояния ON_APPROVAL и успешного запуска процесса Workflow с корреляцией operation_id.
@@ -93,14 +95,14 @@
 - counterparty.updated.v1 публикуется после изменения разрешённых локальных сведений. Глобальные юридические реквизиты в Counterparty не изменяются.
 - counterparty.organization-linked.v1 публикуется после успешного подтверждения существования Organization через Organization Service и фиксации organization_id. Событие не означает предоставление клиентского доступа.
 - access.client-granted.v1 обновляет ClientGrantProjection как ACTIVE; access.client-revoking.v1 переводит проекцию в неактивное отображение; access.client-revoked.v1 фиксирует окончательный отзыв.
-- Consumer применяет события идемпотентно и сравнивает access_version/aggregateVersion. Запоздалое событие не может восстановить более старое состояние Grant.
+- Consumer сериализует изменения проекции пары и сравнивает access_version/aggregateVersion только внутри одного grant_id. При отсутствующей проекции или другом grant_id выполняется авторитетная сверка getGrantByPair по правилам [06.S06](16-counterparty-service.md#3-clientflag--проекция-clientgrant); подтверждённое отсутствие текущего Grant означает false, ошибки требуют безопасного повтора. Запоздалое событие предыдущего Grant не меняет новый период.
 - clientFlag — только UI/read projection; для авторизации всегда требуется проверка Access Management.
 
 ## 2.4. Семантика событий Access Management
 
 - access.role-assigned.v1 публикуется только после перехода RoleAssignment в ACTIVE и необходимого подтверждения Independent Audit по ADR-132. PENDING_AUDIT не предоставляет права и не публикует событие о действующем назначении.
 - access.role-revoked.v1 публикуется после окончательного перехода RoleAssignment в REVOKED и выполнения обязательного аудита. При переходе в REVOKING права, обеспечиваемые только этим назначением, перестают предоставляться; оставшиеся ACTIVE роли продолжают действовать.
-- access.client-granted.v1 публикуется только после ClientGrant ACTIVE и необходимого Audit acknowledgement. До этого отношения доступа не существует.
+- access.client-granted.v1 публикуется только после ClientGrant ACTIVE и необходимого Audit acknowledgement. До этого отношения доступа не существует. Для ClientGrant lifecycle событий aggregateVersion равен версии записи ClientGrant, зафиксированной с Outbox.
 - access.client-revoking.v1 публикуется после атомарного перехода в REVOKING и увеличения access_version; потребители немедленно прекращают допуск новых операций по этому Grant.
 - access.client-revoked.v1 публикуется только после отсутствия активных permit, подтверждённого исхода незавершённых операций и обязательного Audit acknowledgement.
 - События содержат минимальные идентификаторы и состояние; не передают permission decisions как постоянный источник истины. Потребитель проверяет актуальное состояние у Access Management для защищённых операций.

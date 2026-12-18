@@ -48,7 +48,8 @@
             "processInstanceId",
             "contractId",
             "stepId",
-            "organizationId"
+            "organizationId",
+            "approvalRevision"
           ],
           "properties": {
             "taskReferenceId": {
@@ -77,6 +78,10 @@
                 "null"
               ],
               "format": "uuid"
+            },
+            "approvalRevision": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         }

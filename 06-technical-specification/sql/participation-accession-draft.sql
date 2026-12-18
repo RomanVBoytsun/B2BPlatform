@@ -58,7 +58,7 @@ END;
 $$;
 
 CREATE TRIGGER trg_accession_signed_number_immutability
-BEFORE UPDATE OF internal_number, signed_at, owner_organization_id, joining_organization_id ON app.accession_agreement
+BEFORE UPDATE ON app.accession_agreement
 FOR EACH ROW
 EXECUTE FUNCTION app.enforce_accession_signed_number_immutability();
 
@@ -82,7 +82,7 @@ CREATE TABLE app.participation (
         CHECK (effective_to IS NULL OR effective_to >= effective_from),
     CONSTRAINT ck_participation_activation
         CHECK (
-            (state = 'PENDING' AND activated_at IS NULL AND terminated_at IS NULL)
+            (state = 'PENDING' AND effective_to IS NULL AND activated_at IS NULL AND terminated_at IS NULL)
             OR
             (state = 'ACTIVE' AND activated_at IS NOT NULL AND effective_to IS NULL AND terminated_at IS NULL)
             OR

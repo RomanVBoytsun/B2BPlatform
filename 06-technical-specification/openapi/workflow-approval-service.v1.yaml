@@ -10,7 +10,7 @@ paths:
     post:
       operationId: startApprovalProcess
       summary: Запустить фиксированный процесс по договору
-      description: Вызывается Contract Service; пользовательский конструктор процессов отсутствует.
+      description: Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Пользовательский конструктор отсутствует.
       security:
         - serviceBearer: []
       parameters:
@@ -22,7 +22,7 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [contractId, contractVersion, customerOrganizationId, executorOrganizationId]
+              required: [contractId, approvalRevision, customerOrganizationId, executorOrganizationId]
               properties:
                 contractId: { type: string, format: uuid }
                 contractVersion: { type: integer, minimum: 1 }
@@ -133,16 +133,18 @@ components:
   schemas:
     ProcessAccepted:
       type: object
-      required: [processId, state]
+      required: [processId, state, approvalRevision]
       properties:
         processId: { type: string, format: uuid }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
         state: { type: string, enum: [STARTED, RUNNING] }
     ProcessSummary:
       type: object
-      required: [processId, state, contractId]
+      required: [processId, state, contractId, approvalRevision]
       properties:
         processId: { type: string, format: uuid }
         contractId: { type: string, format: uuid }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
         state: { type: string }
         ownRouteState: { type: string }
     ApprovalStep:
@@ -156,10 +158,11 @@ components:
         assignedToCurrentUser: { type: boolean }
     ApprovalDecision:
       type: object
-      required: [decisionId, stepId, decisionType, decidedAt]
+      required: [decisionId, stepId, decisionType, decidedAt, approvalRevision]
       properties:
         decisionId: { type: string, format: uuid, readOnly: true }
         stepId: { type: string, format: uuid }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
         decisionType: { type: string, enum: [APPROVE, CONFIRM, REJECT] }
         comment: { type: [string, 'null'] }
         decidedAt: { type: string, format: date-time, readOnly: true }

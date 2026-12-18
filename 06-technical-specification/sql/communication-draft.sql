@@ -65,7 +65,11 @@ CREATE TABLE app.notification (
     CONSTRAINT ck_notification_category
         CHECK (category IN ('W190','W191','W192','W193','W194','W195','W196','W197')),
     CONSTRAINT ck_notification_delivery
-        CHECK (delivery_state IN ('PENDING','DELIVERED','FAILED'))
+        CHECK (delivery_state IN ('PENDING','DELIVERED','FAILED')),
+    CONSTRAINT ck_notification_delivered_at
+        CHECK ((delivery_state = 'DELIVERED') = (delivered_at IS NOT NULL)),
+    CONSTRAINT ck_notification_read_after_delivery
+        CHECK (read_at IS NULL OR (delivered_at IS NOT NULL AND read_at >= delivered_at))
 );
 CREATE INDEX ix_notification_recipient
     ON app.notification (recipient_user_id, occurred_at DESC);
