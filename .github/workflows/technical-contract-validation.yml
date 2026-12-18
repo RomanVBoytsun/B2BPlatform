@@ -57,6 +57,7 @@ jobs:
           openapi_dir = root / "06-technical-specification" / "openapi"
           schema_dir = root / "06-technical-specification" / "schemas"
           sql_dir = root / "06-technical-specification" / "sql"
+          event_catalog_path = root / "06-technical-specification" / "25-event-catalog-and-schemas.md"
 
           failures = []
           operation_ids = []
@@ -87,6 +88,42 @@ jobs:
               except Exception as exc:
                   failures.append(f"{path}: {type(exc).__name__}: {exc}")
 
+          catalog_text = event_catalog_path.read_text(encoding="utf-8")
+          catalog_section = catalog_text.split("## 2. Каталог событий", 1)[1].split("\\n## ", 1)[0]
+          event_types = []
+          for line in catalog_section.splitlines():
+              if line.startswith("|"):
+                  event_type = line.split("|")[1].strip()
+                  if event_type.endswith(".v1"):
+                      event_types.append(event_type)
+
+          internal_event_types = {
+              "tenant.created.v1",
+              "chat.message-created.v1",
+              "notification.delivered.v1",
+          }
+          schema_names = {path.name for path in schema_files if path.name != "event-envelope-v1.schema.json"}
+          expected_schema_names = {
+              event_type.replace(".", "-") + ".schema.json"
+              for event_type in event_types
+          }
+          missing_interservice_schemas = [
+              event_type for event_type in event_types
+              if event_type not in internal_event_types
+              and event_type.replace(".", "-") + ".schema.json" not in schema_names
+          ]
+          if missing_interservice_schemas:
+              failures.append("Missing interservice payload schemas: " + ", ".join(missing_interservice_schemas))
+
+          expected_internal_only = {"tenant-created-v1.schema.json", "notification-delivered-v1.schema.json"}
+          expected_schema_names -= expected_internal_only
+          if schema_names != expected_schema_names:
+              missing = sorted(expected_schema_names - schema_names)
+              extra = sorted(schema_names - expected_schema_names)
+              failures.append(f"Event catalog/schema mismatch; missing={missing}, extra={extra}")
+          if len(event_types) != 41 or len(internal_event_types) != 3 or len(event_types) - len(internal_event_types) != 38:
+              failures.append(f"Expected 41 event types (38 interservice, 3 internal), found {len(event_types)}")
+
           sql_files = sorted(sql_dir.glob("*.sql"))
           for path in sql_files:
               try:
@@ -104,6 +141,8 @@ jobs:
           print(f"OpenAPI files: {len(openapi_files)}")
           print(f"JSON Schema files: {len(schema_files)}")
           print(f"SQL files parsed: {len(sql_files)}")
+          print(f"Event types: {len(event_types)} (38 interservice, 3 internal)")
+          print(f"Event payload schemas: {len(schema_names)}")
           print(f"operationId values: {len(operation_ids)}")
           print(f"Unique operationId values: {len(duplicates)}")
 
