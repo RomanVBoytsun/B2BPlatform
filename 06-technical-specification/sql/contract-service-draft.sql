@@ -110,7 +110,7 @@ CREATE INDEX ix_contract_history_contract_time
     ON app.contract_history (contract_id, occurred_at DESC);
 
 -- Organization, Employee, User, DocumentCard and Workflow IDs are cross-service references; no cross-database FKs.
--- Party-scoped internal numbers are issued by Document Registry and stored in contract_internal_number.
+-- The contract's manually entered internal_number is stored directly on app.contract; Document Registry does not issue or store it.
 -- Each organization-specific Contract DB stores only the number assigned to its organization under ADR-127; no client-supplied number is accepted.
 -- External legal number, source and date are owned by Document Registry and are not persisted here.
 -- Representatives/signatories and party snapshots store only details actually present in the contract;
