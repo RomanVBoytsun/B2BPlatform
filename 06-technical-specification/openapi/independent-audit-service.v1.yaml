@@ -108,7 +108,7 @@ components:
       required: [eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
       properties:
         eventId: { type: string, format: uuid }
-        producerServiceId: { type: string }
+        producerServiceId: { type: string, description: Must match the authenticated service identity; the receiver derives/validates it from the service token and never trusts the body value alone. }
         category: { type: string }
         actorReference: { type: string }
         organizationId: { type: string, format: uuid }
