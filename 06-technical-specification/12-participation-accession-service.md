@@ -122,7 +122,7 @@ Participation проверяет основание и готовность че
 | terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 |
 | getOrganizationParticipation | Получить текущий и исторические периоды участия | FR-019/020 |
 
-Команды проверяют service identity, Actor Context, permission и scope по 06.03/06.07. owner_organization_id договора присоединения назначается сервером из платформенного контура и не принимается от клиента. updateAccessionAgreement и markAccessionAgreementSigned требуют If-Match по version. Идемпотентность применяется по общим правилам. Внешний юридический номер регистрируется непосредственно в Document Registry; при формировании представления договора его номер, источник и дата читаются из Document Registry и не становятся собственными данными Participation. Tenant Lifecycle вызывается для подтверждения готовности; его данные не читаются напрямую.
+Команды проверяют service identity, Actor Context, permission и scope по 06.03/06.07. owner_organization_id договора присоединения назначается сервером из платформенного контура и не принимается от клиента. updateAccessionAgreement и markAccessionAgreementSigned требуют If-Match по version; версия увеличивается при каждом успешном изменении, включая фиксацию signed_at. Идемпотентность применяется по общим правилам. Внешний юридический номер регистрируется непосредственно в Document Registry; при формировании представления договора его номер, источник и дата читаются из Document Registry и не становятся собственными данными Participation. Tenant Lifecycle вызывается для подтверждения готовности; его данные не читаются напрямую.
 
 ## 6. События и межсервисное взаимодействие
 
