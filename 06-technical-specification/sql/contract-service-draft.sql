@@ -35,6 +35,10 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $
 BEGIN
+    IF NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id THEN
+        RAISE EXCEPTION 'Contract owner organization is immutable'
+            USING ERRCODE = '23514';
+    END IF;
     IF OLD.signed_at IS NOT NULL
        AND (
            NEW.internal_number IS DISTINCT FROM OLD.internal_number
@@ -48,7 +52,7 @@ END;
 $;
 
 CREATE TRIGGER trg_contract_signed_number_immutability
-BEFORE UPDATE OF internal_number, signed_at ON app.contract
+BEFORE UPDATE OF internal_number, signed_at, owner_organization_id ON app.contract
 FOR EACH ROW
 EXECUTE FUNCTION app.enforce_contract_signed_number_immutability();
 
