@@ -127,3 +127,24 @@ Participation не владеет tenant_id, ClientGrant или внутренн
 **ClientGrant** — отдельный период доступа направленной пары Исполнитель→Клиент. Содержит grant_id, executor_organization_id, client_organization_id, contract_basis_id (внешняя ссылка на Contract), granted_by_user_id, state (PENDING_AUDIT/ACTIVE/REVOKING/REVOKED), access_version, version и временные отметки granted_at, audit_acknowledged_at, revocation_started_at, revoked_at. Повторная выдача после REVOKED создаёт новый grant_id; историческая запись не реактивируется.
 
 **OperationPermit** — допуск конкретной защищённой межорганизационной операции: operation_id, grant_id, access_version, caller_service_id, operation_kind, state (ACQUIRED/RELEASED), acquired_at/released_at и сведения reconciliation. Permit не освобождается только по TTL; требуется подтверждённый исход операции сервисом-владельцем.
+
+## Contract, ContractParty и связанные сущности
+
+Владелец: Contract Service. Поддерживаемый тип прототипа — TRANSPORT_ORGANIZATION.
+
+**Contract** содержит contract_id, contract_type, internal_number (получается от Document Registry), contract_number (внешний номер при наличии), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable для бессрочного договора), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version и системные даты.
+
+**ContractParty** фиксирует договорную сторону конкретного экземпляра: organization_id и party_role CUSTOMER/EXECUTOR. Это ссылка на Organization, не копия глобальной записи.
+
+**ContractPartySnapshot** сохраняет реквизиты стороны на момент подписания. После SIGNED снимок неизменяем. Набор полей ограничивается реквизитами, отражёнными в договоре (W139); юридическая проверка не выполняется.
+
+**ContractRepresentative / ContractSignatory** хранят сведения о представителях и подписантах, указанные в карточке договора (W138). Это договорные сведения, не реестр физических лиц и не проверка юридических полномочий. Точные поля не расширяются сверх W138.
+
+**ContractTerms** фиксирует предмет и основные условия, включая состав работ/услуг, если он входит в предмет (W140). Неподтверждённая специализированная схема условий не вводится.
+
+**ContractResponsible** связывает договорную сторону CUSTOMER/EXECUTOR с Employee, назначенным этой стороной ответственным (W141). Принадлежность Employee проверяется через Workforce.
+
+**ContractDocumentReference** связывает contract_id с существующим document_card_id Document Registry. Связь не создаёт копию документа и не расширяет права.
+
+**ContractHistory** хранит append-only историю значимых изменений и переходов с инициатором, временем и operation_id. Не заменяет Independent Audit.
+
