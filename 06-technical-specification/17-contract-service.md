@@ -107,17 +107,23 @@ Contract хранит связь с существующей учётной ка
 
 OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 
-Операции:
-- listContracts, createTransportContract, getContract, updateContractDraft;
-- getContractRegistrationReference — закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: подтверждённые contract_id, тип, customerOrganizationId и executorOrganizationId; остальные реквизиты договора не раскрываются;
-- submitContractForApproval;
-- applyApprovalResult — закрытая операция для подтверждённого результата Workflow;
-- markContractSigned;
-- completeContract;
-- cancelContract;
-- getContractHistory;
-- registerDocumentForContract — координированная регистрация карточки по FR-047: создание в Document Registry и сохранение ContractDocumentReference;
-- linkDocumentToContract, unlinkDocumentFromContract — связывание/отвязка существующей карточки документа.
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| listContracts | Получить входящий/исходящий реестр в разрешённом scope | FR-043/AC-43 | CON-01–09 |
+| createTransportContract | Создать проект договора организации перевозок с явным владельцем | FR-043/AC-43 | CON-01–02, CON-10 |
+| getContract | Получить карточку договора в разрешённом scope | FR-043/AC-43, FR-044/AC-44 | CON-01–04 |
+| updateContractDraft | Изменить разрешённые поля проекта и внутренний номер до SIGNED | FR-043/AC-43, FR-048/AC-48 | CON-10–20, CON-27–28 |
+| getContractRegistrationReference | Закрытый минимальный ответ для Document Registry: contract_id, тип и обе стороны; остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
+| submitContractForApproval | Передать согласуемую ревизию в Workflow | FR-046/AC-46, FR-050/AC-50, FR-051/AC-51 | CON-05, WF-01, WF-09–17 |
+| applyApprovalResult | Применить подтверждённый итог Workflow только после ACK аудита и проверки approvalRevision | FR-046/AC-46, FR-050/AC-50, FR-051/AC-51 | WF-10, WF-16–17 |
+| markContractSigned | Зафиксировать SIGNED с обязательным внутренним номером владельца | FR-044/AC-44, FR-048/AC-48 | CON-06, CON-10–19, CON-27 |
+| completeContract | Завершить подписанный договор | FR-044/AC-44 | CON-08–09 |
+| cancelContract | Отменить договор до подписания по допустимому переходу | FR-044/AC-44, FR-046/AC-46 | CON-07, CON-09 |
+| getContractHistory | Получить историю изменений и переходов | FR-043/AC-43, FR-044/AC-44 | CON-20–28 |
+| registerDocumentForContract | Координированно создать DocumentCard и сохранить ContractDocumentReference | FR-047/AC-47 | DOC-01–31 |
+| linkDocumentToContract | Связать существующую доступную карточку документа | FR-045/AC-45 | DOC-04–10 |
+| listContractDocuments | Получить разрешённые карточки документов договора | FR-045/AC-45 | DOC-07–08 |
+| unlinkDocumentFromContract | Удалить только связь с карточкой, не удаляя сам документ | FR-045/AC-45 | DOC-08–10 |
 
 При создании договора owner_organization_id явно указывает организацию-владельца; internal_number может отсутствовать. До SIGNED только владелец с contract.internal_number.update передаёт/изменяет номер через updateContractDraft. После submitContractForApproval изменение иных согласуемых полей запрещено; изменение только internal_number сохраняет approval_revision и результаты маршрутов. markContractSigned требует непустой internal_number. Публичные команды проверяют service identity, Actor Context, permission, сторону договора и scope. Внутренний applyApprovalResult доступен только доверенному Workflow service identity и принимает обязательную approvalRevision, совпадающую с текущей approval_revision договора. Несовпадение отклоняется без смены статуса. Все endpoints используют HTTPS. Изменяющие команды идемпотентны и проверяют contract_version/If-Match; markContractSigned также требует If-Match по contract_version; версия увеличивается при каждом успешном изменении, включая фиксацию signed_at, чтобы конкурентное изменение номера не прошло незамеченным.
 
