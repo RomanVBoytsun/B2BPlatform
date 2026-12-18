@@ -77,6 +77,7 @@ CREATE INDEX ix_participation_agreement
 
 -- Tenant readiness is verified through Tenant Lifecycle API/event, not a cross-DB FK.
 -- Access Management owns ClientGrant revocation; Tenant Lifecycle owns tenant type/state.
--- Internal number is assigned by the service and is not accepted from client input.
+-- Party-scoped internal numbers are issued by Document Registry and stored in accession_internal_number.
+-- Each organization-specific Participation DB stores only the number assigned to its organization under ADR-127; no client-supplied number is accepted.
 -- Historical participation periods are retained; repeat participation uses a new period record.
 -- responsible organization/user references are cross-service references; no cross-database FKs.
