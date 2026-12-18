@@ -114,7 +114,7 @@ Participation проверяет основание и готовность че
 |---|---|---|
 | registerAccessionAgreement | Зарегистрировать договор с вручную указанным внутренним номером Владельца | FR-018/AC-18, FR-048/AC-48 |
 | getAccessionAgreement | Получить договор и его состояние | FR-018/019 |
-| getAccessionRegistrationReference | Закрытый минимальный ответ Document Registry: agreementId, подтверждённый тип, ownerOrganizationId и joiningOrganizationId; остальные реквизиты не раскрываются | FR-048–049 |
+| getAccessionRegistrationReference | Закрытый минимальный ответ Document Registry: agreementId, подтверждённый тип, ownerOrganizationId и joiningOrganizationId; остальные реквизиты не раскрываются | FR-049 |
 | activateParticipation | Активировать новый период при effective_date, действующем договоре и TenantReady | FR-020/AC-20 |
 | terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 |
 | getOrganizationParticipation | Получить текущий и исторические периоды участия | FR-019/020 |
