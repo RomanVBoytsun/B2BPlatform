@@ -7,10 +7,10 @@
 | Группа FR | Функциональная область | Владелец реализации | Основные технические артефакты | Проверки |
 |---|---|---|---|---|
 | FR-001–004 | Глобальная идентичность и сопоставление организаций | Organization | 11-organization-service.md; 13-domain-entity-contracts.md; organization OpenAPI; Organization DDL | ORG-01–08 |
-| FR-005–017 | Сотрудники, пользователи, должности, роли и учётные записи | Workforce & Identity Link; Access Management | 14-workforce-identity-link-service.md; 17-core-services-data-model.md; Workforce/Access OpenAPI; DDL | WFL-01–10; ACM-01–03 |
+| FR-005–017 | Сотрудники, пользователи, должности, роли и учётные записи | Workforce & Identity Link; Access Management | 14-workforce-identity-link-service.md; 17-core-services-data-model.md; Workforce/Access OpenAPI; DDL | WFL-01–10; ACM-01–03, ACM-13–ACM-22 |
 | FR-018–020 | Договор присоединения и активация участия | Participation & Accession; Tenant Lifecycle | 12-participation-accession-service.md; 17-core-services-data-model.md; Participation/Tenant OpenAPI; DDL | ACC-01–19; TEN-01–08 |
 | FR-021–025 | Создание, настройка, состояние и тип тенанта | Tenant Lifecycle | 13-tenant-lifecycle-service.md; 17-core-services-data-model.md; Tenant OpenAPI/DDL | TEN-01–08 |
-| FR-026–028 | Предоставление, контроль и отзыв клиентского доступа | Access Management | 15-access-management-service.md; 10-authorization-and-access-matrix.md; Access OpenAPI/DDL; ADR-131 | ACM-04–12 |
+| FR-026–028 | Предоставление, контроль и отзыв клиентского доступа | Access Management | 15-access-management-service.md; 10-authorization-and-access-matrix.md; Access OpenAPI/DDL; ADR-131 | ACM-04–12, ACM-13–ACM-22 |
 | FR-029–031 | Настройки, независимый аудит и общие справочники | Владельцы соответствующих функций; Independent Audit | 22-independent-audit-service.md; 27-permission-catalog-proposal.md; 16-nfr-verification-matrix.md | AUD-01–08; отдельные тесты справочников после решения Q-003 |
 | FR-032–034, FR-062 | Локальные контрагенты и глобальная связь | Counterparty; Organization | 16-counterparty-service.md; 13-domain-entity-contracts.md; Counterparty OpenAPI/DDL; Q-010 proposal | CP-01–07 |
 | FR-035–042 | Исполнение процессов, ветвление, формы, запуск, задачи, предметные действия, изоляция | Workflow & Approval; Workspace; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 20-workspace-service.md; 17-contract-service.md; Workflow/Workspace/Contract OpenAPI and DDL | WF-01–08; WS-01–06 |
@@ -32,6 +32,7 @@
 4. Наличие тест-кейса в таблице не означает, что он автоматизирован или выполнен.
 5. После подготовки OpenAPI и event schemas трассировка расширяется до конкретных operationId/eventType и исполняемого теста.
 6. Замечания, требующие решения Заказчика, остаются открытыми и не закрываются технической интерпретацией.
+7. Согласованная базовая матрица ролей фиксируется в 06.27; тесты ACM-13–ACM-22 проверяют её реализацию и специальные объектные ограничения.
 
 ## 2. Остаток по трассировке
 
