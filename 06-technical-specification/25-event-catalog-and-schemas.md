@@ -172,7 +172,7 @@
 | tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Payload-схема есть | tenant-ready-v1.schema.json |
 | tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Payload-схема есть | tenant-type-changed-v1.schema.json |
 | tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Payload-схема есть | tenant-state-changed-v1.schema.json |
-| workforce.employee-changed.v1 | Workforce | Workspace, Independent Audit | Payload-схема есть | workforce-employee-changed-v1.schema.json |
+| workforce.employee-changed.v1 | Workforce | Workspace | Payload-схема есть | workforce-employee-changed-v1.schema.json |
 | workforce.employment-started.v1 | Workforce | Access Management | Payload-схема есть | workforce-employment-started-v1.schema.json |
 | workforce.employment-ended.v1 | Workforce | Access Management | Payload-схема есть | workforce-employment-ended-v1.schema.json |
 | workforce.user-created.v1 | Workforce | Access Management, Independent Audit, Communication | Payload-схема есть | workforce-user-created-v1.schema.json |
@@ -182,9 +182,9 @@
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-granted-v1.schema.json |
 | access.client-revoking.v1 | Access Management | Counterparty, Communication, Audit | Payload-схема есть | access-client-revoking-v1.schema.json |
 | access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-revoked-v1.schema.json |
-| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-created-v1.schema.json |
-| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-updated-v1.schema.json |
-| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-organization-linked-v1.schema.json |
+| counterparty.created.v1 | Counterparty | Workspace | Payload-схема есть | counterparty-created-v1.schema.json |
+| counterparty.updated.v1 | Counterparty | Workspace | Payload-схема есть | counterparty-updated-v1.schema.json |
+| counterparty.organization-linked.v1 | Counterparty | Workspace | Payload-схема есть | counterparty-organization-linked-v1.schema.json |
 | contract.created.v1 | Contract | Communication, Audit | Payload-схема есть | contract-created-v1.schema.json |
 | contract.signed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-signed-v1.schema.json |
 | contract.completed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-completed-v1.schema.json |
