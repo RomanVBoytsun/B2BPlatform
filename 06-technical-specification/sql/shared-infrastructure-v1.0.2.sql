@@ -21,7 +21,7 @@ CREATE TABLE infra.outbox_event (
     service_scope text NOT NULL,
     aggregate_type text NOT NULL,
     aggregate_id uuid NOT NULL,
-    aggregate_version integer NOT NULL,
+    aggregate_version bigint NOT NULL,
     operation_id uuid NOT NULL,
     correlation_id uuid NOT NULL,
     causation_id uuid,
