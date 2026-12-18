@@ -54,7 +54,7 @@ Contract Service проверяет статус и права. Workflow не о
 - Contract: `GET /internal/api/v1/contracts/{contractId}/registration-reference`;
 - Participation & Accession: `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`.
 
-Владелец возвращает только идентификатор объекта, подтверждённый тип и ownerOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Document Registry самостоятельно сопоставляет подтверждённую организацию с контекстом пользователя и выводит допустимую область нумерации из типа объекта. Клиентский documentType для внутренних/внешних номеров не принимается.
+Владелец возвращает только идентификатор объекта, подтверждённый тип и обе стороны договора: Contract — customerOrganizationId/executorOrganizationId; Participation & Accession — ownerOrganizationId/joiningOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Document Registry проверяет, что организация Actor Context совпадает с одной из сторон; она становится организацией нумерации/регистрации. Клиентский documentType для внутренних/внешних номеров не принимается. Клиентский documentType для внутренних/внешних номеров не принимается.
 
 Document Registry владеет карточками и регистрационными номерами. Contract Service владеет ContractDocumentReference; Participation & Accession и Contract не хранят авторитетную копию внешнего юридического номера.
 ## 4. Workflow & Approval Service
