@@ -77,7 +77,7 @@
 | Сервисные спецификации | 12/12 | Есть; требуют финальной детализации |
 | OpenAPI 3.1 drafts | 12/12 | Counterparty ограничен подтверждёнными FR полями; все требуют lint/review |
 | DDL drafts | 12/12 сервисных контуров | Отдельные черновики; не EF Core migrations и не проверены на целевых БД |
-| JSON Schema | 13 payload + 1 envelope | JSON синтаксис проверен; каталог содержит 41 eventType, payload-схемы покрывают только 13; полная валидация и producer/consumer compatibility не выполнены |
+| JSON Schema | 12 межсервисных payload + 1 внутренняя payload + 1 envelope | Каталог содержит 41 eventType: 39 межсервисных и 2 внутренних; 12 межсервисных схем присутствуют, 27 отсутствуют. Полная валидация и producer/consumer compatibility не выполнены |
 | Каталог API-операций | 12/12 | Не все операции имеют окончательные DTO и operation-level AC |
 | Тестовые сценарии | 12/12 | Не все преобразованы в исполняемые contract/integration tests |
 | Permission catalog | Базовая матрица согласована | Специальные полномочия подписания и audit.read scope требуют отдельного решения |
@@ -121,7 +121,7 @@
 3. Закрыть специальные полномочия подписания и отдельный scope чтения аудита.
 4. Выполнить OpenAPI lint и полную JSON Schema validation; устранить дефекты.
 5. Проверить DDL на отдельных PostgreSQL 18.7 БД согласно Б3, подготовить EF Core Migration Bundles.
-6. Завершить payload schemas оставшихся подтверждённых событий.
+6. Создать и проверить payload schemas для 27 межсервисных событий после сверки полей с FR/ADR, producer/consumer и DDL.
 7. Установить измеримые NFR для прототипа/пилота.
 8. Довести трассировку до operationId/eventType/field/test и получить фактические протоколы.
 
