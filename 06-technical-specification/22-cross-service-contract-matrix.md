@@ -36,7 +36,7 @@
 | Business services | Communication | События для уведомлений; маршрутизация W190/W191/W195 по [06.12](12-notification-event-catalog.md) | Outbox events | FR-058–061 |
 | Access Management | Tenant Lifecycle | Факты предоставления и окончательного отзыва ClientGrant для повторной оценки оснований | Outbox events access.client-granted.v1 / access.client-revoked.v1 | FR-020–023, 026–027 |
 | Communication | Access Management | Проверить актуальность доступа к чату/уведомлению | HTTPS internal API | FR-027, 057, 060 |
-| All services | Independent Audit | Значимые действия | Outbox → Audit API | FR-030, ADR-128/129/132 |
+| All services | Independent Audit | Только значимые действия пяти категорий ADR-069; не каждое доменное событие автоматически аудируется | Локальный Outbox → `acceptAuditEvent`; категория берётся из закрытого enum ADR-069 | FR-030, ADR-069, ADR-128/129/132 |
 
 ## Обязательные свойства
 
