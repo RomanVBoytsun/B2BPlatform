@@ -79,7 +79,7 @@ Participation проверяет основание и готовность че
 | accession_agreement_id | Постоянный идентификатор |
 | owner_organization_id | Организация-Владелец, Исполнитель |
 | joining_organization_id | Присоединяемая организация, Заказчик |
-| internal_numbers | Коллекция AccessionInternalNumber (numbering_organization_id + assigned_number); в БД организации хранится номер этой организации, выданный Document Registry по FR-048 |
+| internal_numbers | Обязательная party-scoped коллекция AccessionInternalNumber (numbering_organization_id + assigned_number); для зарегистрированного договора содержит номер текущей организации, выданный Document Registry по FR-048 |
 | external_legal_numbers | Коллекция внешних номеров текущей стороны; читается из Document Registry и не хранится в Participation |
 
 | effective_date | Дата вступления в силу |
