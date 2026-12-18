@@ -75,6 +75,7 @@ Contract Service проверяет обе стороны связи и фикс
 | assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер; проверить исходное полномочие `contract.create` или `accession.manage` по Actor Context |
 | registerExternalLegalNumber | Command | Уполномоченный пользователь / доверенный backend с Actor Context | Зарегистрировать внешний номер, источник и дату; permission `document.register` и право на целевой договорный объект |
 | getExternalLegalNumber | Query | Пользователь / доверенный сервис | Получить зарегистрированный внешний номер для договорного объекта; permission `document.read` |
+| verifyRegistrationTarget | Query | Document Registry → Contract / Participation & Accession | Получить минимальное подтверждение существования, типа и owner_organization_id целевого объекта |
 | verifyDocumentCardReference | Query | Contract Service | Проверить существование и доступность карточки для связывания; permission `document.read` |
 
 Операции изменения связи документа с договором принадлежат Contract Service и описываются в спецификации 06.S07. CRUD, удаление карточки, аннулирование номера и изменение/перенумерация не добавляются без подтверждённого FR.
