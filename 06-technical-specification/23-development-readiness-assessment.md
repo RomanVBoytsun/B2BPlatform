@@ -54,7 +54,7 @@
 | 3 | Tenant Lifecycle Service | 87% | 89% | Выполнение миграций и provisioning failure tests |
 | 4 | Workforce & Identity Link Service | 85% | 87% | Полный account lifecycle и валидация контрактов |
 | 5 | Access Management Service | 89% | 90% | Утверждённая role-permission matrix и concurrency tests |
-| 6 | Counterparty Service | 65% | 74% | Q-010 блокирует полный DTO и окончательные правила редактирования |
+| 6 | Counterparty Service | 65% | 77% | Q-010 блокирует полный DTO и окончательные правила редактирования |
 | 7 | Contract Service | 87% | 89% | Проверка snapshot model, миграций и контрактов |
 | 8 | Document Registry Service | 83% | 86% | Полный каталог типов документов, нумерация и миграции |
 | 9 | Workflow & Approval Service | 83% | 87% | Утверждение конкретных фиксированных маршрутов и ролей шагов |
