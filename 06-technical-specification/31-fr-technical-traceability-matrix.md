@@ -26,7 +26,7 @@
 
 ## 1. Правила использования матрицы
 
-Сквозные проверки всех OpenAPI (синтаксис и ссылки, service identity, корреляция и Actor Context, повтор, обязательные зависимости) — API-V01–API-V06 в [06.34](34-api-event-data-verification-plan.md#8-единые-требования-к-http-контрактам). Они дополняют предметные FR/AC тесты. Контрактные проверки событий EVT-V01–EVT-V11 в [06.34](34-api-event-data-verification-plan.md#5-проверки-событий) покрывают версии/формат, ClientGrant, TenantReady, назначения и решения Workflow, уведомления W190/W191/W195, допустимые переходы Contract, 16 payload-контрактов базовых сервисов, версии агрегатов, прекращение PENDING/ACTIVE, подтверждённые состояния Account и Tenant.
+Сквозные проверки всех OpenAPI (синтаксис и ссылки, service identity, корреляция и Actor Context, повтор, обязательные зависимости) — API-V01–API-V06 в [06.34](34-api-event-data-verification-plan.md#8-единые-требования-к-http-контрактам). Они дополняют предметные FR/AC тесты. Контрактные проверки событий EVT-V01–EVT-V11 в [06.34](34-api-event-data-verification-plan.md#5-проверки-событий) покрывают версии/формат, ClientGrant, TenantReady, назначения и решения Workflow, уведомления W190/W191/W195, допустимые переходы Contract, все 38 межсервисных payload-контрактов, версии агрегатов, прекращение PENDING/ACTIVE, подтверждённые состояния Account и Tenant.
 
 1. FR остаётся единственным источником функционального объёма и AC.
 2. Технические документы конкретизируют способ реализации, не меняя смысл FR.
@@ -55,6 +55,6 @@
 | Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision | approval.task-created.v1; approval.decision-recorded.v1; approval.route-completed.v1 | WF-01–WF-13 |
 | Workspace | getPersonalDashboard; listMyTasks; getTaskContext | Потребляет approval.task-created.v1, approval.decision-recorded.v1, approval.route-completed.v1 | WS-01–WS-06 |
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead | chat.message-created.v1; notification.created.v1; notification.delivered.v1; потребляет утверждённые события доступа и процессов | COM-01–COM-08; NOT-01–NOT-08 |
-| Independent Audit | acceptAuditEvent; queryAuditEvents | Потребляет аудиторские события producer-сервисов; audit.event-accepted.v1 | AUD-01–AUD-08 |
+| Independent Audit | acceptAuditEvent; queryAuditEvents | Потребляет аудиторские события producer-сервисов; синхронный ACK возвращается из acceptAuditEvent и не является доменным событием | AUD-01–AUD-08 |
 
-События в таблице — проектный каталог, а не подтверждение наличия и прохождения отдельных JSON Schema. Полная совместимость producer/consumer и автоматизированные тесты остаются в gate 06.34.
+События в таблице — проектный каталог. Все 38 межсервисных событий имеют payload-схемы; наличие схемы не подтверждает прохождение producer/consumer испытаний. Полная совместимость и автоматизированные тесты остаются в gate 06.34.
