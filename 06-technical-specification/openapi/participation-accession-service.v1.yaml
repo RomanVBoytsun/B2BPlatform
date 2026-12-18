@@ -155,8 +155,6 @@ components:
           format: date
         externalNumber:
           type: [string, 'null']
-        externalNumber:
-          type: [string, 'null']
     AccessionAgreement:
       type: object
       additionalProperties: false
