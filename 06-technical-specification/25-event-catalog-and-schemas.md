@@ -55,27 +55,27 @@
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Предоставлен доступ пары |
 | access.client-revoking.v1 | Access Management | Counterparty, Communication, Audit | Начат отзыв |
 | access.client-revoked.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Доступ отозван |
-| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Создана локальная карточка контрагента |
-| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Изменены разрешённые локальные сведения карточки |
-| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Локальная карточка связана с подтверждённой Organization |
-| contract.created.v1 | Contract | Communication, Audit | Создан договор |
+| counterparty.created.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-created-v1.schema.json |
+| counterparty.updated.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-updated-v1.schema.json |
+| counterparty.organization-linked.v1 | Counterparty | Workspace, Independent Audit | Payload-схема есть | counterparty-organization-linked-v1.schema.json |
+| contract.created.v1 | Contract | Communication, Audit | Payload-схема есть | contract-created-v1.schema.json |
 | contract.signed.v1 | Contract | Counterparty, Communication, Audit | Зафиксирован факт внешнего подписания; payload содержит итоговый internalNumber владельца и signedAt |
-| contract.completed.v1 | Contract | Counterparty, Communication, Audit | Договор завершён |
-| contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Договор отменён до подписания |
-| contract.document-linked.v1 | Contract | Counterparty | Существующая карточка документа связана с договором |
-| contract.document-unlinked.v1 | Contract | Counterparty | Связь договора с карточкой документа удалена |
-| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Запущено согласование конкретной approvalRevision |
+| contract.completed.v1 | Contract | Counterparty, Communication, Audit | Payload-схема есть | contract-completed-v1.schema.json |
+| contract.cancelled.v1 | Contract | Workflow, Counterparty, Communication, Audit | Payload-схема есть | contract-cancelled-v1.schema.json |
+| contract.document-linked.v1 | Contract | Counterparty | Payload-схема есть | contract-document-linked-v1.schema.json |
+| contract.document-unlinked.v1 | Contract | Counterparty | Payload-схема есть | contract-document-unlinked-v1.schema.json |
+| contract.submitted-for-approval.v1 | Contract | Workflow, Communication, Audit | Payload-схема есть | contract-submitted-for-approval-v1.schema.json |
 | approval.task-created.v1 | Workflow | Workspace, Communication | Назначена задача |
 | approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Зафиксировано решение шага |
-| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Завершён маршрут одной стороны для конкретной approvalRevision |
+| approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Payload-схема есть | approval-route-completed-v1.schema.json |
 | contract.status-changed.v1 | Contract | Counterparty, Communication, Audit | Изменён статус договора |
 | document.registered.v1 | Document Registry | Independent Audit | Зарегистрирована карточка; аудиторский факт принимается асинхронно по ADR-132 |
 | chat.message-created.v1 | Communication | Communication Notification module | Создано сообщение |
 | notification.created.v1 | Communication | Workspace/UI delivery | Создано персональное уведомление |
 | notification.delivered.v1 | Communication | Communication | Уведомление доступно адресату |
-| audit.event-accepted.v1 | Independent Audit | Producer worker | Аудит-событие принято |
 
-До реализации каталог сверяется с FR/ADR, чтобы исключить лишние события и уточнить точных потребителей. Communication использует правила соответствия W190–W197 в [06.12](12-notification-event-catalog.md); техническое событие не обязательно является пользовательским уведомлением.
+
+Состав каталога сверяется с FR/ADR; подтверждение приёма Independent Audit выполняется синхронным ответом API acceptAuditEvent по ADR-132 и не является отдельным доменным событием. Communication использует правила соответствия W190–W197 в [06.12](12-notification-event-catalog.md); техническое событие не обязательно является пользовательским уведомлением.
 
 ## 2.6. Семантика событий Contract
 
@@ -200,18 +200,18 @@
 | chat.message-created.v1 | Communication | Communication Notification module | Внутреннее событие; схема есть | — |
 | notification.created.v1 | Communication | Workspace/UI delivery | Payload-схема есть | notification-created-v1.schema.json |
 | notification.delivered.v1 | Communication | Communication | Внутреннее событие; отдельная межсервисная схема не требуется | — |
-| audit.event-accepted.v1 | Independent Audit | Producer worker | Требуется payload-схема | audit-event-accepted-v1.schema.json |
+ |
 
 ### Итог покрытия
 
-- Всего записей каталога: 42.
+- Всего записей каталога: 41.
 - Внутренние события одного сервиса/его модулей: 3 (`tenant.created.v1`, `chat.message-created.v1`, `notification.delivered.v1`); отдельный межсервисный payload-контракт для них не требуется. Существующая схема chat-message-created сохраняется как контракт между внутренними модулями.
-- Межсервисные события: 39.
-- Межсервисные payload-схемы, существующие в репозитории: 28.
-- Межсервисные события без отдельной payload-схемы: 11.
+- Межсервисные события: 38.
+- Межсервисные payload-схемы, существующие в репозитории: 38.
+- Межсервисные события без отдельной payload-схемы: 0.
 - В папке также есть общая `event-envelope-v1.schema.json`; она не заменяет payload-схемы.
 
-Схемы для 11 отсутствующих межсервисных событий не генерируются автоматически: сначала проверяются payload, обязательность полей, aggregate и версии по FR/ADR, спецификациям producer/consumer и DDL. Неизвестные поля не придумываются. После согласования payload создаются отдельные JSON Schema.
+Все 38 межсервисных событий имеют отдельные payload-схемы. Наличие и синтаксическая корректность схемы не заменяют контрактные испытания producer/consumer.
 
 ## 2.9. Контракты событий базовых сервисов
 
@@ -237,6 +237,15 @@
 | [access.client-revoking.v1](schemas/access-client-revoking-v1.schema.json) | ClientGrant | clientGrantId | clientGrantId, executorOrganizationId, clientOrganizationId, state, accessVersion, revocationStartedAt |
 
 Для Organization, Participation, Employee, Employment и AccountReference aggregateVersion равен положительной версии записи: создаётся с 1, увеличивается при каждом успешном изменении в той же локальной транзакции с Outbox. Для AccessionAgreement, Tenant, RoleAssignment и ClientGrant используется существующая version. IdentityMatchDecision/IdentityVerification/UserCreated — отдельные факты создания соответствующих записей, версия события 1. Повторная доставка не меняет версию или eventId. Решение organization.identity-match-confirmed отражает только подтверждённое сопоставление с существующей Organization; создание новой идентичности отражает organization.identity-registered. Событие verification-recorded передаёт результат проверки заявки, не означает регистрацию организации.
+
+## 2.10. Payload и версии хозяйственных событий
+
+- События Counterparty используют `LocalCounterparty` как агрегат; `aggregateId` равен `counterpartyId`, payload содержит идентификатор карточки и владельца. `counterparty.organization-linked.v1` дополнительно передаёт подтверждённый `organizationId`.
+- События Contract используют `Contract`; `aggregateId` равен `contractId`. `contract.created.v1` содержит идентификаторы договора и обеих сторон. События связи с документом передают `contractDocumentReferenceId` и `documentCardId`; карточка документа остаётся во владении Document Registry.
+- `contract.submitted-for-approval.v1` передаёт `processInstanceId` и положительную `approvalRevision`. `approvalRevision` не заменяет `aggregateVersion`.
+- `approval.route-completed.v1` использует `ProcessRoute` как агрегат; `aggregateId` равен `routeId`. `routeState` принимает `APPROVED` или `REJECTED`; событие относится к одной `approvalRevision` и стороне, указанной `organizationId`.
+- `ProcessInstance`, `ProcessRoute` и `ProcessStep` имеют собственную положительную монотонную `version`, увеличиваемую в той же локальной транзакции, что и изменение записи. Для публикуемого события версия записывается в Outbox как `aggregateVersion`.
+- `audit.event-accepted.v1` исключено: `acceptAuditEvent` возвращает синхронное подтверждение устойчивого приёма по `eventId`; это API acknowledgement, а не доменное событие.
 
 ## 3. Композиция общего envelope и payload-схем
 
