@@ -51,7 +51,7 @@
 
 Согласованы и детализированы 06.S01–06.S07: Organization, Participation & Accession, Tenant Lifecycle, Workforce & Identity Link, Access Management, Counterparty и Contract. Обновлены соответствующие OpenAPI и DDL drafts, логические модели, каталог состояний, межсервисные контракты, события и план верификации. Открытые вопросы, включая Q-010, остаются явно отмеченными; наличие черновиков не означает допуска к реализации.
 
-Следующий сервис для последовательной вычитки — [06.S08 Document Registry Service](18-document-registry-service.md). Текущий общий статус этапа 6 ведётся в [статусе проекта](../project-management/01-project-status/README.md).
+Выполняется аудит [06.S08 Document Registry Service](18-document-registry-service.md). Первичный проход и согласованные уточнения отражены в спецификации и связанных артефактах; оставшиеся блокеры перечислены в спецификации. Текущий общий статус этапа 6 ведётся в [статусе проекта](../project-management/01-project-status/README.md).
 
 ## Оценка готовности к разработке
 
