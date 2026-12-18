@@ -108,6 +108,7 @@
 | DOC-74 | Применить `document-registry-service-bundle.psql` на пустой PostgreSQL 18.7 | Bundle последовательно применяет shared-infrastructure-v1.sql и Document Registry DDL; таблицы Outbox/Outbox delivery/Inbox/Idempotency-Key создаются в той же БД, где фиксируются бизнес-изменения; проверяются все ограничения и индексы |
 | DOC-75 | Получить DocumentCard через getDocumentCard от имени доверенного backend | OpenAPI разрешает serviceAuth; вызывающий передаёт проверяемый Actor Context по API-012, permission и scope проверяются независимо; bearerAuth остаётся пользовательским вариантом |
 | DOC-76 | Развернуть shared-infrastructure-v1.sql в двух отдельных БД разных сервисов/организаций | В каждой БД создаётся собственный набор infra-таблиц; данные и delivery state не пересекаются; общей runtime-БД или общей таблицы нет согласно ADR-127/128/144 |
+| DOC-77 | Проверить каталог потребителей событий Contract для Document Registry | Document Registry отсутствует среди потребителей contract.created.v1, contract.signed.v1, contract.document-linked.v1 и contract.document-unlinked.v1; взаимодействие по подтверждению договорного объекта выполняется через owner API |
 
 ## 4. Workflow & Approval
 
