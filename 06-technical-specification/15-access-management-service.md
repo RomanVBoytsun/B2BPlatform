@@ -131,25 +131,26 @@ Operation Permit:
 
 OpenAPI: [access-management-service.v1.yaml](openapi/access-management-service.v1.yaml).
 
-Существующие операции:
-- listFixedRoles;
-- listRolePermissions;
-- listUserRoleAssignments;
-- assignUserRole;
-- getRoleAssignment;
-- revokeRoleAssignment;
-- evaluatePermission;
-- getEffectivePermissions;
-- grantClientAccess;
-- getClientGrant;
-- getGrantByPair;
-- getGrantHistory;
-- beginClientGrantRevocation;
-- getRevocationOperation;
-- acquireOperationPermit;
-- releaseOperationPermit;
-- listActivePermits;
-- reconcileOperationPermit.
+| operationId | Назначение | FR/AC | Проверки |
+|---|---|---|---|
+| listFixedRoles | Получить фиксированный системный каталог ролей | FR-013/AC-13 | ACM-03, ACM-13–15 |
+| listRolePermissions | Получить разрешения системной роли | FR-013/AC-13 | ACM-03, ACM-13–15 |
+| listUserRoleAssignments | Получить назначения ролей пользователя в разрешённом scope | FR-015/AC-15 | ACM-01–02, ACM-13–15, ACM-22 |
+| assignUserRole | Назначить фиксированную роль с проверкой кадрового основания | FR-015/AC-15, FR-016/AC-16 | ACM-01, ACM-13–14 |
+| getRoleAssignment | Получить назначение роли | FR-015/AC-15 | ACM-13–15 |
+| revokeRoleAssignment | Отозвать назначение роли | FR-015/AC-15, FR-016/AC-16 | ACM-02, ACM-14, ACM-22 |
+| evaluatePermission | Проверить permission для конкретной операции и scope | FR-013/AC-13, FR-014/AC-14, FR-016/AC-16 | ACM-13–22 |
+| getEffectivePermissions | Получить эффективный набор разрешений пользователя | FR-013/AC-13, FR-015/AC-15 | ACM-01–02, ACM-22 |
+| grantClientAccess | Предоставить ClientGrant при подтверждённом договорном основании | FR-026/AC-26 | ACM-04–06 |
+| getClientGrant | Получить состояние конкретного ClientGrant | FR-026/AC-26, FR-027/AC-27 | ACM-05, ACM-07–11 |
+| getGrantByPair | Получить актуальный Grant по паре организаций | FR-026/AC-26, FR-027/AC-27 | ACM-05, ACM-09–11 |
+| getGrantHistory | Получить историю выдачи/отзыва Grant в разрешённом scope | FR-026/AC-26, FR-027/AC-27 | ACM-09–11 |
+| beginClientGrantRevocation | Начать отзыв и запретить новые permit | FR-027/AC-27 | ACM-07–11 |
+| getRevocationOperation | Получить состояние операции отзыва | FR-027/AC-27 | ACM-08, ACM-11 |
+| acquireOperationPermit | Зарегистрировать допущенную in-flight операцию | FR-042/AC-42 | ACM-07, ACM-12 |
+| releaseOperationPermit | Освободить permit после завершения операции | FR-042/AC-42 | ACM-08, ACM-12 |
+| listActivePermits | Получить активные permit в разрешённом scope | FR-042/AC-42 | ACM-12, ACM-23 |
+| reconcileOperationPermit | Сверить неопределённый исход permit и завершить reconciliation | FR-042/AC-42 | ACM-11–12 |
 
 Операции списка ролей/permissions в прототипе возвращают только системный каталог. Операции создания и изменения организационных ролей отсутствуют в API Этапа 0. Архитектура данных отделяет системные Role/Permission/RolePermission от RoleAssignment; последующий этап может добавить организационно-ограниченный RoleDefinition без изменения владельца системного каталога. Это не означает наличие такой функции в прототипе. Внутренние операции permit/reconciliation не публикуются через Caddy.
 
