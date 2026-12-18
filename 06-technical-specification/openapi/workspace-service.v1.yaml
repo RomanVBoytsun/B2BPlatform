@@ -22,20 +22,16 @@ paths:
   /api/v1/workspace/tasks:
     get:
       operationId: listMyTasks
-      summary: Получить очередь задач текущего пользователя
+      summary: Получить полный список задач текущего пользователя без пагинации в прототипе
       parameters:
         - name: state
-          in: query
-          required: false
-          schema: { type: string }
-        - name: cursor
           in: query
           required: false
           schema: { type: string }
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
-          description: Доступные задачи
+          description: Полный набор задач текущего пользователя в разрешённой области; пагинация в прототипе не применяется
           content:
             application/json:
               schema:
@@ -45,7 +41,6 @@ paths:
                   items:
                     type: array
                     items: { $ref: '#/components/schemas/TaskProjection' }
-                  nextCursor: { type: [string, 'null'] }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
   /api/v1/workspace/tasks/{taskId}:
