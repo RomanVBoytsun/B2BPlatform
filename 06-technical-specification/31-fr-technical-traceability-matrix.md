@@ -8,15 +8,15 @@
 |---|---|---|---|---|
 | FR-001–004 | Глобальная идентичность и сопоставление организаций | Organization | 11-organization-service.md; 13-domain-entity-contracts.md; organization OpenAPI; Organization DDL | ORG-01–08 |
 | FR-005–017 | Сотрудники, пользователи, должности, роли и учётные записи | Workforce & Identity Link; Access Management | 14-workforce-identity-link-service.md; 17-core-services-data-model.md; Workforce/Access OpenAPI; DDL | WFL-01–10; ACM-01–03 |
-| FR-018–020 | Договор присоединения и активация участия | Participation & Accession; Tenant Lifecycle | 12-participation-accession-service.md; 17-core-services-data-model.md; Participation/Tenant OpenAPI; DDL | ACC-01–18; TEN-01–08 |
+| FR-018–020 | Договор присоединения и активация участия | Participation & Accession; Tenant Lifecycle | 12-participation-accession-service.md; 17-core-services-data-model.md; Participation/Tenant OpenAPI; DDL | ACC-01–19; TEN-01–08 |
 | FR-021–025 | Создание, настройка, состояние и тип тенанта | Tenant Lifecycle | 13-tenant-lifecycle-service.md; 17-core-services-data-model.md; Tenant OpenAPI/DDL | TEN-01–08 |
 | FR-026–028 | Предоставление, контроль и отзыв клиентского доступа | Access Management | 15-access-management-service.md; 10-authorization-and-access-matrix.md; Access OpenAPI/DDL; ADR-131 | ACM-04–12 |
 | FR-029–031 | Настройки, независимый аудит и общие справочники | Владельцы соответствующих функций; Independent Audit | 22-independent-audit-service.md; 27-permission-catalog-proposal.md; 16-nfr-verification-matrix.md | AUD-01–08; отдельные тесты справочников после решения Q-003 |
 | FR-032–034, FR-062 | Локальные контрагенты и глобальная связь | Counterparty; Organization | 16-counterparty-service.md; 13-domain-entity-contracts.md; Counterparty OpenAPI/DDL; Q-010 proposal | CP-01–07 |
 | FR-035–042 | Исполнение процессов, ветвление, формы, запуск, задачи, предметные действия, изоляция | Workflow & Approval; Workspace; Contract | 19-workflow-approval-service.md; 29-workflow-execution-specification.md; 20/21/22 docs; OpenAPI/DDL | WF-01–08; WS-01–06 |
-| FR-043–046 | Карточка договора и жизненный цикл | Contract | 17-contract-service.md; 13/14/20 docs; Contract OpenAPI/DDL | CON-01–09, CON-12–CON-27 |
+| FR-043–046 | Карточка договора и жизненный цикл | Contract | 17-contract-service.md; 13/14/20 docs; Contract OpenAPI/DDL | CON-01–09, CON-12–CON-28 |
 | FR-047 | Регистрация учётной карточки документа | Document Registry; Contract coordinator | 18-document-registry-service.md; Contract Service; Document Registry OpenAPI/DDL | DOC-01–DOC-100 |
-| FR-048 | Ручной ввод внутреннего номера договора | Contract Service; Participation & Accession Service | 17-contract-service.md; 12-participation-accession-service.md; Contract/Participation OpenAPI | CON-01, CON-10–CON-27, ACC-08–ACC-18 |
+| FR-048 | Ручной ввод внутреннего номера договора | Contract Service; Participation & Accession Service | 17-contract-service.md; 12-participation-accession-service.md; Contract/Participation OpenAPI | CON-01, CON-10–CON-28, ACC-08–ACC-19 |
 | FR-049 | Регистрация внешнего юридического номера | Document Registry | 18-document-registry-service.md; Document Registry OpenAPI/DDL; 24 remaining service test cases | DOC-04–DOC-06, DOC-34–DOC-41, DOC-49–DOC-50, DOC-98–DOC-100 |
 | FR-050–051 | Независимые маршруты и решения сторон | Workflow & Approval; Contract | 29-workflow-execution-specification.md; 14-state-transition-catalog.md; Workflow/Contract OpenAPI | WF-01–09; CON-05–07 |
 | FR-052–055 | Стартовая страница, очередь, исполнение и контекст задач | Workspace; Workflow | 20-workspace-service.md; 30-ui-form-and-state-specification.md; Workspace/Workflow OpenAPI/DDL | WS-01–06 |
