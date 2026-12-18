@@ -87,7 +87,7 @@ Participation проверяет основание и готовность че
 | state | REGISTERED / TERMINATED |
 | registered_at / signed_at / terminated_at | Системные временные отметки; signed_at фиксирует подписание |
 
-Внутренний номер — единственный номер организации-владельца (Владельца платформы), хранимый в `internal_number` собственной БД Participation & Accession. До signed_at он может отсутствовать и изменяться только владельцем; markAccessionAgreementSigned требует непустой номер. После signed_at изменение запрещено. Отдельная сущность AccessionInternalNumber и вызов Document Registry не требуются.
+Внутренний номер — единственный номер организации-владельца (Владельца платформы), хранимый в `internal_number` собственной БД Participation & Accession. До signed_at он может отсутствовать и изменяться только владельцем; markAccessionAgreementSigned требует непустой номер. После signed_at изменение запрещено сервисом и DDL-триггером `trg_accession_signed_number_immutability`. Отдельная сущность AccessionInternalNumber и вызов Document Registry не требуются.
 
 ### Participation
 
