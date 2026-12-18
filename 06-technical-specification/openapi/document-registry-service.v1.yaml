@@ -101,7 +101,10 @@ paths:
     post:
       operationId: registerExternalLegalNumber
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry проверяет объект чтением через сервис-владелец с service identity и проверяемым Actor Context по API-012, затем сопоставляет подтверждённый ownerOrganizationId с организацией Actor Context. Не доверять organizationId из тела запроса.
+      description: Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. До регистрации Document Registry вызывает минимальный registration-reference endpoint сервиса-владельца с service identity; если исходная операция инициирована пользователем, передаёт проверяемый Actor Context по API-012. Подтверждённые тип и ownerOrganizationId сверяются с Actor Context. Не доверять организации из тела запроса.
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -135,6 +138,32 @@ paths:
           in: path
           required: true
           schema: { type: string, description: TRANSPORT_CONTRACT или ACCESSION_AGREEMENT }
+        - name: registeredObjectId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Внешний юридический номер, источник и дата
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}:
+    get:
+      operationId: getExternalLegalNumber
+      summary: Получить внешний юридический номер договорного объекта
+      description: Требуется permission document.read. При вызове от backend по инициативе пользователя применяется serviceAuth и передаётся проверяемый Actor Context по API-012. Document Registry подтверждает объект через сервис-владелец и проверяет организационный scope.
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
+      parameters:
+        - name: registeredObjectType
+          in: path
+          required: true
+          schema: { type: string, description: Поддерживаются договор организации перевозок и договор присоединения. }
         - name: registeredObjectId
           in: path
           required: true
