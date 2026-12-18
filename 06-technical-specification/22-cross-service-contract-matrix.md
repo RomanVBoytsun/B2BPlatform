@@ -29,7 +29,7 @@
 | Contract | Workflow & Approval | Запустить процесс и получить итог | Command + result event | FR-046, 050–051 |
 | Workflow & Approval | Workspace | Создать/обновить/закрыть задачи | Outbox event | FR-040, 052–055 |
 | Workflow & Approval | Contract | Передать итог независимого маршрута | Internal command/event | FR-046, 050–051 |
-| Contract | Document Registry | Проверить существование и доступность существующей карточки перед связыванием; получить реквизиты карточки в разрешённом scope | HTTPS API; Contract владеет ContractDocumentReference | FR-045, 047–049 |
+| Contract | Document Registry | Координировать FR-047: создать учётную карточку с Idempotency-Key, получить document_id; затем сохранить ContractDocumentReference в собственной БД | HTTPS API с bearer/service identity и Actor Context по API-012; две локальные транзакции, безопасный повтор | FR-045, FR-047 |
 | Contract | Document Registry | Получить внутренний номер договора организации перевозок по FR-048 с идемпотентной выдачей | Закрытая HTTPS command + result, service identity | FR-044, FR-048 |
 | Document Registry | Contract | Проверить договор организации перевозок перед регистрацией/чтением внешнего юридического номера | Закрытый HTTPS GET `getContractRegistrationReference`; service identity + Actor Context по API-012 при пользовательской инициативе | FR-044, FR-049 |
 | Contract | Document Registry | Зарегистрировать/получить внешний юридический номер договора организации перевозок, источник и дату; Document Registry — единственный владелец | HTTPS API в проверенном Actor Context по API-012; service identity при backend-вызове | FR-044, FR-049 |
