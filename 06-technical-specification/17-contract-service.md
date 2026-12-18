@@ -115,7 +115,8 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 - completeContract;
 - cancelContract;
 - getContractHistory;
-- linkDocumentToContract, unlinkDocumentFromContract — связывание существующей карточки документа.
+- registerDocumentForContract — координированная регистрация карточки по FR-047: создание в Document Registry и сохранение ContractDocumentReference;
+- linkDocumentToContract, unlinkDocumentFromContract — связывание/отвязка существующей карточки документа.
 
 Создание договора получает внутренний номер через Document Registry. API не принимает внутренний номер от пользователя. Публичные команды проверяют service identity, Actor Context, permission, сторону договора и scope. Внутренний applyApprovalResult доступен только доверенному Workflow service identity. Все endpoints используют HTTPS. Изменяющие команды идемпотентны и проверяют contract_version/If-Match.
 
