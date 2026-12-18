@@ -81,7 +81,7 @@ Contract хранит связь с существующей учётной ка
 
 ### ContractPartySnapshot
 
-Снимок реквизитов каждой стороны создаётся при переходе в SIGNED в той же транзакции, что signed_at, статус и Outbox. `snapshot_data` содержит только поля подтверждённой Organization API: `organizationId`, `subjectType`, `countryCode`, `registrationKey`, `inn`, `legalName`, `legalAddress`; `party_role` хранится отдельным полем, `captured_at` фиксирует системное время снимка. Для CUSTOMER и EXECUTOR создаётся ровно по одному снимку. После SIGNED снимки неизменяемы; последующие изменения глобальных реквизитов Organization их не переписывают.
+Снимок реквизитов каждой стороны создаётся при переходе в SIGNED в той же транзакции, что signed_at, статус и Outbox. `snapshot_data` содержит только поля подтверждённой Organization API: `organizationId`, `subjectType`, `countryCode`, `registrationKey`, `inn`, `legalName`, `legalAddress`; `party_role` хранится отдельным полем, `captured_at` фиксирует системное время снимка. Для CUSTOMER и EXECUTOR создаётся ровно по одному снимку. Перед сохранением Contract сверяет `snapshot_data.organizationId` с `party_organization_id` соответствующей роли; несовпадение прерывает переход в SIGNED без снимков, статуса и Outbox. После SIGNED снимки неизменяемы; последующие изменения глобальных реквизитов Organization их не переписывают.
 
 ### ContractRepresentative и ContractSignatory
 
