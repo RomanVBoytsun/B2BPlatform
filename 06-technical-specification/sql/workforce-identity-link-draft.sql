@@ -103,7 +103,7 @@ CREATE TABLE app.account_reference (
         ),
     CONSTRAINT uq_account_reference_external_id UNIQUE (external_account_id)
 );
--- FR-009: one Person can have at most one active Account.
+-- FR-009: one Person can have at most one current Account; BLOCKED remains current until terminated/replaced.
 -- This is not a Person-to-User uniqueness rule.
 CREATE UNIQUE INDEX uq_account_reference_one_current_per_person
     ON app.account_reference (person_id)
