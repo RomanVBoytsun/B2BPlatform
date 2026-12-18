@@ -22,7 +22,7 @@ ContractTerms, ContractRepresentative, ContractSignatory и ContractResponsible 
 
 ### ContractTerms
 
-contract_id, предмет и основные условия договора, включая состав работ/услуг, если входит в предмет (W140). Детальная типизированная схема не расширяется без функционального основания.
+contract_id, subject, main_conditions. Оба текстовых поля обязательны и непусты; `subject` фиксирует предмет договора, `main_conditions` — основные условия в пределах подтверждённого W140. Дополнительные поля не вводятся без функционального основания.
 
 ### ContractResponsible
 
