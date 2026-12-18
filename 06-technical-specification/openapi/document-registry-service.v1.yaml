@@ -31,6 +31,8 @@ paths:
                     items: { $ref: '#/components/schemas/DocumentCard' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
     post:
       operationId: createDocumentCard
       summary: Создать учётную карточку документа
@@ -182,6 +184,8 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 components:
   securitySchemes:
     bearerAuth:
@@ -316,6 +320,4 @@ components:
       description: Конфликт состояния, идемпотентности или уникальности
       content:
         application/json:
-        '500': { $ref: '#/components/responses/InternalServerError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
           schema: { $ref: '#/components/schemas/ApiError' }
