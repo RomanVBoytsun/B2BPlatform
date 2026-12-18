@@ -263,6 +263,38 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/contracts/{contractId}/document-registration:
+    post:
+      operationId: registerDocumentForContract
+      summary: Зарегистрировать карточку документа и связать её с договором
+      description: Координатор FR-047. Требуется permission document.register и доступ к целевому договору. Contract Service вызывает Document Registry с Idempotency-Key и проверяемым Actor Context, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после обеих фиксаций; распределённая транзакция не используется. При повторе с тем же ключом возвращается исходный documentCardId.
+      parameters:
+        - $ref: '#/components/parameters/ContractId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: './document-registry-service.v1.yaml#/components/schemas/DocumentCardCreate'
+      responses:
+        '201':
+          description: Карточка создана и связь с договором сохранена
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [documentCardId]
+                properties:
+                  documentCardId: { type: string, format: uuid }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/contracts/{contractId}/documents:
     post:
       operationId: linkDocumentToContract
@@ -531,6 +563,16 @@ components:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
       description: Конфликт состояния/версии
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    InternalServerError:
+      description: Необработанная внутренняя ошибка без внутренних деталей
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость временно недоступна
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
