@@ -86,7 +86,7 @@ paths:
     post:
       operationId: markAccessionAgreementSigned
       summary: Зафиксировать факт подписания договора присоединения
-      description: Только уполномоченный пользователь Владельца платформы из проверенного Actor Context с accession.mark_signed может подписать договор. Требуются актуальный If-Match/version и непустой internalNumber; signedAt и Outbox фиксируются атомарно. После подписания номер неизменяем.
+      description: Только уполномоченный пользователь Владельца платформы из проверенного Actor Context с accession.mark_signed может подтвердить внешнее подписание договора и перевести его в SIGNED. Требуются актуальный If-Match/version и непустой internalNumber; signedAt устанавливается сервером как время перехода. Ручная регистрация даты/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106). Изменение и Outbox фиксируются атомарно. После перехода номер неизменяем.
       x-required-permissions: [accession.mark_signed]
       parameters:
         - $ref: '#/components/parameters/AgreementId'
@@ -101,7 +101,7 @@ paths:
               additionalProperties: false
               required: [signedAt]
               properties:
-                signedAt: { type: string, format: date-time }
+                signedAt: { type: string, format: date-time, description: System timestamp of the transition to SIGNED; not a user-entered external signing date. }
       responses:
         '200':
           description: Подписание зафиксировано
