@@ -2,13 +2,13 @@
 
 ## 1. Contract Service
 
-Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; executor_organization_id; customer_organization_id; created_at; updated_at.
+Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); owner_organization_id (явно выбирается при создании из двух сторон); internal_number (nullable до SIGNED); name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; signed_at; executor_organization_id; customer_organization_id; contract_version; approval_revision; created_at; updated_at.
 
 Внешний юридический номер договора, его источник и дата принадлежат Document Registry по FR-049. Contract Service не хранит их авторитетную копию; значение для карточки договора получает как read-only представление из Document Registry. Contract содержит owner_organization_id — явно назначенную организацию-владельца среди сторон (обычно Исполнитель). Один internal_number принадлежит владельцу: может отсутствовать до подписания, вводится/изменяется только владельцем и обязателен при SIGNED; после подписания неизменяем.
 
 Дополнительно обязательны договорные роли сторон Заказчик/Исполнитель, представители, подписанты, снимки реквизитов обеих сторон на момент подписания, предмет и основные условия, основной ответственный сотрудник каждой стороны (FR-044). Вложенные группы данных моделируются структурированными объектами; не сохранять их как произвольный JSON без отдельного обоснования.
 
-ContractPartySnapshot хранит реквизиты стороны, отражённые в договоре на момент подписания; после подписания неизменяем. ContractResponsible связывает сторону договора с employee_id ответственного сотрудника этой стороны. Нельзя назначить сотрудника другой стороны без её полномочий.
+ContractPartySnapshot хранит реквизиты стороны, отражённые в договоре на момент подписания; создаётся в одной транзакции с фиксацией SIGNED и после подписания неизменяем. ContractTerms, ContractRepresentative и ContractSignatory замораживаются после запуска согласования; все подписанные данные защищаются от изменения. ContractResponsible связывает сторону договора с employee_id ответственного сотрудника этой стороны. Нельзя назначить сотрудника другой стороны без её полномочий.
 
 ## 2. Participation & Accession Service
 
@@ -26,7 +26,7 @@ ExternalLegalNumber — зарегистрированное значение, �
 
 ## 4. Workflow & Approval
 
-ProcessInstance содержит process_instance_id, contract_id, contract_version, process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome.
+ProcessInstance содержит process_instance_id, contract_id, approval_revision, process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome. ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
 
 ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута и route_state. У сторон независимые маршруты.
 
