@@ -252,7 +252,9 @@ CREATE TABLE app.contract_party_snapshot (
         AND snapshot_data->>'subjectType' IN ('LEGAL_ENTITY','SOLE_PROPRIETOR')
         AND snapshot_data->>'countryCode' = 'RU'
         AND jsonb_typeof(snapshot_data->'registrationKey') = 'string'
+        AND char_length(btrim(snapshot_data->>'registrationKey')) > 0
         AND jsonb_typeof(snapshot_data->'inn') = 'string'
+        AND char_length(btrim(snapshot_data->>'inn')) > 0
         AND jsonb_typeof(snapshot_data->'legalName') = 'string'
         AND char_length(btrim(snapshot_data->>'legalName')) > 0
         AND jsonb_typeof(snapshot_data->'legalAddress') = 'string'
