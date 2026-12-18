@@ -106,14 +106,14 @@ components:
       properties:
         eventId: { type: string, format: uuid }
         category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
-        actorReference: { type: string }
+        actorReference: { type: string, minLength: 1, pattern: '.*\\S.*' }
         organizationId: { type: string, format: uuid }
-        objectType: { type: string }
+        objectType: { type: string, minLength: 1, pattern: '.*\\S.*' }
         objectId: { type: string, format: uuid }
         occurredAt: { type: string, format: date-time }
         operationId: { type: string, format: uuid }
         correlationId: { type: string, format: uuid }
-        result: { type: string }
+        result: { type: string, minLength: 1, pattern: '.*\\S.*' }
     AuditReceipt:
       type: object
       required: [eventId, accepted, acceptedAt]
@@ -131,14 +131,14 @@ components:
         eventId: { type: string, format: uuid }
         producerServiceId: { type: string, readOnly: true, description: Derived by Independent Audit from the authenticated service identity; never supplied by the producer. }
         category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
-        actorReference: { type: string }
+        actorReference: { type: string, minLength: 1, pattern: '.*\\S.*' }
         organizationId: { type: string, format: uuid }
-        objectType: { type: string }
+        objectType: { type: string, minLength: 1, pattern: '.*\\S.*' }
         objectId: { type: string, format: uuid }
         occurredAt: { type: string, format: date-time }
         operationId: { type: string, format: uuid }
         correlationId: { type: string, format: uuid }
-        result: { type: string }
+        result: { type: string, minLength: 1, pattern: '.*\\S.*' }
     ApiError:
       type: object
       required: [code, message, correlationId]
