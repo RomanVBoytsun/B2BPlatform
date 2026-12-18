@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | organization_id | UUID | Да | Неизменяем | FR-001 |
 | subject_type | Enum: юридическое лицо / ИП | Да | После регистрации запрещено | FR-002 |
-| country | Код страны | Да | После регистрации запрещено | FR-002 |
+| country_code | Код страны (RU для прототипа) | Да | После регистрации запрещено | FR-002 |
 | registration_key | Строка | Да | После регистрации запрещено | FR-002/003 |
 | inn | Строка | Да | После регистрации запрещено | FR-002 |
 | legal_name | Строка | Да | Разрешено организации | FR-002 |
@@ -37,54 +37,39 @@
 
 Ограничение: уникальность идентичности по подтверждённым регистрационным ключам обеспечивается с учётом типа субъекта и страны. Точная нормализация ключей должна быть описана валидатором. До ручного решения FR-003 автоматическая привязка запрещена.
 
-### IdentityVerification
-
-| Поле | Тип | Обязательность | Смысл |
-|---|---|---|---|
-| verification_id | UUID | Да | Идентификатор проверки |
-| organization_id | UUID | Да | Проверяемая организация |
-| result | Enum | Да | Результат первичной проверки |
-| responsible_user_id | UUID | Да | Уполномоченный сотрудник Владельца |
-| checked_at | timestamptz | Да | Время проверки |
-| comment | Строка | Не определено FR | Не включать до решения |
-
-Результат и ответственный обязательны (FR-004). Набор значений result должен соответствовать действующей форме/процессу; не вводить дополнительные статусы без подтверждения.
-
-### IdentityMatchDecision
-
-Содержит идентификатор решения, исходную локальную карточку (ID Counterparty Service), выбранный organization_id при сопоставлении либо результат «зарегистрировать новую», сотрудника Владельца и время решения. Решение о новой регистрации вызывает создание Organization по FR-001. Никакая локальная карточка не ссылается на Organization до подтверждения.
-
 ### IdentityRegistrationRequest
 
-Владелец: Organization Service. Сохраняет регистрационные сведения, представленные для ручного рассмотрения: request_id, subject_type, country_code, registration_key, inn, legal_name, legal_address, created_at. Не содержит неподтверждённых дополнительных контактных данных.
+Владелец: Organization Service. Сохраняется до и независимо от создания Organization. Сохраняет регистрационные сведения, представленные для ручного рассмотрения: registration_request_id, subject_type, country_code, registration_key, inn, legal_name, legal_address, created_at. Не содержит неподтверждённых дополнительных контактных данных.
+
+<a id="identityverification"></a>
 
 ### VerificationRecord
 
-verification_id, registration_request_id, result, responsible_user_id, checked_at. Ответственный — ссылка на внутренний User ID; FK к Workforce DB отсутствует. Проверка не создаёт Organization и не является решением о сопоставлении.
+Неизменяемая запись: verification_id, registration_request_id, result, responsible_user_id, checked_at. Результат и ответственный обязательны по FR-004; значения result соответствуют подтверждённому процессу. Дополнительное поле comment не вводится без отдельного основания. Ответственный — ссылка на внутренний User ID; FK к Workforce DB отсутствует. Проверка не создаёт Organization и не является решением о сопоставлении.
 
 ### IdentityMatchDecision
 
-decision_id, registration_request_id, decision_type, matched_organization_id (только при сопоставлении), resulting_organization_id (после успешного применения решения), responsible_user_id, decided_at. Запись решения сохраняется отдельно; решение о регистрации новой Organization требует основания FR-001. Неоднозначность не преобразуется в автоматическую привязку.
+decision_id, registration_request_id, decision_type, matched_organization_id (только при сопоставлении), resulting_organization_id (после успешного применения решения), responsible_user_id, decided_at. Неизменяемая запись решения и история предыдущих решений сохраняются отдельно; решение о регистрации новой Organization требует основания FR-001. Неоднозначность не преобразуется в автоматическую привязку.
 
 ### IdentityMatchCandidate
 
-Формируемый по запросу результат поиска по регистрационному ключу. Кандидат не является подтверждённой связью и не становится глобальной записью до ручного решения.
+Формируемый по запросу результат поиска по регистрационному ключу. Кандидат не является подтверждённой связью и не становится глобальной записью до ручного решения. Срок и способ хранения поисковой выдачи не закрепляются как бизнес-история без отдельного основания.
 
 ## 3. Participation & Accession Service
 
 ### AccessionAgreement
 
-Подтверждённые данные FR-018: стороны (Владелец — Исполнитель; присоединяющаяся организация — Заказчик), основные реквизиты и внутренний номер Владельца, который может отсутствовать до подписания, дата вступления в силу. Внешний юридический номер, его источник и дата принадлежат Document Registry и не хранятся в AccessionAgreement. Типы и точный состав реквизитов договора присоединения должны совпадать с его FR/документом карточки договора; не использовать Contract организации перевозок как ту же предметную сущность.
+Подтверждённые данные FR-018: стороны (Владелец — Исполнитель; присоединяющаяся организация — Заказчик), основные реквизиты и внутренний номер Владельца, который может отсутствовать до подписания, дата вступления в силу. Внешние юридические номера, их источники и даты принадлежат Document Registry, не хранятся в AccessionAgreement и возвращаются коллекцией текущей стороны. Типы и точный состав реквизитов договора присоединения должны совпадать с его FR/документом карточки договора; не использовать Contract организации перевозок как ту же предметную сущность.
 
 | Поле | Логический тип | Обязательность |
 |---|---|---|
 | accession_agreement_id | UUID | Да |
-| owner_organization_id | UUID | Да; назначается сервером из платформенного контура, клиентом не передаётся |
+| owner_organization_id | UUID | Да; назначается сервером из платформенного контура, клиентом не передаётся; неизменяем |
 | joining_organization_id | UUID | Да; неизменяем после регистрации |
 | internal_number | Строка или NULL | Может отсутствовать до подписания; изменяется только Владельцем платформы; обязателен и неизменяем после подписания |
 | effective_date | date | Да |
 | termination_date | date | До прекращения отсутствует |
-| state | Состояние по FR-018/019 | Да |
+| state | REGISTERED / TERMINATED | Да |
 | registered_at | timestamptz | Да, системная отметка регистрации |
 | signed_at | timestamptz или NULL | NULL до подписания; фиксирует подписание |
 | version | integer | Положительная версия для If-Match и aggregateVersion событий; увеличивается при каждом изменении |
@@ -92,21 +77,9 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 
 Полный набор статусов и реквизитов, включая дату заключения/регистрации, необходимо подтвердить по FR-018/019 и соответствующему документу карточки договора. Договор присоединения не является договором перевозки.
 
+<a id="participation-period"></a>
+
 ### Participation
-
-| Поле | Тип | Обязательность | Смысл |
-|---|---|---|---|
-| participation_id | UUID | Да | Идентификатор участия |
-| organization_id | UUID | Да | Глобальная организация |
-| participation_type | Enum | Да | Участие как Пользователь |
-| accession_agreement_id | UUID | Да | Договорное основание |
-| effective_from | date | Да | Дата вступления |
-| effective_to | date | Нет до прекращения | Дата прекращения |
-| state | Enum | Да | Состояние участия |
-
-Уникальность действующего участия Пользователя определяется организацией; повторная команда активации идемпотентна. Точная история повторных присоединений должна быть согласована с FR-019.
-
-### Participation period
 
 Каждая запись представляет отдельный период участия организации как Пользователя:
 - participation_id — UUID, PK;
@@ -117,7 +90,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 - effective_from / effective_to — период действия;
 - activated_at / terminated_at — временные отметки фиксации переходов.
 
-Исторические периоды не перезаписываются. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
+Исторические периоды не перезаписываются; повторная команда активации идемпотентна. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
 
 ## 4. Tenant Lifecycle Service
 
@@ -129,7 +102,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | organization_id | UUID | Да | Уникальный владелец тенанта |
 | tenant_type | Enum: Клиент / Пользователь | Да | Может изменяться по FR-024/025 |
 | tenant_state | Enum: Создаётся / Активно / Прекращено / Выведено из эксплуатации | Да | Только разрешённые переходы |
-| created_at | timestamptz | Да | Системное |
+| created_at / updated_at | timestamptz | Да | Системное UTC |
 | activated_at | timestamptz | Нет до готовности | Факт активации |
 | terminated_at | timestamptz | Нет до прекращения | Факт прекращения |
 | state_reason | Ссылка на подтверждённое основание | Для прекращения | Основание FR-023 |
@@ -138,12 +111,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 
 ### Tenant lifecycle and setup state
 
-Tenant stores independent fields:
-- tenant_type: CLIENT / USER;
-- tenant_state: CREATING / ACTIVE / TERMINATED / DECOMMISSIONED;
-- setup_state: NOT_STARTED / IN_PROGRESS / READY;
-- version: optimistic concurrency token;
-- activated_at, terminated_at, decommissioned_at as applicable.
+Коды tenant_type: CLIENT / USER; tenant_state: CREATING / ACTIVE / TERMINATED / DECOMMISSIONED. Независимые дополнительные поля: setup_state (NOT_STARTED / IN_PROGRESS / READY), version (optimistic concurrency token), decommissioned_at (при выводе из эксплуатации).
 
 ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preserves Tenant and data; DECOMMISSIONED is not an automatic consequence of termination and does not imply physical deletion.
 
@@ -152,15 +120,18 @@ ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preser
 | Поле | Тип | Обязательность | Правило |
 |---|---|---|---|
 | placement_id | UUID | Да | Идентификатор записи каталога |
-| tenant_id | UUID | Да | Тенант |
+| tenant_id | UUID | Да | Внутренний FK к Tenant |
 | organization_id | UUID | Да | Организация |
 | service_id | Строковый код сервиса | Да | Сервис-владелец БД |
 | database_name | Физическое имя БД, вычисленное сервером | Да | Не принимается от клиента |
 | placement_state | Enum | Да | PROVISIONING / READY / MAINTENANCE / FAILED |
 | last_operation_id | UUID | Да | Последняя операция provisioning |
-| last_operation_id | UUID | Да | Последняя операция provisioning |
 
-Уникальность: одна актуальная запись размещения на пару organization_id + service_id. Каталог не хранит секреты, connection strings, адреса серверов или версию схемы. Источник версии миграций — история EF Core внутри соответствующей БД. Реальное имя БД не передаётся пользовательскому клиенту.
+Уникальность: одна актуальная запись размещения на пару organization_id + service_id. Каталог не хранит секреты, connection strings, адреса серверов или версию схемы. Источник версии миграций — история EF Core внутри соответствующей БД. Реальное имя БД не передаётся пользовательскому клиенту. created_at / updated_at — системные временные отметки UTC.
+
+### ProvisioningOperation
+
+operation_id, tenant_id, состояние, started_at/completed_at и безопасный failure_code. Детали технических попыток принадлежат соответствующему provisioning component. Операция координирует подготовку; технические попытки Provisioner не меняют бизнес-состояние Tenant.
 
 ## 5. Workforce & Identity Link Service
 
@@ -206,7 +177,7 @@ Keycloak владеет внешней Account, паролями, OIDC-сесс�
 
 ExternalIdentityLink: identity_link_id, user_id, issuer, subject, account_reference_id (nullable до завершения связывания), linked_at. issuer+subject уникальны; кардинальность User–Account сверх подтверждённых FR/ADR не устанавливается. subject принимается только после проверки OIDC-токена.
 
-FR-009: у одного Person не более одной текущей Account (ACTIVE или BLOCKED). В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется; новая текущая Account допускается после TERMINATED/REPLACED. Это не устанавливает правило один Person — один User.
+FR-009: у одного Person не более одной текущей Account (ACTIVE или BLOCKED). Account reference хранит внешний account identifier, ссылку на Person, состояния ACTIVE/BLOCKED/TERMINATED/REPLACED и системные даты. В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется. Это не устанавливает правило один Person — один User.
 
 Пароли, password hashes, access/refresh tokens и session data в предметной БД не хранятся.
 
@@ -241,31 +212,13 @@ operation_id, client_grant_id, access_version, caller_service_id, operation_kind
 
 ## 6A. Counterparty Service
 
-### LocalCounterparty
+<a id="localcounterparty"></a>
+<a id="counterpartycontractreference"></a>
+<a id="counterpartydocumentreference"></a>
+<a id="contactperson"></a>
+<a id="clientgrantprojection"></a>
 
-counterparty_id, owner_organization_id, organization_id (nullable until confirmed link), local_name, country_code, registration_numbers, legal_address, postal_address, responsible_employee_id, internal_comment, created_at, updated_at, version.
-
-- owner_organization_id is assigned from verified server-side context.
-- organization_id is set only after successful Organization Service lookup; Organization exists only after manual identity decision FR-003.
-- after linking, global legal/registration details are read-only from Organization Service.
-- local uniqueness by owner_organization_id + organization_id is not imposed until Q-010 is resolved.
-- no bank details.
-
-### CounterpartyContractReference
-
-counterparty_contract_reference_id, counterparty_id, contract_id, created_at. contract_id is an external Contract Service identifier; no cross-service FK.
-
-### CounterpartyDocumentReference
-
-counterparty_document_reference_id, counterparty_id, document_card_id, created_at. document_card_id is an external Document Registry identifier; no cross-service FK.
-
-### ContactPerson
-
-FR-033 confirms contact-person management, but field composition, cardinality and lifecycle are unresolved by Q-010. No physical columns or DTO are prescribed until that decision.
-
-### ClientGrantProjection
-
-owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. This is a read-only projection of Access Management. Only ACTIVE projects clientFlag=true; REVOKING/REVOKED/PENDING_AUDIT project false. It is never an authorization source.
+Модель находится в [06.20 — Counterparty Service](20-business-services-data-model.md#counterparty-service).
 
 ## 7. Неразрешённые детали физической модели
 
@@ -273,31 +226,12 @@ owner_organization_id, client_organization_id, grant_id, grant_state, access_ver
 
 ## 7A. Contract Service
 
-### Contract
+<a id="contract"></a>
+<a id="contractparty-и-contractpartysnapshot"></a>
+<a id="contractrepresentative-и-contractsignatory"></a>
+<a id="contractterms"></a>
+<a id="contractresponsible"></a>
+<a id="contractdocumentreference"></a>
+<a id="contracthistory"></a>
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (explicitly selected from the parties; no automatic default), internal_number (nullable until signing; owner-editable), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable), actual_termination_date, status, signed_at (nullable until SIGNED), customer_organization_id, executor_organization_id, contract_version, approval_revision, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
-
-### ContractParty и ContractPartySnapshot
-
-ContractParty: contract_party_id, contract_id, party_organization_id, party_role (CUSTOMER/EXECUTOR). ContractPartySnapshot сохраняет реквизиты обеих сторон на момент подписания; снимки неизменяемы после SIGNED. Поля снимка ограничиваются реквизитами, реально отражёнными в договоре (W139).
-
-### ContractRepresentative и ContractSignatory
-
-Отдельные предметные группы сведений представителей и подписантов по сторонам (W138). Это данные договора, не реестр физических лиц и не проверка юридических полномочий. Не добавлять неподтверждённые атрибуты.
-
-### ContractTerms
-
-contract_id, предмет и основные условия договора, включая состав работ/услуг, если входит в предмет (W140). Детальная типизированная схема не расширяется без функционального основания.
-
-### ContractResponsible
-
-contract_id, party_role, employee_id, assigned_at. По одной основной записи на договорную сторону; назначение замораживается после запуска согласования; Workforce подтверждает принадлежность Employee к стороне и действующее кадровое основание. Межсервисного FK нет.
-
-### ContractDocumentReference
-
-contract_document_reference_id, contract_id, document_card_id, linked_by_user_id, linked_at. document_card_id принадлежит Document Registry; повторная связь одной пары не создаёт дубликат.
-
-### ContractHistory
-
-history_id, contract_id, change_type, previous_status, new_status, initiated_by_user_id, operation_id, occurred_at, change_context. Append-only история; не заменяет Independent Audit.
-
+Модель находится в [06.20 — Contract Service](20-business-services-data-model.md#contract-service).

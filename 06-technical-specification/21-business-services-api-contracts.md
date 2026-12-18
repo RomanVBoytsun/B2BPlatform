@@ -1,112 +1,49 @@
-# 06.21. Проект API-контрактов хозяйственных и коммуникационных сервисов
+# 06.21. API-контракты хозяйственных и коммуникационных сервисов
 
-Статус: проект для согласования. Маршруты — технические предложения в едином стиле /api/v1; перед реализацией переносятся в OpenAPI и сверяются с FR/ADR. Не вводить операции сверх функционального объёма.
+Методы, маршруты, operationId, DTO, заголовки и ответы описываются в OpenAPI 3.1 drafts. Операции и способы взаимодействия сверяются с FR/AC, ADR и сервисными спецификациями по [06.34](34-api-event-data-verification-plan.md). Не вводить операции сверх согласованного объёма.
 
 ## 1. Counterparty Service
 
-| Method | Path | Операция |
-|---|---|---|
-| GET | /api/v1/counterparties | Локальный реестр, поиск и фильтры |
-| POST | /api/v1/counterparties | Создать локальную карточку |
-| GET | /api/v1/counterparties/{counterpartyId} | Получить локальную карточку |
-| PATCH | /api/v1/counterparties/{counterpartyId} | Изменить разрешённые локальные сведения |
-| POST | /api/v1/counterparties/{counterpartyId}/identity-link | Связать с подтверждённой Organization |
-| GET | /api/v1/counterparties/{counterpartyId}/global-details | Получить подтверждённые глобальные сведения |
-| GET | /api/v1/counterparties/{counterpartyId}/contracts | Связанные договоры в доступном scope |
-| GET | /api/v1/counterparties/{counterpartyId}/documents | Связанные карточки документов |
+[OpenAPI](openapi/counterparty-service.v1.yaml) · [06.S06](16-counterparty-service.md)
 
-organization_id определяется сервером из текущего контекста. До сопоставления локальные регистрационные данные редактируемы в пределах FR; после сопоставления глобальные реквизиты доступны только для чтения. Признак Клиент меняется только согласованным ClientGrant процессом.
+Глобальные сведения принадлежат Organization, признак Клиент — проекция состояния ClientGrant. Организационный scope определяется сервером.
 
 ## 2. Contract Service
 
-| Method | Path | Операция |
-|---|---|---|
-| GET | /api/v1/contracts | Реестр/поиск |
-| POST | /api/v1/contracts | Создать проект договора организации перевозок |
-| GET | /api/v1/contracts/{contractId} | Получить карточку |
-| PATCH | /api/v1/contracts/{contractId} | Изменить разрешённые поля в допустимом состоянии |
-| POST | /api/v1/contracts/{contractId}/submit-for-approval | Запустить согласование |
-| POST | /api/v1/contracts/{contractId}/approval-result | Применить результат обеих сторон от Workflow |
-| POST | /api/v1/contracts/{contractId}/mark-signed | Зафиксировать внешний факт подписания |
-| POST | /api/v1/contracts/{contractId}/complete | Завершить договор |
-| POST | /api/v1/contracts/{contractId}/cancel | Отменить до подписания |
-| GET | /api/v1/contracts/{contractId}/history | Получить доступную историю |
-| POST | /api/v1/contracts/{contractId}/document-registration | Зарегистрировать карточку документа через Document Registry и сохранить связь с договором (FR-047) |
-| GET | /api/v1/contracts/{contractId}/documents | Получить связанные карточки документов в разрешённой области |
+[OpenAPI](openapi/contract-service.v1.yaml) · [06.S07](17-contract-service.md)
 
-Contract Service проверяет статус и права. Workflow не обновляет Contract DB напрямую. Внешний юридический номер, источник и дата регистрируются в Document Registry; Contract API представляет их как read-only данные из сервиса-владельца и не принимает/не хранит их самостоятельно. Изменения после запуска согласования ограничиваются согласованной моделью версий карточки; точное правило требуется утвердить до реализации.
+Contract владеет карточкой, внутренним номером, историей и связями с документами. Правила изменения номера до подписания — ADR-145; результат согласования поступает от Workflow через внутренний контракт.
 
 ## 3. Document Registry Service
 
-| Method | Path | Операция |
-|---|---|---|
-| GET | /api/v1/documents | Реестр/поиск карточек в разрешённой области |
-| POST | /internal/api/v1/documents | Закрытая операция Contract Service для создания учётной карточки в рамках FR-047 |
-| GET | /api/v1/documents/{documentId} | Получить карточку |
-| POST | /api/v1/external-legal-numbers | Зарегистрировать внешний номер, источник и дату для договорного объекта |
-| GET | /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId} | Получить список внешних номеров, источника и даты для организации из Actor Context |
-| GET | /internal/api/v1/documents/{documentId}/reference-check | Проверить существование и доступность карточки для Contract |
+[OpenAPI](openapi/document-registry-service.v1.yaml) · [06.S08](18-document-registry-service.md)
 
-Для FR-047 Contract Service координирует сквозную регистрацию: проверяет договор и права, вызывает POST `/internal/api/v1/documents` с Idempotency-Key и проверяемым Actor Context, получает document_id, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после сохранения связи. При частичном сбое повторяется незавершённый шаг; повтор создания с тем же ключом возвращает исходный document_id. Распределённая транзакция и компенсационное удаление карточки не используются.
+FR-047: Contract координирует создание карточки и сохранение связи с договором двумя локальными транзакциями. Повтор создания с тем же Idempotency-Key возвращает исходный document_id; полный успех только после сохранения ссылки, компенсационное удаление не используется. Внешние номера FR-049 регистрируются от имени подтверждённой стороны на основании minimal registration-reference API сервисов-владельцев договора; вид объекта определяется сервером, Actor Context проверяется. Номера и даты принадлежат Document Registry и не дублируются в Contract или Participation.
 
-Перед регистрацией/чтением внешнего номера Document Registry подтверждает целевой объект через минимальные внутренние операции владельцев:
-- Contract: `GET /internal/api/v1/contracts/{contractId}/registration-reference`;
-- Participation & Accession: `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference`.
-
-Владелец возвращает только идентификатор объекта, подтверждённый тип и обе стороны договора: Contract — customerOrganizationId/executorOrganizationId; Participation & Accession — ownerOrganizationId/joiningOrganizationId. Вызов выполняется с service identity; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Document Registry проверяет, что организация Actor Context совпадает с одной из сторон; она становится организацией-регистратором внешнего номера. Клиентский documentType для внешнего номера не принимается.
-
-Document Registry владеет карточками документов и внешними юридическими номерами. Contract Service владеет ContractDocumentReference; Participation & Accession и Contract не хранят авторитетную копию внешнего юридического номера.
 ## 4. Workflow & Approval Service
 
-| Method | Path | Операция |
-|---|---|---|
-| POST | /internal/api/v1/approval-processes | Запустить фиксированный процесс по Contract |
-| GET | /api/v1/approval-processes/{processId} | Получить состояние процесса в разрешённом scope |
-| GET | /api/v1/approval-processes/{processId}/my-route | Получить только маршрут своей стороны |
-| GET | /api/v1/approval-processes/{processId}/my-steps | Получить шаги, доступные текущему пользователю |
-| POST | /api/v1/approval-steps/{stepId}/decisions | Принять решение по активному шагу |
-| POST | /internal/api/v1/approval-processes/{processId}/cancel | Закрыть процесс по допустимому основанию |
-| POST | /internal/api/v1/approval-processes/{processId}/contract-result | Передать итог владельцу договора |
+[OpenAPI](openapi/workflow-approval-service.v1.yaml) · [06.S09](19-workflow-approval-service.md) · [06.29](29-workflow-execution-specification.md)
 
-Решение содержит тип и комментарий; дата устанавливается сервером. participant_user_id определяется из аутентифицированного субъекта, не доверяется телу запроса.
+Решения фиксирует Workflow; итоговый статус договора меняет Contract. Внутренние переходы и публикация результатов не являются дополнительными публичными маршрутами.
 
 ## 5. Workspace Service
 
-| Method | Path | Операция |
-|---|---|---|
-| GET | /api/v1/workspace/dashboard | Персональная стартовая панель |
-| GET | /api/v1/workspace/tasks | Очередь доступных задач |
-| GET | /api/v1/workspace/tasks/{taskId} | Контекст задачи |
-| POST | /internal/api/v1/workspace/task-projections | Идемпотентное обновление проекции по событию |
+[OpenAPI](openapi/workspace-service.v1.yaml) · [06.S10](20-workspace-service.md)
 
-Решение по задаче отправляется в Workflow API; TaskProjection напрямую не меняет предметный результат.
+Задачи — проекции. Решение по задаче направляется в Workflow, не меняет предметный результат непосредственно.
 
 ## 6. Communication Service
 
-| Method | Path | Операция |
-|---|---|---|
-| GET | /api/v1/chats | Доступные диалоги |
-| POST | /api/v1/chats | Создать диалог при наличии основания |
-| GET | /api/v1/chats/{chatId} | Получить доступный диалог |
-| GET | /api/v1/chats/{chatId}/messages | Получить текстовую историю |
-| POST | /api/v1/chats/{chatId}/messages | Отправить текстовое сообщение |
-| GET | /api/v1/notifications | Персональный центр уведомлений |
-| POST | /api/v1/notifications/{notificationId}/read | Отметить прочитанным |
-| POST | /api/v1/notifications/{notificationId}/processed | Зафиксировать обработку, если предусмотрено FR |
-| POST | /internal/api/v1/notifications/delivery-retries | Повторить неуспешную доставку |
+[OpenAPI](openapi/communication-service.v1.yaml) · [06.S11](21-communication-service.md)
 
-Каждое чтение/отправка межорганизационного чата повторно проверяет доступ. Содержимое сообщений не попадает в технические логи. Уведомление не заменяет проверку доступа к исходному объекту.
+Актуальные права проверяются при чтении и отправке межорганизационного сообщения и при переходе от уведомления к исходному объекту. Содержимое сообщений не записывается в технические логи.
 
 ## 7. Independent Audit Service
 
-| Method | Path | Операция |
-|---|---|---|
-| POST | /internal/api/v1/audit-events | Принять событие от доверенного producer |
-| GET | /api/v1/audit-events | Поиск аудита для уполномоченного пользователя |
-| GET | /api/v1/audit-events/{eventId} | Получить доступную запись |
+[OpenAPI](openapi/independent-audit-service.v1.yaml) · [06.S12](22-independent-audit-service.md)
 
-Публичное чтение требует отдельного разрешения; producer identity проверяется сервисным токеном. API изменения/удаления принятой записи не существует.
+Приём события аутентифицирует producer; чтение требует соответствующих полномочий. API изменения/удаления принятой записи отсутствует.
 
 ## 8. Требования к OpenAPI
 
-Каждая операция должна иметь request/response schema, обязательность, ограничения, enum, auth, permission, scope, полный набор ошибок, Idempotency-Key для повторяемых команд, optimistic concurrency для редактирования, события Outbox и аудит. Эти маршруты являются проектом, а не уже опубликованными endpoint.
+Общие правила маршрутов, заголовков, схем, безопасности, ошибок, идемпотентности, конкурентности и связи с событиями — [06.03](03-api-requirements.md), [06.07](07-api-contract-design.md). Функциональная трассировка — [06.15](15-api-operation-inventory.md); план проверки — [06.34](34-api-event-data-verification-plan.md).

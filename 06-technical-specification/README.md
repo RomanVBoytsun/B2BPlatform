@@ -56,15 +56,15 @@
 | [10. Модель полномочий](10-authorization-and-access-matrix.md) | Организационные роли и базовые правила доступа |
 | [11. Каталог UI](11-ui-screen-and-state-catalog.md) | Области, экраны и общие состояния |
 | [12. Каталог уведомлений](12-notification-event-catalog.md) | Категории W190–W197 и правила доставки |
-| [13. Контракты предметных сущностей](13-domain-entity-contracts.md) | Логические модели |
+| [13. Контракты предметных сущностей](13-domain-entity-contracts.md) | Предметные сущности, владельцы и межсервисные связи |
 | [14. Каталог состояний](14-state-transition-catalog.md) | Жизненные циклы и переходы |
 | [15. Каталог API-операций](15-api-operation-inventory.md) | Трассировка FR к операциям |
 | [16. Матрица NFR](16-nfr-verification-matrix.md) | Методы проверки нефункциональных требований |
 | [17. Модель данных базовых сервисов](17-core-services-data-model.md) | Organization, Participation, Tenant, Workforce, Access |
-| [18. API базовых сервисов](18-core-services-api-contracts.md) | Проектные маршруты первых пяти сервисов |
+| [18. API базовых сервисов](18-core-services-api-contracts.md) | Ссылки на OpenAPI и требования к API базовых сервисов |
 | [19. Тесты базовых сервисов](19-core-service-test-cases.md) | Сценарии первых пяти сервисов |
-| [20. Модель данных хозяйственных сервисов](20-business-services-data-model.md) | Contract, Document, Workflow, Workspace, Communication, Audit |
-| [21. API хозяйственных сервисов](21-business-services-api-contracts.md) | Проектные маршруты остальных сервисов |
+| [20. Модель данных хозяйственных сервисов](20-business-services-data-model.md) | Counterparty, Contract, Document, Workflow, Workspace, Communication, Audit |
+| [21. API хозяйственных сервисов](21-business-services-api-contracts.md) | Ссылки на OpenAPI и требования к API остальных сервисов |
 | [22. Матрица межсервисных контрактов](22-cross-service-contract-matrix.md) | Владельцы данных и взаимодействия |
 | [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Сценарии остальных сервисов |
 | [25. Каталог событий](25-event-catalog-and-schemas.md) | Общий envelope и каталог событий |

@@ -104,25 +104,14 @@ Workforce инициирует команду Keycloak и фиксирует р�
 
 ## 4. Логическая модель данных
 
-### Person
-Идентификатор физического лица и только те атрибуты, которые подтверждены FR/ADR. Дополнительные идентификационные документы и персональные поля не вводятся без функционального основания.
+<a id="person"></a>
+<a id="employee"></a>
+<a id="position"></a>
+<a id="employment"></a>
+<a id="user"></a>
+<a id="externalidentitylink--account-reference"></a>
 
-### Employee
-employee_id, organization_id, surname, given_name, patronymic (nullable), email, phone, person_id (nullable), created_at, updated_at. Employee принадлежит одной организации в рамках своей кадровой записи.
-
-### Position
-position_id, organization_id, name, created_at, updated_at. Переименование сохраняет position_id.
-
-### Employment
-employment_id, employee_id, organization_id, position_id, effective_from, effective_to (nullable), created_at. Исторические периоды сохраняются; повторное трудоустройство создаёт новую запись. Неподтверждённая уникальность одного текущего Employment не вводится.
-
-### User
-user_id и системные временные отметки. User не смешивается с Employee или Account. Его связь с Person и организационными основаниями фиксируется только по подтверждённым правилам ADR-010/130; дополнительные кардинальности не вводятся.
-
-### ExternalIdentityLink / Account reference
-ExternalIdentityLink связывает user_id, issuer, subject и внешнюю идентичность Keycloak; issuer+subject уникальны. Account reference хранит внешний account identifier и синхронизируемое состояние ACTIVE/BLOCKED/TERMINATED/REPLACED, даты и ссылку на Person в объёме, необходимом для проверки FR-009. Пароли, хеши, токены и сессии не хранятся.
-
-Одна действующая Account на Person обеспечивается атомарной проверкой и уникальным ограничением локального реестра Account reference. Это не вводит уникальность Person–User.
+Детальный состав Person, Employee, Position, Employment, User, Account reference и ExternalIdentityLink — [06.17](17-core-services-data-model.md#5-workforce--identity-link-service). Правила FR-009 для одной текущей Account (ACTIVE/BLOCKED) и независимость Person–User определены в разделе 2.
 
 ## 5. API
 

@@ -103,39 +103,11 @@ DECOMMISSIONED — отдельное состояние окончательн�
 
 ## 7. Логическая модель данных
 
-### Tenant
+<a id="tenant"></a>
+<a id="tenantdatabaseplacement"></a>
+<a id="provisioningoperation"></a>
 
-| Поле | Правило |
-|---|---|
-| tenant_id | Постоянный UUID |
-| organization_id | Глобальная Organization; уникален в каталоге |
-| tenant_type | CLIENT / USER |
-| tenant_state | CREATING / ACTIVE / TERMINATED / DECOMMISSIONED |
-| setup_state | NOT_STARTED / IN_PROGRESS / READY |
-| created_at / updated_at | timestamptz UTC |
-| activated_at | Фиксируется при переходе в ACTIVE |
-| terminated_at | Фиксируется при TERMINATED |
-| decommissioned_at | Фиксируется при DECOMMISSIONED |
-| version | Concurrency token |
-
-### TenantDatabasePlacement
-
-| Поле | Правило |
-|---|---|
-| placement_id | UUID |
-| tenant_id | Внутренний FK к Tenant |
-| organization_id | Organization ID для пары Б3 |
-| service_id | Код микросервиса |
-| database_name | Физическое имя БД, вычисленное сервером |
-| placement_state | PROVISIONING / READY / MAINTENANCE / FAILED |
-| last_operation_id | Идентификатор операции provisioning |
-| created_at / updated_at | timestamptz UTC |
-
-Уникальность: одна актуальная запись на пару organization_id + service_id. Секреты, connection strings, адреса серверов и версия EF Core миграций в каталоге не хранятся. Источник версии схемы — таблица миграций в соответствующей БД.
-
-### ProvisioningOperation
-
-Фиксирует координирующую операцию подготовки: operation_id, tenant_id, состояние, время начала/завершения и безопасную диагностическую причину ошибки. Детали попыток технического исполнителя принадлежат соответствующему provisioning component.
+Детальный состав Tenant, TenantDatabasePlacement и ProvisioningOperation, ограничения целостности и границы хранения — [06.17](17-core-services-data-model.md#4-tenant-lifecycle-service). Предметные состояния и переходы описаны выше.
 
 ## 8. API
 

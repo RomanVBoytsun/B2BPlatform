@@ -1,24 +1,78 @@
 # 06.20. Детализированная модель данных хозяйственных и коммуникационных сервисов
 
+Общие типы и соглашения — [06.17](17-core-services-data-model.md#1-общие-соглашения). Физические модели — [06.26](26-postgresql-physical-model-standard.md).
+
+<a id="contract-service"></a>
+
 ## 1. Contract Service
 
-Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); owner_organization_id (явно выбирается при создании из двух сторон); internal_number (nullable до SIGNED); name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; signed_at; executor_organization_id; customer_organization_id; contract_version; approval_revision; created_at; updated_at.
+### Contract
 
-Внешний юридический номер договора, его источник и дата принадлежат Document Registry по FR-049. Contract Service не хранит их авторитетную копию; значение для карточки договора получает как read-only представление из Document Registry. Contract содержит owner_organization_id — явно назначенную организацию-владельца среди сторон (обычно Исполнитель). Один internal_number принадлежит владельцу: может отсутствовать до подписания, вводится/изменяется только владельцем и обязателен при SIGNED; после подписания неизменяем.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (explicitly selected from the parties; no automatic default), internal_number (nullable до SIGNED, изменяется только владельцем до подписания, обязателен и неизменяем при SIGNED), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable; отсутствие означает бессрочность), actual_termination_date (nullable), status, signed_at (nullable until SIGNED), customer_organization_id, executor_organization_id, contract_version, approval_revision, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
 
-Дополнительно обязательны договорные роли сторон Заказчик/Исполнитель, представители, подписанты, снимки реквизитов обеих сторон на момент подписания, предмет и основные условия, основной ответственный сотрудник каждой стороны (FR-044). Вложенные группы данных моделируются структурированными объектами; не сохранять их как произвольный JSON без отдельного обоснования.
+### ContractParty и ContractPartySnapshot
 
-ContractPartySnapshot хранит реквизиты стороны, отражённые в договоре на момент подписания; создаётся в одной транзакции с фиксацией SIGNED и после подписания неизменяем. ContractTerms, ContractRepresentative, ContractSignatory и ContractResponsible замораживаются после запуска согласования; все подписанные данные защищаются от изменения. ContractResponsible связывает сторону договора с employee_id ответственного сотрудника этой стороны. Нельзя назначить сотрудника другой стороны без её полномочий.
+ContractParty: contract_party_id, contract_id, party_organization_id, party_role (CUSTOMER/EXECUTOR). ContractPartySnapshot хранит идентификатор стороны, роль, минимально необходимый набор реквизитов и время фиксации; сохраняет реквизиты обеих сторон на момент подписания; снимки создаются в одной локальной транзакции с SIGNED и неизменяемы после SIGNED. Поля снимка ограничиваются реквизитами, реально отражёнными в договоре (W139).
+
+### ContractRepresentative и ContractSignatory
+
+Отдельные предметные группы сведений представителей и подписантов по сторонам (W138). Это данные договора, не реестр физических лиц и не проверка юридических полномочий. Не добавлять неподтверждённые атрибуты.
+
+ContractTerms, ContractRepresentative, ContractSignatory и ContractResponsible замораживаются после запуска согласования; после SIGNED весь подписанный состав защищён от изменений. Вложенные группы моделируются структурированными объектами, не произвольным JSON без обоснования.
+
+### ContractTerms
+
+contract_id, предмет и основные условия договора, включая состав работ/услуг, если входит в предмет (W140). Детальная типизированная схема не расширяется без функционального основания.
+
+### ContractResponsible
+
+contract_id, party_role, employee_id, assigned_at. По одной основной записи на договорную сторону; назначение замораживается после запуска согласования; Workforce подтверждает принадлежность Employee к стороне и действующее кадровое основание. Межсервисного FK нет.
+
+### ContractDocumentReference
+
+contract_document_reference_id, contract_id, document_card_id, linked_by_user_id, linked_at. document_card_id принадлежит Document Registry; повторная связь одной пары не создаёт дубликат.
+
+### ContractHistory
+
+history_id, contract_id, change_type, previous_status, new_status, initiated_by_user_id, operation_id, occurred_at, change_context. Append-only история; изменение internal_number фиксирует инициатора, прежнее и новое значение в минимальном контексте без дублирования всего договора; не заменяет Independent Audit.
+
+## Counterparty Service
+
+### LocalCounterparty
+
+counterparty_id, owner_organization_id, organization_id (nullable until confirmed link), local_name, country_code, registration_numbers, legal_address, postal_address, responsible_employee_id (ссылка на Employee владельца данных), internal_comment, created_at, updated_at, version.
+
+- owner_organization_id is assigned from verified server-side context.
+- organization_id is set only after successful Organization Service lookup; Organization exists only after manual identity decision FR-003.
+- after linking, global legal/registration details are read-only from Organization Service.
+- local uniqueness by owner_organization_id + organization_id is not imposed until Q-010 is resolved.
+- no bank details.
+
+### CounterpartyContractReference
+
+counterparty_contract_reference_id, counterparty_id, contract_id, created_at. contract_id is an external Contract Service identifier; no cross-service FK.
+
+### CounterpartyDocumentReference
+
+counterparty_document_reference_id, counterparty_id, document_card_id, created_at. document_card_id is an external Document Registry identifier; no cross-service FK.
+
+### ContactPerson
+
+FR-033 confirms contact-person management, but field composition, cardinality, lifecycle and access rules are unresolved by Q-010. No physical columns or DTO are prescribed until that decision.
+
+### ClientGrantProjection
+
+owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. This is a read-only projection of Access Management. Only ACTIVE projects clientFlag=true; REVOKING/REVOKED/PENDING_AUDIT project false. It is never an authorization source.
 
 ## 2. Participation & Accession Service
 
-AccessionAgreement содержит идентификатор, owner_organization_id, joining_organization_id, даты и состояние договора. Один internal_number договора присоединения принадлежит Владельцу платформы; может отсутствовать до signed_at, вводится/изменяется только уполномоченным сотрудником Владельца и обязателен при подписании; после signed_at неизменяем. Значение хранится в AccessionAgreement в собственной БД Participation & Accession. Внешние юридические номера, источники и даты принадлежат Document Registry и возвращаются коллекцией текущей стороны без авторитетного хранения в Participation.
+Модель ведётся в [06.17](17-core-services-data-model.md#accessionagreement).
 
 ## 3. Document Registry Service
 
-DocumentCard — агрегат учётной карточки. Содержит идентификатор, вид документа, номер исходного документа (если применимо), дату, автора/отправителя, организацию-владельца, статус и ответственного сотрудника. FR-047 перечисляет состав реквизитов, но не устанавливает обязательность каждого пользовательского поля; до уточнения по S08-Q02 их nullable/required не выводится из чернового DDL. Идентификатор и владелец задаются системой.
+DocumentCard — агрегат учётной карточки: document_id, document_type, document_number (номер исходного документа, если применимо), document_date, author_sender, owner_organization_id, status, responsible_employee_id. document_number не является внутренним номером договора или внешним юридическим номером FR-049. FR-047 перечисляет состав реквизитов, но не устанавливает обязательность каждого пользовательского поля; до уточнения по S08-Q02 их nullable/required не выводится из чернового DDL. Идентификатор и владелец задаются системой.
 
-ExternalLegalNumber — зарегистрированное значение, принадлежащее Document Registry и привязанное к подтверждённому договорному объекту. Внешний номер, источник и пользовательская дата внешнего номера (`externalNumberDate` / `external_number_date`) регистрируются вручную от имени одной из сторон; системная дата создания записи (`created_at`) хранится отдельно. Организация-регистратор определяется из Actor Context и проверяется по обеим сторонам, возвращённым сервисом-владельцем. document_type выводится сервером из подтверждённого типа объекта. Уникальность действует в пределах организации-регистратора, вида документа и внешнего номера (FR-049). Дополнительное ограничение по числу номеров одного договорного объекта не вводится: разные стороны и один регистратор могут иметь разные внешние номера, если они не нарушают ключ уникальности FR-049.
+ExternalLegalNumber — зарегистрированное значение: external_number_id, registered_object_type, registered_object_id, registering_organization_id, document_type, external_number, source, external_number_date, created_at. Принадлежит Document Registry и привязано к подтверждённому договорному объекту, не обязательно к отдельной DocumentCard. Отдельная операция изменения/замены не предусмотрена. Внешний номер, источник и пользовательская дата внешнего номера (`externalNumberDate` / `external_number_date`) регистрируются вручную от имени одной из сторон; системная дата создания записи (`created_at`) хранится отдельно. Организация-регистратор определяется из Actor Context и проверяется по обеим сторонам, возвращённым сервисом-владельцем. document_type выводится сервером из подтверждённого типа объекта. Уникальность действует в пределах организации-регистратора, вида документа и внешнего номера (FR-049). Дополнительное ограничение по числу номеров одного договорного объекта не вводится: разные стороны и один регистратор могут иметь разные внешние номера, если они не нарушают ключ уникальности FR-049.
 
 Связь с договором принадлежит Contract Service (ContractDocumentReference); Document Registry не хранит contract_id как авторитетное поле и не дублирует связь. Contract Service координирует сквозную регистрацию по FR-047: создание DocumentCard в Document Registry, затем сохранение ContractDocumentReference в своей БД. Обе операции идемпотентны и локально транзакционны; распределённой транзакции нет. Межсервисные ссылки не оформляются межбазовыми FK.
 

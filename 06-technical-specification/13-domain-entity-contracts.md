@@ -1,152 +1,51 @@
 # 06.13. Логические контракты предметных сущностей
 
-## Статус
-
-Рабочая логическая модель, построенная по FR-001–FR-062. Она фиксирует подтверждённые поля и разделение источников. Это не физическая ER-модель и не SQL DDL. Для каждого атрибута тип БД, длина, nullable, индексы и ограничения должны быть перенесены в модель владельца данных и проверены по стандарту.
+Предметные сущности, их владельцы и связи между сервисами определены ниже. Детализированный состав атрибутов и ограничения ведутся в [06.17 — модель данных базовых сервисов](17-core-services-data-model.md) и [06.20 — модель данных хозяйственных и коммуникационных сервисов](20-business-services-data-model.md); жизненные циклы — в [06.14](14-state-transition-catalog.md). Физические модели подчиняются [06.26](26-postgresql-physical-model-standard.md). Межсервисные ссылки не являются межбазовыми FK.
 
 ## Organization — глобальная организация
 
-Владелец: Organization Service.
-
-| Атрибут | Источник/назначение | Правило |
-|---|---|---|
-| organization_id | Постоянный идентификатор | Присваивается при создании, неизменяемый |
-| subject_type | Тип субъекта | Юридическое лицо или ИП в границах прототипа |
-| country_code | Страна регистрации | Для прототипа российские организации и ИП |
-| registration_key | ОГРН или ОГРНИП | Основной ключ идентификации |
-| inn | ИНН | Неизменяем после регистрации |
-| legal_name | Наименование | Организация может изменять |
-| legal_address | Юридический адрес | Организация может изменять |
-| identity_verification | Результат первичной проверки | Включает результат и ответственного сотрудника |
-| identity_match_decision | Решение о сопоставлении | Только ручное решение уполномоченного сотрудника Владельца |
-
-Основание: FR-001–004. Тип субъекта, страна, registration_key, ИНН и organization_id не редактируются после регистрации; наименование и юридический адрес редактируются организацией. Неоднозначное совпадение не создаёт автоматическую связь.
+Organization Service владеет глобальной идентичностью организации и юридическими реквизитами. Другие сервисы используют organization_id, а не самостоятельные авторитетные копии глобальных данных. Атрибуты и неизменяемые идентификаторы — [06.17, Organization](17-core-services-data-model.md#organization).
 
 ## IdentityRegistrationRequest, VerificationRecord и IdentityMatchDecision
 
-Владелец: Organization Service. Эти записи сохраняют процесс рассмотрения идентичности отдельно от глобальной Organization.
-
-### IdentityRegistrationRequest
-
-Содержит идентификатор запроса, тип субъекта, страну регистрации, регистрационный ключ, ИНН, наименование, юридический адрес и время создания. Состав основан на FR-001–004; дополнительные контактные и персональные поля не добавляются без функционального основания.
-
-### VerificationRecord
-
-Содержит идентификатор проверки, идентификатор запроса, результат, внутренний User ID ответственного сотрудника Владельца и время проверки. Это запись факта первичной проверки, а не решение о регистрации или сопоставлении.
-
-### IdentityMatchDecision
-
-Содержит идентификатор решения, идентификатор запроса, вид ручного решения, выбранный organization_id при сопоставлении с существующей записью, итоговый organization_id, ответственного внутреннего User ID и время решения. История решений не перезаписывается. Автоматическое связывание и слияние запрещены.
-
-### IdentityMatchCandidate
-
-Временный результат поиска по регистрационному ключу для ручного рассмотрения. Кандидат не является подтверждённой связью и не создаёт Organization.
+Organization Service разделяет запрос на рассмотрение, факт первичной проверки и ручное решение. IdentityMatchCandidate — результат поиска, не подтверждённая связь. Глобальная Organization создаётся только на подтверждённом основании FR-001/003. Связь локальной карточки не устанавливается автоматически. Модель — [06.17](17-core-services-data-model.md#identityregistrationrequest).
 
 ## LocalCounterparty, references и ClientGrantProjection
 
-Владелец локальных карточек: Counterparty Service; каждая карточка принадлежит конкретному owner_organization_id.
-
-**LocalCounterparty** содержит подтверждённые FR-032–034 сведения: counterparty_id, owner_organization_id, nullable organization_id после подтверждённого связывания, local_name, country_code, registration_numbers, legal_address, postal_address, responsible_employee_id, internal_comment и системные даты/версию. Банковские реквизиты исключены.
-
-После связывания глобальные юридические/регистрационные сведения читаются из Organization Service и не становятся независимой редактируемой копией. Точный состав дополнительных локальных хозяйственных сведений и контактных лиц остаётся в Q-010.
-
-**CounterpartyContractReference** — связь counterparty_id ↔ contract_id. Статус и содержание договора принадлежат Contract Service; межсервисного FK нет.
-
-**CounterpartyDocumentReference** — связь counterparty_id ↔ document_card_id. Карточка документа принадлежит Document Registry; межсервисного FK нет.
-
-**ContactPerson** — предметная область подтверждена FR-033, но поля, множественность и жизненный цикл не определены. Не материализовать неподтверждённые атрибуты до решения Q-010.
-
-**ClientGrantProjection** — read-only проекция Access Management: owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. Counterparty не владеет Grant и не использует проекцию как разрешение. clientFlag отображается как действующий только при ACTIVE.
-
-Уникальность локальной карточки по паре owner_organization_id + organization_id не устанавливается до решения Q-010. Карточки разных Исполнителей независимы даже при одной глобальной Organization.
+Counterparty Service владеет локальной карточкой и ссылками на договоры и документы. После подтверждённого связывания с Organization глобальные юридические сведения читаются из Organization Service. ClientGrantProjection — read-only представление доступа; источником полномочий остаётся Access Management. Карточки разных Исполнителей независимы даже при одной глобальной Organization. Модель — [06.20](20-business-services-data-model.md#counterparty-service).
 
 ## Person, Employee, Employment и Position
 
-Владелец: Workforce & Identity Link Service.
-
-- **Person** — физическое лицо; атрибуты ограничиваются подтверждёнными FR/ADR. Дополнительные идентификационные документы не вводятся.
-- **Employee** — кадровая запись конкретной организации: employee_id, organization_id, surname, given_name, patronymic (nullable), email, phone, person_id (nullable), created_at, updated_at. Контакты не требуют подтверждения.
-- **Employment** — отдельный период трудовой принадлежности и должности: employment_id, employee_id, organization_id, position_id, effective_from, effective_to (nullable), created_at. Повторное трудоустройство создаёт новый период; история не перезаписывается. Уникальность одного текущего Employment не вводится без основания FR/ADR.
-- **Position** — position_id, organization_id, name, created_at, updated_at. Переименование сохраняет position_id и существующие назначения.
-- Статус Employee вычисляется по наличию действующего Employment: «Работает»/«Уволен»; отдельное редактируемое поле статуса не вводится.
+Workforce & Identity Link Service разделяет физическое лицо, кадровую запись конкретной организации, период трудовой принадлежности и должность. Статус Employee вычисляется из действующего Employment; завершённые периоды сохраняются. Модель — [06.17](17-core-services-data-model.md#person).
 
 ## User, Account и ExternalIdentityLink
 
-Владелец внутренних User и связей с внешней идентичностью — Workforce & Identity Link Service. Keycloak владеет внешней Account и аутентификационными секретами/сессиями.
-
-- **User** — внутренний субъект платформы; не является Employee или Account.
-- **Account** — внешняя учётная запись Keycloak. В Workforce хранится только внешний идентификатор и синхронизируемое состояние/ссылка, необходимые для FR-009/010/016; пароли, хеши, токены и сессии не хранятся.
-- **ExternalIdentityLink** — user_id, issuer, subject; issuer+subject уникальны и связываются только после проверки OIDC-токена.
-- FR-009: у одного Person не более одной действующей Account. Прекращённые Account сохраняются; новая действующая Account допускается после прекращения предыдущей.
-- Ограничение FR-009 не устанавливает кардинальность Person–User. Иные кардинальности не выводятся сверх ADR-010/130.
-- Не каждый Employee обязан иметь User/Account. Пользователь-Клиент не получает фиктивную кадровую запись.
-- Связь Person–Employee–User создаётся только на подтверждённых основаниях. Сложная мульти-идентичность/мульти-профиль не входит в прототип.
+User — внутренний субъект платформы, Account — внешняя учётная запись Keycloak; связь идентичности принадлежит Workforce & Identity Link. Не каждый Employee имеет User/Account; пользователь-Клиент не получает фиктивную кадровую запись. Ограничение FR-009: не более одной текущей Account (ACTIVE или BLOCKED) на Person, без установления кардинальности Person–User. Модель — [06.17](17-core-services-data-model.md#account-reference-и-externalidentitylink).
 
 ## Role, Permission, RolePermission и RoleAssignment
 
-Владелец: Access Management Service.
-
-- **Role** — системная роль платформы. Для Этапа 0 каталог содержит Администратор, Руководитель, Сотрудник.
-- **Permission** — системное атомарное разрешение, выражающее действие над ресурсом. Каталог принадлежит платформе и не редактируется организациями.
-- **RolePermission** — фиксированная связь системной роли с permissions; точное наполнение утверждается Заказчиком до реализации.
-- **RoleAssignment** — назначение системной роли внутреннему User в организационном scope с состоянием PENDING_AUDIT/ACTIVE/REVOKING/REVOKED и историей временных отметок.
-
-Для Этапа 0 организационные роли и индивидуальные permissions не реализуются. Перспективная модель должна допускать отдельный слой RoleDefinition организации и его связи с системным Permission, не смешивая пользовательские определения с системным каталогом. Это направление последующих этапов, а не действующая функция.
-
+Access Management владеет системным каталогом полномочий и назначениями ролей; Workforce использует только read-only представление. Модель — [06.17](17-core-services-data-model.md#permission-catalog), матрица ролей — [06.27](27-permission-catalog-proposal.md).
 
 ## AccessionAgreement и Participation
 
-Владелец: Participation & Accession Service. Договор присоединения и период участия — разные сущности.
-
-**AccessionAgreement** хранит стороны (Владелец — Исполнитель; присоединяемая организация — Заказчик), основные реквизиты, внутренний номер, внешний номер при наличии, effective_date, termination_date, состояние REGISTERED/TERMINATED и системные временные отметки. Внутренний номер присваивается сервисом; его не передаёт клиент.
-
-**Participation** — отдельный период участия организации как Пользователя: participation_id, organization_id, accession_agreement_id, participation_type=USER, state=PENDING/ACTIVE/TERMINATED, effective_from/effective_to, activated_at/terminated_at. Завершённые периоды сохраняются. У одной организации не более одного ACTIVE периода USER одновременно. Повторное участие создаёт отдельный период, не перезаписывая историю.
-
-Participation не владеет tenant_id, ClientGrant или внутренними правами. Tenant Lifecycle и Access Management остаются владельцами соответствующих данных.
+Participation & Accession владеет договором присоединения и отдельными периодами участия. Не владеет Tenant или ClientGrant. Внутренний номер договора принадлежит Владельцу платформы; его правила определены [FR-048](../02-functional-requirements/stage-0/03-requirements/FR-048.md) и [ADR-145](../project-management/06-decision-log/ADR-145-manual-contract-number-entry-in-prototype.md). Внешние юридические номера принадлежат Document Registry. Модель — [06.17](17-core-services-data-model.md#accessionagreement).
 
 ## Tenant
 
-Владелец: Tenant Lifecycle Service.
-
-Подтверждено: tenant_id, organization_id, тип и состояние. Один тенант на организацию-участника. Состояния: «Создаётся», «Активно», «Прекращено», «Выведено из эксплуатации». Тип и состояние — разные измерения. Клиент без собственного участия не получает тенант только ради доступа. При переходе Клиент→Пользователь используется прежний tenant_id.
+Tenant Lifecycle владеет тенантом; один тенант на организацию-участника, включая Клиента ([ADR-121](../project-management/06-decision-log/ADR-121-one-tenant-per-participant.md)). Изменение типа не создаёт другой tenant_id. Модель — [06.17](17-core-services-data-model.md#tenant).
 
 ## Tenant, InitialSetup и TenantDatabasePlacement
 
-Владелец: Tenant Lifecycle Service.
-
-**Tenant** содержит tenant_id, organization_id (уникальный), tenant_type (CLIENT/USER), tenant_state (CREATING/ACTIVE/TERMINATED/DECOMMISSIONED), setup_state (NOT_STARTED/IN_PROGRESS/READY), системные временные отметки и concurrency version. tenant_state, setup_state и состояния размещений независимы.
-
-**TenantDatabasePlacement** описывает одну пару organization_id + service_id по Б3: placement_id, tenant_id, organization_id, service_id, database_name, placement_state (PROVISIONING/READY/MAINTENANCE/FAILED), last_operation_id и системные даты. Не хранит connection string, пароль, host/port или версию миграций. Источник версии схемы — история миграций внутри соответствующей БД.
-
-**ProvisioningOperation** фиксирует координирующую операцию подготовки: operation_id, tenant_id, состояние, started_at/completed_at и безопасный failure_code. Технические попытки Provisioner не меняют бизнес-состояние Tenant.
+Tenant Lifecycle отдельно управляет жизненным циклом тенанта, первоначальной настройкой и размещением БД. Размещение описывает пару organization_id + service_id по Б3. Техническая операция provisioning не изменяет бизнес-состояние самостоятельно. Модель — [06.17](17-core-services-data-model.md#tenantdatabaseplacement).
 
 ## ClientGrant и OperationPermit
 
-Владелец: Access Management Service.
-
-**ClientGrant** — отдельный период доступа направленной пары Исполнитель→Клиент. Содержит grant_id, executor_organization_id, client_organization_id, contract_basis_id (внешняя ссылка на Contract), granted_by_user_id, state (PENDING_AUDIT/ACTIVE/REVOKING/REVOKED), access_version, version и временные отметки granted_at, audit_acknowledged_at, revocation_started_at, revoked_at. Повторная выдача после REVOKED создаёт новый grant_id; историческая запись не реактивируется.
-
-**OperationPermit** — допуск конкретной защищённой межорганизационной операции: operation_id, grant_id, access_version, caller_service_id, operation_kind, state (ACQUIRED/RELEASED), acquired_at/released_at и сведения reconciliation. Permit не освобождается только по TTL; требуется подтверждённый исход операции сервисом-владельцем.
+Access Management владеет направленной связью Исполнитель→Клиент и допусками конкретных защищённых операций. Повторная выдача создаёт новый период доступа; техническая недоступность вызывающего сервиса не доказывает завершение операции. Модель — [06.17](17-core-services-data-model.md#clientgrant), правила отзыва — [ADR-131](../project-management/06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md).
 
 ## Contract, ContractParty и связанные сущности
 
-Владелец: Contract Service. Поддерживаемый тип прототипа — TRANSPORT_ORGANIZATION.
+Contract Service владеет хозяйственным договором организации перевозок, его сторонами и снимками, сведениями о представителях и подписантах, условиями, ответственными, связями с документами и предметной историей. Внутренний номер принадлежит явно назначенной организации-владельцу; правила — [FR-048](../02-functional-requirements/stage-0/03-requirements/FR-048.md) и [ADR-145](../project-management/06-decision-log/ADR-145-manual-contract-number-entry-in-prototype.md). Внешние юридические номера принадлежат Document Registry. ContractHistory не заменяет Independent Audit. Модель — [06.20](20-business-services-data-model.md#contract-service).
 
-**Contract** содержит contract_id, contract_type, internal_number (вручную вводится пользователем своей организации по FR-048; после регистрации не изменяется на этапе 0),  name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable для бессрочного договора), actual_termination_date, status, customer_organization_id, executor_organization_id, contract_version и системные даты.
+## Document Registry, Workflow, Workspace, Communication и Audit
 
-Внешние юридические номера, их источники и даты принадлежат Document Registry; Contract получает их только как read-only представление и не хранит в Contract.
-
-**ContractParty** фиксирует договорную сторону конкретного экземпляра: organization_id и party_role CUSTOMER/EXECUTOR. Это ссылка на Organization, не копия глобальной записи.
-
-**ContractPartySnapshot** сохраняет реквизиты стороны на момент подписания. После SIGNED снимок неизменяем. Набор полей ограничивается реквизитами, отражёнными в договоре (W139); юридическая проверка не выполняется.
-
-**ContractRepresentative / ContractSignatory** хранят сведения о представителях и подписантах, указанные в карточке договора (W138). Это договорные сведения, не реестр физических лиц и не проверка юридических полномочий. Точные поля не расширяются сверх W138.
-
-**ContractTerms** фиксирует предмет и основные условия, включая состав работ/услуг, если он входит в предмет (W140). Неподтверждённая специализированная схема условий не вводится.
-
-**ContractResponsible** связывает договорную сторону CUSTOMER/EXECUTOR с Employee, назначенным этой стороной ответственным (W141). Принадлежность Employee проверяется через Workforce.
-
-**ContractDocumentReference** связывает contract_id с существующим document_card_id Document Registry. Связь не создаёт копию документа и не расширяет права.
-
-**ContractHistory** хранит append-only историю значимых изменений и переходов с инициатором, временем и operation_id. Не заменяет Independent Audit.
-
+Предметные модели и границы данных этих сервисов определены в [06.20](20-business-services-data-model.md). Каждый сервис владеет только своими сущностями; проекции Workspace не заменяют решение Workflow, а Independent Audit не заменяет предметную историю.

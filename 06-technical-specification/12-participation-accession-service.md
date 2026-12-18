@@ -73,36 +73,13 @@ Participation проверяет основание и готовность че
 
 ### AccessionAgreement
 
-| Поле | Правило |
-|---|---|
-| accession_agreement_id | Постоянный идентификатор |
-| owner_organization_id | Организация-Владелец, Исполнитель |
-| joining_organization_id | Присоединяемая организация, Заказчик |
-| internal_number | Один внутренний номер Владельца; может отсутствовать до подписания, изменяется только Владельцем платформы до signed_at |
-| external_legal_numbers | Коллекция внешних номеров текущей стороны; читается из Document Registry и не хранится в Participation |
-
-| effective_date | Дата вступления в силу |
-| termination_date | Дата прекращения, отсутствует до прекращения |
-| state | REGISTERED / TERMINATED |
-| registered_at / signed_at / terminated_at | Системные временные отметки; signed_at фиксирует подписание |
-| version | integer; положительная версия записи для If-Match и aggregateVersion событий; увеличивается при каждом изменении |
+Детальный состав — [06.17, AccessionAgreement](17-core-services-data-model.md#accessionagreement).
 
 Внутренний номер — единственный номер организации-владельца (Владельца платформы), хранимый в `internal_number` собственной БД Participation & Accession. До signed_at он может отсутствовать и изменяться только владельцем; markAccessionAgreementSigned требует актуальный If-Match/version и непустой номер. После signed_at изменение запрещено сервисом и DDL-триггером `trg_accession_signed_number_immutability`. Отдельная сущность AccessionInternalNumber и вызов Document Registry не требуются.
 
 ### Participation
 
-Каждая запись описывает отдельный период участия организации как Пользователя.
-
-| Поле | Правило |
-|---|---|
-| participation_id | Идентификатор периода |
-| organization_id | Глобальная организация |
-| accession_agreement_id | Договорное основание |
-| participation_type | USER |
-| state | PENDING / ACTIVE / TERMINATED |
-| effective_from | Дата начала периода |
-| effective_to | Дата прекращения периода, отсутствует до прекращения |
-| activated_at / terminated_at | Временные отметки фиксации переходов |
+Детальный состав — [06.17, Participation](17-core-services-data-model.md#participation).
 
 История завершённых периодов сохраняется. Повторная активация не переписывает ранее завершённую запись и не создаёт второй активный период. tenant_id не принадлежит Participation: он получается из Tenant Lifecycle по organization_id.
 

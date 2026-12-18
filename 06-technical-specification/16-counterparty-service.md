@@ -84,40 +84,13 @@ Counterparty хранит только ссылки на объекты влад
 
 ## 4. Логическая модель данных
 
-### LocalCounterparty
+<a id="localcounterparty"></a>
+<a id="counterpartycontractreference"></a>
+<a id="counterpartydocumentreference"></a>
+<a id="contactperson"></a>
+<a id="clientgrantprojection"></a>
 
-Подтверждённые поля:
-- counterparty_id;
-- owner_organization_id — организация-владелец локальной карточки;
-- organization_id — nullable ссылка на подтверждённую глобальную Organization;
-- local_name;
-- country_code;
-- registration_numbers;
-- legal_address и postal_address;
-- responsible_employee_id — ссылка на Employee владельца данных;
-- internal_comment;
-- created_at / updated_at;
-- concurrency version.
-
-client_flag не является самостоятельным бизнес-источником; это проекция состояния ClientGrant с grant_id и access_version. Его можно вычислять из projection state.
-
-### CounterpartyContractReference
-
-Локальная связь counterparty_id ↔ contract_id. Contract ID — внешний идентификатор; межсервисный FK запрещён.
-
-### CounterpartyDocumentReference
-
-Локальная связь counterparty_id ↔ document_card_id. Document Card ID — внешний идентификатор; межсервисный FK запрещён.
-
-### ContactPerson
-
-FR-033 подтверждает ведение контактных лиц, но точные поля, множественность, жизненный цикл и правила доступа не определены. Сущность отражается как предметная область, однако физические атрибуты и DTO не фиксируются до закрытия Q-010.
-
-### ClientGrantProjection
-
-Локальная read-only проекция: owner_organization_id, client_organization_id, grant_id, grant_state, access_version, source_event_id, updated_at. Владелец ClientGrant остаётся Access Management.
-
-Уникальность локальных карточек по паре owner_organization_id + organization_id не устанавливается до закрытия Q-010. Разные Исполнители всегда сохраняют независимые карточки.
+Детальный состав LocalCounterparty, ссылок на договоры и документы, ContactPerson и ClientGrantProjection — [06.20](20-business-services-data-model.md#counterparty-service). ClientFlag вычисляется из проекции, не является самостоятельным источником полномочий. Неопределённые по Q-010 поля и кардинальности не фиксируются в DTO или DDL.
 
 ## 5. API
 
