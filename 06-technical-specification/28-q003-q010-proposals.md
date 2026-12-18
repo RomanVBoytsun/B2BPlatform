@@ -9,7 +9,7 @@
 
 | Область | Значения прототипа | Владелец |
 |---|---|---|
-| Тип субъекта организации | `LEGAL_ENTITY`, `INDIVIDUAL_ENTREPRENEUR` | Organization |
+| Тип субъекта организации | `LEGAL_ENTITY`, `SOLE_PROPRIETOR` | Organization |
 | Страна регистрации | `RU` | Organization / Counterparty |
 | Тип хозяйственного договора | `TRANSPORT_ORGANIZATION` | Contract |
 | Тип договора присоединения | `ACCESSION_AGREEMENT` | Participation & Accession |
