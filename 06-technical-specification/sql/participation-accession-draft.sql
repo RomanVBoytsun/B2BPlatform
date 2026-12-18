@@ -47,6 +47,8 @@ BEGIN
            NEW.internal_number IS DISTINCT FROM OLD.internal_number
            OR NEW.signed_at IS DISTINCT FROM OLD.signed_at
            OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
+           OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
+           OR NEW.joining_organization_id IS DISTINCT FROM OLD.joining_organization_id
        ) THEN
         RAISE EXCEPTION 'Signed accession agreement terms and number are immutable'
             USING ERRCODE = '23514';
