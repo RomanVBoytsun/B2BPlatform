@@ -125,7 +125,7 @@ components:
     AuditEvent:
       type: object
       additionalProperties: false
-      required: [auditEventId, eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, correlationId, result]
+      required: [auditEventId, eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, operationId, correlationId, result]
       properties:
         auditEventId: { type: string, format: uuid, readOnly: true }
         eventId: { type: string, format: uuid }
@@ -136,7 +136,7 @@ components:
         objectType: { type: string }
         objectId: { type: string, format: uuid }
         occurredAt: { type: string, format: date-time }
-        operationId: { type: [string, 'null'], format: uuid }
+        operationId: { type: string, format: uuid }
         correlationId: { type: string, format: uuid }
         result: { type: string }
     ApiError:
