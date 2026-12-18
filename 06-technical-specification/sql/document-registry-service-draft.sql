@@ -3,7 +3,7 @@
 -- DocumentCard field requiredness is not specified by FR-047; user-supplied fields
 -- remain nullable in this draft pending confirmation (S08-Q02).
 CREATE SCHEMA IF NOT EXISTS app;
--- Infrastructure schema/tables are supplied by shared-infrastructure-v1.0.1.sql (ADR-144).
+-- Infrastructure schema/tables are supplied by shared-infrastructure-v1.0.2.sql (ADR-144).
 -- Apply this domain DDL through document-registry-service-bundle.psql.
 
 CREATE TABLE app.document_card (
