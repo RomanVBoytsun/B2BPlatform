@@ -242,7 +242,7 @@ CREATE TABLE app.contract_party_snapshot (
     snapshot_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
     party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
-    snapshot_data jsonb NOT NULL,
+    snapshot_data jsonb NOT NULL CHECK (jsonb_typeof(snapshot_data) = 'object'),
     captured_at timestamptz NOT NULL,
     CONSTRAINT uq_contract_party_snapshot UNIQUE (contract_id, party_role)
 );
