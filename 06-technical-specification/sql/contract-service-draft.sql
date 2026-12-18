@@ -20,6 +20,7 @@ CREATE TABLE app.contract (
     customer_organization_id uuid NOT NULL,
     executor_organization_id uuid NOT NULL,
     contract_version bigint NOT NULL DEFAULT 1 CHECK (contract_version > 0),
+    approval_revision bigint NOT NULL DEFAULT 1 CHECK (approval_revision > 0),
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_contract_term CHECK (valid_to IS NULL OR valid_to >= valid_from),
@@ -40,6 +41,19 @@ BEGIN
        OR NEW.executor_organization_id IS DISTINCT FROM OLD.executor_organization_id THEN
         RAISE EXCEPTION 'Contract owner and parties are immutable'
             USING ERRCODE = '23514';
+    END IF;
+    IF OLD.status IN ('ON_APPROVAL', 'APPROVED') THEN
+        IF NEW.name IS DISTINCT FROM OLD.name
+           OR NEW.subject IS DISTINCT FROM OLD.subject
+           OR NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date
+           OR NEW.registration_date IS DISTINCT FROM OLD.registration_date
+           OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
+           OR NEW.valid_from IS DISTINCT FROM OLD.valid_from
+           OR NEW.valid_to IS DISTINCT FROM OLD.valid_to
+           OR NEW.approval_revision IS DISTINCT FROM OLD.approval_revision THEN
+            RAISE EXCEPTION 'Only internal_number may change after approval submission'
+                USING ERRCODE = '23514';
+        END IF;
     END IF;
     IF OLD.signed_at IS NOT NULL THEN
         IF NEW.internal_number IS DISTINCT FROM OLD.internal_number
@@ -85,6 +99,29 @@ BEGIN
      WHERE contract_id = v_contract_id;
     IF v_signed_at IS NOT NULL THEN
         RAISE EXCEPTION 'Signed contract content is immutable'
+            USING ERRCODE = '23514';
+    END IF;
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE OR REPLACE FUNCTION app.prevent_approved_contract_content_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+DECLARE
+    v_contract_id uuid;
+    v_status text;
+BEGIN
+    v_contract_id := COALESCE(NEW.contract_id, OLD.contract_id);
+    SELECT status INTO v_status
+      FROM app.contract
+     WHERE contract_id = v_contract_id;
+    IF v_status IN ('ON_APPROVAL', 'APPROVED', 'SIGNED', 'COMPLETED') THEN
+        RAISE EXCEPTION 'Contract content is frozen after approval submission'
             USING ERRCODE = '23514';
     END IF;
     IF TG_OP = 'DELETE' THEN
@@ -141,6 +178,10 @@ CREATE TRIGGER trg_contract_representative_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_representative
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
+CREATE TRIGGER trg_contract_representative_approval_frozen
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_representative
+FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
+
 CREATE TABLE app.contract_signatory (
     signatory_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
@@ -155,6 +196,10 @@ CREATE TRIGGER trg_contract_signatory_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_signatory
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
 
+CREATE TRIGGER trg_contract_signatory_approval_frozen
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_signatory
+FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
+
 CREATE TABLE app.contract_terms (
     contract_id uuid PRIMARY KEY REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
     terms_data jsonb NOT NULL,
@@ -164,6 +209,10 @@ CREATE TABLE app.contract_terms (
 CREATE TRIGGER trg_contract_terms_signed_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.contract_terms
 FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
+CREATE TRIGGER trg_contract_terms_approval_frozen
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_terms
+FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
 
 CREATE TABLE app.contract_responsible (
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
@@ -198,6 +247,22 @@ CREATE TABLE app.contract_history (
 );
 CREATE INDEX ix_contract_history_contract_time
     ON app.contract_history (contract_id, occurred_at DESC);
+
+CREATE OR REPLACE FUNCTION app.prevent_contract_history_mutation()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $
+BEGIN
+    RAISE EXCEPTION 'Contract history is append-only'
+        USING ERRCODE = '23514';
+END;
+$;
+
+CREATE TRIGGER trg_contract_history_append_only
+BEFORE UPDATE OR DELETE ON app.contract_history
+FOR EACH ROW EXECUTE FUNCTION app.prevent_contract_history_mutation();
+
+
 
 -- Organization, Employee, User, DocumentCard and Workflow IDs are cross-service references; no cross-database FKs.
 -- The contract's manually entered internal_number is stored directly on app.contract; Document Registry does not issue or store it.
