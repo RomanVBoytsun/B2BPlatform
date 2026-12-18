@@ -12,7 +12,7 @@
 | 2 | Аутентификация сервисов | S2S-01–S2S-08 | [06.7](07-service-to-service-authentication.md) | Keycloak, внутренние HTTPS endpoints |
 | 3 | PgBouncer и Npgsql | PB-01–PB-10 | [06.2](02-pgbouncer-runtime-connections.md) | Роли Runtime, SCRAM, сеть PostgreSQL |
 | 4 | Каталог и provisioning | PR-01–PR-12 | [06.3](03-tenant-database-provisioning-and-catalog.md) | Роли, PgBouncer, service authentication, migration bundle |
-| 5 | Operation permit и отзыв | OP-01–OP-11 | [06.4](04-operation-permit-and-access-revocation.md) | Service authentication, Access Management DB, Outbox/Inbox, Audit Service |
+| 5 | Operation Permit и отзыв | OP-01–OP-11 | [06.4](04-operation-permit-and-access-revocation.md) | Service authentication, Access Management DB, Outbox/Inbox, Audit Service |
 | 6 | EF Core migration bundle | MIG-01–MIG-08 | [06.5](05-ef-core-migration-bundle-execution.md) | PostgreSQL roles, provisioning, каталог, service authentication |
 | 7 | Backup/restore | BK-01–BK-10 | [06.6](06-pgbackrest-backup-and-restore.md) | PostgreSQL, Backup Agent, отдельный repository, схема ролей |
 
@@ -23,7 +23,7 @@
 После успешного прохождения отдельных наборов выполняются сквозные сценарии:
 
 1. **Создание нового тенанта:** Tenant Lifecycle Service определяет обязательные пары Б3, инициирует provisioning, микросервисы создают БД и применяют актуальные миграции, каталог получает `ready`, тенант активируется.
-2. **Штатный пользовательский запрос:** пользователь проходит аутентификацию Keycloak, микросервис проверяет полномочия, получает operation permit, выбирает БД по каталогу и подключается через PgBouncer под своей Runtime-ролью.
+2. **Штатный пользовательский запрос:** пользователь проходит аутентификацию Keycloak, микросервис проверяет полномочия, получает Operation Permit, выбирает БД по каталогу и подключается через PgBouncer под своей Runtime-ролью.
 3. **Отзыв доступа во время операции:** ClientGrant становится `Revoking`, новые permit блокируются, ранее допущенная операция завершается, аудит подтверждается, затем Grant становится `Revoked`.
 4. **Частичный сбой provisioning:** часть БД создаётся, одна операция завершается ошибкой; тенант не активируется, успешные БД сохраняются, повтор выполняется только для незавершённых.
 5. **Ошибка миграции при релизе:** bundle обрабатывает обязательный список БД; новая версия не включается при любой ошибке, предыдущая версия продолжает работу с уже обновлёнными БД.
@@ -86,7 +86,7 @@
 | AT-16 | Полномочия provisioning | Tenant Lifecycle Service не хранит Cluster Admin/Provisioner credentials; provisioning-операция создаёт БД только для собственного service_id и разрешённой пары Б3 |
 | AT-17 | Разделение PostgreSQL-ролей и маршрутизация | PgBouncer сохраняет runtime-пользователя; `PUBLIC` не имеет CONNECT к прикладным БД; Runtime не выполняет DDL и не подключается к чужим/административным БД; Migrator и Provisioner отделены от Runtime; Service Owner не имеет LOGIN; Tenant Lifecycle Service имеет доступ только к схеме каталога в Central Owner DB (ADR-135/136) |
 | AT-18 | PgBouncer и состояние соединения | Session pooling совместим с транзакциями и сессионными возможностями приложения; после закрытия клиентского соединения backend-сессия сбрасывается и не переносит контекст в следующую сессию; runtime подключается только к разрешённой БД (ADR-135) |
-| AT-19 | Operation permit перед доступом к данным | Без permit защищённые данные не читаются и не изменяются; permit связан с operation_id и access_version, освобождается после локального результата; неопределённый исход сверяется без автоматического TTL-освобождения (ADR-131) |
+| AT-19 | Operation Permit перед доступом к данным | Без permit защищённые данные не читаются и не изменяются; permit связан с operation_id и access_version, освобождается после локального результата; неопределённый исход сверяется без автоматического TTL-освобождения (ADR-131) |
 | AT-20 | EF Core migration bundle | Отдельный bundle запускается с Service Migrator; история учитывается отдельно в каждой БД; повтор не дублирует миграции; ошибка одной БД блокирует релиз, но не останавливает обработку остальных обязательных БД (ADR-134/137) |
 | AT-21 | Backup/restore PostgreSQL | pgBackRest создаёт ежедневную полную копию и архивирует WAL; Backup Agent работает без SUPERUSER; PITR восстанавливает временный кластер; выбранная БД возвращается без отката соседних; семь backup sets и нужная WAL-цепочка доступны (ADR-138) |
 
