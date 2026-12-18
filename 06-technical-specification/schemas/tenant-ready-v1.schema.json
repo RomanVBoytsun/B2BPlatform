@@ -2,102 +2,70 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://b2bplatform.local/schemas/tenant-ready-v1.schema.json",
   "title": "TenantReady v1",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "eventId",
-    "eventType",
-    "schemaVersion",
-    "occurredAt",
-    "producerService",
-    "aggregateType",
-    "aggregateId",
-    "aggregateVersion",
-    "operationId",
-    "correlationId",
-    "payload"
-  ],
-  "properties": {
-    "eventId": {
-      "type": "string",
-      "format": "uuid"
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
     },
-    "eventType": {
-      "const": "tenant.ready.v1"
-    },
-    "schemaVersion": {
-      "const": 1
-    },
-    "occurredAt": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "producerService": {
-      "const": "tenant-lifecycle-service"
-    },
-    "aggregateType": {
-      "const": "Tenant"
-    },
-    "aggregateId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "aggregateVersion": {
-      "type": "integer",
-      "minimum": 1
-    },
-    "operationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "correlationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "causationId": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "uuid"
-    },
-    "organizationId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "tenantId": {
-      "type": "string",
-      "format": "uuid"
-    },
-    "payload": {
+    {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "tenantId",
-        "organizationId",
-        "tenantType",
-        "tenantState"
-      ],
+      "required": [],
       "properties": {
-        "tenantId": {
-          "type": "string",
+        "eventType": {
+          "const": "tenant.ready.v1"
+        },
+        "producerService": {
+          "const": "tenant-lifecycle-service"
+        },
+        "aggregateType": {
+          "const": "Tenant"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
           "format": "uuid"
         },
         "organizationId": {
           "type": "string",
           "format": "uuid"
         },
-        "tenantType": {
+        "tenantId": {
           "type": "string",
-          "enum": [
-            "CLIENT",
-            "USER"
-          ]
+          "format": "uuid"
         },
-        "tenantState": {
-          "const": "ACTIVE"
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tenantId",
+            "organizationId",
+            "tenantType",
+            "tenantState"
+          ],
+          "properties": {
+            "tenantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "tenantType": {
+              "type": "string",
+              "enum": [
+                "CLIENT",
+                "USER"
+              ]
+            },
+            "tenantState": {
+              "const": "ACTIVE"
+            }
+          }
         }
       }
     }
-  }
+  ],
+  "unevaluatedProperties": false
 }
