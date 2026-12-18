@@ -138,7 +138,7 @@ Contract — producer:
 - contract.created.v1 — проект создан;
 - contract.submitted-for-approval.v1 — процесс согласования запущен;
 - contract.status-changed.v1 — изменено состояние;
-- contract.signed.v1 — зарегистрирован факт внешнего подписания;
+- contract.signed.v1 — зарегистрирован факт внешнего подписания; событие содержит окончательный internal_number владельца и signed_at;
 - contract.completed.v1 — договор завершён;
 - contract.cancelled.v1 — договор отменён;
 - contract.document-linked.v1 / contract.document-unlinked.v1 — изменена связь с карточкой документа.
