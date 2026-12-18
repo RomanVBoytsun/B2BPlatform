@@ -4,6 +4,7 @@ CREATE SCHEMA IF NOT EXISTS infra;
 
 CREATE TABLE app.process_instance (
     process_instance_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     contract_id uuid NOT NULL,
     approval_revision integer NOT NULL,
     process_definition_code text NOT NULL,
@@ -25,6 +26,7 @@ CREATE INDEX ix_process_instance_contract
 
 CREATE TABLE app.process_route (
     route_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     process_instance_id uuid NOT NULL
         REFERENCES app.process_instance (process_instance_id) ON DELETE RESTRICT,
     organization_id uuid NOT NULL,
@@ -40,6 +42,7 @@ CREATE TABLE app.process_route (
 
 CREATE TABLE app.process_step (
     step_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     route_id uuid NOT NULL,
     process_instance_id uuid NOT NULL,
     step_definition_code text NOT NULL,
@@ -84,6 +87,7 @@ CREATE INDEX ix_approval_decision_instance_contract ON app.approval_decision (pr
 CREATE INDEX ix_approval_decision_contract
     ON app.approval_decision (contract_id, decided_at);
 
+-- Each aggregate version is incremented on every successful local change in the same transaction as its Outbox record.
 -- A process is bound to approval_revision, not the mutable contract_version. Local composite FKs enforce step, process and contract consistency.
 -- Contract/user/organization identifiers are cross-service references.
 -- Fixed route definitions, re-decision rules and assignment model require approval before migration.
