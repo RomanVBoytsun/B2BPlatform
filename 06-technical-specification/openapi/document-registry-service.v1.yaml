@@ -287,7 +287,7 @@ components:
     ExternalLegalNumberRegistration:
       type: object
       additionalProperties: false
-      required: [registeredObjectType, registeredObjectId, externalNumber, source, registeredAt]
+      required: [registeredObjectType, registeredObjectId, externalNumber, source, externalNumberDate]
       description: Document Registry derives the document/contract kind from the owner-confirmed registeredObjectType. Caller-supplied documentType is not accepted.
       properties:
         registeredObjectType:
@@ -297,11 +297,11 @@ components:
         registeredObjectId: { type: string, format: uuid }
         externalNumber: { type: string, minLength: 1 }
         source: { type: string, minLength: 1 }
-        registeredAt: { type: string, format: date }
+        externalNumberDate: { type: string, format: date }
     ExternalLegalNumber:
       type: object
       additionalProperties: false
-      required: [externalNumberId, registeredObjectType, registeredObjectId, registeringOrganizationId, documentType, externalNumber, source, registeredAt]
+      required: [externalNumberId, registeredObjectType, registeredObjectId, registeringOrganizationId, documentType, externalNumber, source, externalNumberDate]
       properties:
         externalNumberId: { type: string, format: uuid }
         registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
@@ -310,7 +310,7 @@ components:
         documentType: { type: string, readOnly: true, description: Derived by Document Registry from the owner-confirmed object type. }
         externalNumber: { type: string }
         source: { type: string }
-        registeredAt: { type: string, format: date }
+        externalNumberDate: { type: string, format: date }
     ApiError:
       type: object
       additionalProperties: false
