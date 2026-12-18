@@ -68,7 +68,14 @@ paths:
     post:
       operationId: initializeTenant
       summary: Запустить или продолжить первичную настройку
+      description: Проверяет первого администратора через Workforce и инициирует назначение роли через Access Management. Сотрудник должен принадлежать той же Organization; прямое создание User или RoleAssignment в Tenant Lifecycle запрещено.
       tags: [Tenant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TenantInitialization'
       responses:
         '202':
           description: Операция принята
@@ -88,11 +95,11 @@ paths:
     post:
       operationId: markTenantReady
       summary: Подтвердить готовность тенанта
-      description: Только после успешного provisioning и миграций всех обязательных БД.
+      description: Только после успешного provisioning и миграций всех обязательных БД, подтверждения первого администратора Workforce и назначения роли через Access Management.
       tags: [Tenant]
       responses:
         '200':
-          description: Тенант активирован
+          description: Тенант переведён в ACTIVE после подтверждения setup_state READY и наличия основания
           content:
             application/json:
               schema:
@@ -118,11 +125,14 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [tenantType]
+              required: [tenantType, expectedVersion]
               properties:
                 tenantType:
                   type: string
                   enum: [CLIENT, USER]
+                expectedVersion:
+                  type: integer
+                  minimum: 1
       responses:
         '200':
           description: Тип изменён
@@ -212,18 +222,27 @@ components:
           properties:
             basisType: { type: string, enum: [OWNER_PLATFORM, ACCESSION_AGREEMENT, CLIENT_RELATIONSHIP] }
             basisId: { type: string, format: uuid }
+    TenantInitialization:
+      type: object
+      additionalProperties: false
+      required: [firstAdministratorUserId]
+      properties:
+        firstAdministratorUserId: { type: string, format: uuid }
     Tenant:
       type: object
       additionalProperties: false
-      required: [tenantId, organizationId, tenantType, tenantState]
+      required: [tenantId, organizationId, tenantType, tenantState, setupState, version]
       properties:
         tenantId: { type: string, format: uuid, readOnly: true }
         organizationId: { type: string, format: uuid, readOnly: true }
         tenantType: { type: string, enum: [CLIENT, USER] }
         tenantState: { type: string, enum: [CREATING, ACTIVE, TERMINATED, DECOMMISSIONED] }
+        setupState: { type: string, enum: [NOT_STARTED, IN_PROGRESS, READY] }
+        version: { type: integer, minimum: 1, readOnly: true }
         createdAt: { type: string, format: date-time, readOnly: true }
         activatedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         terminatedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        decommissionedAt: { type: [string, 'null'], format: date-time, readOnly: true }
     Placement:
       type: object
       additionalProperties: false
@@ -231,9 +250,9 @@ components:
       properties:
         organizationId: { type: string, format: uuid }
         serviceId: { type: string }
-        databaseKey: { type: string }
-        placementState: { type: string, enum: [PENDING, PROVISIONING, READY, FAILED] }
-        schemaVersion: { type: [string, 'null'] }
+        databaseName: { type: string, readOnly: true }
+        placementState: { type: string, enum: [PROVISIONING, READY, MAINTENANCE, FAILED] }
+        lastOperationId: { type: string, format: uuid, readOnly: true }
     Operation:
       type: object
       required: [operationId, state]
