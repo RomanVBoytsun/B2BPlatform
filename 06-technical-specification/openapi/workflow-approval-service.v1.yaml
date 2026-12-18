@@ -10,10 +10,15 @@ paths:
     post:
       operationId: startApprovalProcess
       summary: Запустить фиксированный процесс по договору
-      description: Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Пользовательский конструктор отсутствует.
+      description: "Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Пользовательский конструктор отсутствует. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceBearer: []
       parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorIdRequired'
+        - $ref: '#/components/parameters/XActorOrganizationIdRequired'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
@@ -29,6 +34,7 @@ paths:
                 customerOrganizationId: { type: string, format: uuid }
                 executorOrganizationId: { type: string, format: uuid }
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '202':
           description: Процесс принят
           content:
@@ -125,11 +131,41 @@ components:
       scheme: bearer
       bearerFormat: JWT
   parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор внутреннего HTTP-запроса по ADR-133.
+      schema: { type: string }
+    XCorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной идентификатор цепочки запросов по ADR-133.
+      schema: { type: string }
+    XCausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: Указывается при наличии причинной команды или события.
+      schema: { type: string }
+    XActorIdRequired:
+      name: X-Actor-Id
+      in: header
+      required: true
+      description: Проверенный внутренний User ID для вызова по инициативе пользователя.
+      schema: { type: string, format: uuid }
+    XActorOrganizationIdRequired:
+      name: X-Organization-Id
+      in: header
+      required: true
+      description: Проверенный организационный scope для вызова по инициативе пользователя.
+      schema: { type: string, format: uuid }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string, minLength: 16 }
+      schema: { type: string }
   schemas:
     ProcessAccepted:
       type: object
@@ -196,6 +232,11 @@ components:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
       description: Конфликт состояния или повтор решения
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }

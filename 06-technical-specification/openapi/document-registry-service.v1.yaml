@@ -11,7 +11,7 @@ paths:
     get:
       operationId: listDocumentCards
       summary: Реестр учётных карточек в разрешённой организационной области
-      description: Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по ADR-131.
+      description: "Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по ADR-131."
       parameters:
         - $ref: '#/components/parameters/RequestId'
         - $ref: '#/components/parameters/CorrelationId'
@@ -41,7 +41,7 @@ paths:
     post:
       operationId: createDocumentCard
       summary: Создать учётную карточку документа
-      description: Трассировка: FR-047 / AC-47. Внутренняя операция только для Contract Service как координатора FR-047. Требуется serviceAuth и проверяемый Actor Context по API-012 с полномочием document.register. ownerOrganizationId определяется сервером из Actor Context, а не из тела запроса. Прямой пользовательский вызов запрещён.
+      description: "Трассировка: FR-047 / AC-47. Внутренняя операция только для Contract Service как координатора FR-047. Требуется serviceAuth и проверяемый Actor Context по API-012 с полномочием document.register. ownerOrganizationId определяется сервером из Actor Context, а не из тела запроса. Прямой пользовательский вызов запрещён."
       security:
         - serviceAuth: []
       parameters:
@@ -74,7 +74,7 @@ paths:
     get:
       operationId: getDocumentCard
       summary: Получить карточку в разрешённой организационной области
-      description: Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers игнорируются как источник контекста. При serviceAuth доверенный backend Contract или Counterparty обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Counterparty использует операцию только для чтения связанных карточек по W108 и не получает прав на создание карточек или регистрационные команды. Получатель проверяет service identity, пользователя и организационный scope. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131.
+      description: "Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers игнорируются как источник контекста. При serviceAuth доверенный backend Contract или Counterparty обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Counterparty использует операцию только для чтения связанных карточек по W108 и не получает прав на создание карточек или регистрационные команды. Получатель проверяет service identity, пользователя и организационный scope. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131."
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -100,7 +100,7 @@ paths:
     post:
       operationId: registerExternalLegalNumber
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: Трассировка: FR-049 / AC-49. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются.
+      description: "Трассировка: FR-049 / AC-49. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -133,7 +133,7 @@ paths:
     get:
       operationId: listExternalLegalNumbers
       summary: Получить внешние юридические номера договорного объекта для стороны из Actor Context
-      description: Трассировка: FR-049 / AC-49. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора; возвращаются только номера этой организации. Для собственной области permit не требуется; межорганизационное чтение по ClientGrant требует permit по ADR-131.
+      description: "Трассировка: FR-049 / AC-49. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора; возвращаются только номера этой организации. Для собственной области permit не требуется; межорганизационное чтение по ClientGrant требует permit по ADR-131."
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -171,7 +171,7 @@ paths:
     get:
       operationId: verifyDocumentCardReference
       summary: Проверить существование и доступность карточки для Contract Service
-      description: Трассировка: FR-045 / AC-45. Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.
+      description: "Трассировка: FR-045 / AC-45. Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется."
       security:
         - serviceAuth: []
       parameters:

@@ -12,8 +12,10 @@ paths:
   /api/v1/organizations/identity-registrations:
     post:
       operationId: registerOrganizationIdentity
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       summary: Зарегистрировать запрос на рассмотрение идентичности
-      description: Только уполномоченный сотрудник Владельца; не создаёт Organization без принятого решения.
+      description: "Только уполномоченный сотрудник Владельца; не создаёт Organization без принятого решения. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [Identity]
       requestBody:
         required: true
@@ -61,8 +63,10 @@ paths:
       - $ref: '#/components/parameters/OrganizationId'
     patch:
       operationId: updateOrganizationLegalDetails
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       summary: Изменить наименование и юридический адрес
-      description: subjectType, countryCode, registrationKey, inn и organizationId неизменяемы после регистрации (FR-002).
+      description: "subjectType, countryCode, registrationKey, inn и organizationId неизменяемы после регистрации (FR-002). Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [Organization]
       requestBody:
         required: true
@@ -126,6 +130,9 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: recordOrganizationIdentityVerification
+      description: "Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       summary: Зафиксировать результат первичной проверки
       tags: [Identity]
       requestBody:
@@ -135,6 +142,7 @@ paths:
             schema:
               $ref: '#/components/schemas/IdentityVerification'
       responses:
+        '409': { $ref: '#/components/responses/Conflict' }
         '201':
           description: Результат проверки зафиксирован
           content:
@@ -152,8 +160,10 @@ paths:
   /api/v1/organizations/identity-match-decisions:
     post:
       operationId: decideOrganizationIdentityMatch
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       summary: Подтвердить сопоставление или регистрацию новой идентичности
-      description: Решение принимает уполномоченный сотрудник Владельца после первичной проверки; допускается сопоставление с существующей записью или регистрация новой при наличии основания FR-001. При неоднозначности решение не принимается; автопривязка и слияние запрещены.
+      description: "Решение принимает уполномоченный сотрудник Владельца после первичной проверки; допускается сопоставление с существующей записью или регистрация новой при наличии основания FR-001. При неоднозначности решение не принимается; автопривязка и слияние запрещены. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [Identity]
       requestBody:
         required: true
@@ -185,6 +195,12 @@ components:
       scheme: bearer
       bearerFormat: JWT
   parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Ключ повторного выполнения команды по общим правилам 06.03 и 06.07.
+      schema: { type: string }
     OrganizationId:
       name: organizationId
       in: path

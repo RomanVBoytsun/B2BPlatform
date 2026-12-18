@@ -78,8 +78,9 @@ paths:
     patch:
       operationId: updateLocalCounterpartyConfirmedFields
       summary: Изменить только подтверждённые локальные реквизиты до сопоставления
-      description: Глобальные реквизиты после сопоставления не редактируются в Counterparty. Набор иных локальных полей зависит от решения Q-010.
+      description: "Глобальные реквизиты после сопоставления не редактируются в Counterparty. Набор иных локальных полей зависит от решения Q-010. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
@@ -108,6 +109,7 @@ paths:
       summary: Получить ссылки на договоры организации перевозок локального контрагента
       description: Возвращаются только ссылки и разрешённые краткие сведения; статус и содержание договора принадлежат Contract Service.
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '200':
           description: Связанные договоры в доступном scope
           content:
@@ -138,6 +140,7 @@ paths:
       summary: Получить ссылки на карточки документов локального контрагента
       description: Возвращаются только ссылки; карточки документов и их доступность принадлежат Document Registry.
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '200':
           description: Связанные карточки документов в доступном scope
           content:
@@ -165,8 +168,10 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: linkCounterpartyToOrganization
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
       summary: Связать локальную карточку с подтверждённой глобальной идентичностью
-      description: Counterparty вызывает Organization Service GET /api/v1/organizations/{organizationId}; успешный ответ подтверждает существование записи, которая создаётся только после ручного решения FR-003. organizationId не считается подтверждённым только по клиентскому вводу. Связь не создаёт ClientGrant.
+      description: "Counterparty вызывает Organization Service GET /api/v1/organizations/{organizationId}; успешный ответ подтверждает существование записи, которая создаётся только после ручного решения FR-003. organizationId не считается подтверждённым только по клиентскому вводу. Связь не создаёт ClientGrant. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       requestBody:
         required: true
         content:
@@ -178,6 +183,7 @@ paths:
               properties:
                 organizationId: { type: string, format: uuid }
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '200':
           description: Связь установлена; локальная карточка сохранена
           content:
@@ -199,7 +205,7 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string, minLength: 16 }
+      schema: { type: string }
     IfMatch:
       name: If-Match
       in: header
@@ -286,6 +292,11 @@ components:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
       description: Конфликт связи или конкурентного изменения
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }

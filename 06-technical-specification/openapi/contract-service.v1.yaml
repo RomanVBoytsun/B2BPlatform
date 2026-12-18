@@ -108,10 +108,15 @@ paths:
     get:
       operationId: getContractRegistrationReference
       summary: Подтвердить договорный объект для регистрации внешнего номера
-      description: Закрытый вызов Document Registry для подтверждения договорного объекта. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются contractId, registeredObjectType и обе стороны договора — customerOrganizationId и executorOrganizationId; прочие реквизиты не раскрываются.
+      description: "Закрытый вызов Document Registry для подтверждения договорного объекта. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются contractId, registeredObjectType и обе стороны договора — customerOrganizationId и executorOrganizationId; прочие реквизиты не раскрываются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceAuth: []
       parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
         - $ref: '#/components/parameters/ContractId'
       responses:
         '200':
@@ -141,6 +146,7 @@ paths:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '202':
           description: Процесс согласования запущен
           content:
@@ -154,10 +160,15 @@ paths:
     post:
       operationId: applyApprovalResult
       summary: Применить подтверждённый итог маршрутов Workflow
-      description: Только доверенный Workflow service identity. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; Workflow не изменяет Contract DB.
+      description: "Только доверенный Workflow service identity. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; Workflow не изменяет Contract DB. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceAuth: []
       parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -326,6 +337,7 @@ paths:
               properties:
                 documentCardId: { type: string, format: uuid }
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '201':
           description: Связь создана; новая карточка документа не создаётся
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -338,6 +350,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/ContractId'
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
         '200':
           description: Список существующих карточек, связанных с этим экземпляром договора
           content:
@@ -360,8 +373,10 @@ paths:
   /api/v1/contracts/{contractId}/documents/{documentCardId}:
     delete:
       operationId: unlinkDocumentFromContract
+      description: "Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       summary: Удалить связь с карточкой документа без удаления самого документа
       parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/ContractId'
         - name: documentCardId
           in: path
@@ -386,6 +401,36 @@ components:
           tokenUrl: /realms/b2b/protocol/openid-connect/token
           scopes: {}
   parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор внутреннего HTTP-запроса по ADR-133.
+      schema: { type: string }
+    XCorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной идентификатор цепочки запросов по ADR-133.
+      schema: { type: string }
+    XCausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: Указывается при наличии причинной команды или события.
+      schema: { type: string }
+    XActorId:
+      name: X-Actor-Id
+      in: header
+      required: false
+      description: Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий.
+      schema: { type: string, format: uuid }
+    XActorOrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      description: Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе пользователя; проверяется получателем.
+      schema: { type: string, format: uuid }
     ContractId:
       name: contractId
       in: path
@@ -395,7 +440,7 @@ components:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string, minLength: 16 }
+      schema: { type: string }
     IfMatch:
       name: If-Match
       in: header
