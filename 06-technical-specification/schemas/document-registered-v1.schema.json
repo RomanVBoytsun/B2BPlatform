@@ -81,8 +81,7 @@
       "required": [
         "documentId",
         "documentType",
-        "ownerOrganizationId",
-        "documentDate"
+        "ownerOrganizationId"
       ],
       "properties": {
         "documentId": {
