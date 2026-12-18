@@ -149,6 +149,17 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 
 Уникальное ограничение: один tenant на organization_id. Состояние и тип независимы. Клиентский доступ не создаёт второй тенант. «Прекращено» сохраняет тенант и данные.
 
+### Tenant lifecycle and setup state
+
+Tenant stores independent fields:
+- tenant_type: CLIENT / USER;
+- tenant_state: CREATING / ACTIVE / TERMINATED / DECOMMISSIONED;
+- setup_state: NOT_STARTED / IN_PROGRESS / READY;
+- version: optimistic concurrency token;
+- activated_at, terminated_at, decommissioned_at as applicable.
+
+ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preserves Tenant and data; DECOMMISSIONED is not an automatic consequence of termination and does not imply physical deletion.
+
 ### TenantDatabasePlacement
 
 | Поле | Тип | Обязательность | Правило |
