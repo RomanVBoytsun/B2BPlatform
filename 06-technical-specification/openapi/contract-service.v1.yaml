@@ -271,7 +271,7 @@ paths:
     post:
       operationId: registerDocumentForContract
       summary: Зарегистрировать карточку документа и связать её с договором
-      description: Координатор FR-047. Требуется permission document.register и доступ к целевому договору. Contract Service вызывает Document Registry с Idempotency-Key и проверяемым Actor Context, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после обеих фиксаций; распределённая транзакция не используется. При повторе с тем же ключом возвращается исходный documentCardId.
+      description: Координатор FR-047. Требуется permission document.register и доступ к целевому договору. Contract Service вызывает закрытый `POST /internal/api/v1/documents` Document Registry с service identity, Idempotency-Key и проверяемым Actor Context, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после обеих фиксаций; распределённая транзакция не используется. При повторе с тем же ключом возвращается исходный documentCardId.
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
