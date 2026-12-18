@@ -69,14 +69,35 @@ Contract Service проверяет обе стороны связи и фикс
 
 | Операция | Тип | Вызывающий | Назначение |
 |---|---|---|---|
-| listDocumentCards | Query | Пользователь | Реестр в разрешённой области; фильтры только contract-independent и подтверждённые |
-| getDocumentCard | Query | Пользователь / доверенный сервис | Получить карточку в разрешённой области |
-| createDocumentCard | Command | Пользователь | Создать карточку |
-| assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер договорному объекту |
-| registerExternalLegalNumber | Command | Уполномоченный пользователь в проверенном пользовательском контексте | Зарегистрировать внешний номер, источник и дату для договорного объекта |
-| verifyDocumentCardReference | Query | Contract Service | Проверить существование и доступность карточки для связывания |
+| listDocumentCards | Query | Пользователь | Реестр в разрешённой области; permission `document.read` |
+| getDocumentCard | Query | Пользователь / доверенный сервис | Получить карточку в разрешённой области; permission `document.read` |
+| createDocumentCard | Command | Пользователь | Создать карточку; permission `document.register` |
+| assignInternalRegistrationNumber | Command | Contract / Participation & Accession | Идемпотентно выдать внутренний номер; проверить исходное полномочие `contract.create` или `accession.manage` по Actor Context |
+| registerExternalLegalNumber | Command | Уполномоченный пользователь / доверенный backend с Actor Context | Зарегистрировать внешний номер, источник и дату; permission `document.register` и право на целевой договорный объект |
+| getExternalLegalNumber | Query | Пользователь / доверенный сервис | Получить зарегистрированный внешний номер для договорного объекта; permission `document.read` |
+| verifyDocumentCardReference | Query | Contract Service | Проверить существование и доступность карточки для связывания; permission `document.read` |
 
 Операции изменения связи документа с договором принадлежат Contract Service и описываются в спецификации 06.S07. CRUD, удаление карточки, аннулирование номера и изменение/перенумерация не добавляются без подтверждённого FR.
+
+### 4.1 Проверка полномочий
+
+Для пользовательских операций применяются существующие permissions из 06.27:
+- чтение карточек и внешних номеров — `document.read`;
+- регистрация карточки и внешнего юридического номера — `document.register`.
+
+Document Registry не вводит собственную матрицу ролей и не назначает permissions. Их распределение по ролям остаётся предметом общей матрицы полномочий.
+
+Выдача внутреннего номера вызывается из уже авторизованной операции создания договора: Contract передаёт Actor Context с полномочием `contract.create`, Participation & Accession — с полномочием `accession.manage`. Document Registry проверяет service identity и переданный Actor Context; сервисная идентичность сама по себе не предоставляет пользовательское полномочие. При вызове без пользовательской инициативы проверяются только разрешённые service identity и допустимая системная операция.
+
+### 4.2 Проверка целевого договорного объекта
+
+До регистрации внешнего номера Document Registry проверяет целевой объект через сервис-владелец:
+- `TRANSPORT_CONTRACT` — Contract Service;
+- `ACCESSION_AGREEMENT` — Participation & Accession Service.
+
+Проверка выполняется чтением объекта по его идентификатору через API владельца с service identity и Actor Context, если операция инициирована пользователем. Document Registry получает от владельца подтверждённый тип объекта и owner_organization_id, затем сопоставляет организацию с проверенным Actor Context. Идентификатор и организация из тела запроса не считаются доказательством существования или владения объектом. При отсутствии объекта, несовпадении типа или организации регистрация отклоняется; межсервисный FK и прямое чтение чужой БД не используются.
+
+При чтении внешнего номера используется тот же тип и идентификатор объекта; возвращается только запись, принадлежащая подтверждённой организации и доступная в текущем scope.
 
 ## 5. Логическая модель данных
 
