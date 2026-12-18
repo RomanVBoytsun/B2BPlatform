@@ -190,7 +190,7 @@ components:
       properties:
         registeredObjectType:
           type: string
-          enum: [TRANSPORT_CONTRACT, ACCESSION_AGREEMENT]
+          description: Вид регистрируемого объекта ограничен договором организации перевозок или договором присоединения; машинные коды требуют фиксации в общем каталоге.
         registeredObjectId: { type: string, format: uuid }
         documentType: { type: string }
     InternalRegistrationNumber:
