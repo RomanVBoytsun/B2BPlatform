@@ -21,8 +21,8 @@ paths:
             schema: { $ref: '#/components/schemas/AuditEventSubmission' }
       description: Идемпотентность определяется исключительно eventId из тела Event Envelope. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется.
       responses:
-        '202':
-          description: Событие устойчиво принято или ранее принято с тем же eventId и содержимым
+        '200':
+          description: Событие устойчиво записано или ранее записано с тем же eventId и содержимым; ответ возвращается только после commit AuditEvent и Inbox
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AuditReceipt' }
