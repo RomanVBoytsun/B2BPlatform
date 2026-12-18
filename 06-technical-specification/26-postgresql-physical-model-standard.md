@@ -96,7 +96,7 @@ CREATE TABLE app.organization (
 Канонический шаблон: [shared-infrastructure-v1.sql](sql/shared-infrastructure-v1.sql), версия 1.0.0, по ADR-142.
 
 - Шаблон задаёт структуры `infra.outbox_event`, `infra.outbox_delivery`, `infra.inbox_event` и `infra.idempotency_record`.
-- Сервисная миграция включает необходимые сервису компоненты шаблона; версия шаблона фиксируется в составе Migration Bundle.
+- Полный шаблон v1.0.0 создаёт стандартные таблицы Outbox, Outbox delivery, Inbox и Idempotency-Key в локальной БД сервиса; сервис использует только применимые компоненты. Версия шаблона фиксируется в составе Migration Bundle.
 - Применение выполняется отдельно внутри каждой БД organization_id + service_id. Таблицы не разделяются между организациями или микросервисами.
 - Общей инфраструктурной БД и межсервисного доступа к infra-таблицам нет; ADR-127 и ADR-128 сохраняют силу.
 - Состав используемых компонентов определяется ролью сервиса как publisher, consumer и/или владельца идемпотентных команд.
