@@ -262,6 +262,19 @@ CREATE TABLE app.contract_responsible (
     assigned_at timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (contract_id, party_role)
 );
+CREATE TRIGGER trg_contract_responsible_signed_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_responsible
+FOR EACH ROW EXECUTE FUNCTION app.prevent_signed_contract_child_mutation();
+
+CREATE TRIGGER trg_contract_responsible_approval_frozen
+BEFORE INSERT OR UPDATE OR DELETE ON app.contract_responsible
+FOR EACH ROW EXECUTE FUNCTION app.prevent_approved_contract_content_mutation();
+
+CREATE TRIGGER trg_contract_responsible_no_truncate
+BEFORE TRUNCATE ON app.contract_responsible
+FOR EACH STATEMENT EXECUTE FUNCTION app.prevent_contract_content_truncate();
+
+
 CREATE INDEX ix_contract_responsible_employee ON app.contract_responsible (employee_id);
 
 CREATE TABLE app.contract_document_reference (
