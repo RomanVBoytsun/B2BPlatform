@@ -115,6 +115,7 @@
 | DOC-81 | Проверить трассируемость семи операций Document Registry в OpenAPI | Каждая операция содержит точные ссылки FR/AC: list/create FR-047/AC-47; get FR-045/AC-45 и FR-047/AC-47; assign FR-048/AC-48; register/list external FR-049/AC-49; verify reference FR-045/AC-45 |
 | DOC-82 | Вызвать user-facing Document Registry API с bearerAuth и поддельными X-Actor-Id/X-Organization-Id | Actor Context формируется самим Document Registry из проверенного пользовательского токена и серверных данных; переданные клиентом Actor headers не меняют пользователя или организационный scope |
 | DOC-83 | Проверить security и Actor Context parameters для listDocumentCards, createDocumentCard и verifyDocumentCardReference | listDocumentCards доступна пользователю по bearerAuth без Actor headers; createDocumentCard и verifyDocumentCardReference доступны только доверенному serviceAuth и требуют X-Actor-Id/X-Organization-Id при пользовательской инициативе |
+| DOC-84 | Проверить аудиторские сообщения выдачи внутреннего и регистрации внешнего номера | Эти факты не публикуются под `document.registered.v1`; до закрытия S08-Q04 их eventType/envelope/payload mapping не считается утверждённым и не реализуется по предположению |
 
 ## 4. Workflow & Approval
 
