@@ -34,7 +34,7 @@
 | Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterpartyConfirmedFields; linkCounterpartyToOrganization; listCounterpartyContracts; listCounterpartyDocuments |
 | Contract | listContracts; createTransportContract; getContract; updateContractDraft; getContractRegistrationReference; submitContractForApproval; applyApprovalResult; markContractSigned; completeContract; cancelContract; getContractHistory; registerDocumentForContract; linkDocumentToContract; listContractDocuments; unlinkDocumentFromContract |
 | Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; registerExternalLegalNumber; listExternalLegalNumbers; verifyDocumentCardReference |
-| Workflow & Approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
+| Workflow & Approval | startApprovalProcess; configureApprovalRouteParticipants; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
 | Workspace | getPersonalDashboard; listMyTasks; getTaskContext |
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
@@ -156,7 +156,7 @@ Event payloads, подлежащие контрактной верификаци
 | EVT-V01 | Draft 2020-12, все 38 межсервисных payload-схем с локальным разрешением ссылок; v1 с schemaVersion 2, иным producer/eventType/aggregateType, лишним полем или отсутствующим required | Некорректные события отклоняются; общий envelope допускает версии от 1, каждая схема v1 — только 1 |
 | EVT-V02 | События ClientGrant для Counterparty и Tenant Lifecycle | Counterparty получает GRANTED/REVOKING/REVOKED; Tenant Lifecycle получает GRANTED/REVOKED и переоценивает основания |
 | EVT-V03 | tenant.created и tenant.ready; отсутствие organizationId/tenantId в ready, отличие от payload | Создание внутреннее; ready требует оба идентификатора и проверку соответствия payload до обработки |
-| EVT-V04 | approval.task-created без назначенного пользователя и роли, с каждой допустимой формой назначения, с произвольной ролью; approval.decision-recorded без organizationId | Отсутствие назначения и неизвестная роль отклоняются; контекст стороны решения обязателен; роль не даёт права принять решение вместо конкретного участника FR-040 |
+| EVT-V04 | approval.task-created без assignedUserId, только с assignedRoleCode, с конкретным assignedUserId и с произвольной ролью; approval.decision-recorded без organizationId | assignedUserId обязателен; одна системная роль не создаёт задачу; контекст стороны решения обязателен; роль не заменяет конкретного участника FR-040 |
 | EVT-V05 | W190/W191/W195 с разрешённым/запрещённым адресатом, повтором и несколькими отражениями изменения | Уведомление только по фактическому изменению и допустимому адресату; без повторов, без раскрытия закрытых сведений |
 | EVT-V06 | Все разрешённые и запрещённые пары previousStatus/currentStatus, включая повтор статуса, обратный переход и отмену после SIGNED | Пропускаются только согласованные переходы из 06.14, остальные отклоняются |
 
