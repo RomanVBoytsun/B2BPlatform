@@ -64,7 +64,7 @@ CREATE TABLE app.external_legal_number (
 );
 
 -- Supports party-scoped retrieval of external numbers for a confirmed contract object.
-CREATE INDEX ix_external_legal_number_registered_object_type_registered_object_id_registering_organization_id
+CREATE INDEX ix_external_legal_number_object_party
     ON app.external_legal_number
        (registered_object_type, registered_object_id, registering_organization_id);
 
