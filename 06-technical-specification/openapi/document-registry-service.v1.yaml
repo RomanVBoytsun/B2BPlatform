@@ -117,13 +117,8 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/ExternalLegalNumberRegistration' }
       responses:
-        '200':
-          description: Ранее зарегистрированное значение возвращено без повторного эффекта
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
         '201':
-          description: Внешний номер зарегистрирован
+          description: Внешний номер зарегистрирован; повтор с тем же Idempotency-Key и содержимым возвращает исходные статус 201 и тело ответа
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
