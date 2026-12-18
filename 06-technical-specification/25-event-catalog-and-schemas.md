@@ -67,7 +67,7 @@
 | approval.decision-recorded.v1 | Workflow | Contract, Workspace, Communication, Audit | Зафиксировано решение шага |
 | approval.route-completed.v1 | Workflow | Contract, Workspace, Communication, Audit | Завершён маршрут одной стороны |
 | contract.status-changed.v1 | Contract | Counterparty, Communication, Audit | Изменён статус договора |
-| document.registered.v1 | Document Registry | Contract, Counterparty, Audit | Зарегистрирована карточка |
+| document.registered.v1 | Document Registry | Independent Audit | Зарегистрирована карточка; аудиторский факт принимается асинхронно по ADR-132 |
 | chat.message-created.v1 | Communication | Communication Notification module | Создано сообщение |
 | notification.created.v1 | Communication | Workspace/UI delivery | Создано персональное уведомление |
 | notification.delivered.v1 | Communication | Communication | Уведомление доступно адресату |
@@ -140,6 +140,7 @@
 - `document.registered.v1` публикуется Document Registry после устойчивого создания учётной карточки и записи Outbox в той же локальной транзакции.
 - Выдача внутреннего номера и регистрация внешнего юридического номера выполняются в собственных транзакциях Document Registry и должны иметь аудиторский след по применимой политике ADR-132. Отдельные eventType для этих операций не вводятся до подтверждения их необходимости и потребителей.
 - Событие `document.registered.v1` не создаёт и не изменяет связь с договором. Связь `ContractDocumentReference` принадлежит Contract Service; её изменения отражаются событиями Contract.
+- Единственный подтверждённый потребитель `document.registered.v1` — Independent Audit. Contract получает идентификатор карточки синхронно в операции FR-047; Counterparty читает карточки через API Document Registry в рамках собственного сценария, поэтому отдельная подписка на событие не вводится.
 - Повторная доставка `document.registered.v1` не создаёт повторную карточку и обрабатывается через Inbox/eventId. В payload передаются только минимальные идентификаторы и метаданные, необходимые адресным потребителям; полная карточка и чувствительные сведения не передаются.
 - Конкретные поля payload и правила подтверждения Independent Audit остаются предметом детализации по 06.34 и ADR-132; это не основание добавлять неподтверждённые события.
 
