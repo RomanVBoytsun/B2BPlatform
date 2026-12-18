@@ -38,15 +38,14 @@ Contract Service проверяет статус и права. Workflow не о
 
 | Method | Path | Операция |
 |---|---|---|
-| GET | /api/v1/documents | Реестр/поиск |
+| GET | /api/v1/documents | Реестр/поиск карточек в разрешённой области |
 | POST | /api/v1/documents | Создать учётную карточку |
 | GET | /api/v1/documents/{documentId} | Получить карточку |
-| POST | /api/v1/documents/{documentId}/internal-number | Выдать внутренний номер |
-| POST | /api/v1/documents/{documentId}/external-number | Зарегистрировать внешний номер |
-| POST | /api/v1/documents/{documentId}/contract-link | Связать с договором |
-| GET | /api/v1/contracts/{contractId}/documents | Карточки документов договора |
+| POST | /internal/api/v1/registration-numbers/assign | Выдать внутренний номер доверенному Contract или Participation & Accession |
+| POST | /api/v1/documents/{documentId}/external-number | Зарегистрировать внешний номер, источник и дату |
+| GET | /internal/api/v1/documents/{documentId}/reference-check | Проверить существование и доступность карточки для Contract |
 
-Файлы и версии не поддерживаются. Внутренний номер выдаётся атомарно по фиксированным правилам организации и типа документа.
+Связь документа с договором и получение списка карточек договора принадлежат Contract Service; Document Registry не предоставляет операцию создания/удаления такой связи. Внутренний номер выдаётся идемпотентно по фиксированным правилам организации и вида договорного объекта. Внутренние маршруты доступны только доверенным service identity. Формат номера остаётся открытым до решения Заказчика.
 
 ## 4. Workflow & Approval Service
 
