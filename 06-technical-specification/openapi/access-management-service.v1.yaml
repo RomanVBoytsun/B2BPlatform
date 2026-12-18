@@ -170,7 +170,7 @@ paths:
       summary: Проверить permission для пользователя, ресурса и действия
       description: Только доверенный backend/service identity. Переданный Actor Context проверяется и не заменяет permission evaluation.
       security:
-        - bearerAuth: []
+        - serviceAuth: []
       requestBody:
         required: true
         content:
@@ -487,6 +487,12 @@ components:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
@@ -522,6 +528,7 @@ components:
         version: { type: integer, minimum: 1, readOnly: true }
         auditAcknowledgedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         revocationStartedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        revocationAuditAcknowledgedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         assignedAt: { type: string, format: date-time, readOnly: true }
         revokedAt: { type: [string, 'null'], format: date-time, readOnly: true }
     ClientGrantCreate:
