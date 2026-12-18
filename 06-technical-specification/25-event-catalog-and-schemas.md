@@ -1,6 +1,6 @@
 # 06.25. Каталог межсервисных событий и схемы сообщений
 
-- **Статус:** общий envelope и композиция 13 существующих payload-схем унифицированы; оставшиеся payload-контракты требуют детализации и согласования.
+- **Статус:** каталог содержит 38 межсервисных событий и 3 внутренних; для всех 38 межсервисных событий предусмотрены отдельные payload-схемы. Совместимость producer/consumer и интеграционные испытания проверяются отдельно по 06.34.
 - **Формат:** JSON, JSON Schema Draft 2020-12.
 - **Доставка:** Outbox/Inbox, at-least-once.
 - **Важно:** приведённые имена — предлагаемые технические имена событий, не утверждённые публичные контракты. Смысл событий следует из FR/ADR; payload ограничен минимальным техническим и бизнес-контекстом.
@@ -243,7 +243,7 @@
 - События Counterparty используют `LocalCounterparty` как агрегат; `aggregateId` равен `counterpartyId`, payload содержит идентификатор карточки и владельца. `counterparty.organization-linked.v1` дополнительно передаёт подтверждённый `organizationId`.
 - События Contract используют `Contract`; `aggregateId` равен `contractId`. `contract.created.v1` содержит идентификаторы договора и обеих сторон. События связи с документом передают `contractDocumentReferenceId` и `documentCardId`; карточка документа остаётся во владении Document Registry.
 - `contract.submitted-for-approval.v1` передаёт `processInstanceId` и положительную `approvalRevision`. `approvalRevision` не заменяет `aggregateVersion`.
-- `approval.route-completed.v1` использует `ProcessRoute` как агрегат; `aggregateId` равен `routeId`. `routeState` принимает `APPROVED` или `REJECTED`; событие относится к одной `approvalRevision` и стороне, указанной `organizationId`.
+- `approval.route-completed.v1` использует `ProcessRoute` как агрегат; `aggregateId` равен `routeId`. `routeState` принимает `COMPLETED` или `REJECTED` согласно DDL ProcessRoute; событие относится к одной `approvalRevision` и стороне, указанной `organizationId`.
 - `ProcessInstance`, `ProcessRoute` и `ProcessStep` имеют собственную положительную монотонную `version`, увеличиваемую в той же локальной транзакции, что и изменение записи. Для публикуемого события версия записывается в Outbox как `aggregateVersion`.
 - `audit.event-accepted.v1` исключено: `acceptAuditEvent` возвращает синхронное подтверждение устойчивого приёма по `eventId`; это API acknowledgement, а не доменное событие.
 
