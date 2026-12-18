@@ -87,7 +87,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | state | Состояние по FR-018/019 | Да |
 | registered_at | timestamptz | Да, системная отметка регистрации |
 | signed_at | timestamptz или NULL | NULL до подписания; фиксирует подписание |
-| version | bigint | Положительная версия для If-Match; увеличивается при каждом изменении |
+| version | integer | Положительная версия для If-Match и aggregateVersion событий; увеличивается при каждом изменении |
 | terminated_at | timestamptz | До прекращения отсутствует |
 
 Полный набор статусов и реквизитов, включая дату заключения/регистрации, необходимо подтвердить по FR-018/019 и соответствующему документу карточки договора. Договор присоединения не является договором перевозки.
