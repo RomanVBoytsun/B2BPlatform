@@ -123,6 +123,7 @@ paths:
                   registeredObjectType: { type: string, const: TRANSPORT_ORGANIZATION }
                   customerOrganizationId: { type: string, format: uuid }
                   executorOrganizationId: { type: string, format: uuid }
+        ownerOrganizationId: { type: string, format: uuid, description: Явно выбранная организация-владелец; должна быть одной из сторон }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -175,7 +176,7 @@ paths:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
-      description: Только пользователь организации ownerOrganizationId может подписать договор. Допускается только состояние APPROVED; требуются актуальный If-Match/contractVersion и непустой internalNumber. Подписание и Outbox фиксируются атомарно.
+      description: Только пользователь организации ownerOrganizationId с contract.mark_signed может подписать договор. Допускается только состояние APPROVED; требуются актуальный If-Match/contractVersion и непустой internalNumber. Подписание и Outbox фиксируются атомарно.
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -407,7 +408,7 @@ components:
     ContractCreate:
       type: object
       additionalProperties: false
-      required: [contractType, customerOrganizationId, executorOrganizationId, name, subject, validFrom]
+      required: [contractType, customerOrganizationId, executorOrganizationId, ownerOrganizationId, name, subject, validFrom]
       properties:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         customerOrganizationId: { type: string, format: uuid }
