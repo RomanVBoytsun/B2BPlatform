@@ -4,7 +4,7 @@
 
 Contract содержит: contract_id; contract_type (в прототипе только договор организации перевозок); name; subject; conclusion_date; registration_date; effective_date; valid_from; nullable valid_to (пусто означает бессрочность); nullable actual_termination_date; status; executor_organization_id; customer_organization_id; created_at; updated_at.
 
-Внешний юридический номер договора, его источник и дата принадлежат Document Registry по FR-049. Contract Service не хранит их авторитетную копию; значение для карточки договора получает как read-only представление из Document Registry. ContractInternalNumber содержит отдельные записи contract_id + numbering_organization_id + assigned_number для сторон договора. В рамках Б3 каждая организационная БД Contract хранит номер своей организации; API возвращает коллекцию internalNumbers с указанием numberingOrganizationId.
+Внешний юридический номер договора, его источник и дата принадлежат Document Registry по FR-049. Contract Service не хранит их авторитетную копию; значение для карточки договора получает как read-only представление из Document Registry. ContractInternalNumber содержит отдельные записи contract_id + numbering_organization_id + assigned_number для сторон договора. В рамках Б3 каждая организационная БД Contract хранит номер своей организации; для зарегистрированного договора запись обязательна, API возвращает непустую коллекцию internalNumbers с указанием numberingOrganizationId.
 
 Дополнительно обязательны договорные роли сторон Заказчик/Исполнитель, представители, подписанты, снимки реквизитов обеих сторон на момент подписания, предмет и основные условия, основной ответственный сотрудник каждой стороны (FR-044). Вложенные группы данных моделируются структурированными объектами; не сохранять их как произвольный JSON без отдельного обоснования.
 
@@ -12,7 +12,7 @@ ContractPartySnapshot хранит реквизиты стороны, отраж
 
 ## 2. Participation & Accession Service
 
-AccessionAgreement содержит идентификатор, owner_organization_id, joining_organization_id, даты и состояние договора. Внутренние номера принадлежат Document Registry и представлены в Participation как коллекция AccessionInternalNumber (numbering_organization_id + assigned_number); в рамках Б3 каждая организационная БД Participation & Accession хранит номер своей организации. Внешние юридические номера, источники и даты принадлежат Document Registry и возвращаются коллекцией текущей стороны без авторитетного хранения в Participation.
+AccessionAgreement содержит идентификатор, owner_organization_id, joining_organization_id, даты и состояние договора. Внутренние номера принадлежат Document Registry и представлены в Participation как коллекция AccessionInternalNumber (numbering_organization_id + assigned_number); в рамках Б3 каждая организационная БД Participation & Accession хранит обязательный номер своей организации для зарегистрированного договора. Внешние юридические номера, источники и даты принадлежат Document Registry и возвращаются коллекцией текущей стороны без авторитетного хранения в Participation.
 
 ## 3. Document Registry Service
 
