@@ -262,11 +262,12 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 
 ## 9. Фактические результаты автоматической проверки
 
-- **18.12.2026 — успешно:** GitHub Actions `Technical contract validation`, commit `e1ce866b09d0a5912eb17583258e5dd965ae677b`.
+- **19.12.2026 — успешно:** GitHub Actions `Technical contract validation`, commit `a89616e22430db90f099835de78c2236a76c55ab`.
 - Все 12 OpenAPI 3.1 drafts прошли проверку спецификации, включая разрешение локальных ссылок.
 - Все 40 JSON Schema прошли проверку метасхемой Draft 2020-12.
 - Проверено 102 значения `operationId`; дубликатов не обнаружено.
 - Все 18 SQL-файлов из каталога `sql` прошли синтаксический разбор PostgreSQL parser `pglast`. В ходе проверки исправлено некорректное dollar quoting двух PL/pgSQL-функций Communication DDL.
+- **19.12.2026 — успешно:** GitHub Actions `Markdown links`, commit `a89616e22430db90f099835de78c2236a76c55ab`; проверено 2 501 Markdown-ссылок, ошибок нет.
 - **Отдельно не проверено:** выполнение DDL на целевой PostgreSQL 18.7, семантическая корректность ограничений и триггеров в реальной БД, EF Core Migration Bundles, соответствие payload реальным примерам событий, producer/consumer compatibility, интеграционные/E2E, нагрузочные и отказные испытания.
 
 ## 9. Что не подтверждено настоящим документом
