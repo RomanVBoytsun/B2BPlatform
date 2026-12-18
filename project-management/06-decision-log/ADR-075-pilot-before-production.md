@@ -32,7 +32,7 @@
 - [Постановка задачи — этапы развития](../../01-task-statement/04-development-stages.md)
 - [Ограничения и обязательные принципы](../../01-task-statement/06-project-constraints.md)
 - [Развёртывание и масштабирование](../../05-deployment/README.md)
-- [Информационная безопасность и персональные данные](../../06-technical-specification/03-general-requirements.md)
+- [Информационная безопасность и персональные данные](../../06-technical-specification/10-authorization-and-access-matrix.md)
 - [Нефункциональные требования](../../06-technical-specification/16-nfr-verification-matrix.md)
 - [Единый план работ](../02-project-plan/README.md)
 - [ADR-049. Переход к промышленной эксплуатации после прототипа](ADR-049-production-after-prototype.md)
