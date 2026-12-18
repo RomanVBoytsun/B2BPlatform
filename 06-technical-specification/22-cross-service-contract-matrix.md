@@ -24,7 +24,6 @@
 | Counterparty | Contract | Получить разрешённые сведения договоров, связанных с локальной карточкой | HTTPS API; Contract остаётся владельцем договора | FR-033, FR-043–046 |
 | Counterparty | Document Registry | Получить разрешённые сведения связанных карточек документов | HTTPS API; Document Registry остаётся владельцем карточки | FR-033, FR-047–049 |
 | Access Management | Counterparty | Передать события выдачи, начала отзыва и окончательного отзыва ClientGrant для read-only проекции | Outbox events access.client-granted.v1 / access.client-revoking.v1 / access.client-revoked.v1 | FR-026–027, ADR-029/131/132 |
-| Access Management | Counterparty | Согласовать отображаемый признак Клиент с ClientGrant | Command/event; схема подлежит утверждению | FR-026–027 |
 | Contract | Workflow & Approval | Запустить процесс и получить итог | Command + result event | FR-046, 050–051 |
 | Workflow & Approval | Workspace | Создать/обновить/закрыть задачи | Outbox event | FR-040, 052–055 |
 | Workflow & Approval | Independent Audit | Передать обязательный аудиторский факт итогового решения | Outbox → `acceptAuditEvent`; синхронный ACK после устойчивой фиксации | FR-030, FR-046, FR-050–051, ADR-132 |
