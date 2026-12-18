@@ -1,0 +1,98 @@
+name: Technical contract validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-contracts:
+    name: Validate OpenAPI and JSON Schema contracts
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install validators
+        run: |
+          python3 -m pip install --disable-pip-version-check \
+            openapi-spec-validator==0.7.2 \
+            jsonschema==4.23.0 \
+            PyYAML==6.0.2
+
+      - name: Validate all OpenAPI drafts and JSON Schemas
+        run: |
+          python3 - <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          import yaml
+          from jsonschema import Draft202012Validator
+          from openapi_spec_validator import validate
+
+          root = pathlib.Path(".")
+          openapi_dir = root / "06-technical-specification" / "openapi"
+          schema_dir = root / "06-technical-specification" / "schemas"
+
+          failures = []
+          operation_ids = []
+
+          openapi_files = sorted(openapi_dir.glob("*.yaml"))
+          for path in openapi_files:
+              try:
+                  spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+                  if not isinstance(spec, dict):
+                      raise ValueError("OpenAPI document root must be an object")
+                  validate(spec)
+                  for path_item in spec.get("paths", {}).values():
+                      if not isinstance(path_item, dict):
+                          continue
+                      for method, operation in path_item.items():
+                          if method.lower() in {"get", "put", "post", "delete", "options", "head", "patch", "trace"} and isinstance(operation, dict):
+                              operation_id = operation.get("operationId")
+                              if operation_id:
+                                  operation_ids.append((operation_id, str(path)))
+              except Exception as exc:
+                  failures.append(f"{path}: {type(exc).__name__}: {exc}")
+
+          schema_files = sorted(schema_dir.glob("*.schema.json"))
+          for path in schema_files:
+              try:
+                  schema = json.loads(path.read_text(encoding="utf-8"))
+                  Draft202012Validator.check_schema(schema)
+              except Exception as exc:
+                  failures.append(f"{path}: {type(exc).__name__}: {exc}")
+
+          duplicates = {}
+          for operation_id, source in operation_ids:
+              duplicates.setdefault(operation_id, []).append(source)
+          for operation_id, sources in duplicates.items():
+              if len(sources) > 1:
+                  failures.append(f"Duplicate operationId {operation_id}: {', '.join(sources)}")
+
+          print(f"OpenAPI files: {len(openapi_files)}")
+          print(f"JSON Schema files: {len(schema_files)}")
+          print(f"operationId values: {len(operation_ids)}")
+          print(f"Unique operationId values: {len(duplicates)}")
+
+          if len(openapi_files) != 12:
+              failures.append(f"Expected 12 OpenAPI drafts, found {len(openapi_files)}")
+          if len(schema_files) != 40:
+              failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
+          if len(operation_ids) != 102:
+              failures.append(f"Expected 102 operationId values, found {len(operation_ids)}")
+
+          if failures:
+              print("\nValidation failures:")
+              for failure in failures:
+                  print(f"- {failure}")
+              sys.exit(1)
+
+          print("All OpenAPI and JSON Schema contracts passed validation.")
+          PY
