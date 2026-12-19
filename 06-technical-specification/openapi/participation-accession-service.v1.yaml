@@ -86,7 +86,7 @@ paths:
     post:
       operationId: markAccessionAgreementSigned
       summary: Зафиксировать факт подписания договора присоединения
-      description: Только доверенный пользователь платформенного control plane с accession.mark_signed может подтвердить внешнее подписание договора и перевести его в SIGNED. Требуются актуальный If-Match/version и непустой internalNumber; signedAt не передаётся клиентом и устанавливается сервером как время перехода. Ручная регистрация даты/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). Изменение и Outbox фиксируются атомарно. После перехода номер неизменяем.
+      description: Только доверенный пользователь платформенного control plane с accession.mark_signed может зафиксировать факт внешнего подписания. Договор остаётся в состоянии REGISTERED; SIGNED не является состоянием AccessionAgreement. Требуются актуальный If-Match/version, непустой internalNumber и фактическая conclusionDate, заранее внесённая уполномоченным сотрудником Владельца. conclusionDate — календарная юридическая дата; signedAt — отдельное системное UTC-время фиксации. Операция атомарно фиксирует signedAt и Outbox. Ручная регистрация способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). После фиксации обе даты и номер неизменяемы. Подписание не активирует Participation.
       x-required-permissions: [accession.mark_signed]
       parameters:
         - $ref: '#/components/parameters/AgreementId'
@@ -107,7 +107,7 @@ paths:
     get:
       operationId: getAccessionRegistrationReference
       summary: Подтвердить договор присоединения для регистрации внешнего номера
-      description: "Закрытый вызов Document Registry для проверки сторон при регистрации внешнего юридического номера. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются agreementId, тип объекта и обе стороны договора — ownerOrganizationId и joiningOrganizationId; прочие реквизиты не раскрываются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Закрытый вызов Document Registry для проверки договорного объекта. Возвращает agreementId, тип, обе стороны и фактическую conclusionDate. Доступен только для договора с заполненным signedAt и conclusionDate; состояние AccessionAgreement при этом остаётся REGISTERED. При отсутствии подтверждённой фиксации подписания или юридической даты возвращается 409. Только serviceAuth; Actor Context проверяется по API-012."
       security:
         - serviceAuth: []
       parameters:
@@ -125,12 +125,13 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [agreementId, registeredObjectType, ownerOrganizationId, joiningOrganizationId]
+                required: [agreementId, registeredObjectType, ownerOrganizationId, joiningOrganizationId, conclusionDate]
                 properties:
                   agreementId: { type: string, format: uuid }
                   registeredObjectType: { type: string, const: ACCESSION_AGREEMENT }
                   ownerOrganizationId: { type: string, format: uuid }
                   joiningOrganizationId: { type: string, format: uuid }
+                  conclusionDate: { type: string, format: date }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
@@ -286,6 +287,10 @@ components:
         effectiveDate:
           type: string
           format: date
+        conclusionDate:
+          type: [string, 'null']
+          format: date
+          description: Фактическая юридическая дата заключения; обязательна до фиксации signedAt.
         internalNumber:
           type: [string, 'null']
           minLength: 1
