@@ -321,7 +321,7 @@ components:
           items:
             type: object
             additionalProperties: false
-            required: [registeringOrganizationId, documentType, externalNumber, source, externalNumberDate]
+            required: [registeringOrganizationId, documentType, externalNumber, source, externalNumberDate, conclusionDate]
             properties:
               registeringOrganizationId: { type: string, format: uuid }
               documentType: { type: string }
