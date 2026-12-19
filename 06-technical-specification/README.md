@@ -69,6 +69,7 @@
 | [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Сценарии остальных сервисов |
 | [25. Каталог событий](25-event-catalog-and-schemas.md) | Общий envelope и каталог событий |
 | [26. Стандарт физической модели PostgreSQL](26-postgresql-physical-model-standard.md) | Типы, ограничения, индексы и миграции |
+| [35. Матрица DTO → физическая модель PostgreSQL](35-dto-physical-model-mapping.md) | Связь 12 сервисных DDL с таблицами и колонками |
 | [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Permission codes и вопросы распределения по ролям |
 | [29. Исполнение процессов согласования](29-workflow-execution-specification.md) | Шаги, решения, маршруты, задачи и транзакционные правила |
 | [30. Формы и состояния UI](30-ui-form-and-state-specification.md) | Поля, состояния и проверяемое поведение frontend |
@@ -164,7 +165,7 @@ DDL для всех 12 сервисов представлен отдельны�
 
 ## Трассировка функциональных требований
 
-[31. Матрица FR → сервисы → технические артефакты → проверки](31-fr-technical-traceability-matrix.md) — трассировка функциональных групп, всех 102 operationId до HTTP-маршрутов/request-response DTO schemas и 41 eventType до producer/consumer/payload schemas. Связь с физическими колонками/ограничениями и исполняемыми тестовыми методами остаётся следующим уровнем детализации.
+[31. Матрица FR → сервисы → технические артефакты → проверки](31-fr-technical-traceability-matrix.md) — трассировка функциональных групп, всех 102 operationId до HTTP-маршрутов/request-response DTO schemas и 41 eventType до producer/consumer/payload schemas. [35. Матрица DTO → физическая модель PostgreSQL](35-dto-physical-model-mapping.md) связывает активные DDL, таблицы, колонки и SQL-ограничения с сервисами. Привязка сценариев к исполняемым тестовым методам и результаты испытаний фиксируются после появления кода.
 
 ## Карта экранов и покрытие UI-прототипа
 
