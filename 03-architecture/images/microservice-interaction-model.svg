@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1660" viewBox="0 0 1600 1660" role="img" aria-labelledby="title desc">
 <title id="title">B2BPlatform — модель взаимодействия микросервисов</title>
-<desc id="desc">React client accesses services through Caddy. Keycloak authenticates the user directly through OIDC. Control plane and business plane services communicate by authenticated commands and asynchronous events. All relevant services publish audit events to Independent Audit Service. Services own their data.</desc>
+<desc id="desc">React client accesses services through Caddy. Keycloak user OIDC endpoints are reached through Caddy. Control plane and business plane services communicate by authenticated commands and asynchronous events. All relevant services publish audit events to Independent Audit Service. Services own their data.</desc>
 <defs>
 <style>
 text{font-family:Arial,sans-serif;fill:#172033}
@@ -18,7 +18,7 @@ text{font-family:Arial,sans-serif;fill:#172033}
 </defs>
 <rect width="1600" height="1100" fill="#f8fafc"/>
 <text x="60" y="58" class="h">Модель взаимодействия микросервисов B2BPlatform</text>
-<text x="60" y="91" class="sub">Логические связи и направления обмена • рабочее архитектурное предложение</text>
+<text x="60" y="91" class="sub">Логические связи и направления обмена • согласованная архитектурная основа</text>
 
 <!-- Client and edge -->
 <rect x="65" y="125" width="300" height="105" rx="14" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
@@ -33,8 +33,8 @@ text{font-family:Arial,sans-serif;fill:#172033}
 <rect x="1050" y="125" width="300" height="105" rx="14" fill="#fef3c7" stroke="#d6a73a" stroke-width="2"/>
 <text x="1200" y="168" text-anchor="middle" class="name">Keycloak</text>
 <text x="1200" y="198" text-anchor="middle" class="desc">Внешний IdP / OIDC</text>
-<path d="M365 210 H410 V275 H900 V210 H1050" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
-<text x="700" y="263" text-anchor="middle" class="label">Аутентификация пользователя (OIDC)</text>
+<path d="M745 178 H1050" fill="none" stroke="#b7791f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+<text x="900" y="158" text-anchor="middle" class="label">Пользовательские OIDC endpoints через Caddy</text>
 <text x="610" y="245" text-anchor="middle" class="desc">Caddy маршрутизирует API-запросы к сервисам</text>
 
 <!-- Plane groups -->
@@ -44,7 +44,7 @@ text{font-family:Arial,sans-serif;fill:#172033}
 
 <rect x="55" y="610" width="1490" height="235" rx="22" fill="#ecfdf5" stroke="#65c79a" stroke-width="2"/>
 <text x="85" y="650" class="group" fill="#047857">Business Plane — 6 микросервисов</text>
-<rect x="78" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="188" y="730" text-anchor="middle" class="name">Counterparty Service</text><text x="188" y="766" text-anchor="middle" class="desc">Локальные карточки</text><rect x="322" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="432" y="730" text-anchor="middle" class="name">Contract Service</text><text x="432" y="766" text-anchor="middle" class="desc">Договоры</text><rect x="566" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="676" y="730" text-anchor="middle" class="name">Document Registry</text><text x="676" y="766" text-anchor="middle" class="desc">Карточки и нумерация</text><rect x="810" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="920" y="730" text-anchor="middle" class="name">Workflow &amp; Approval</text><text x="920" y="766" text-anchor="middle" class="desc">Процессы и решения</text><rect x="1054" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="1164" y="730" text-anchor="middle" class="name">Workspace Service</text><text x="1164" y="766" text-anchor="middle" class="desc">Задачи и рабочая панель</text><rect x="1298" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="1408" y="730" text-anchor="middle" class="name">Communication Service</text><text x="1408" y="766" text-anchor="middle" class="desc">Чаты и уведомления</text>
+<rect x="78" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="188" y="730" text-anchor="middle" class="name">Counterparty Service</text><text x="188" y="766" text-anchor="middle" class="desc">Локальные карточки</text><rect x="322" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="432" y="730" text-anchor="middle" class="name">Contract Service</text><text x="432" y="766" text-anchor="middle" class="desc">Договоры</text><rect x="566" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="676" y="730" text-anchor="middle" class="name">Document Registry</text><text x="676" y="766" text-anchor="middle" class="desc">Карточки и внешние номера</text><rect x="810" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="920" y="730" text-anchor="middle" class="name">Workflow &amp; Approval</text><text x="920" y="766" text-anchor="middle" class="desc">Процессы и решения</text><rect x="1054" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="1164" y="730" text-anchor="middle" class="name">Workspace Service</text><text x="1164" y="766" text-anchor="middle" class="desc">Задачи и рабочая панель</text><rect x="1298" y="685" width="220" height="115" rx="12" fill="#fff" stroke="#83c9a6" stroke-width="1.5"/><text x="1408" y="730" text-anchor="middle" class="name">Communication Service</text><text x="1408" y="766" text-anchor="middle" class="desc">Чаты и уведомления</text>
 
 <!-- Routing from Caddy -->
 <path d="M610 230 V292 H800 V315" fill="none" stroke="#526579" stroke-width="3" marker-end="url(#arrow)"/>
@@ -61,6 +61,7 @@ text{font-family:Arial,sans-serif;fill:#172033}
 <text x="800" y="929" text-anchor="middle" class="name">Independent Audit Service</text>
 <text x="800" y="961" text-anchor="middle" class="desc">Приём через сервис • отдельная PostgreSQL Audit DB</text>
 <path d="M250 800 V865 H650 V885" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#purpleArrow)"/>
+<path d="M676 800 V865 H800 V885" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#purpleArrow)"/>
 <path d="M1350 800 V865 H950 V885" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#purpleArrow)"/>
 <text x="800" y="858" text-anchor="middle" class="label" fill="#7c3aed">Outbox → .NET Worker → Audit Service</text>
 
