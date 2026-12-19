@@ -629,7 +629,9 @@
 | `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
 | `route_id` | uuid NOT NULL |
 | `process_instance_id` | uuid NOT NULL |
-| `step_definition_code` | text NOT NULL |
+| `process_definition_code` | text NOT NULL, FK с process_instance |
+| `process_definition_version` | integer NOT NULL, FK с process_instance |
+| `step_definition_code` | text NOT NULL, FK на process_step_definition |
 | `sequence_number` | integer NOT NULL |
 | `parallel_group` | text |
 | `assigned_user_id` | uuid NOT NULL |
