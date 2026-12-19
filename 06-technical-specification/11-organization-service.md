@@ -145,12 +145,12 @@ Organization Service — producer следующих событий из общ�
 | Раздел стандарта | Нормативный источник |
 |---|---|
 | 1. Паспорт, FR/AC, ADR и статус | Настоящий документ; FR-001–004, FR-062; соответствующие ADR из раздела 06 |
-| 2. Границы ответственности и владельцы данных | Настоящий документ; [06.13](13-domain-entity-contracts.md); [модель данных]( 17-core-services-data-model.md ) |
+| 2. Границы ответственности и владельцы данных | Настоящий документ; [06.13](13-domain-entity-contracts.md); [модель данных](17-core-services-data-model.md) |
 | 3. Акторы, сценарии, предусловия и результаты | Настоящий документ; соответствующие FR/AC; [06.30](30-ui-form-and-state-specification.md); [06.28](28-q003-q010-proposals.md) |
-| 4. Операции, входы/выходы и побочные эффекты | Настоящий документ; [каталог API](15-api-operation-inventory.md); [контрактные таблицы]( 18-core-services-api-contracts.md ) |
-| 5. Модель данных, типы и ограничения | [логическая модель](13-domain-entity-contracts.md); [модель сервиса]( 17-core-services-data-model.md ); [06.26](26-postgresql-physical-model-standard.md); [06.35](35-dto-physical-model-mapping.md) |
+| 4. Операции, входы/выходы и побочные эффекты | Настоящий документ; [каталог API](15-api-operation-inventory.md); [контрактные таблицы](18-core-services-api-contracts.md) |
+| 5. Модель данных, типы и ограничения | [логическая модель](13-domain-entity-contracts.md); [модель сервиса](17-core-services-data-model.md); [06.26](26-postgresql-physical-model-standard.md); [06.35](35-dto-physical-model-mapping.md) |
 | 6. Состояния, переходы и конкурентность | Настоящий документ; [06.14](14-state-transition-catalog.md); [06.24](24-remaining-service-test-cases.md) |
-| 7. HTTP API, DTO, ошибки и scope | [OpenAPI Organization]( openapi/organization-service.v1.yaml ); [06.07](07-api-contract-design.md); [06.31](31-fr-technical-traceability-matrix.md) |
+| 7. HTTP API, DTO, ошибки и scope | [OpenAPI Organization](openapi/organization-service.v1.yaml); [06.07](07-api-contract-design.md); [06.31](31-fr-technical-traceability-matrix.md) |
 | 8. События, producer/consumer и payload | [06.25](25-event-catalog-and-schemas.md); [06.31](31-fr-technical-traceability-matrix.md); [06.34](34-api-event-data-verification-plan.md) |
 | 9. Транзакции, Б3, Outbox/Inbox, миграции и восстановление | Настоящий документ; [06.03](03-api-requirements.md); [06.05](05-ef-core-migration-bundle-execution.md); [06.08](08-data-dictionary-and-integrity.md) |
 | 10. Идентичность, полномочия и безопасность | [06.10](10-authorization-and-access-matrix.md); [06.27](27-permission-catalog-proposal.md); [ADR-131](../project-management/06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md) |
