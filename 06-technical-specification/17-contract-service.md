@@ -113,6 +113,7 @@ OpenAPI: [contract-service.v1.yaml](openapi/contract-service.v1.yaml).
 |---|---|---|---|
 | listContracts | Получить входящий/исходящий реестр в разрешённом scope | FR-043/AC-43 | CON-01–09 |
 | createTransportContract | Создать проект договора организации перевозок с автоматически определённым владельцем | FR-043/AC-43 | CON-01–02, CON-10 |
+| registerConcludedContract | Зарегистрировать ранее заключённый вне платформы договор сразу в SIGNED без Workflow и ClientGrant | FR-046/AC-46, ADR-147 | CON-33–36 |
 | getContract | Получить карточку договора в разрешённом scope | FR-043/AC-43, FR-044/AC-44 | CON-01–04 |
 | updateContractDraft | Изменить разрешённые поля проекта и внутренний номер до SIGNED | FR-043/AC-43, FR-048/AC-48 | CON-10–20, CON-27–28 |
 | getContractRegistrationReference | Закрытый минимальный ответ для Document Registry: contract_id, тип и обе стороны; остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
