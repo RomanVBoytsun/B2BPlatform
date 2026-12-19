@@ -75,7 +75,7 @@ Participation проверяет основание и готовность че
 
 Детальный состав — [06.17, AccessionAgreement](17-core-services-data-model.md#accessionagreement).
 
-Внутренний номер — единственный номер организации-владельца (Владельца платформы), хранимый в `internal_number` собственной БД Participation & Accession. До signed_at он может отсутствовать и изменяться только владельцем; markAccessionAgreementSigned требует актуальный If-Match/version и непустой номер; `signed_at` устанавливается сервером как время перехода в SIGNED. После signed_at изменение запрещено сервисом и DDL-триггером `trg_accession_signed_number_immutability`. Отдельная сущность AccessionInternalNumber и вызов Document Registry не требуются.
+Внутренний номер хранится в `internal_number` собственной БД Participation & Accession. До фиксации подписания он может отсутствовать и изменяться только Владельцем. Фактическая юридическая дата хранится отдельно в `conclusion_date` и указывается Владельцем до подписания. `markAccessionAgreementSigned` требует актуальный If-Match/version, непустой номер и `conclusion_date`; сервер устанавливает `signed_at` как системное UTC-время фиксации. Состояние AccessionAgreement остаётся REGISTERED; SIGNED не является его состоянием. После фиксации `internal_number`, `conclusion_date` и `signed_at` неизменяемы по сервису и DDL-триггеру `trg_accession_signed_number_immutability`. Отдельная сущность AccessionInternalNumber и вызов Document Registry не требуются.
 
 ### Participation
 
@@ -93,7 +93,7 @@ Participation проверяет основание и готовность че
 | updateAccessionAgreement | Указать/исправить внутренний номер до подписания; только Владелец платформы | FR-018/AC-18, FR-048/AC-48 | ACC-08–10, ACC-14, ACC-18–19 |
 | markAccessionAgreementSigned | Зафиксировать подписание; номер обязателен | FR-018/AC-18, FR-048/AC-48 | ACC-11–12, ACC-15–18 |
 | getAccessionAgreement | Получить договор и его состояние | FR-018/AC-18, FR-019/AC-19 | ACC-01, ACC-08–12 |
-| getAccessionRegistrationReference | Закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: agreementId, подтверждённый тип, ownerOrganizationId и joiningOrganizationId; остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
+| getAccessionRegistrationReference | Закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: agreementId, подтверждённый тип, ownerOrganizationId, joiningOrganizationId и conclusionDate; ответ предоставляется только при signed_at и conclusion_date, остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
 | activateParticipation | Активировать новый период при effective_date, действующем договоре и TenantReady | FR-020/AC-20 | ACC-02–05 |
 | terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 | ACC-06–07, ACC-20–21 |
 | getOrganizationParticipation | Получить текущий и исторический периоды участия | FR-019/AC-19, FR-020/AC-20 | ACC-04–07 |
@@ -120,7 +120,7 @@ Participation публикует событие через Outbox в одной 
 
 - Регистрация договора создаёт REGISTERED; внутренний номер может быть NULL до подписания.
 - До signed_at только Владелец платформы может изменить internal_number.
-- markAccessionAgreementSigned требует internal_number IS NOT NULL и устанавливает signed_at; после этого номер неизменяем.
+- markAccessionAgreementSigned требует internal_number IS NOT NULL и conclusion_date IS NOT NULL, устанавливает signed_at без изменения state=REGISTERED; после этого номер, conclusion_date и signed_at неизменяемы.
 - Наступление effective_date не меняет состояние договора и не активирует Participation автоматически.
 - Создаётся PENDING период участия на основании зарегистрированного договора.
 - Активация PENDING → ACTIVE допускается только при effective_date, отсутствии прекращения договора, подтверждённом TenantReady и полномочии Владельца.
