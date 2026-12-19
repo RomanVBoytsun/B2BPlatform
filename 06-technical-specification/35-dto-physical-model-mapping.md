@@ -544,21 +544,32 @@
 | `created_at` | timestamptz NOT NULL DEFAULT now() |
 | `updated_at` | timestamptz NOT NULL DEFAULT now() |
 
-**`external_legal_number`**
+**`external_legal_number` — юридическая идентичность**
 
 | Физическая колонка | SQL-тип и ограничение |
 |---|---|
-| `external_number_id` | uuid NOT NULL |
-| `registered_object_type` | text NOT NULL |
+| `external_number_id` | uuid PRIMARY KEY |
+| `registered_object_type` | text NOT NULL CHECK (TRANSPORT_ORGANIZATION / ACCESSION_AGREEMENT) |
 | `registered_object_id` | uuid NOT NULL |
-| `registering_organization_id` | uuid NOT NULL |
 | `document_type` | text NOT NULL |
 | `customer_organization_id` | uuid NOT NULL |
 | `executor_organization_id` | uuid NOT NULL |
-| `external_number` | text NOT NULL |
+| `conclusion_date` | date NOT NULL |
+| `external_number` | text NOT NULL; explicit б/н canonicalized |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| UNIQUE | customer + executor + document_type + conclusion_date + external_number |
+
+**`external_legal_number_registration` — факт регистрации стороны**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `registration_id` | uuid PRIMARY KEY |
+| `external_number_id` | uuid NOT NULL FK external_legal_number |
+| `registering_organization_id` | uuid NOT NULL |
 | `source` | text NOT NULL |
 | `external_number_date` | date NOT NULL |
 | `created_at` | timestamptz NOT NULL DEFAULT now() |
+| UNIQUE | external_number_id + registering_organization_id |
 
 ### Workflow & Approval
 
