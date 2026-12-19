@@ -290,15 +290,15 @@ components:
       type: object
       additionalProperties: false
       required: [registeredObjectType, registeredObjectId, externalNumber, source, externalNumberDate]
-      description: Юридическая идентичность определяется сервером по owner-confirmed registration-reference: стороны, вид, conclusionDate и externalNumber. externalNumberDate и source принадлежат факту регистрации текущей стороны. Caller-supplied documentType, стороны и conclusionDate не принимаются.
+      description: "Юридическая идентичность определяется сервером по подтверждённому owner reference: стороны, вид, conclusionDate и externalNumber. externalNumberDate и source принадлежат факту регистрации текущей стороны. Caller-supplied documentType, стороны и conclusionDate не принимаются."
       properties:
         registeredObjectType:
           type: string
           enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
           description: Target object type; must be confirmed by the owner service reference API.
         registeredObjectId: { type: string, format: uuid }
-        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: Юридический номер или явное значение б/н }
-        source: { type: string, minLength: 1, pattern: '.*\S.*' }
+        externalNumber: { type: string, minLength: 1, pattern: '.*\\S.*', description: Юридический номер или явное значение б/н }
+        source: { type: string, minLength: 1, pattern: '.*\\S.*' }
         externalNumberDate: { type: string, format: date }
     ExternalLegalNumber:
       type: object
@@ -308,8 +308,11 @@ components:
         externalNumberId: { type: string, format: uuid }
         registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
         registeredObjectId: { type: string, format: uuid }
+        documentType: { type: string, readOnly: true }
+        customerOrganizationId: { type: string, format: uuid, readOnly: true }
+        executorOrganizationId: { type: string, format: uuid, readOnly: true }
+        conclusionDate: { type: string, format: date, readOnly: true }
         registeringOrganizationId: { type: string, format: uuid, readOnly: true }
-        documentType: { type: string, readOnly: true, description: Derived by Document Registry from the owner-confirmed object type. }
         externalNumber: { type: string }
         source: { type: string }
         externalNumberDate: { type: string, format: date }
