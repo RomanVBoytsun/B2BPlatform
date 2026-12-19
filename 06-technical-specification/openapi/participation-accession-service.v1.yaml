@@ -329,6 +329,7 @@ components:
               externalNumber: { type: string }
               source: { type: string }
               externalNumberDate: { type: string, format: date }
+              conclusionDate: { type: string, format: date }
         state: { type: string, enum: [REGISTERED, TERMINATED] }
         version: { type: integer, minimum: 1, readOnly: true }
     Participation:
