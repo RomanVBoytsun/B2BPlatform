@@ -119,7 +119,7 @@
 <g id="node9" class="node">
 <title>R</title>
 <path fill="#eaf2fa" stroke="#52749a" d="M469,-190C469,-190 354,-190 354,-190 348,-190 342,-184 342,-178 342,-178 342,-166 342,-166 342,-160 348,-154 354,-154 354,-154 469,-154 469,-154 475,-154 481,-160 481,-166 481,-166 481,-178 481,-178 481,-184 475,-190 469,-190"/>
-<text text-anchor="middle" x="411.5" y="-168.9" font-family="DejaVu Sans" font-size="12.00">409: другой объект</text>
+<text text-anchor="middle" x="411.5" y="-168.9" font-family="DejaVu Sans" font-size="12.00">Конфликт объекта</text>
 </g>
 <!-- K&#45;&gt;R -->
 <g id="edge9" class="edge">

@@ -8,16 +8,16 @@
   <path d="M354 137 L360 145 L366 137" stroke="#59718b" stroke-width="2" fill="none"/>
   <rect x="210" y="145" width="300" height="62" rx="9" fill="#fff4df" stroke="#bd8734" stroke-width="2"/>
   <text x="360" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#7a531b">REVOKING</text>
-  <text x="360" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7a531b">Новые permit запрещены немедленно</text>
+  <text x="360" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7a531b">Новые операции запрещены сразу</text>
   <path d="M360 207 V243" stroke="#59718b" stroke-width="2" fill="none"/>
   <path d="M354 235 L360 243 L366 235" stroke="#59718b" stroke-width="2" fill="none"/>
   <rect x="210" y="243" width="300" height="62" rx="9" fill="#fff4df" stroke="#bd8734" stroke-width="2"/>
-  <text x="360" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#7a531b">Drain ранее выданных permit</text>
+  <text x="360" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#7a531b">Завершение допущенных операций</text>
   <text x="360" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7a531b">Новые операции не допускаются</text>
   <path d="M360 305 V341" stroke="#59718b" stroke-width="2" fill="none"/>
   <path d="M354 333 L360 341 L366 333" stroke="#59718b" stroke-width="2" fill="none"/>
   <rect x="210" y="341" width="300" height="62" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
-  <text x="360" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155">ACK Independent Audit</text>
+  <text x="360" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155">Подтверждение аудита</text>
   <text x="360" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">Повторная доставка идемпотентна</text>
   <path d="M360 403 V439" stroke="#59718b" stroke-width="2" fill="none"/>
   <path d="M354 431 L360 439 L366 431" stroke="#59718b" stroke-width="2" fill="none"/>
