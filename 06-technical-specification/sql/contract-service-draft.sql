@@ -29,6 +29,7 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_owner_is_party CHECK (owner_organization_id IN (customer_organization_id, executor_organization_id)),
     CONSTRAINT ck_contract_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(btrim(internal_number)) > 0),
     CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL),
+    CONSTRAINT ck_contract_signed_conclusion_date CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR conclusion_date IS NOT NULL),
     CONSTRAINT ck_contract_signed_at_consistency CHECK ((status IN ('SIGNED', 'COMPLETED')) = (signed_at IS NOT NULL))
 );
 CREATE OR REPLACE FUNCTION app.bump_contract_version()
