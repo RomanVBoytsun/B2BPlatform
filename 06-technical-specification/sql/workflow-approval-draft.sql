@@ -51,6 +51,78 @@ CREATE TABLE app.process_transition_definition (
     UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, to_step_definition_code, priority)
 );
 
+-- Published process definitions and their step/transition rows are immutable.
+-- A published definition may only be marked RETIRED; its content and child rows remain unchanged.
+CREATE OR REPLACE FUNCTION app.guard_published_process_definition()
+RETURNS trigger LANGUAGE plpgsql AS $
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        IF OLD.definition_state <> 'DRAFT' THEN
+            RAISE EXCEPTION 'published process definition cannot be deleted';
+        END IF;
+        RETURN OLD;
+    END IF;
+
+    IF OLD.definition_state <> 'DRAFT' THEN
+        IF NOT (
+            OLD.definition_state = 'PUBLISHED'
+            AND NEW.definition_state = 'RETIRED'
+            AND NEW.process_definition_code = OLD.process_definition_code
+            AND NEW.process_definition_version = OLD.process_definition_version
+            AND NEW.definition_hash IS NOT DISTINCT FROM OLD.definition_hash
+            AND NEW.published_at IS NOT DISTINCT FROM OLD.published_at
+        ) THEN
+            RAISE EXCEPTION 'published process definition is immutable';
+        END IF;
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_process_definition_immutable
+BEFORE UPDATE OR DELETE ON app.process_definition
+FOR EACH ROW EXECUTE FUNCTION app.guard_published_process_definition();
+
+CREATE OR REPLACE FUNCTION app.guard_process_definition_children()
+RETURNS trigger LANGUAGE plpgsql AS $
+DECLARE
+    v_code text;
+    v_version integer;
+    v_state text;
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        v_code := OLD.process_definition_code;
+        v_version := OLD.process_definition_version;
+    ELSE
+        v_code := NEW.process_definition_code;
+        v_version := NEW.process_definition_version;
+    END IF;
+
+    SELECT definition_state INTO v_state
+    FROM app.process_definition
+    WHERE process_definition_code = v_code
+      AND process_definition_version = v_version
+    FOR SHARE;
+
+    IF v_state IS DISTINCT FROM 'DRAFT' THEN
+        RAISE EXCEPTION 'steps and transitions of a published process definition are immutable';
+    END IF;
+
+    IF TG_OP = 'DELETE' THEN
+        RETURN OLD;
+    END IF;
+    RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER trg_process_step_definition_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.process_step_definition
+FOR EACH ROW EXECUTE FUNCTION app.guard_process_definition_children();
+
+CREATE TRIGGER trg_process_transition_definition_immutable
+BEFORE INSERT OR UPDATE OR DELETE ON app.process_transition_definition
+FOR EACH ROW EXECUTE FUNCTION app.guard_process_definition_children();
+
 CREATE TABLE app.process_instance (
     process_instance_id uuid PRIMARY KEY,
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
