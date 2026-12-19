@@ -108,3 +108,5 @@
 - [wagon-storage-disposal-contract-group](images/wagon-storage-disposal-contract-group.svg).
 
 [К историческим данным](../README.md)
+
+- [Профильные UC и отраслевые испытания](verification-scenarios/README.md) — исторические проектные сценарии, не действующая программа.
