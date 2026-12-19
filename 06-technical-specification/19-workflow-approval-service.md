@@ -92,7 +92,7 @@ Workspace обновляет TaskProjection по событиям/контрак
 | Транзакции, Outbox/Inbox, аудит | [06.03](03-api-requirements.md), [06.22](22-independent-audit-service.md), [ADR-132](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md) |
 | Полномочия и безопасность | [06.10](10-authorization-and-access-matrix.md), [06.27](27-permission-catalog-proposal.md) |
 | Отказы и повторная обработка | [06.29](29-workflow-execution-specification.md), [06.34](34-api-event-data-verification-plan.md) |
-| NFR и тесты | [06.16](16-nfr-verification-matrix.md), [WF-01–WF-17](24-remaining-service-test-cases.md), [06.06](06-control-and-acceptance.md) |
+| NFR и тесты | [06.16](16-nfr-verification-matrix.md), [WF-01–WF-21](24-remaining-service-test-cases.md), [06.06](06-control-and-acceptance.md) |
 | Трассировка и открытые ограничения | [06.31](31-fr-technical-traceability-matrix.md), [06.34](34-api-event-data-verification-plan.md) |
 
 ## A-03. Дата заключения и согласуемый состав
