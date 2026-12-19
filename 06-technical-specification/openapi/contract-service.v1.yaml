@@ -43,8 +43,9 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: createTransportContract
-      summary: Создать проект договора организации перевозок
+      summary: Создать DRAFT NEW договора организации перевозок
       x-required-permissions: [contract.create]
+      x-conditional-permissions: proposedExternalNumbers requires document.register and owner scope
       description: На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены. Сторона CUSTOMER задаётся customerCounterpartyId; проверяется владелец карточки. Глобальный ID не обязателен.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -55,7 +56,7 @@ paths:
             schema: { $ref: '#/components/schemas/ContractCreate' }
       responses:
         '201':
-          description: Проект создан; внутренний номер может отсутствовать до подписания
+          description: Создан DRAFT NEW; внутренний номер и дата могут отсутствовать
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -66,9 +67,10 @@ paths:
   /api/v1/contracts/register-concluded:
     post:
       operationId: registerConcludedContract
-      summary: Зарегистрировать ранее заключённый вне платформы договор как SIGNED
-      description: "Штатная регистрация существующего юридического основания по ADR-147, когда Заказчик ещё не подключён. Команду выполняет уполномоченный сотрудник организации-владельца (Исполнителя) с contract.create. Сервер назначает ownerOrganizationId из Actor Context и проверяет собственную Organization и принадлежность customerCounterpartyId Исполнителю; глобальный ID Заказчика может отсутствовать. Обязательны фактическая conclusionDate и внутренний номер владельца. Contract создаётся сразу в SIGNED с системным signedAt и снимками реквизитов в одной транзакции; Workflow не запускается, ClientGrant не создаётся. Доступ предоставляется отдельной командой FR-026. Повтор идемпотентен."
+      summary: Создать черновик ранее заключённого вне платформы договора
+      description: "Ранее заключённый договор, в том числе с неподключённым Заказчиком. contract.create и scope владельца; сервер назначает creationMode=CONCLUDED, статус DRAFT. Локальная карточка обязательна, глобальный ID необязателен. Дата и номер могут отсутствовать; signedAt, снимки, Workflow и ClientGrant не создаются. Отдельная markContractSigned обязательна. Повтор идемпотентен."
       x-required-permissions: [contract.create]
+      x-conditional-permissions: proposedExternalNumbers requires document.register and owner scope
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -78,7 +80,7 @@ paths:
             schema: { $ref: '#/components/schemas/ConcludedContractRegistration' }
       responses:
         '201':
-          description: Ранее заключённый договор зарегистрирован как SIGNED
+          description: Создан DRAFT CONCLUDED без фиксации подписания
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -106,7 +108,7 @@ paths:
     patch:
       operationId: updateContractDraft
       summary: Изменить разрешённые поля до подписания
-      description: ownerOrganizationId был автоматически определён при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. Только владелец с contract.update может менять conclusionDate в DRAFT, ON_APPROVAL, APPROVED, включая null до SIGNED. После запуска согласования изменять можно только internalNumber и conclusionDate; результаты согласования и approvalRevision сохраняются. Подписание без номера или итоговой conclusionDate отклоняется.
+      description: ownerOrganizationId был автоматически определён при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. Только владелец с contract.update может менять conclusionDate в DRAFT, ON_APPROVAL, APPROVED, включая null до SIGNED. После запуска согласования изменять можно только internalNumber, conclusionDate и proposedExternalNumbers; список требует document.register и scope владельца; результаты согласования и approvalRevision сохраняются. Подписание без номера или итоговой conclusionDate отклоняется.
       x-required-permissions: [contract.update]
       x-conditional-permissions: internalNumber requires contract.internal_number.update; conclusionDate requires contract.update; both require Actor Context organization_id = ownerOrganizationId
       parameters:
@@ -169,7 +171,8 @@ paths:
   /api/v1/contracts/{contractId}/submit-for-approval:
     post:
       operationId: submitContractForApproval
-      summary: Запустить предопределённое согласование
+      summary: Запустить предопределённое согласование только DRAFT NEW
+      description: CONCLUDED отклоняется; после отказа новая approvalRevision допускает повторный запуск фиксированного маршрута.
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -188,7 +191,7 @@ paths:
     post:
       operationId: applyApprovalResult
       summary: Применить подтверждённый итог маршрутов Workflow
-      description: "Только доверенный Workflow service identity. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; Workflow не изменяет Contract DB. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Только доверенный Workflow service identity. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; при REFUSED возвращает NEW в DRAFT и повышает approvalRevision; Workflow не изменяет Contract DB. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceAuth: []
       parameters:
@@ -218,8 +221,9 @@ paths:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
-      description: "Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести его из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion, непустой internalNumber и фактическая conclusionDate (сохранённая либо переданная в теле команды). Отсутствие итоговой даты даёт 409. signedAt не передаётся клиентом: он устанавливается сервером как UTC-время фиксации факта внешнего подписания, не юридическая дата и не реальное время подписания сторонами. Ручная регистрация реального времени/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). Изменение и Outbox фиксируются атомарно."
+      description: "Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести CONCLUDED из DRAFT или NEW из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion, непустой internalNumber и фактическая conclusionDate (сохранённая либо переданная в теле команды). Отсутствие итоговой даты даёт 409. signedAt не передаётся клиентом: он устанавливается сервером как UTC-время фиксации факта внешнего подписания, не юридическая дата и не реальное время подписания сторонами. Ручная регистрация реального времени/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). При наличии proposedExternalNumbers проверяется document.register; до SIGNED атомарно резервируются все ключи в Document Registry по окончательной дате. Конфликт даёт 409, недоступность до подтверждения 503, исходный статус сохраняется. После локального COMMITTED резерв удерживается до идемпотентного подтверждения; неизвестный исход требует повтора с тем же ключом. Изменение, снимки и Outbox фиксируются атомарно."
       x-required-permissions: [contract.mark_signed]
+      x-conditional-permissions: nonempty proposedExternalNumbers requires document.register and owner scope
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -235,7 +239,7 @@ paths:
                 conclusionDate: { type: string, format: date, description: Фактическая юридическая дата; при отсутствии поля используется сохранённая дата }
       responses:
         '200':
-          description: Статус SIGNED зафиксирован только при наличии internalNumber и conclusionDate; окончательные реквизиты, signedAt и снимки сторон сохранены
+          description: SIGNED зафиксирован; ключи при наличии зарезервированы, окончательные реквизиты и signedAt сохранены
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
@@ -243,6 +247,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/contracts/{contractId}/complete:
     post:
       operationId: completeContract
@@ -500,6 +505,10 @@ components:
       additionalProperties: false
       required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, validFrom]
       properties:
+        proposedExternalNumbers:
+          type: array
+          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
+          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         customerCounterpartyId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
@@ -521,16 +530,20 @@ components:
     ConcludedContractRegistration:
       type: object
       additionalProperties: false
-      required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, conclusionDate, validFrom, internalNumber]
-      description: Фактические реквизиты уже заключённого вне платформы договора; не запускает Workflow и не выдаёт ClientGrant.
+      required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, validFrom]
+      description: Черновик ранее заключённого договора; дата и номер обязательны только при markContractSigned.
       properties:
+        proposedExternalNumbers:
+          type: array
+          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
+          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         customerCounterpartyId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
-        internalNumber: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*' }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
-        conclusionDate: { type: string, format: date }
+        conclusionDate: { type: [string, 'null'], format: date }
         registrationDate: { type: [string, 'null'], format: date }
         effectiveDate: { type: [string, 'null'], format: date }
         validFrom: { type: string, format: date }
@@ -547,6 +560,10 @@ components:
       additionalProperties: false
       minProperties: 1
       properties:
+        proposedExternalNumbers:
+          type: array
+          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
+          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
         internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Может быть изменён только владельцем договора до подписания }
         name: { type: string, minLength: 1 }
         subject: { type: string, minLength: 1 }
@@ -562,6 +579,14 @@ components:
         signatories:
           type: array
           items: { $ref: '#/components/schemas/ContractSignatory' }
+    ProposedExternalNumber:
+      type: object
+      additionalProperties: false
+      required: [externalNumber, source, externalNumberDate]
+      properties:
+        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: Внешний номер либо явное б/н }
+        source: { type: string, minLength: 1, pattern: '.*\S.*' }
+        externalNumberDate: { type: string, format: date }
     ContractTerms:
       type: object
       additionalProperties: false
@@ -593,8 +618,14 @@ components:
     Contract:
       type: object
       additionalProperties: false
-      required: [contractId, contractType, ownerOrganizationId, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status, contractVersion]
+      required: [contractId, creationMode, contractType, ownerOrganizationId, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status, contractVersion]
       properties:
+        proposedExternalNumbers:
+          readOnly: true
+          type: array
+          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
+          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
+        creationMode: { type: string, enum: [NEW, CONCLUDED], readOnly: true }
         contractId: { type: string, format: uuid, readOnly: true }
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
         internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; после подписания обязателен и неизменяем }

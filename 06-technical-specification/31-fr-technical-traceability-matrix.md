@@ -1,7 +1,7 @@
 # 06.31. Матрица технической трассировки FR к компонентам и испытаниям
 
 - **Назначение:** связать функциональные требования этапа 0 с владельцами технической реализации и существующими проверками.
-- **Статус:** все 103 operationId связаны с HTTP-методом/маршрутом и request/response DTO-схемами; все 41 eventType связаны с producer/consumer и payload-схемой либо отмечены как внутренние. Остаток: привязка DTO-полей к физическим колонкам/ограничениям конкретных DDL, ссылки на исполняемые тестовые методы и фактические результаты.
+- **Статус:** все 105 operationId связаны с HTTP-методом/маршрутом и request/response DTO-схемами; все 41 eventType связаны с producer/consumer и payload-схемой либо отмечены как внутренние. Остаток: привязка DTO-полей к физическим колонкам/ограничениям конкретных DDL, ссылки на исполняемые тестовые методы и фактические результаты.
 - **Источник функционального смысла:** карточки FR-001–FR-062. Настоящий документ не переопределяет FR.
 
 | Группа FR | Функциональная область | Владелец реализации | Основные технические артефакты | Проверки |
@@ -38,7 +38,7 @@
 
 ## 2. Статус трассировки и границы проверки
 
-Полевая и физическая трассировка DTO → логические атрибуты → таблицы/колонки/ограничения/индексы приведена в [06.35](35-dto-physical-model-mapping.md). Для 103 operationId зафиксированы HTTP-маршруты и request/response schemas в разделе 4; для 41 eventType — producer/consumer/payload schema в разделе 3.
+Полевая и физическая трассировка DTO → логические атрибуты → таблицы/колонки/ограничения/индексы приведена в [06.35](35-dto-physical-model-mapping.md). Для 105 operationId зафиксированы HTTP-маршруты и request/response schemas в разделе 4; для 41 eventType — producer/consumer/payload schema в разделе 3.
 
 Тестовые сценарии FR/AC и EVT-V имеют идентификаторы и ожидаемые результаты в 06.24, 06.34 и соответствующих сервисных спецификациях. Привязка к исполняемым тестовым методам/файлам возможна после создания исходного кода; она не является отсутствующим требованием ТЗ. Фактические contract, security, concurrency, integration/E2E результаты фиксируются после реализации и не заявляются до выполнения.
 
@@ -94,7 +94,7 @@
 
 ## 4. Пооперационная трассировка DTO и HTTP-контрактов
 
-Для всех 103 operationId зафиксированы HTTP-метод/маршрут и request/response schema, определяющие состав полей DTO. Полный перечень полей, типы, required/nullability, enum и ограничения содержатся в соответствующей OpenAPI-схеме; повторное копирование тех же полей в матрицу не создаётся. Обозначение `inline` означает, что схема задана непосредственно в операции; `—` означает, что тело запроса или успешный ответ не предусмотрены; `response:Name` ссылается на общий компонент ответа OpenAPI. Владение предметными полями определяется 06.13, 06.17, 06.20 и 06.26; межсервисные идентификаторы не создают межбазовые FK.
+Для всех 105 operationId зафиксированы HTTP-метод/маршрут и request/response schema, определяющие состав полей DTO. Полный перечень полей, типы, required/nullability, enum и ограничения содержатся в соответствующей OpenAPI-схеме; повторное копирование тех же полей в матрицу не создаётся. Обозначение `inline` означает, что схема задана непосредственно в операции; `—` означает, что тело запроса или успешный ответ не предусмотрены; `response:Name` ссылается на общий компонент ответа OpenAPI. Владение предметными полями определяется 06.13, 06.17, 06.20 и 06.26; межсервисные идентификаторы не создают межбазовые FK.
 
 | Сервис | operationId | HTTP-контракт | Request DTO/schema | Success response DTO/schema |
 |---|---|---|---|---|
@@ -184,6 +184,8 @@
 | Document Registry | `registerExternalLegalNumber` | `POST /api/v1/external-legal-numbers` | — | `ExternalLegalNumber` |
 | Document Registry | `listExternalLegalNumbers` | `GET /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}` | — | `ExternalLegalNumber` |
 | Document Registry | `verifyDocumentCardReference` | `GET /internal/api/v1/documents/{documentId}/reference-check` | — | — |
+| Document Registry | reserveContractLegalNumbers | PUT /internal/api/v1/legal-number-reservations/{operationId} | LegalNumberReservationRequest | — |
+| Document Registry | settleContractLegalNumbers | PUT /internal/api/v1/legal-number-reservations/{operationId}/settlement | LegalNumberSettlement | — |
 | Workflow & Approval | `startApprovalProcess` | `POST /internal/api/v1/approval-processes` | `inline` | — |
 | Workflow & Approval | `getApprovalProcess` | `GET /api/v1/approval-processes/{processId}` | — | — |
 | Workflow & Approval | `getMyApprovalRoute` | `GET /api/v1/approval-processes/{processId}/my-route` | — | `ApprovalStep` |
@@ -202,7 +204,7 @@
 | Independent Audit | `acceptAuditEvent` | `POST /internal/api/v1/audit-events` | — | — |
 | Independent Audit | `queryAuditEvents` | `GET /api/v1/audit-events` | — | `AuditEvent` |
 
-**Контроль полноты:** 103 строки, 12 сервисов. Количество операций по сервисам: Organization: 6; Participation & Accession: 8; Tenant Lifecycle: 7; Workforce & Identity Link: 18; Access Management: 18; Counterparty: 7; Contract: 16; Document Registry: 6; Workflow & Approval: 5; Workspace: 3; Communication: 7; Independent Audit: 2. Изменение OpenAPI требует синхронного обновления этой таблицы и API-V07/API-V08. Таблица фиксирует трассировку до DTO-схем, но не является результатом предметных contract tests и не подтверждает producer/consumer compatibility.
+**Контроль полноты:** 105 строки, 12 сервисов. Количество операций по сервисам: Organization: 6; Participation & Accession: 8; Tenant Lifecycle: 7; Workforce & Identity Link: 18; Access Management: 18; Counterparty: 7; Contract: 16; Document Registry: 8; Workflow & Approval: 5; Workspace: 3; Communication: 7; Independent Audit: 2. Изменение OpenAPI требует синхронного обновления этой таблицы и API-V07/API-V08. Таблица фиксирует трассировку до DTO-схем, но не является результатом предметных contract tests и не подтверждает producer/consumer compatibility.
 
 ## 5. Уточнение трассировки сервисов S09–S12
 

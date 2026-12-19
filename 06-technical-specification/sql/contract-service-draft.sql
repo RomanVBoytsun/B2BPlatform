@@ -5,6 +5,8 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.contract (
     contract_id uuid PRIMARY KEY,
     contract_type text NOT NULL CHECK (contract_type = 'TRANSPORT_ORGANIZATION'),
+    creation_mode text NOT NULL DEFAULT 'NEW' CHECK (creation_mode IN ('NEW','CONCLUDED')),
+    proposed_external_numbers jsonb NOT NULL DEFAULT '[]'::jsonb CHECK (jsonb_typeof(proposed_external_numbers) = 'array'),
     internal_number text,
     owner_organization_id uuid NOT NULL,
     name text NOT NULL,
@@ -29,10 +31,37 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_parties_different CHECK (customer_organization_id <> executor_organization_id),
     CONSTRAINT ck_contract_owner_is_party CHECK (owner_organization_id = executor_organization_id),
     CONSTRAINT ck_contract_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(btrim(internal_number)) > 0),
+    CONSTRAINT ck_contract_concluded_no_workflow CHECK (creation_mode <> 'CONCLUDED' OR status NOT IN ('ON_APPROVAL','APPROVED')),
+    CONSTRAINT ck_contract_signed_no_proposals CHECK (status NOT IN ('SIGNED','COMPLETED') OR proposed_external_numbers = '[]'::jsonb),
     CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL),
     CONSTRAINT ck_contract_signed_conclusion_date CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR conclusion_date IS NOT NULL),
     CONSTRAINT ck_contract_signed_at_consistency CHECK ((status IN ('SIGNED', 'COMPLETED')) = (signed_at IS NOT NULL))
 );
+-- Durable coordination intent; only the Contract service writes via markContractSigned.
+CREATE TABLE app.contract_signing_operation (
+    operation_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL REFERENCES app.contract(contract_id),
+    contract_version integer NOT NULL CHECK (contract_version > 0),
+    conclusion_date date NOT NULL,
+    proposed_numbers jsonb NOT NULL CHECK (jsonb_typeof(proposed_numbers) = 'array'),
+    state text NOT NULL CHECK (state IN ('PREPARING','RESERVED','COMMITTED','ABORTED')),
+    settled_at timestamptz,
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX uq_contract_signing_active ON app.contract_signing_operation(contract_id)
+    WHERE state IN ('PREPARING','RESERVED');
+CREATE OR REPLACE FUNCTION app.guard_contract_creation()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+    IF NEW.status <> 'DRAFT' OR NEW.signed_at IS NOT NULL THEN
+        RAISE EXCEPTION 'Contract must be created in DRAFT' USING ERRCODE='23514';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+CREATE TRIGGER trg_contract_creation_draft BEFORE INSERT ON app.contract
+FOR EACH ROW EXECUTE FUNCTION app.guard_contract_creation();
+
 CREATE OR REPLACE FUNCTION app.bump_contract_version()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -54,7 +83,8 @@ RETURNS trigger
 LANGUAGE plpgsql
 AS $$
 BEGIN
-    IF NEW.contract_id IS DISTINCT FROM OLD.contract_id
+    IF NEW.creation_mode IS DISTINCT FROM OLD.creation_mode
+       OR NEW.contract_id IS DISTINCT FROM OLD.contract_id
        OR NEW.contract_type IS DISTINCT FROM OLD.contract_type
        OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
        OR NEW.customer_counterparty_id IS DISTINCT FROM OLD.customer_counterparty_id
@@ -63,6 +93,28 @@ BEGIN
         RAISE EXCEPTION 'Contract owner and parties are immutable'
             USING ERRCODE = '23514';
     END IF;
+    IF NEW.status IS DISTINCT FROM OLD.status AND NOT (
+        (OLD.status = 'DRAFT' AND NEW.status = 'CANCELLED')
+        OR (OLD.status = 'DRAFT' AND OLD.creation_mode = 'NEW' AND NEW.status = 'ON_APPROVAL')
+        OR (OLD.status = 'DRAFT' AND OLD.creation_mode = 'CONCLUDED' AND NEW.status = 'SIGNED')
+        OR (OLD.status = 'ON_APPROVAL' AND NEW.status IN ('DRAFT','APPROVED','CANCELLED'))
+        OR (OLD.status = 'APPROVED' AND NEW.status IN ('SIGNED','CANCELLED'))
+        OR (OLD.status = 'SIGNED' AND NEW.status = 'COMPLETED')
+    ) THEN RAISE EXCEPTION 'Invalid contract transition' USING ERRCODE='23514'; END IF;
+    IF OLD.status = 'ON_APPROVAL' AND NEW.status = 'DRAFT'
+        AND NEW.approval_revision <> OLD.approval_revision + 1 THEN
+        RAISE EXCEPTION 'Return for rework requires new revision' USING ERRCODE='23514';
+    END IF;
+    IF NEW.status = 'SIGNED' AND OLD.status <> 'SIGNED'
+        AND OLD.proposed_external_numbers <> '[]'::jsonb
+        AND NOT EXISTS (
+            SELECT 1 FROM app.contract_signing_operation op
+            WHERE op.contract_id=OLD.contract_id AND op.contract_version=OLD.contract_version
+              AND op.state='RESERVED' AND op.conclusion_date=NEW.conclusion_date
+              AND op.proposed_numbers=OLD.proposed_external_numbers
+        ) THEN
+        RAISE EXCEPTION 'Signing with proposed numbers requires confirmed reservation' USING ERRCODE='23514';
+    END IF;
     IF OLD.status IN ('ON_APPROVAL', 'APPROVED') THEN
         IF NEW.name IS DISTINCT FROM OLD.name
            OR NEW.subject IS DISTINCT FROM OLD.subject
@@ -70,8 +122,8 @@ BEGIN
            OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
            OR NEW.valid_from IS DISTINCT FROM OLD.valid_from
            OR NEW.valid_to IS DISTINCT FROM OLD.valid_to
-           OR NEW.approval_revision IS DISTINCT FROM OLD.approval_revision THEN
-            RAISE EXCEPTION 'Only internal_number and conclusion_date may change after approval submission'
+           OR (NEW.approval_revision IS DISTINCT FROM OLD.approval_revision AND NOT (OLD.status = 'ON_APPROVAL' AND NEW.status = 'DRAFT' AND NEW.approval_revision = OLD.approval_revision + 1)) THEN
+            RAISE EXCEPTION 'Only internal_number, conclusion_date and proposed external numbers may change after approval submission'
                 USING ERRCODE = '23514';
         END IF;
     END IF;

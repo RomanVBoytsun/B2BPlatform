@@ -96,12 +96,65 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '500': { $ref: '#/components/responses/InternalServerError' }
         '503': { $ref: '#/components/responses/Unavailable' }
+  /internal/api/v1/legal-number-reservations/{operationId}:
+    put:
+      operationId: reserveContractLegalNumbers
+      summary: Атомарно зарезервировать все ключи перед SIGNED
+      description: Только доверенный Contract Service; проверяемый Actor Context владельца с contract.mark_signed и document.register. Реквизиты и окончательная дата из неизменяемого снимка операции Contract, не от браузера. Канонизация как ADR-146. Один набор в БД владельца, повтор того же operationId и тела возвращает прежний результат, изменение тела или конфликт любого ключа даёт 409. Резерв не виден пользователям и конфликтует с обычной регистрацией.
+      security:
+        - serviceAuth: []
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LegalNumberReservationRequest' }
+      responses:
+        '200':
+          description: Весь набор удерживается за этим объектом и операцией
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /internal/api/v1/legal-number-reservations/{operationId}/settlement:
+    put:
+      operationId: settleContractLegalNumbers
+      summary: Завершить или снять резерв по авторитетному исходу Contract
+      description: Только доверенный Contract Service с долговечным COMMITTED или ABORTED; сверить scope, contractId и operationId. COMMITTED переводит весь резерв в окончательные регистрации владельца, ABORTED освобождает ключи и оставляет tombstone даже если резерв ещё не создан. Повтор терминального исхода идемпотентен; противоположный исход запрещён. Не освобождать по TTL или недоступности Contract. Восстановление системное, исход не принимается от пользователя.
+      security:
+        - serviceAuth: []
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LegalNumberSettlement' }
+      responses:
+        '200':
+          description: Терминальный исход применён
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/external-legal-numbers:
     post:
       operationId: registerExternalLegalNumber
-      description: ADR-146. Маршрутизация в БД владельца договора; стороны, вид и окончательная conclusionDate определяются сервером из подписанного договора; до фиксации подписания регистрация отклоняется. Юридическая идентичность общая для сторон; source и externalNumberDate сохраняются в отдельной регистрации текущей стороны. Полный ключ того же объекта возвращает существующую идентичность; другой объект — конфликт. б/н является явным каноническим значением.
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: "Трассировка: FR-049 / AC-49. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
+      description: "Трассировка: FR-049 / AC-49. Обычная регистрация только после фиксации подписания; резерв другого договора конфликтует, резерв того же объекта ожидает завершения. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -286,6 +339,36 @@ components:
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         status: { type: [string, 'null'] }
         responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+    LegalNumberReservationRequest:
+      type: object
+      additionalProperties: false
+      required: [contractId, ownerOrganizationId, contractVersion, customerRegistrationKey, customerOrganizationId, conclusionDate, numbers]
+      properties:
+        contractId: { type: string, format: uuid }
+        ownerOrganizationId: { type: string, format: uuid }
+        contractVersion: { type: integer, minimum: 1 }
+        customerRegistrationKey: { type: string, minLength: 1 }
+        customerOrganizationId: { type: [string, 'null'], format: uuid }
+        conclusionDate: { type: string, format: date }
+        numbers:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [externalNumber, source, externalNumberDate]
+            properties:
+              externalNumber: { type: string, minLength: 1, pattern: '.*\S.*' }
+              source: { type: string, minLength: 1, pattern: '.*\S.*' }
+              externalNumberDate: { type: string, format: date }
+    LegalNumberSettlement:
+      type: object
+      additionalProperties: false
+      required: [contractId, ownerOrganizationId, outcome]
+      properties:
+        contractId: { type: string, format: uuid }
+        ownerOrganizationId: { type: string, format: uuid }
+        outcome: { type: string, enum: [COMMITTED, ABORTED] }
     ExternalLegalNumberRegistration:
       type: object
       additionalProperties: false

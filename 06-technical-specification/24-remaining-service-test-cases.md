@@ -42,7 +42,7 @@
 | CON-15 | Создать договор, когда organizationId Actor Context не совпадает ни с customerOrganizationId, ни с executorOrganizationId | Создание отклоняется до записи; инициатор обязан быть одной из сторон договора |
 | CON-16 | Передать ownerOrganizationId в теле создания/изменения, попытаться назначить владельцем не-Исполнителя или изменить владельца после создания | Клиентское поле ownerOrganizationId отклоняется строгой схемой; сервер назначает владельцем executorOrganizationId из проверенного Actor Context; после создания owner_organization_id неизменяем, DDL-триггер отклоняет прямую смену |
 | CON-17 | Одновременно изменить internalNumber и выполнить markContractSigned с одной версией If-Match | Только одна команда может зафиксировать актуальную версию; проигравшая получает 409, подписанное событие содержит последнее подтверждённое значение номера |
-| CON-18 | Проверить payload `contract.signed.v1` по JSON Schema и envelope contract | Envelope и payload проходят Draft 2020-12 validation; обязательны contractId, ownerOrganizationId, непустой internalNumber и signedAt; envelope.organizationId совпадает с ownerOrganizationId; лишние поля запрещены |
+| CON-18 | Проверить payload `contract.signed.v1` по JSON Schema и envelope contract | Envelope и payload проходят Draft 2020-12 validation; обязательны contractId, ownerOrganizationId, creationMode, conclusionDate, непустой internalNumber и signedAt; envelope.organizationId совпадает с ownerOrganizationId; лишние поля запрещены |
 | CON-19 | Попытаться изменить customer_organization_id или executor_organization_id после создания договора прямым DML | Операция отклоняется DDL-триггером; стороны договора неизменяемы после создания |
 | CON-26 | Изменить или удалить строки ContractParty после создания договора в DRAFT | UPDATE/DELETE отклоняются; состав сторон фиксируется при создании и не меняется независимо от статуса |
 | CON-27 | Выполнить последовательные изменения Contract, затем подписать и сверить версии | contract_version integer увеличивается на 1 при каждой успешной команде; approval_revision меняется только при изменении согласуемого содержания в DRAFT; contract.signed.v1 aggregateVersion равен итоговому contract_version |
@@ -58,9 +58,9 @@
 | CON-31 | Подписать договор с двумя сторонами, проверить ContractPartySnapshot для CUSTOMER/EXECUTOR, затем изменить legalName/legalAddress в Organization Service | Создано ровно два неизменяемых снимка; snapshot_data содержит только organizationId, subjectType, countryCode, registrationKey, inn, legalName, legalAddress; последующее изменение Organization не меняет снимки |
 | CON-32 | Смоделировать ответ Organization Service с organizationId, не совпадающим с ContractParty соответствующей роли, при markContractSigned | Переход в SIGNED отклоняется; ни снимки, ни signed_at, ни Outbox не фиксируются; внутренний номер и состояние договора остаются без изменений |
 
-| CON-33 | Зарегистрировать ранее заключённый договор при Organization Заказчика без Tenant/ClientGrant | Договор создаётся сразу SIGNED в БД владельца; Workflow не создаётся; `contract.create` проверяется вместе с owner scope и Organization reference |
+| CON-33 | Зарегистрировать ранее заключённый договор с локальной карточкой Заказчика | DRAFT CONCLUDED, без Workflow/Grant/снимков; отдельно markContractSigned с полномочием, номером и датой → SIGNED |
 | CON-34 | Повторить registerConcludedContract с тем же Idempotency-Key и телом | Возвращается исходный результат; второй Contract и Outbox не создаются |
-| CON-35 | Зарегистрировать заключённый договор без глобальной Organization Заказчика, с локальной карточкой владельца | SIGNED, один contract_id, снимок с nullable ID; нет Workflow и Grant; чужая карточка или недоступность Counterparty отклоняется. |
+| CON-35 | Зарегистрировать заключённый договор без Organization Заказчика | DRAFT CONCLUDED; затем отдельное SIGNED, один contract_id и два снимка; чужая карточка или недоступность Counterparty отклоняется |
 | CON-36 | После регистрации первого основания проверить доступ | ClientGrant отсутствует до отдельного решения Исполнителя по FR-026; регистрация не активирует Tenant/Participation |
 
 ## 3. Document Registry
@@ -152,9 +152,9 @@
 | DOC-83 | Проверить security и Actor Context parameters для listDocumentCards, createDocumentCard и verifyDocumentCardReference | listDocumentCards доступна пользователю по bearerAuth без Actor headers; createDocumentCard и verifyDocumentCardReference доступны только доверенному serviceAuth и требуют X-Actor-Id/X-Organization-Id при пользовательской инициативе |
 | DOC-84 | Проверить mapping аудиторских фактов DocumentCard и ExternalLegalNumber в Independent Audit | `document.registered.v1` используется только для DocumentCard; ExternalLegalNumber создаёт атомарный Outbox audit fact без отдельного доменного eventType; оба факта преобразуются в AuditEventSubmission по mapping 06.S12 и категории ADR-069 |
 | DOC-85 | Сверить межсервисную матрицу registration-reference API с FR-049 | Вызовы getContractRegistrationReference и getAccessionRegistrationReference используются Document Registry только для проверки сторон при регистрации/чтении внешнего юридического номера по FR-049 |
-| DOC-86 | Сверить инвентаризацию operationId в 06.34 с 12 актуальными OpenAPI drafts | Все operationId перечислены без пропусков и устаревших операций; общее число соответствует фактическим YAML-контрактам (103 после добавления registerConcludedContract) |
+| DOC-86 | Сверить инвентаризацию operationId в 06.34 с 12 актуальными OpenAPI drafts | Все operationId перечислены без пропусков и устаревших операций; общее число соответствует фактическим YAML-контрактам (105 с reserveContractLegalNumbers и settleContractLegalNumbers) |
 | DOC-87 | Сверить трассировку FR-047, FR-048 и FR-049 в матрице 06.31 с тестами соответствующих сервисов | FR-047 связан с DOC-тестами Document Registry и координатором Contract; FR-048 — с CON/ACC тестами ручного ввода; FR-049 — с DOC-тестами внешних юридических номеров |
-| DOC-88 | Выполнить статическую сверку всех 12 OpenAPI drafts | Всего 103 operationId; дубли operationId и path не обнаружены; инвентаризация 06.34 совпадает с фактическими YAML. Это не заменяет OpenAPI lint и JSON Schema validation |
+| DOC-88 | Выполнить статическую сверку всех 12 OpenAPI drafts | Всего 105 operationId; дубли operationId и path не обнаружены; инвентаризация 06.34 совпадает с фактическими YAML. Это не заменяет OpenAPI lint и JSON Schema validation |
 | DOC-89 | Сверить типы и состав Outbox envelope с 06.25 | `schema_version` имеет тип integer; outbox_event хранит aggregate_type, operation_id, tenant_id и остальные обязательные поля envelope; Inbox schema_version также integer |
 | DOC-90 | Проверить версионирование общего инфраструктурного DDL после изменения envelope | Каноническая версия — shared-infrastructure-v1.0.2.sql; v1.0.0 и v1.0.1 сохранены как исторические редакции; проверочный bundle Document Registry ссылается на v1.0.2 |
 | DOC-91 | Проверить ограничение aggregate_version в общем DDL v1.0.2 и согласованность с Event Envelope | Outbox DDL задаёт CHECK (aggregate_version >= 1), что совпадает с event-envelope-v1.schema.json и document-registered-v1.schema.json; v1.0.1 остаётся неизменной исторической версией |
@@ -283,7 +283,7 @@
 
 | ID | Сценарий | Ожидаемый результат |
 |---|---|---|
-| A01-CON-01 | Чистый стенд, локальная карточка Б без глобального ID, registerConcludedContract повторно | Один SIGNED, тот же contractId и local ID, два снимка, никакого Workflow, Organization или Grant |
+| A01-CON-01 | Чистый стенд, локальная карточка Б без глобального ID, повторить registerConcludedContract и отдельно markContractSigned | Один DRAFT с тем же contractId/local ID, затем SIGNED; два снимка; нет Workflow/Organization/Grant |
 | A01-CON-02 | Б уже Пользователь и ручное связывание карточки А и В | Один глобальный ID; неизменные разные локальные ID; доступ не появился |
 | A01-CON-03 | Привязка после SIGNED затем отзыв Grant | Договор и снимки неизменны; до ACTIVE и после отзыва Клиент не видит данные; другие пары не затронуты |
 | A01-CON-04 | Попытка регистрации с чужой карточкой или подменённым ID; таймаут Counterparty | Отказ без записи или доступа |
@@ -303,3 +303,16 @@
 Локальный SQL-тест A03-CON-01/03/04 проверяет DDL-ограничения (не заменяет сценарии сервиса, полномочий и Workflow).
 
 SQL-регрессия A-03: [scripts/test-a03-conclusion-date.sql](../scripts/test-a03-conclusion-date.sql) выполняется в CI в откатываемой транзакции на временной БД Contract.
+
+### A-04. Регрессия
+| ID | Сценарий | Ожидаемое поведение |
+|---|---|---|
+| A04-CON-01 | Оба create API, попытка передать SIGNED/creationMode | DRAFT; создание напрямую SIGNED и смена режима запрещены |
+| A04-CON-02 | CONCLUDED без Workflow; NEW из DRAFT/ON_APPROVAL; NEW APPROVED; отсутствие mark_signed | Только CONCLUDED DRAFT и NEW APPROVED с полномочием могут быть подписаны |
+| A04-CON-03 | Отказ NEW, доработка, повторный submit, старые решения | DRAFT с новой ревизией; новый фиксированный экземпляр, старые решения не применяются |
+| A04-CON-04 | Дата/номер/список редактируются до SIGNED, If-Match; пустой список | A-03 сохранён; отсутствие номера не блокирует; signedAt устанавливается сервером |
+| A04-DOC-01 | Два конкурентных markContractSigned на разные договоры с одинаковым ключом | Один резерв и один SIGNED; проигравший сохраняет исходный статус; конфликт любого номера откатывает весь набор |
+| A04-DOC-02 | Разные даты, два допустимых номера одного договора, б/н, нет номера | Разные даты допустимы; набор целиком резервируется; б/н конфликтует по полному ключу; пустой список не резервируется |
+| A04-DOC-03 | Сбой до резерва, после резерва до локальной транзакции, после COMMITTED до ACK, запоздалые reserve/abort | До подтверждения нет SIGNED; ABORTED снимает резерв, COMMITTED удерживает ключ, повтор settlement, tombstone; нет TTL и дубликатов |
+| A04-DOC-04 | При резерве обычная регистрация другого объекта; после COMMITTED вторая сторона и дополнительный номер | Конфликт; после финализации отдельные факты регистрации сторон, чтение только своей; нет утечки pending records |
+| A04-WF-01 | Две стороны фиксированного маршрута, REJECT/доработка; попытка настроить определение | История и изоляция; только предопределённый маршрут на этапе 0 |

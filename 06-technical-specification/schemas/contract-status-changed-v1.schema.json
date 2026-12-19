@@ -43,7 +43,8 @@
           "required": [
             "contractId",
             "previousStatus",
-            "currentStatus"
+            "currentStatus",
+            "creationMode"
           ],
           "properties": {
             "contractId": {
@@ -78,6 +79,13 @@
                 "null"
               ],
               "format": "date"
+            },
+            "creationMode": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONCLUDED"
+              ]
             }
           },
           "oneOf": [
@@ -89,7 +97,8 @@
                 "currentStatus": {
                   "enum": [
                     "ON_APPROVAL",
-                    "CANCELLED"
+                    "CANCELLED",
+                    "SIGNED"
                   ]
                 }
               }
@@ -102,7 +111,8 @@
                 "currentStatus": {
                   "enum": [
                     "APPROVED",
-                    "CANCELLED"
+                    "CANCELLED",
+                    "DRAFT"
                   ]
                 }
               }
@@ -129,6 +139,46 @@
                   "enum": [
                     "COMPLETED"
                   ]
+                }
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "creationMode": {
+                    "const": "CONCLUDED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "previousStatus": {
+                    "enum": [
+                      "DRAFT",
+                      "SIGNED"
+                    ]
+                  },
+                  "currentStatus": {
+                    "enum": [
+                      "SIGNED",
+                      "COMPLETED",
+                      "CANCELLED"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "not": {
+                  "properties": {
+                    "previousStatus": {
+                      "const": "DRAFT"
+                    },
+                    "currentStatus": {
+                      "const": "SIGNED"
+                    }
+                  }
                 }
               }
             }

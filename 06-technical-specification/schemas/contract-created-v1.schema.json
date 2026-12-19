@@ -50,7 +50,9 @@
             "ownerOrganizationId",
             "customerOrganizationId",
             "executorOrganizationId",
-            "customerCounterpartyId"
+            "customerCounterpartyId",
+            "creationMode",
+            "status"
           ],
           "properties": {
             "contractId": {
@@ -75,6 +77,16 @@
             "customerCounterpartyId": {
               "type": "string",
               "format": "uuid"
+            },
+            "creationMode": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONCLUDED"
+              ]
+            },
+            "status": {
+              "const": "DRAFT"
             }
           }
         }

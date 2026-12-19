@@ -149,6 +149,13 @@ for marker in ('conclusionDate:', 'requestBody:', 'IfMatch', 'signedAt не пе
     if not mark_api or marker not in mark_api.group(1):
         fail.append(f"A-03: signing contract missing {marker}")
 
+# A-04: two draft entry points, service-only reservation and single legal uniqueness.
+for marker in ('creation_mode', 'trg_contract_creation_draft', 'contract_signing_operation', 'Signing with proposed numbers requires confirmed reservation'):
+    if marker not in contract_sql: fail.append(f'A-04: missing {marker}')
+for marker in ('legal_number_reservation', 'reserve_contract_legal_numbers', 'settle_contract_legal_numbers', 'registered_external_legal_number'):
+    if marker not in doc_sql: fail.append(f'A-04: missing {marker}')
+if 'сервер назначает creationMode=CONCLUDED, статус DRAFT' not in contract_api:
+    fail.append('A-04: concluded registration is not explicitly DRAFT')
 fr048 = (d / 'FR-048.md').read_text(encoding='utf-8')
 if '## Уточнение F-03 / ADR-146' in fr048:
     fail.append('FR-048: duplicated ADR-146 legal identity text must remain in FR-049/ADR-146 only')

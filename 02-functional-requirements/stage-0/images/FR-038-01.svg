@@ -90,7 +90,7 @@
 <g id="node8" class="node">
 <title>F</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M719,-242C719,-242 565,-242 565,-242 559,-242 553,-236 553,-230 553,-230 553,-218 553,-218 553,-212 559,-206 565,-206 565,-206 719,-206 719,-206 725,-206 731,-212 731,-218 731,-218 731,-230 731,-230 731,-236 725,-242 719,-242"/>
-<text text-anchor="middle" x="642" y="-221.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Второй цикл не создаётся</text>
+<text text-anchor="middle" x="642" y="-221.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Дубликат ревизии не создаётся</text>
 </g>
 <!-- E&#45;&gt;F -->
 <g id="edge6" class="edge">

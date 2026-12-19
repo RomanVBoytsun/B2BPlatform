@@ -172,8 +172,8 @@ jobs:
               failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
           if len(sql_files) != 18:
               failures.append(f"Expected 18 SQL files, found {len(sql_files)}")
-          if len(operation_ids) != 103:
-              failures.append(f"Expected 103 operationId values, found {len(operation_ids)}")
+          if len(operation_ids) != 105:
+              failures.append(f"Expected 105 operationId values, found {len(operation_ids)}")
 
           if failures:
               print("\nValidation failures:")
@@ -193,6 +193,8 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib
+          import subprocess
+          import sys
 
           import psycopg
           from psycopg import sql
@@ -218,9 +220,9 @@ jobs:
           expected_tables = {
               "access_management": ["permission", "role", "role_permission", "role_assignment", "client_grant", "operation_permit"],
               "communication": ["chat", "chat_participant", "chat_message", "notification"],
-              "contract": ["contract", "contract_party", "contract_party_snapshot", "contract_representative", "contract_signatory", "contract_terms", "contract_responsible", "contract_document_reference", "contract_history"],
+              "contract": ["contract", "contract_party", "contract_party_snapshot", "contract_representative", "contract_signatory", "contract_terms", "contract_responsible", "contract_document_reference", "contract_history", "contract_signing_operation"],
               "counterparty": ["local_counterparty", "contact_person", "counterparty_contract_reference", "counterparty_document_reference", "client_grant_projection"],
-              "document_registry": ["document_card", "external_legal_number"],
+              "document_registry": ["document_card", "external_legal_number", "external_legal_number_registration", "legal_number_reservation"],
               "independent_audit": ["audit_event"],
               "organization": ["organization", "identity_registration_request", "identity_verification", "identity_match_decision"],
               "participation_accession": ["accession_agreement", "participation"],
@@ -265,6 +267,11 @@ jobs:
                           regression = pathlib.Path("scripts/test-a03-conclusion-date.sql").read_text(encoding="utf-8")
                           service_db.execute(regression, prepare=False)
                           print("PASS: A-03 mutable pre-sign and immutable signed conclusion date")
+                          service_db.execute(pathlib.Path("scripts/test-a04-contract.sql").read_text(encoding="utf-8"), prepare=False)
+                          print("PASS: A-04 both DRAFT modes and local signing guard")
+
+                      if service_name == "document_registry":
+                          subprocess.run([sys.executable, "scripts/test-a04-registry.py", database_name], check=True)
 
                   print(f"PASS: {service_name} ({filename}; {len(expected_tables[service_name])} domain tables + 4 infra tables)")
 

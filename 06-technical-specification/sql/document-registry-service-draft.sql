@@ -32,7 +32,19 @@ CREATE INDEX ix_document_card_owner_organization_id_document_type
 -- server-side from the confirmed contract/document kind, never supplied by the caller.
 -- FR-049: legal identity uses both parties, type, legal date and number (explicit б/н).
 -- ADR-146: apply in authoritative owner database only. Same key and same object returns existing row; different object conflicts. Application must resolve conflict atomically and authorize reads. Canonical no-number value is б/н.
+-- Reservation rows and final identities use the SAME legal uniqueness constraint.
+-- Scope and payload canonicalization are verified by the service before calling these functions.
+CREATE TABLE app.legal_number_reservation (
+    operation_id uuid PRIMARY KEY,
+    contract_id uuid NOT NULL,
+    owner_organization_id uuid NOT NULL,
+    request_payload jsonb,
+    state text NOT NULL CHECK (state IN ('RESERVED','COMMITTED','ABORTED')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (state = 'ABORTED' OR request_payload IS NOT NULL)
+);
 CREATE TABLE app.external_legal_number (
+    reservation_id uuid REFERENCES app.legal_number_reservation(operation_id),
     external_number_id uuid NOT NULL,
     CONSTRAINT pk_external_legal_number PRIMARY KEY (external_number_id),
     registered_object_type text NOT NULL,
@@ -75,3 +87,81 @@ CREATE INDEX ix_external_legal_number_object_party
 -- ContractDocumentReference is owned and persisted by Contract Service, not here.
 -- Internal contract numbering is outside Document Registry; no NumberSeries or internal number table exists.
 -- No files, contents, attachments, versions, correspondence, or EDI are stored.
+
+
+-- A-04: all keys are reserved in ONE transaction; an exception rolls back the
+-- whole batch. Duplicate canonical numbers in one request are rejected by UNIQUE.
+-- Payload must be the authoritative immutable Contract intent (not a client DTO).
+CREATE OR REPLACE FUNCTION app.reserve_contract_legal_numbers(p_operation uuid, p_payload jsonb)
+RETURNS void LANGUAGE plpgsql AS $$
+DECLARE
+    v_existing app.legal_number_reservation%ROWTYPE;
+    v_number jsonb;
+    v_number_id uuid;
+    v_contract uuid := (p_payload->>'contractId')::uuid;
+    v_owner uuid := (p_payload->>'ownerOrganizationId')::uuid;
+BEGIN
+    IF jsonb_typeof(p_payload->'numbers') IS DISTINCT FROM 'array'
+       OR jsonb_array_length(p_payload->'numbers') = 0 THEN
+        RAISE EXCEPTION 'Nonempty reservation required' USING ERRCODE='23514';
+    END IF;
+    INSERT INTO app.legal_number_reservation(operation_id,contract_id,owner_organization_id,request_payload,state)
+    VALUES(p_operation,v_contract,v_owner,p_payload,'RESERVED')
+    ON CONFLICT(operation_id) DO NOTHING;
+    IF NOT FOUND THEN
+        SELECT * INTO v_existing FROM app.legal_number_reservation WHERE operation_id=p_operation FOR UPDATE;
+        IF v_existing.state = 'ABORTED' OR v_existing.request_payload IS DISTINCT FROM p_payload THEN
+            RAISE EXCEPTION 'Reservation identity conflict' USING ERRCODE='23514';
+        END IF;
+        RETURN;
+    END IF;
+    -- Stable ordering reduces deadlock risk for competing multi-key reservations.
+    FOR v_number IN SELECT value FROM jsonb_array_elements(p_payload->'numbers') ORDER BY value->>'externalNumber'
+    LOOP
+        v_number_id := gen_random_uuid();
+        INSERT INTO app.external_legal_number(reservation_id,external_number_id,registered_object_type,registered_object_id,
+            document_type,customer_registration_key,customer_organization_id,executor_organization_id,conclusion_date,external_number)
+        VALUES(p_operation,v_number_id,'TRANSPORT_ORGANIZATION',v_contract,'TRANSPORT_ORGANIZATION',
+            p_payload->>'customerRegistrationKey',(p_payload->>'customerOrganizationId')::uuid,v_owner,
+            (p_payload->>'conclusionDate')::date,v_number->>'externalNumber');
+        INSERT INTO app.external_legal_number_registration(registration_id,external_number_id,registering_organization_id,source,external_number_date)
+        VALUES(gen_random_uuid(),v_number_id,v_owner,v_number->>'source',(v_number->>'externalNumberDate')::date);
+    END LOOP;
+END;
+$$;
+
+-- The service must verify an authoritative durable terminal outcome from Contract.
+-- Abort before reserve leaves a tombstone; no TTL can release a key.
+CREATE OR REPLACE FUNCTION app.settle_contract_legal_numbers(p_operation uuid,p_contract uuid,p_owner uuid,p_outcome text)
+RETURNS void LANGUAGE plpgsql AS $$
+DECLARE v_batch app.legal_number_reservation%ROWTYPE;
+BEGIN
+    IF p_outcome NOT IN ('COMMITTED','ABORTED') THEN
+        RAISE EXCEPTION 'Invalid outcome' USING ERRCODE='23514';
+    END IF;
+    IF p_outcome='ABORTED' THEN
+        INSERT INTO app.legal_number_reservation(operation_id,contract_id,owner_organization_id,state)
+        VALUES(p_operation,p_contract,p_owner,'ABORTED') ON CONFLICT(operation_id) DO NOTHING;
+    END IF;
+    SELECT * INTO v_batch FROM app.legal_number_reservation WHERE operation_id=p_operation FOR UPDATE;
+    IF NOT FOUND OR v_batch.contract_id<>p_contract OR v_batch.owner_organization_id<>p_owner THEN
+        RAISE EXCEPTION 'Unknown or mismatched reservation' USING ERRCODE='23514';
+    END IF;
+    IF v_batch.state=p_outcome THEN RETURN; END IF;
+    IF v_batch.state<>'RESERVED' THEN
+        RAISE EXCEPTION 'Terminal reservation outcome conflict' USING ERRCODE='23514';
+    END IF;
+    IF p_outcome='COMMITTED' THEN
+        UPDATE app.external_legal_number SET reservation_id=NULL WHERE reservation_id=p_operation;
+    ELSE
+        DELETE FROM app.external_legal_number_registration WHERE external_number_id IN
+            (SELECT external_number_id FROM app.external_legal_number WHERE reservation_id=p_operation);
+        DELETE FROM app.external_legal_number WHERE reservation_id=p_operation;
+    END IF;
+    UPDATE app.legal_number_reservation SET state=p_outcome WHERE operation_id=p_operation;
+END;
+$$;
+
+-- Only this view (and own registering organization scope) is exposed by public reads.
+CREATE VIEW app.registered_external_legal_number AS
+SELECT * FROM app.external_legal_number WHERE reservation_id IS NULL;
