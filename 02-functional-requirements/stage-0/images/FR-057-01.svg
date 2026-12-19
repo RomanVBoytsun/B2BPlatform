@@ -38,14 +38,14 @@
 <!-- K -->
 <g id="node4" class="node">
 <title>K</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M819.5,-305C819.5,-305 705.5,-305 705.5,-305 699.5,-305 693.5,-299 693.5,-293 693.5,-293 693.5,-281 693.5,-281 693.5,-275 699.5,-269 705.5,-269 705.5,-269 819.5,-269 819.5,-269 825.5,-269 831.5,-275 831.5,-281 831.5,-281 831.5,-293 831.5,-293 831.5,-299 825.5,-305 819.5,-305"/>
-<text text-anchor="middle" x="762.5" y="-284.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Владелец ↔ Клиент</text>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M839.5,-305C839.5,-305 685.5,-305 685.5,-305 679.5,-305 673.5,-299 673.5,-293 673.5,-293 673.5,-281 673.5,-281 673.5,-275 679.5,-269 685.5,-269 685.5,-269 839.5,-269 839.5,-269 845.5,-269 851.5,-275 851.5,-281 851.5,-281 851.5,-293 851.5,-293 851.5,-299 845.5,-305 839.5,-305"/>
+<text text-anchor="middle" x="762.5" y="-289.2" font-family="DejaVu Sans" font-size="10.00" fill="#667788">W188 — Владелец ↔ Клиент</text><text text-anchor="middle" x="762.5" y="-277.2" font-family="DejaVu Sans" font-size="10.00" fill="#667788">отложено</text>
 </g>
 <!-- A&#45;&gt;K -->
 <g id="edge3" class="edge">
 <title>A&#45;&gt;K</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M624.89,-345.98C651.65,-334.71 686.87,-319.87 714.98,-308.02"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="716.3,-310.2 721.96,-305.08 714.35,-305.55 716.3,-310.2"/>
+<path fill="none" stroke="#9aa6b2" stroke-width="1.2" stroke-dasharray="5,3" d="M624.89,-345.98C651.65,-334.71 686.87,-319.87 714.98,-308.02"/>
+<polygon fill="#9aa6b2" stroke="#9aa6b2" stroke-width="1.2" points="716.3,-310.2 721.96,-305.08 714.35,-305.55 716.3,-310.2"/>
 </g>
 <!-- Q -->
 <g id="node5" class="node">
@@ -75,7 +75,7 @@
 <!-- K&#45;&gt;H -->
 <g id="edge6" class="edge">
 <title>K&#45;&gt;H</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M758.06,-268.91C755.49,-259.03 752.21,-246.38 749.32,-235.25"/>
+<path fill="none" stroke="#9aa6b2" stroke-width="1.2" stroke-dasharray="5,3" d="M758.06,-268.91C755.49,-259.03 752.21,-246.38 749.32,-235.25"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="751.74,-234.54 747.49,-228.21 746.86,-235.81 751.74,-234.54"/>
 </g>
 <!-- C -->
