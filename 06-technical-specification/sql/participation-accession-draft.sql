@@ -7,9 +7,10 @@ CREATE TABLE app.accession_agreement (
     owner_organization_id uuid NOT NULL,
     joining_organization_id uuid NOT NULL,
     internal_number text,
+    conclusion_date date,
     signed_at timestamptz,
     CONSTRAINT ck_accession_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(btrim(internal_number)) > 0),
-    CONSTRAINT ck_accession_signed_internal_number CHECK (signed_at IS NULL OR internal_number IS NOT NULL),
+    CONSTRAINT ck_accession_signed_internal_number CHECK (signed_at IS NULL OR (internal_number IS NOT NULL AND conclusion_date IS NOT NULL)),
     effective_date date NOT NULL,
     termination_date date,
     state text NOT NULL DEFAULT 'REGISTERED',
@@ -46,6 +47,7 @@ BEGIN
        AND (
            NEW.internal_number IS DISTINCT FROM OLD.internal_number
            OR NEW.signed_at IS DISTINCT FROM OLD.signed_at
+           OR NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date
            OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
            OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
            OR NEW.joining_organization_id IS DISTINCT FROM OLD.joining_organization_id
