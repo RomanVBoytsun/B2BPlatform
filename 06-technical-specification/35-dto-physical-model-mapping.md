@@ -587,9 +587,9 @@
 | `definition_hash` | text NULL до публикации |
 | `published_at` | timestamptz NULL только для DRAFT |
 
-**`process_step_definition`** — шаги неизменяемой версии определения: code/version, `step_definition_code`, `step_type_code`, `execution_mode`, `decision_policy_code`, `assignment_policy_code`; составной FK на process_definition.
+**`process_step_definition`** — шаги неизменяемой версии определения: code/version, `step_definition_code`, `step_type_code`, положительный `step_type_version`, `execution_mode`, `decision_policy_code`, `assignment_policy_code`; составной FK на process_definition.
 
-**`process_transition_definition`** — переходы графа определения: `transition_definition_id`, code/version, from/to step code, `transition_type` (SEQUENTIAL/PARALLEL/CONDITIONAL), nullable `condition_code`, `priority`. CONDITIONAL требует condition_code; остальные типы не допускают его.
+**`process_transition_definition`** — переходы графа определения: `transition_definition_id`, code/version, from/to step code, `transition_type` (SEQUENTIAL/PARALLEL/CONDITIONAL), nullable `condition_code`, nullable `condition_version`, `priority`. CONDITIONAL требует непустые condition_code и положительную condition_version; остальные типы не допускают эти поля.
 
 
 **`process_instance`**
