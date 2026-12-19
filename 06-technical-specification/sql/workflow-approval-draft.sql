@@ -54,7 +54,7 @@ CREATE TABLE app.process_transition_definition (
 -- Published process definitions and their step/transition rows are immutable.
 -- A published definition may only be marked RETIRED; its content and child rows remain unchanged.
 CREATE OR REPLACE FUNCTION app.guard_published_process_definition()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
     IF TG_OP = 'DELETE' THEN
         IF OLD.definition_state <> 'DRAFT' THEN
@@ -77,14 +77,14 @@ BEGIN
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER trg_process_definition_immutable
 BEFORE UPDATE OR DELETE ON app.process_definition
 FOR EACH ROW EXECUTE FUNCTION app.guard_published_process_definition();
 
 CREATE OR REPLACE FUNCTION app.guard_process_definition_children()
-RETURNS trigger LANGUAGE plpgsql AS $
+RETURNS trigger LANGUAGE plpgsql AS $$
 DECLARE
     v_code text;
     v_version integer;
@@ -108,12 +108,23 @@ BEGIN
         RAISE EXCEPTION 'steps and transitions of a published process definition are immutable';
     END IF;
 
+    IF TG_OP = 'UPDATE' THEN
+        SELECT definition_state INTO v_state
+        FROM app.process_definition
+        WHERE process_definition_code = OLD.process_definition_code
+          AND process_definition_version = OLD.process_definition_version
+        FOR SHARE;
+        IF v_state IS DISTINCT FROM 'DRAFT' THEN
+            RAISE EXCEPTION 'steps and transitions of a published process definition are immutable';
+        END IF;
+    END IF;
+
     IF TG_OP = 'DELETE' THEN
         RETURN OLD;
     END IF;
     RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER trg_process_step_definition_immutable
 BEFORE INSERT OR UPDATE OR DELETE ON app.process_step_definition
