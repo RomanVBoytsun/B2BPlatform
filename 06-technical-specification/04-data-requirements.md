@@ -23,7 +23,7 @@
 | Полномочия | RoleAssignment, ClientGrant, access_version, OperationPermit | Access Management |
 | Контрагенты | LocalCounterparty, ссылка на Organization, локальные сведения | Counterparty |
 | Договоры | Contract, стороны, реквизиты, даты, состояние | Contract |
-| Документы | DocumentCard, номера, связь с договором | Document Registry |
+| Документы | DocumentCard и ExternalLegalNumber (внешний юридический номер, источник и дата); ContractDocumentReference | Document Registry — карточки и внешние номера; Contract Service — связь с договором |
 | Процессы | ProcessInstance, Step, ApprovalDecision | Workflow & Approval |
 | Рабочее пространство | Персональные настройки и проекция задач | Workspace |
 | Коммуникации | Chat, Participant, Message, Notification, delivery/read state | Communication |
