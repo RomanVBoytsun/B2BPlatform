@@ -94,7 +94,7 @@
 
 ## 4. Пооперационная трассировка DTO и HTTP-контрактов
 
-Для всех 102 operationId зафиксированы HTTP-метод/маршрут и request/response schema, определяющие состав полей DTO. Полный перечень полей, типы, required/nullability, enum и ограничения содержатся в соответствующей OpenAPI-схеме; повторное копирование тех же полей в матрицу не создаётся. Обозначение `inline` означает, что схема задана непосредственно в операции; `—` означает, что тело запроса или успешный ответ не предусмотрены; `response:Name` ссылается на общий компонент ответа OpenAPI. Владение предметными полями определяется 06.13, 06.17, 06.20 и 06.26; межсервисные идентификаторы не создают межбазовые FK.
+Для всех 103 operationId зафиксированы HTTP-метод/маршрут и request/response schema, определяющие состав полей DTO. Полный перечень полей, типы, required/nullability, enum и ограничения содержатся в соответствующей OpenAPI-схеме; повторное копирование тех же полей в матрицу не создаётся. Обозначение `inline` означает, что схема задана непосредственно в операции; `—` означает, что тело запроса или успешный ответ не предусмотрены; `response:Name` ссылается на общий компонент ответа OpenAPI. Владение предметными полями определяется 06.13, 06.17, 06.20 и 06.26; межсервисные идентификаторы не создают межбазовые FK.
 
 | Сервис | operationId | HTTP-контракт | Request DTO/schema | Success response DTO/schema |
 |---|---|---|---|---|
@@ -202,7 +202,7 @@
 | Independent Audit | `acceptAuditEvent` | `POST /internal/api/v1/audit-events` | — | — |
 | Independent Audit | `queryAuditEvents` | `GET /api/v1/audit-events` | — | `AuditEvent` |
 
-**Контроль полноты:** 102 строки, 12 сервисов. Количество операций по сервисам: Organization: 6; Participation & Accession: 8; Tenant Lifecycle: 7; Workforce & Identity Link: 18; Access Management: 18; Counterparty: 7; Contract: 15; Document Registry: 6; Workflow & Approval: 5; Workspace: 3; Communication: 7; Independent Audit: 2. Изменение OpenAPI требует синхронного обновления этой таблицы и API-V07/API-V08. Таблица фиксирует трассировку до DTO-схем, но не является результатом предметных contract tests и не подтверждает producer/consumer compatibility.
+**Контроль полноты:** 103 строки, 12 сервисов. Количество операций по сервисам: Organization: 6; Participation & Accession: 8; Tenant Lifecycle: 7; Workforce & Identity Link: 18; Access Management: 18; Counterparty: 7; Contract: 16; Document Registry: 6; Workflow & Approval: 5; Workspace: 3; Communication: 7; Independent Audit: 2. Изменение OpenAPI требует синхронного обновления этой таблицы и API-V07/API-V08. Таблица фиксирует трассировку до DTO-схем, но не является результатом предметных contract tests и не подтверждает producer/consumer compatibility.
 
 ## 5. Уточнение трассировки сервисов S09–S12
 
