@@ -8,7 +8,7 @@
 <rect x="350" y="75" width="300" height="58" class="node"/><text x="500" y="110" class="text">Создание договора</text>
 <path d="M500 133 V170" class="arrow"/><polygon points="500,170 670,225 500,280 330,225" class="decision"/><text x="500" y="220" class="text">Вид договора?</text><text x="500" y="243" class="small">Перевозки / присоединение</text>
 <path d="M330 225 H175 V310" class="arrow"/><path d="M670 225 H825 V310" class="arrow"/>
-<rect x="35" y="310" width="280" height="82" class="node"/><text x="175" y="343" class="text">Владелец договора</text><text x="175" y="367" class="small">Одна из сторон, обычно Исполнитель</text>
+<rect x="35" y="310" width="280" height="82" class="node"/><text x="175" y="343" class="text">Владелец договора</text><text x="175" y="367" class="small">Исполнитель (для перевозки)</text>
 <rect x="685" y="310" width="280" height="82" class="node"/><text x="825" y="343" class="text">Владелец платформы</text><text x="825" y="367" class="small">Владелец договора присоединения</text>
 <path d="M175 392 V430 H500" class="arrow"/><path d="M825 392 V430 H500" class="arrow"/>
 <rect x="275" y="430" width="450" height="72" class="node"/><text x="500" y="458" class="text">До подписания: номер может отсутствовать</text><text x="500" y="482" class="small">Только владелец может ввести или исправить номер</text>
