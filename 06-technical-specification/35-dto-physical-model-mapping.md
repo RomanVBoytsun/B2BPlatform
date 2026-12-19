@@ -591,6 +591,8 @@
 
 **`process_transition_definition`** — переходы графа определения: `transition_definition_id`, code/version, from/to step code, `transition_type` (SEQUENTIAL/PARALLEL/CONDITIONAL), nullable `condition_code`, nullable `condition_version`, `priority`. CONDITIONAL требует непустые condition_code и положительную condition_version; остальные типы не допускают эти поля.
 
+**`process_transition_execution`** — результат исполнения перехода: `transition_execution_id`, `process_instance_id`, process definition code/version, `transition_definition_id`, `from_step_id`, nullable `to_step_id`, `evaluation_outcome`, nullable `condition_result`, `evaluated_at`. Составные FK фиксируют принадлежность перехода и обоих шагов одной версии/экземпляру; SELECTED требует to_step_id.
+
 
 **`process_instance`**
 
