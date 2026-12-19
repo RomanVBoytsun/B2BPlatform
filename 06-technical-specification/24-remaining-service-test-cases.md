@@ -58,6 +58,11 @@
 | CON-31 | Подписать договор с двумя сторонами, проверить ContractPartySnapshot для CUSTOMER/EXECUTOR, затем изменить legalName/legalAddress в Organization Service | Создано ровно два неизменяемых снимка; snapshot_data содержит только organizationId, subjectType, countryCode, registrationKey, inn, legalName, legalAddress; последующее изменение Organization не меняет снимки |
 | CON-32 | Смоделировать ответ Organization Service с organizationId, не совпадающим с ContractParty соответствующей роли, при markContractSigned | Переход в SIGNED отклоняется; ни снимки, ни signed_at, ни Outbox не фиксируются; внутренний номер и состояние договора остаются без изменений |
 
+| CON-33 | Зарегистрировать ранее заключённый договор при Organization Заказчика без Tenant/ClientGrant | Договор создаётся сразу SIGNED в БД владельца; Workflow не создаётся |
+| CON-34 | Повторить registerConcludedContract с тем же Idempotency-Key и телом | Возвращается исходный результат; второй Contract и Outbox не создаются |
+| CON-35 | Проверить регистрацию первого основания при недоступном/неподтверждённом Organization | Команда отклоняется; Contract, снимки, SIGNED и Outbox не создаются |
+| CON-36 | После регистрации первого основания проверить доступ | ClientGrant отсутствует до отдельного решения Исполнителя по FR-026; регистрация не активирует Tenant/Participation |
+
 ## 3. Document Registry
 
 | ID | Действие | Ожидаемый результат |
