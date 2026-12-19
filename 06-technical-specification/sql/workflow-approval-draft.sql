@@ -14,7 +14,7 @@ CREATE TABLE app.process_definition (
     PRIMARY KEY (process_definition_code, process_definition_version),
     CHECK (
         (definition_state = 'DRAFT' AND published_at IS NULL)
-        OR (definition_state IN ('PUBLISHED', 'RETIRED') AND published_at IS NOT NULL)
+        OR (definition_state IN ('PUBLISHED', 'RETIRED') AND published_at IS NOT NULL AND definition_hash IS NOT NULL AND length(btrim(definition_hash)) > 0)
     )
 );
 
@@ -50,7 +50,8 @@ CREATE TABLE app.process_transition_definition (
         (transition_type = 'CONDITIONAL' AND condition_code IS NOT NULL AND length(btrim(condition_code)) > 0 AND condition_version IS NOT NULL AND condition_version > 0)
         OR (transition_type <> 'CONDITIONAL' AND condition_code IS NULL AND condition_version IS NULL)
     ),
-    UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, to_step_definition_code, priority)
+    UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, priority)
+    ,UNIQUE (transition_definition_id, process_definition_code, process_definition_version)
 );
 
 -- Published process definitions and their step/transition rows are immutable.
@@ -206,6 +207,35 @@ CREATE TABLE app.process_step (
     CONSTRAINT ck_process_step_state
         CHECK (state IN ('PENDING', 'ACTIVE', 'APPROVED', 'CONFIRMED', 'REJECTED', 'CANCELLED'))
 );
+CREATE TABLE app.process_transition_execution (
+    transition_execution_id uuid PRIMARY KEY,
+    process_instance_id uuid NOT NULL,
+    process_definition_code text NOT NULL,
+    process_definition_version integer NOT NULL,
+    transition_definition_id uuid NOT NULL,
+    from_step_id uuid NOT NULL,
+    to_step_id uuid,
+    evaluation_outcome text NOT NULL CHECK (evaluation_outcome IN ('SELECTED', 'NOT_SELECTED', 'ERROR')),
+    condition_result boolean,
+    evaluated_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT fk_transition_execution_instance_definition
+        FOREIGN KEY (process_instance_id, process_definition_code, process_definition_version)
+        REFERENCES app.process_instance (process_instance_id, process_definition_code, process_definition_version) ON DELETE RESTRICT,
+    CONSTRAINT fk_transition_execution_definition
+        FOREIGN KEY (transition_definition_id, process_definition_code, process_definition_version)
+        REFERENCES app.process_transition_definition (transition_definition_id, process_definition_code, process_definition_version) ON DELETE RESTRICT,
+    CONSTRAINT fk_transition_execution_from_step
+        FOREIGN KEY (from_step_id, process_instance_id)
+        REFERENCES app.process_step (step_id, process_instance_id) ON DELETE RESTRICT,
+    CONSTRAINT fk_transition_execution_to_step
+        FOREIGN KEY (to_step_id, process_instance_id)
+        REFERENCES app.process_step (step_id, process_instance_id) ON DELETE RESTRICT,
+    CHECK (
+        (evaluation_outcome = 'SELECTED' AND to_step_id IS NOT NULL)
+        OR (evaluation_outcome IN ('NOT_SELECTED', 'ERROR') AND to_step_id IS NULL)
+    )
+);
+
 CREATE INDEX ix_process_step_route_state
     ON app.process_step (route_id, state);
 CREATE UNIQUE INDEX uq_process_route_final_approver
