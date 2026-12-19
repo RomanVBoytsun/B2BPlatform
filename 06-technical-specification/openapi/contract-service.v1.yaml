@@ -190,7 +190,7 @@ paths:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
-      description: Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести его из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion и непустой internalNumber. signedAt не передаётся клиентом: он устанавливается сервером как время перехода. Ручная регистрация даты/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). Изменение и Outbox фиксируются атомарно.
+      description: "Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести его из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion и непустой internalNumber. signedAt не передаётся клиентом: он устанавливается сервером как время перехода. Ручная регистрация даты/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). Изменение и Outbox фиксируются атомарно."
       x-required-permissions: [contract.mark_signed]
       parameters:
         - $ref: '#/components/parameters/ContractId'
