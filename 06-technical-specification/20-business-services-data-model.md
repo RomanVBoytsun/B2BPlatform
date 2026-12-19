@@ -137,6 +137,8 @@ A-04: contract_signing_operation и legal_number_reservation, их поля и �
 
 ### Расширяемые определения Workflow
 
+- `ProcessTransitionExecution`: история выбора перехода конкретным экземпляром — `process_instance_id`, code/version определения, `transition_definition_id`, `from_step_id`, nullable `to_step_id`, `evaluation_outcome` (`SELECTED`, `NOT_SELECTED`, `ERROR`), nullable `condition_result`, `evaluated_at`. Запись связывается с переходом и шагами той же версии/экземпляра; обеспечивает объяснимость выбора и последующую аналитику без чтения чужих БД.
+
 Модель Workflow разделяет версионируемое определение и фактическое исполнение:
 
 - `ProcessDefinition`: `process_definition_code`, `process_definition_version`, `definition_state`, `definition_hash`, `published_at`. Составной ключ code/version; опубликованные и выведенные из использования версии неизменяемы.
