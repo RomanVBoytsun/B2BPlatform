@@ -30,7 +30,7 @@
 <g id="node2" class="node">
 <title>G</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M211.5,-72C211.5,-72 34.5,-72 34.5,-72 28.5,-72 22.5,-66 22.5,-60 22.5,-60 22.5,-48 22.5,-48 22.5,-42 28.5,-36 34.5,-36 34.5,-36 211.5,-36 211.5,-36 217.5,-36 223.5,-42 223.5,-48 223.5,-48 223.5,-60 223.5,-60 223.5,-66 217.5,-72 211.5,-72"/>
-<text text-anchor="middle" x="123" y="-51.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Общие настройки платформы</text>
+<text text-anchor="middle" x="123" y="-51.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Общие настройки платформы (этап 2)</text>
 </g>
 <!-- O&#45;&gt;G -->
 <g id="edge1" class="edge">
@@ -42,13 +42,13 @@
 <g id="node3" class="node">
 <title>AA</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M594,-148C594,-148 492,-148 492,-148 486,-148 480,-142 480,-136 480,-136 480,-124 480,-124 480,-118 486,-112 492,-112 492,-112 594,-112 594,-112 600,-112 606,-118 606,-124 606,-124 606,-136 606,-136 606,-142 600,-148 594,-148"/>
-<text text-anchor="middle" x="543" y="-127.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор А</text>
+<text text-anchor="middle" x="543" y="-127.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор А (изменение отложено)</text>
 </g>
 <!-- LA -->
 <g id="node4" class="node">
 <title>LA</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M613.5,-72C613.5,-72 472.5,-72 472.5,-72 466.5,-72 460.5,-66 460.5,-60 460.5,-60 460.5,-48 460.5,-48 460.5,-42 466.5,-36 472.5,-36 472.5,-36 613.5,-36 613.5,-36 619.5,-36 625.5,-42 625.5,-48 625.5,-48 625.5,-60 625.5,-60 625.5,-66 619.5,-72 613.5,-72"/>
-<text text-anchor="middle" x="543" y="-51.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальные настройки А</text>
+<text text-anchor="middle" x="543" y="-51.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальные настройки А (этап 2)</text>
 </g>
 <!-- AA&#45;&gt;LA -->
 <g id="edge2" class="edge">
@@ -60,13 +60,13 @@
 <g id="node5" class="node">
 <title>AB</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M386,-148C386,-148 284,-148 284,-148 278,-148 272,-142 272,-136 272,-136 272,-124 272,-124 272,-118 278,-112 284,-112 284,-112 386,-112 386,-112 392,-112 398,-118 398,-124 398,-124 398,-136 398,-136 398,-142 392,-148 386,-148"/>
-<text text-anchor="middle" x="335" y="-127.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор Б</text>
+<text text-anchor="middle" x="335" y="-127.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Администратор Б (изменение отложено)</text>
 </g>
 <!-- LB -->
 <g id="node6" class="node">
 <title>LB</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M405.5,-72C405.5,-72 264.5,-72 264.5,-72 258.5,-72 252.5,-66 252.5,-60 252.5,-60 252.5,-48 252.5,-48 252.5,-42 258.5,-36 264.5,-36 264.5,-36 405.5,-36 405.5,-36 411.5,-36 417.5,-42 417.5,-48 417.5,-48 417.5,-60 417.5,-60 417.5,-66 411.5,-72 405.5,-72"/>
-<text text-anchor="middle" x="335" y="-51.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальные настройки Б</text>
+<text text-anchor="middle" x="335" y="-51.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальные настройки Б (этап 2)</text>
 </g>
 <!-- AB&#45;&gt;LB -->
 <g id="edge3" class="edge">
