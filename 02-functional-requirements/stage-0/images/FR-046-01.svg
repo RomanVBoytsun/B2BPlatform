@@ -93,7 +93,7 @@
 <title>S&#45;&gt;P</title>
 <path fill="none" stroke="#59718b" d="M569.64,-393.92C551.14,-401.91 537.29,-413.02 548,-427 558.28,-440.43 596.94,-450.1 630.58,-456.17"/>
 <polygon fill="#59718b" stroke="#59718b" points="630.37,-459.69 640.82,-457.94 631.57,-452.79 630.37,-459.69"/>
-<text text-anchor="middle" x="605" y="-419" font-family="DejaVu Sans" font-size="10.00">Отказ: новая ревизия</text>
+<text text-anchor="middle" x="605" y="-419" font-family="DejaVu Sans" font-size="10.00">Отказ + ACK: новый цикл</text>
 </g>
 <!-- U -->
 <g id="node6" class="node">
@@ -106,7 +106,7 @@
 <title>S&#45;&gt;U</title>
 <path fill="none" stroke="#59718b" d="M594.97,-359.91C588.54,-354.4 582.53,-347.7 579,-340 576.13,-333.74 575.21,-326.51 575.29,-319.6"/>
 <polygon fill="#59718b" stroke="#59718b" points="578.82,-319.42 576.1,-309.18 571.84,-318.88 578.82,-319.42"/>
-<text text-anchor="middle" x="612.5" y="-332" font-family="DejaVu Sans" font-size="10.00">Обе стороны</text>
+<text text-anchor="middle" x="612.5" y="-332" font-family="DejaVu Sans" font-size="10.00">Обе стороны + ACK</text>
 </g>
 <!-- S&#45;&gt;O -->
 <g id="edge13" class="edge">

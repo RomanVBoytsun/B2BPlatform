@@ -146,7 +146,7 @@
 <title>Q&#45;&gt;U</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M396.59,-96.95C366.72,-80.58 325.5,-57.99 295.79,-41.71"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="296.78,-39.38 289.26,-38.13 294.36,-43.8 296.78,-39.38"/>
-<text text-anchor="middle" x="365.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Оба: да</text>
+<text text-anchor="middle" x="365.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Оба: да + ACK</text>
 </g>
 <!-- W -->
 <g id="node10" class="node">
@@ -159,7 +159,7 @@
 <title>Q&#45;&gt;W</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M435,-90.98C435,-76.7 435,-59.3 435,-45.42"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="437.52,-45.32 435,-38.12 432.48,-45.32 437.52,-45.32"/>
-<text text-anchor="middle" x="463" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Ожидание</text>
+<text text-anchor="middle" x="463" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Ожидание / ACK</text>
 </g>
 <!-- R -->
 <g id="node11" class="node">
@@ -173,7 +173,7 @@
 <title>Q&#45;&gt;R</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M482.59,-98.6C522.17,-82.47 578.47,-59.53 619.58,-42.77"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="620.59,-45.08 626.3,-40.03 618.68,-40.42 620.59,-45.08"/>
-<text text-anchor="middle" x="590.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Отказ</text>
+<text text-anchor="middle" x="590.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Отказ + ACK</text>
 </g>
 </g>
 </svg>

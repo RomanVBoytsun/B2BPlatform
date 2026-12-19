@@ -27,8 +27,8 @@
 
   <path d="M450 123 V155" class="edge"/>
   <polygon points="450,155 600,205 450,255 300,205" fill="#fff1cb" stroke="#997128" stroke-width="2"/>
-  <text x="450" y="201" class="label">Есть заключённый</text>
-  <text x="450" y="221" class="label">договор?</text>
+  <text x="450" y="201" class="label">Есть договор в</text>
+  <text x="450" y="221" class="label">SIGNED?</text>
 
   <path d="M300 205 H145 V290" class="edge"/>
   <text x="205" y="190" class="small">Нет</text>

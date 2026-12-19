@@ -21,6 +21,13 @@ for p in files:
     for w in re.findall(r'\bW(\d{3})\b', m.group(0)):
         if w in wmap: fail.append(f'W{w} duplicated: {wmap[w]} and {p}')
         wmap[w] = str(p)
+    source_refs = re.findall(r'\[W(\d{3})\]\((https://github\.com/RomanVBoytsun/B2BPlatform/blob/[^)]+)\)', s)
+    src_ws = [w for w, _ in source_refs]
+    if len(src_ws) != len(set(src_ws)) or set(src_ws) != set(re.findall(r'\bW(\d{3})\b', m.group(0))):
+        fail.append(f'{p}: W source references do not match the card')
+    for w, url in source_refs:
+        if not re.fullmatch(r'https://github\.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/.+\.md#L\d+', url):
+            fail.append(f'{p}: W{w} source is not pinned to the approved baseline')
     for ref in re.findall(r'!\[[^\]]*\]\((\.\./images/[^)]+\.svg)\)', s):
         svg_refs.add((p.parent / ref).resolve())
     mermaid_count += len(re.findall(r'```mermaid\s', s))

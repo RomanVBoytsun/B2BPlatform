@@ -54,7 +54,7 @@
 <title>C</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M738.5,-305C738.5,-305 545.5,-305 545.5,-305 539.5,-305 533.5,-299 533.5,-293 533.5,-293 533.5,-277 533.5,-277 533.5,-271 539.5,-265 545.5,-265 545.5,-265 738.5,-265 738.5,-265 744.5,-265 750.5,-271 750.5,-277 750.5,-277 750.5,-293 750.5,-293 750.5,-299 744.5,-305 738.5,-305"/>
 <text text-anchor="middle" x="642" y="-288.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Клиент: решение Исполнителя и</text>
-<text text-anchor="middle" x="642" y="-276.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">заключённый договор</text>
+<text text-anchor="middle" x="642" y="-276.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">договор SIGNED</text>
 </g>
 <!-- C&#45;&gt;I -->
 <g id="edge3" class="edge">

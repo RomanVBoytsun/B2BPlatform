@@ -191,7 +191,7 @@ paths:
     post:
       operationId: applyApprovalResult
       summary: Применить подтверждённый итог маршрутов Workflow
-      description: "Только доверенный Workflow service identity. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; при REFUSED возвращает NEW в DRAFT и повышает approvalRevision; Workflow не изменяет Contract DB. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Только доверенный Workflow service identity; вызов только после ACK Independent Audit для положительного итога либо REFUSED по ADR-132. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; при REFUSED возвращает NEW в DRAFT и повышает approvalRevision; Workflow не изменяет Contract DB. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceAuth: []
       parameters:
