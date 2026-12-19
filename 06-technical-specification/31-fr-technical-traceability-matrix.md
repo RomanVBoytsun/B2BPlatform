@@ -61,8 +61,8 @@
 | Participation & Accession | `registerAccessionAgreement` | `POST /api/v1/accession-agreements` | `AccessionAgreementCreate` | `AccessionAgreement` |
 | Participation & Accession | `updateAccessionAgreement` | `PATCH /api/v1/accession-agreements/{agreementId}` | — | `AccessionAgreement` |
 | Participation & Accession | `getAccessionAgreement` | `GET /api/v1/accession-agreements/{agreementId}` | — | `AccessionAgreement` |
-| Participation & Accession | `markAccessionAgreementSigned` | `POST /api/v1/accession-agreements/{agreementId}/mark-signed` | `inline` | `response:Conflict` |
-| Participation & Accession | `getAccessionRegistrationReference` | `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference` | — | `response:Unavailable` |
+| Participation & Accession | `markAccessionAgreementSigned` | `POST /api/v1/accession-agreements/{agreementId}/mark-signed` | `inline` | — |
+| Participation & Accession | `getAccessionRegistrationReference` | `GET /internal/api/v1/accession-agreements/{agreementId}/registration-reference` | — | `inline` |
 | Participation & Accession | `activateParticipation` | `POST /api/v1/accession-agreements/{agreementId}/activate-participation` | — | `Participation` |
 | Participation & Accession | `terminateAccessionAgreement` | `POST /api/v1/accession-agreements/{agreementId}/terminate` | — | `AccessionAgreement` |
 | Participation & Accession | `getOrganizationParticipation` | `GET /api/v1/organizations/{organizationId}/participation` | — | `ParticipationHistory` |
@@ -73,87 +73,87 @@
 | Tenant Lifecycle | `changeTenantType` | `PATCH /internal/api/v1/tenants/{tenantId}/type` | `inline` | `Tenant` |
 | Tenant Lifecycle | `terminateTenant` | `POST /internal/api/v1/tenants/{tenantId}/termination` | — | `Tenant` |
 | Tenant Lifecycle | `getTenantPlacements` | `GET /internal/api/v1/tenants/{tenantId}/placements` | — | `Placement` |
-| Workforce & Identity Link | `listEmployees` | `GET /api/v1/employees` | — | `response:Conflict` |
-| Workforce & Identity Link | `createEmployee` | `POST /api/v1/employees` | — | `response:Conflict` |
-| Workforce & Identity Link | `getEmployee` | `GET /api/v1/employees/{employeeId}` | — | `response:Conflict` |
-| Workforce & Identity Link | `updateEmployee` | `PATCH /api/v1/employees/{employeeId}` | — | `response:Conflict` |
-| Workforce & Identity Link | `listPositions` | `GET /api/v1/positions` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `createPosition` | `POST /api/v1/positions` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `updatePosition` | `PATCH /api/v1/positions/{positionId}` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `startEmployment` | `POST /api/v1/employees/{employeeId}/employments` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `terminateEmployment` | `POST /api/v1/employments/{employmentId}/terminate` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `listUsers` | `GET /api/v1/users` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `createUser` | `POST /api/v1/users` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `getUser` | `GET /api/v1/users/{userId}` | — | `response:NotFound` |
-| Workforce & Identity Link | `createOrLinkAccount` | `POST /api/v1/users/{userId}/accounts` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `changeAccountState` | `PUT /api/v1/accounts/{accountReferenceId}/state` | `inline` | `response:Conflict` |
-| Workforce & Identity Link | `getAccountOperation` | `GET /api/v1/account-operations/{operationId}` | — | `response:NotFound` |
-| Workforce & Identity Link | `resolveUserByExternalIdentity` | `POST /internal/api/v1/identities/resolve` | `inline` | `response:NotFound` |
-| Workforce & Identity Link | `getAccountState` | `GET /api/v1/accounts/{accountReferenceId}` | — | `response:NotFound` |
+| Workforce & Identity Link | `listEmployees` | `GET /api/v1/employees` | — | `Employee` |
+| Workforce & Identity Link | `createEmployee` | `POST /api/v1/employees` | — | — |
+| Workforce & Identity Link | `getEmployee` | `GET /api/v1/employees/{employeeId}` | — | — |
+| Workforce & Identity Link | `updateEmployee` | `PATCH /api/v1/employees/{employeeId}` | — | — |
+| Workforce & Identity Link | `listPositions` | `GET /api/v1/positions` | `inline` | `Position` |
+| Workforce & Identity Link | `createPosition` | `POST /api/v1/positions` | `inline` | — |
+| Workforce & Identity Link | `updatePosition` | `PATCH /api/v1/positions/{positionId}` | `inline` | — |
+| Workforce & Identity Link | `startEmployment` | `POST /api/v1/employees/{employeeId}/employments` | `inline` | — |
+| Workforce & Identity Link | `terminateEmployment` | `POST /api/v1/employments/{employmentId}/terminate` | `inline` | — |
+| Workforce & Identity Link | `listUsers` | `GET /api/v1/users` | `inline` | `UserSummary` |
+| Workforce & Identity Link | `createUser` | `POST /api/v1/users` | `inline` | — |
+| Workforce & Identity Link | `getUser` | `GET /api/v1/users/{userId}` | — | — |
+| Workforce & Identity Link | `createOrLinkAccount` | `POST /api/v1/users/{userId}/accounts` | `inline` | — |
+| Workforce & Identity Link | `changeAccountState` | `PUT /api/v1/accounts/{accountReferenceId}/state` | `inline` | — |
+| Workforce & Identity Link | `getAccountOperation` | `GET /api/v1/account-operations/{operationId}` | — | — |
+| Workforce & Identity Link | `resolveUserByExternalIdentity` | `POST /internal/api/v1/identities/resolve` | `inline` | — |
+| Workforce & Identity Link | `getAccountState` | `GET /api/v1/accounts/{accountReferenceId}` | — | — |
 | Workforce & Identity Link | `initiateAccountRecovery` | `POST /api/v1/account-recovery` | `inline` | — |
 | Access Management | `listFixedRoles` | `GET /api/v1/roles` | — | `Role` |
 | Access Management | `listUserRoleAssignments` | `GET /api/v1/users/{userId}/role-assignments` | `inline` | `RoleAssignment` |
 | Access Management | `assignUserRole` | `POST /api/v1/users/{userId}/role-assignments` | `inline` | `RoleAssignment` |
 | Access Management | `revokeRoleAssignment` | `POST /api/v1/role-assignments/{assignmentId}/revoke` | — | `RoleAssignment` |
-| Access Management | `listRolePermissions` | `GET /api/v1/roles/{roleCode}/permissions` | — | `response:Forbidden` |
-| Access Management | `getEffectivePermissions` | `GET /api/v1/users/{userId}/effective-permissions` | — | `response:Forbidden` |
-| Access Management | `evaluatePermission` | `POST /internal/api/v1/permissions/evaluate` | `inline` | `response:Forbidden` |
-| Access Management | `getRoleAssignment` | `GET /api/v1/role-assignments/{assignmentId}` | — | `response:NotFound` |
+| Access Management | `listRolePermissions` | `GET /api/v1/roles/{roleCode}/permissions` | — | `Permission` |
+| Access Management | `getEffectivePermissions` | `GET /api/v1/users/{userId}/effective-permissions` | — | `Permission` |
+| Access Management | `evaluatePermission` | `POST /internal/api/v1/permissions/evaluate` | `inline` | `inline` |
+| Access Management | `getRoleAssignment` | `GET /api/v1/role-assignments/{assignmentId}` | — | — |
 | Access Management | `grantClientAccess` | `POST /api/v1/client-grants` | `ClientGrantCreate` | `ClientGrant` |
 | Access Management | `getClientGrant` | `GET /api/v1/client-grants/{grantId}` | — | `ClientGrant` |
 | Access Management | `beginClientGrantRevocation` | `POST /api/v1/client-grants/{grantId}/revocation` | — | `ClientGrant` |
 | Access Management | `acquireOperationPermit` | `POST /internal/api/v1/client-grants/{grantId}/permits` | `OperationPermitRequest` | `OperationPermit` |
 | Access Management | `releaseOperationPermit` | `POST /internal/api/v1/operation-permits/{operationId}/release` | — | `OperationPermit` |
-| Access Management | `getGrantByPair` | `GET /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}` | — | `response:NotFound` |
-| Access Management | `getGrantHistory` | `GET /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}/history` | — | `response:Forbidden` |
-| Access Management | `getRevocationOperation` | `GET /api/v1/client-grants/{grantId}/revocation-operation` | — | `response:NotFound` |
-| Access Management | `listActivePermits` | `GET /internal/api/v1/operation-permits` | — | `response:Forbidden` |
-| Access Management | `reconcileOperationPermit` | `POST /internal/api/v1/operation-permits/{operationId}/reconciliation` | `inline` | `response:Conflict` |
-| Counterparty | `listLocalCounterparties` | `GET /api/v1/counterparties` | — | `response:Conflict` |
-| Counterparty | `createLocalCounterparty` | `POST /api/v1/counterparties` | — | `response:Conflict` |
-| Counterparty | `getLocalCounterparty` | `GET /api/v1/counterparties/{counterpartyId}` | — | `response:Conflict` |
-| Counterparty | `updateLocalCounterparty` | `PATCH /api/v1/counterparties/{counterpartyId}` | — | `response:Conflict` |
-| Counterparty | `listCounterpartyContracts` | `GET /api/v1/counterparties/{counterpartyId}/contracts` | — | `response:NotFound` |
-| Counterparty | `listCounterpartyDocuments` | `GET /api/v1/counterparties/{counterpartyId}/documents` | — | `response:NotFound` |
-| Counterparty | `linkCounterpartyToOrganization` | `POST /api/v1/counterparties/{counterpartyId}/identity-link` | `inline` | `response:Conflict` |
-| Contract | `listContracts` | `GET /api/v1/contracts` | — | `response:Conflict` |
-| Contract | `createTransportContract` | `POST /api/v1/contracts` | — | `response:Conflict` |
-| Contract | `getContract` | `GET /api/v1/contracts/{contractId}` | — | `response:Conflict` |
-| Contract | `updateContractDraft` | `PATCH /api/v1/contracts/{contractId}` | — | `response:Conflict` |
-| Contract | `getContractRegistrationReference` | `GET /internal/api/v1/contracts/{contractId}/registration-reference` | — | `response:Unavailable` |
-| Contract | `submitContractForApproval` | `POST /api/v1/contracts/{contractId}/submit-for-approval` | — | `response:Conflict` |
-| Contract | `applyApprovalResult` | `POST /internal/api/v1/contracts/{contractId}/approval-result` | — | `response:Conflict` |
-| Contract | `markContractSigned` | `POST /api/v1/contracts/{contractId}/mark-signed` | `inline` | `response:Conflict` |
-| Contract | `completeContract` | `POST /api/v1/contracts/{contractId}/complete` | `inline` | `response:Conflict` |
-| Contract | `cancelContract` | `POST /api/v1/contracts/{contractId}/cancel` | `inline` | `response:Conflict` |
-| Contract | `getContractHistory` | `GET /api/v1/contracts/{contractId}/history` | — | `response:NotFound` |
-| Contract | `registerDocumentForContract` | `POST /api/v1/contracts/{contractId}/document-registration` | `DocumentCardCreate` | `response:Unavailable` |
-| Contract | `linkDocumentToContract` | `POST /api/v1/contracts/{contractId}/documents` | `inline` | `response:NotFound` |
-| Contract | `listContractDocuments` | `GET /api/v1/contracts/{contractId}/documents` | — | `response:NotFound` |
+| Access Management | `getGrantByPair` | `GET /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}` | — | — |
+| Access Management | `getGrantHistory` | `GET /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}/history` | — | `ClientGrant` |
+| Access Management | `getRevocationOperation` | `GET /api/v1/client-grants/{grantId}/revocation-operation` | — | `inline` |
+| Access Management | `listActivePermits` | `GET /internal/api/v1/operation-permits` | — | `OperationPermit` |
+| Access Management | `reconcileOperationPermit` | `POST /internal/api/v1/operation-permits/{operationId}/reconciliation` | `inline` | — |
+| Counterparty | `listLocalCounterparties` | `GET /api/v1/counterparties` | — | `LocalCounterparty` |
+| Counterparty | `createLocalCounterparty` | `POST /api/v1/counterparties` | — | — |
+| Counterparty | `getLocalCounterparty` | `GET /api/v1/counterparties/{counterpartyId}` | — | — |
+| Counterparty | `updateLocalCounterparty` | `PATCH /api/v1/counterparties/{counterpartyId}` | — | — |
+| Counterparty | `listCounterpartyContracts` | `GET /api/v1/counterparties/{counterpartyId}/contracts` | — | `inline` |
+| Counterparty | `listCounterpartyDocuments` | `GET /api/v1/counterparties/{counterpartyId}/documents` | — | `inline` |
+| Counterparty | `linkCounterpartyToOrganization` | `POST /api/v1/counterparties/{counterpartyId}/identity-link` | `inline` | — |
+| Contract | `listContracts` | `GET /api/v1/contracts` | — | — |
+| Contract | `createTransportContract` | `POST /api/v1/contracts` | — | — |
+| Contract | `getContract` | `GET /api/v1/contracts/{contractId}` | — | — |
+| Contract | `updateContractDraft` | `PATCH /api/v1/contracts/{contractId}` | — | — |
+| Contract | `getContractRegistrationReference` | `GET /internal/api/v1/contracts/{contractId}/registration-reference` | — | `inline` |
+| Contract | `submitContractForApproval` | `POST /api/v1/contracts/{contractId}/submit-for-approval` | — | — |
+| Contract | `applyApprovalResult` | `POST /internal/api/v1/contracts/{contractId}/approval-result` | — | — |
+| Contract | `markContractSigned` | `POST /api/v1/contracts/{contractId}/mark-signed` | `inline` | — |
+| Contract | `completeContract` | `POST /api/v1/contracts/{contractId}/complete` | `inline` | — |
+| Contract | `cancelContract` | `POST /api/v1/contracts/{contractId}/cancel` | `inline` | — |
+| Contract | `getContractHistory` | `GET /api/v1/contracts/{contractId}/history` | — | `ContractHistoryEntry` |
+| Contract | `registerDocumentForContract` | `POST /api/v1/contracts/{contractId}/document-registration` | `DocumentCardCreate` | `inline` |
+| Contract | `linkDocumentToContract` | `POST /api/v1/contracts/{contractId}/documents` | `inline` | `inline` |
+| Contract | `listContractDocuments` | `GET /api/v1/contracts/{contractId}/documents` | — | `inline` |
 | Contract | `unlinkDocumentFromContract` | `DELETE /api/v1/contracts/{contractId}/documents/{documentCardId}` | — | — |
-| Document Registry | `listDocumentCards` | `GET /api/v1/documents` | — | `response:Unavailable` |
-| Document Registry | `createDocumentCard` | `POST /internal/api/v1/documents` | — | `response:Unavailable` |
-| Document Registry | `getDocumentCard` | `GET /api/v1/documents/{documentId}` | — | `response:Unavailable` |
-| Document Registry | `registerExternalLegalNumber` | `POST /api/v1/external-legal-numbers` | — | `response:Unavailable` |
-| Document Registry | `listExternalLegalNumbers` | `GET /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}` | — | `response:Unavailable` |
-| Document Registry | `verifyDocumentCardReference` | `GET /internal/api/v1/documents/{documentId}/reference-check` | — | `response:Unavailable` |
-| Workflow & Approval | `startApprovalProcess` | `POST /internal/api/v1/approval-processes` | `inline` | `response:Conflict` |
-| Workflow & Approval | `getApprovalProcess` | `GET /api/v1/approval-processes/{processId}` | — | `response:NotFound` |
-| Workflow & Approval | `getMyApprovalRoute` | `GET /api/v1/approval-processes/{processId}/my-route` | — | `response:NotFound` |
-| Workflow & Approval | `configureApprovalRouteParticipants` | `PUT /api/v1/approval-processes/{processId}/my-route/participants` | `inline` | `response:Unavailable` |
-| Workflow & Approval | `submitApprovalDecision` | `POST /api/v1/approval-steps/{stepId}/decisions` | `inline` | `response:Conflict` |
-| Workspace | `getPersonalDashboard` | `GET /api/v1/workspace/dashboard` | — | `response:Forbidden` |
-| Workspace | `listMyTasks` | `GET /api/v1/workspace/tasks` | — | `response:Forbidden` |
-| Workspace | `getTaskContext` | `GET /api/v1/workspace/tasks/{taskId}` | — | `response:NotFound` |
-| Communication | `listAvailableChats` | `GET /api/v1/chats` | `inline` | `response:Conflict` |
-| Communication | `createChat` | `POST /api/v1/chats` | `inline` | `response:Conflict` |
-| Communication | `getChat` | `GET /api/v1/chats/{chatId}` | — | `response:NotFound` |
-| Communication | `listChatMessages` | `GET /api/v1/chats/{chatId}/messages` | `inline` | `response:Conflict` |
-| Communication | `sendChatMessage` | `POST /api/v1/chats/{chatId}/messages` | `inline` | `response:Conflict` |
-| Communication | `listMyNotifications` | `GET /api/v1/notifications` | — | `response:Unauthorized` |
-| Communication | `markNotificationRead` | `POST /api/v1/notifications/{notificationId}/read` | — | `response:NotFound` |
-| Independent Audit | `acceptAuditEvent` | `POST /internal/api/v1/audit-events` | — | `response:Conflict` |
-| Independent Audit | `queryAuditEvents` | `GET /api/v1/audit-events` | — | `response:Forbidden` |
+| Document Registry | `listDocumentCards` | `GET /api/v1/documents` | — | `DocumentCard` |
+| Document Registry | `createDocumentCard` | `POST /internal/api/v1/documents` | — | — |
+| Document Registry | `getDocumentCard` | `GET /api/v1/documents/{documentId}` | — | — |
+| Document Registry | `registerExternalLegalNumber` | `POST /api/v1/external-legal-numbers` | — | `ExternalLegalNumber` |
+| Document Registry | `listExternalLegalNumbers` | `GET /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}` | — | `ExternalLegalNumber` |
+| Document Registry | `verifyDocumentCardReference` | `GET /internal/api/v1/documents/{documentId}/reference-check` | — | — |
+| Workflow & Approval | `startApprovalProcess` | `POST /internal/api/v1/approval-processes` | `inline` | — |
+| Workflow & Approval | `getApprovalProcess` | `GET /api/v1/approval-processes/{processId}` | — | — |
+| Workflow & Approval | `getMyApprovalRoute` | `GET /api/v1/approval-processes/{processId}/my-route` | — | `ApprovalStep` |
+| Workflow & Approval | `configureApprovalRouteParticipants` | `PUT /api/v1/approval-processes/{processId}/my-route/participants` | `inline` | — |
+| Workflow & Approval | `submitApprovalDecision` | `POST /api/v1/approval-steps/{stepId}/decisions` | `inline` | — |
+| Workspace | `getPersonalDashboard` | `GET /api/v1/workspace/dashboard` | — | — |
+| Workspace | `listMyTasks` | `GET /api/v1/workspace/tasks` | — | `TaskProjection` |
+| Workspace | `getTaskContext` | `GET /api/v1/workspace/tasks/{taskId}` | — | — |
+| Communication | `listAvailableChats` | `GET /api/v1/chats` | `inline` | `Chat` |
+| Communication | `createChat` | `POST /api/v1/chats` | `inline` | — |
+| Communication | `getChat` | `GET /api/v1/chats/{chatId}` | — | — |
+| Communication | `listChatMessages` | `GET /api/v1/chats/{chatId}/messages` | `inline` | `Message` |
+| Communication | `sendChatMessage` | `POST /api/v1/chats/{chatId}/messages` | `inline` | — |
+| Communication | `listMyNotifications` | `GET /api/v1/notifications` | — | `Notification` |
+| Communication | `markNotificationRead` | `POST /api/v1/notifications/{notificationId}/read` | — | — |
+| Independent Audit | `acceptAuditEvent` | `POST /internal/api/v1/audit-events` | — | — |
+| Independent Audit | `queryAuditEvents` | `GET /api/v1/audit-events` | — | `AuditEvent` |
 
 **Контроль полноты:** 102 строки, 12 сервисов. Количество операций по сервисам: Organization: 6; Participation & Accession: 8; Tenant Lifecycle: 7; Workforce & Identity Link: 18; Access Management: 18; Counterparty: 7; Contract: 15; Document Registry: 6; Workflow & Approval: 5; Workspace: 3; Communication: 7; Independent Audit: 2. Изменение OpenAPI требует синхронного обновления этой таблицы и API-V07/API-V08. Таблица фиксирует трассировку до DTO-схем, но не является результатом предметных contract tests и не подтверждает producer/consumer compatibility.
 
