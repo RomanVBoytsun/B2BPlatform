@@ -577,6 +577,20 @@
 | UNIQUE | external_number_id + registering_organization_id |
 
 ### Workflow & Approval
+**`process_definition`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `process_definition_code` | text NOT NULL, часть PK |
+| `process_definition_version` | integer NOT NULL CHECK (> 0), часть PK |
+| `definition_state` | text NOT NULL: DRAFT/PUBLISHED/RETIRED |
+| `definition_hash` | text NULL до публикации |
+| `published_at` | timestamptz NULL только для DRAFT |
+
+**`process_step_definition`** — шаги неизменяемой версии определения: code/version, `step_definition_code`, `step_type_code`, `execution_mode`, `decision_policy_code`, `assignment_policy_code`; составной FK на process_definition.
+
+**`process_transition_definition`** — переходы графа определения: `transition_definition_id`, code/version, from/to step code, `transition_type` (SEQUENTIAL/PARALLEL/CONDITIONAL), nullable `condition_code`, `priority`. CONDITIONAL требует condition_code; остальные типы не допускают его.
+
 
 **`process_instance`**
 
@@ -586,8 +600,8 @@
 | `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
 | `contract_id` | uuid NOT NULL |
 | `approval_revision` | integer NOT NULL |
-| `process_definition_code` | text NOT NULL CHECK (process_definition_code = 'CONTRACT_PARTY_APPROVAL_V1') |
-| `process_definition_version` | integer NOT NULL CHECK (process_definition_version = 1) |
+| `process_definition_code` | text NOT NULL, FK на process_definition |
+| `process_definition_version` | integer NOT NULL CHECK (> 0), FK на process_definition |
 | `state` | text NOT NULL |
 | `started_by_user_id` | uuid NOT NULL |
 | `started_at` | timestamptz NOT NULL DEFAULT now() |
