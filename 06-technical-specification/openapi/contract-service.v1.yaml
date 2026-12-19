@@ -291,7 +291,7 @@ paths:
     post:
       operationId: registerDocumentForContract
       summary: Зарегистрировать карточку документа и связать её с договором
-      description: Координатор FR-047. Требуется permission document.register и доступ к целевому договору. Contract Service вызывает закрытый `POST /internal/api/v1/documents` Document Registry с service identity, Idempotency-Key и проверяемым Actor Context, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после обеих фиксаций; распределённая транзакция не используется. При повторе с тем же ключом возвращается исходный documentCardId.
+      description: Координатор FR-047. Требуется permission document.register и доступ к целевому договору. Contract Service вызывает закрытый `POST /internal/api/v1/documents` Document Registry с service identity, неизменным Idempotency-Key и проверяемым Actor Context, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после обеих фиксаций; распределённая транзакция не используется. Если карточка уже создана, но локальная связь не сохранена, возвращается 202 Accepted с устойчивым operationId и состоянием LINK_PENDING. Повтор с тем же ключом и телом повторяет вызов Document Registry с тем же ключом, получает прежний documentCardId и завершает локальную связь; повтор не создаёт вторую карточку или связь. Тот же ключ с другим телом возвращает 409.
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -312,6 +312,18 @@ paths:
                 required: [documentCardId]
                 properties:
                   documentCardId: { type: string, format: uuid }
+        '202':
+          description: Карточка создана; сохранение ContractDocumentReference ожидает безопасного повтора той же команды
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [operationId, documentCardId, state]
+                properties:
+                  operationId: { type: string, format: uuid }
+                  documentCardId: { type: string, format: uuid }
+                  state: { type: string, const: LINK_PENDING }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
