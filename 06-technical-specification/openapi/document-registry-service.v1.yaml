@@ -309,7 +309,7 @@ components:
         registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
         registeredObjectId: { type: string, format: uuid }
         documentType: { type: string, readOnly: true }
-        customerOrganizationId: { type: string, format: uuid, readOnly: true }
+        customerOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
         executorOrganizationId: { type: string, format: uuid, readOnly: true }
         conclusionDate: { type: string, format: date, readOnly: true }
         registeringOrganizationId: { type: string, format: uuid, readOnly: true }

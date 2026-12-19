@@ -66,7 +66,9 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 |---|---|---|
 | accession_agreement_id | UUID | Да |
 | owner_organization_id | UUID | Да; назначается сервером из платформенного контура, клиентом не передаётся; неизменяем |
-| joining_organization_id | UUID | Да; неизменяем после регистрации |
+| joining_counterparty_id | UUID | Да; неизменяем, локальная карточка Владельца |
+| joining_registration_key | Строка | Да; неизменяемый юридический ключ |
+| joining_organization_id | UUID или NULL | ID при регистрации; текущий ID разрешается через Counterparty |
 | internal_number | Строка или NULL | Может отсутствовать до подписания; изменяется только Владельцем платформы; обязателен и неизменяем после подписания |
 | effective_date | date | Да |
 | conclusion_date | date или NULL | Фактическая юридическая дата; обязательна при signed_at; после фиксации неизменяема |

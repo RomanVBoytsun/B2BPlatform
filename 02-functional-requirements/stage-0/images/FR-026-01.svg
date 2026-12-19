@@ -40,7 +40,7 @@
 <g id="node4" class="node">
 <title>D</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M519,-271C519,-271 285,-271 285,-271 279,-271 273,-265 273,-259 273,-259 273,-247 273,-247 273,-241 279,-235 285,-235 285,-235 519,-235 519,-235 525,-235 531,-241 531,-247 531,-247 531,-259 531,-259 531,-265 525,-271 519,-271"/>
-<text text-anchor="middle" x="402" y="-250.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Решение Исполнителя; признак Клиент</text>
+<text text-anchor="middle" x="402" y="-250.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Решение: начать подключение</text>
 </g>
 <!-- Q&#45;&gt;D -->
 <g id="edge3" class="edge">

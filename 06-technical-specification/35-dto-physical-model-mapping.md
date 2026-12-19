@@ -79,7 +79,9 @@
 |---|---|
 | `accession_agreement_id` | uuid PRIMARY KEY |
 | `owner_organization_id` | uuid NOT NULL |
-| `joining_organization_id` | uuid NOT NULL |
+| `joining_counterparty_id` | uuid NOT NULL |
+| `joining_registration_key` | text NOT NULL |
+| `joining_organization_id` | uuid NULL |
 | `internal_number` | text |
 | `signed_at` | timestamptz |
 | `effective_date` | date NOT NULL |
@@ -424,7 +426,8 @@
 | `actual_termination_date` | date |
 | `status` | text NOT NULL CHECK (status IN ('DRAFT','ON_APPROVAL','APPROVED','SIGNED','COMPLETED','CANCELLED')) |
 | `signed_at` | timestamptz |
-| `customer_organization_id` | uuid NOT NULL |
+| `customer_counterparty_id` | uuid NOT NULL |
+| `customer_organization_id` | uuid NULL |
 | `executor_organization_id` | uuid NOT NULL |
 | `contract_version` | integer NOT NULL DEFAULT 1 CHECK (contract_version > 0) |
 | `approval_revision` | integer NOT NULL DEFAULT 1 CHECK (approval_revision > 0) |
@@ -437,7 +440,8 @@
 |---|---|
 | `contract_party_id` | uuid PRIMARY KEY |
 | `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
-| `party_organization_id` | uuid NOT NULL |
+| `party_organization_id` | uuid NULL |
+| `party_counterparty_id` | uuid NULL; обязательно для CUSTOMER |
 | `party_role` | text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')) |
 | `created_at` | timestamptz NOT NULL DEFAULT now() |
 
@@ -451,7 +455,7 @@
 | `snapshot_data` | jsonb NOT NULL |
 | `captured_at` | timestamptz NOT NULL |
 | `AND` | snapshot_data ?& ARRAY['organizationId','subjectType','countryCode','registrationKey','inn','legalName','legalAddress'] |
-| `AND` | jsonb_typeof(snapshot_data->'organizationId') = 'string' |
+| `AND` | (jsonb_typeof(snapshot_data->'organizationId') = 'string' OR (party_role = 'CUSTOMER' AND jsonb_typeof(snapshot_data->'organizationId') = 'null')) |
 | `AND` | jsonb_typeof(snapshot_data->'subjectType') = 'string' |
 | `AND` | snapshot_data->>'subjectType' IN ('LEGAL_ENTITY','SOLE_PROPRIETOR') |
 | `AND` | snapshot_data->>'countryCode' = 'RU' |
@@ -552,7 +556,8 @@
 | `registered_object_type` | text NOT NULL CHECK (TRANSPORT_ORGANIZATION / ACCESSION_AGREEMENT) |
 | `registered_object_id` | uuid NOT NULL |
 | `document_type` | text NOT NULL |
-| `customer_organization_id` | uuid NOT NULL |
+| `customer_registration_key` | text NOT NULL |
+| `customer_organization_id` | uuid NULL |
 | `executor_organization_id` | uuid NOT NULL |
 | `conclusion_date` | date NOT NULL |
 | `external_number` | text NOT NULL; explicit б/н canonicalized |
@@ -750,3 +755,5 @@
 ## 5. Критерий изменения
 
 Изменение DTO-поля, типа, nullable, владельца или поведения требует проверки соответствующей колонки/ограничения и обратной совместимости. Изменение DDL требует синхронного обновления OpenAPI/DTO, [06.31](31-fr-technical-traceability-matrix.md), миграционного описания и тестовых сценариев. Для межсервисного изменения дополнительно проверяются producer/consumer и JSON Schema. Не допускается обновлять только один слой контракта.
+
+A-01: Contract.customerCounterpartyId → customer_counterparty_id (NOT NULL, owner scope); AccessionAgreement.joiningCounterpartyId → joining_counterparty_id (NOT NULL); nullable глобальные ID в физических договорных строках фиксируют состояние при регистрации, DTO чтения разрешают актуальную связь через Counterparty. ExternalLegalNumber.customer_registration_key → text NOT NULL из авторитетного registration-reference; уникальный юридический ключ не зависит от nullable organization_id.

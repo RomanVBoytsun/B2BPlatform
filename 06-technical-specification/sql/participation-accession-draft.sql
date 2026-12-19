@@ -5,7 +5,9 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.accession_agreement (
     accession_agreement_id uuid PRIMARY KEY,
     owner_organization_id uuid NOT NULL,
-    joining_organization_id uuid NOT NULL,
+    joining_counterparty_id uuid NOT NULL,
+    joining_registration_key text NOT NULL CHECK (length(btrim(joining_registration_key)) > 0),
+    joining_organization_id uuid, -- global ID captured at registration; resolve current ID via Counterparty
     internal_number text,
     conclusion_date date,
     signed_at timestamptz,
@@ -39,6 +41,8 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
     IF NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
+       OR NEW.joining_registration_key IS DISTINCT FROM OLD.joining_registration_key
+       OR NEW.joining_counterparty_id IS DISTINCT FROM OLD.joining_counterparty_id
        OR NEW.joining_organization_id IS DISTINCT FROM OLD.joining_organization_id THEN
         RAISE EXCEPTION 'Accession agreement parties are immutable'
             USING ERRCODE = '23514';
@@ -50,7 +54,9 @@ BEGIN
            OR NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date
            OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
            OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
-           OR NEW.joining_organization_id IS DISTINCT FROM OLD.joining_organization_id
+           OR NEW.joining_registration_key IS DISTINCT FROM OLD.joining_registration_key
+       OR NEW.joining_counterparty_id IS DISTINCT FROM OLD.joining_counterparty_id
+       OR NEW.joining_organization_id IS DISTINCT FROM OLD.joining_organization_id
        ) THEN
         RAISE EXCEPTION 'Signed accession agreement terms and number are immutable'
             USING ERRCODE = '23514';
@@ -65,7 +71,7 @@ FOR EACH ROW
 EXECUTE FUNCTION app.enforce_accession_signed_number_immutability();
 
 CREATE INDEX ix_accession_joining_org
-    ON app.accession_agreement (joining_organization_id, effective_date DESC);
+    ON app.accession_agreement (owner_organization_id, joining_counterparty_id, effective_date DESC);
 
 CREATE TABLE app.participation (
     participation_id uuid PRIMARY KEY,

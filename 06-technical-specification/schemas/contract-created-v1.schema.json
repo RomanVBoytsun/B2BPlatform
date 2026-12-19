@@ -49,7 +49,8 @@
             "contractId",
             "ownerOrganizationId",
             "customerOrganizationId",
-            "executorOrganizationId"
+            "executorOrganizationId",
+            "customerCounterpartyId"
           ],
           "properties": {
             "contractId": {
@@ -61,10 +62,17 @@
               "format": "uuid"
             },
             "customerOrganizationId": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "format": "uuid"
             },
             "executorOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "customerCounterpartyId": {
               "type": "string",
               "format": "uuid"
             }

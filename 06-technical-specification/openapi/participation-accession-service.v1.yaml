@@ -13,7 +13,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Зарегистрировать договор присоединения
-      description: "Действие уполномоченного сотрудника Владельца с accession.manage. ownerOrganizationId определяется сервером из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Действие уполномоченного сотрудника Владельца с accession.manage. ownerOrganizationId определяется сервером из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. Присоединяемая сторона задаётся joiningCounterpartyId владельца. Глобальный ID не обязателен."
       x-required-permissions: [accession.manage]
       tags: [Accession]
       requestBody:
@@ -125,12 +125,14 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [agreementId, registeredObjectType, ownerOrganizationId, joiningOrganizationId, conclusionDate]
+                required: [agreementId, registeredObjectType, ownerOrganizationId, joiningCounterpartyId, joiningOrganizationId, conclusionDate, customerRegistrationKey]
                 properties:
                   agreementId: { type: string, format: uuid }
                   registeredObjectType: { type: string, const: ACCESSION_AGREEMENT }
                   ownerOrganizationId: { type: string, format: uuid }
-                  joiningOrganizationId: { type: string, format: uuid }
+                  customerRegistrationKey: { type: string, minLength: 1 }
+                  joiningCounterpartyId: { type: string, format: uuid }
+                  joiningOrganizationId: { type: [string, 'null'], format: uuid }
                   conclusionDate: { type: string, format: date }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
@@ -279,9 +281,9 @@ components:
     AccessionAgreementCreate:
       type: object
       additionalProperties: false
-      required: [joiningOrganizationId, effectiveDate]
+      required: [joiningCounterpartyId, effectiveDate]
       properties:
-        joiningOrganizationId:
+        joiningCounterpartyId:
           type: string
           format: uuid
         effectiveDate:
@@ -309,7 +311,8 @@ components:
       properties:
         agreementId: { type: string, format: uuid, readOnly: true }
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
-        joiningOrganizationId: { type: string, format: uuid, readOnly: true }
+        joiningCounterpartyId: { type: string, format: uuid, readOnly: true, description: Только в контуре владельца }
+        joiningOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
         effectiveDate: { type: string, format: date }
         conclusionDate: { type: [string, 'null'], format: date, description: Фактическая юридическая дата договора; отдельна от signedAt }
         terminationDate: { type: [string, 'null'], format: date }

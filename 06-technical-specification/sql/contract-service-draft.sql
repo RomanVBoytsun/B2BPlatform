@@ -17,7 +17,8 @@ CREATE TABLE app.contract (
     actual_termination_date date,
     status text NOT NULL CHECK (status IN ('DRAFT','ON_APPROVAL','APPROVED','SIGNED','COMPLETED','CANCELLED')),
     signed_at timestamptz,
-    customer_organization_id uuid NOT NULL,
+    customer_counterparty_id uuid NOT NULL,
+    customer_organization_id uuid, -- global ID captured at creation; current ID resolved via Counterparty
     executor_organization_id uuid NOT NULL,
     contract_version integer NOT NULL DEFAULT 1 CHECK (contract_version > 0),
     approval_revision integer NOT NULL DEFAULT 1 CHECK (approval_revision > 0),
@@ -26,7 +27,7 @@ CREATE TABLE app.contract (
     CONSTRAINT ck_contract_term CHECK (valid_to IS NULL OR valid_to >= valid_from),
     CONSTRAINT ck_contract_termination CHECK (actual_termination_date IS NULL OR actual_termination_date >= valid_from),
     CONSTRAINT ck_contract_parties_different CHECK (customer_organization_id <> executor_organization_id),
-    CONSTRAINT ck_contract_owner_is_party CHECK (owner_organization_id IN (customer_organization_id, executor_organization_id)),
+    CONSTRAINT ck_contract_owner_is_party CHECK (owner_organization_id = executor_organization_id),
     CONSTRAINT ck_contract_internal_number_nonempty CHECK (internal_number IS NULL OR char_length(btrim(internal_number)) > 0),
     CONSTRAINT ck_contract_signed_internal_number CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR internal_number IS NOT NULL),
     CONSTRAINT ck_contract_signed_conclusion_date CHECK (status NOT IN ('SIGNED', 'COMPLETED') OR conclusion_date IS NOT NULL),
@@ -56,6 +57,7 @@ BEGIN
     IF NEW.contract_id IS DISTINCT FROM OLD.contract_id
        OR NEW.contract_type IS DISTINCT FROM OLD.contract_type
        OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
+       OR NEW.customer_counterparty_id IS DISTINCT FROM OLD.customer_counterparty_id
        OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
        OR NEW.executor_organization_id IS DISTINCT FROM OLD.executor_organization_id THEN
         RAISE EXCEPTION 'Contract owner and parties are immutable'
@@ -85,7 +87,8 @@ BEGIN
            OR NEW.valid_from IS DISTINCT FROM OLD.valid_from
            OR NEW.valid_to IS DISTINCT FROM OLD.valid_to
            OR NEW.approval_revision IS DISTINCT FROM OLD.approval_revision
-           OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
+           OR NEW.customer_counterparty_id IS DISTINCT FROM OLD.customer_counterparty_id
+       OR NEW.customer_organization_id IS DISTINCT FROM OLD.customer_organization_id
            OR NEW.executor_organization_id IS DISTINCT FROM OLD.executor_organization_id THEN
             RAISE EXCEPTION 'Signed contract terms and parties are immutable'
                 USING ERRCODE = '23514';
@@ -182,15 +185,17 @@ BEGIN
 END;
 $fn$;
 
-CREATE INDEX ix_contract_customer_status ON app.contract (customer_organization_id, status);
+CREATE INDEX ix_contract_customer_status ON app.contract (owner_organization_id, customer_counterparty_id, status);
 CREATE INDEX ix_contract_executor_status ON app.contract (executor_organization_id, status);
 
 CREATE TABLE app.contract_party (
     contract_party_id uuid PRIMARY KEY,
     contract_id uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT,
-    party_organization_id uuid NOT NULL,
+    party_organization_id uuid,
+    party_counterparty_id uuid,
     party_role text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')),
     created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT ck_contract_party_reference CHECK ((party_role = 'CUSTOMER' AND party_counterparty_id IS NOT NULL) OR (party_role = 'EXECUTOR' AND party_counterparty_id IS NULL AND party_organization_id IS NOT NULL)),
     CONSTRAINT uq_contract_party_role UNIQUE (contract_id, party_role),
     CONSTRAINT uq_contract_party_org UNIQUE (contract_id, party_organization_id)
 );
@@ -213,16 +218,17 @@ LANGUAGE plpgsql
 AS $party_scope$
 DECLARE
     v_customer uuid;
+    v_counterparty uuid;
     v_executor uuid;
 BEGIN
-    SELECT customer_organization_id, executor_organization_id
-      INTO STRICT v_customer, v_executor
+    SELECT customer_organization_id, customer_counterparty_id, executor_organization_id
+      INTO STRICT v_customer, v_counterparty, v_executor
       FROM app.contract
      WHERE contract_id = NEW.contract_id
      FOR KEY SHARE;
 
-    IF (NEW.party_role = 'CUSTOMER' AND NEW.party_organization_id <> v_customer)
-       OR (NEW.party_role = 'EXECUTOR' AND NEW.party_organization_id <> v_executor) THEN
+    IF (NEW.party_role = 'CUSTOMER' AND (NEW.party_organization_id IS DISTINCT FROM v_customer OR NEW.party_counterparty_id IS DISTINCT FROM v_counterparty))
+       OR (NEW.party_role = 'EXECUTOR' AND NEW.party_organization_id IS DISTINCT FROM v_executor) THEN
         RAISE EXCEPTION 'ContractParty organization does not match its contract role'
             USING ERRCODE = '23514';
     END IF;
@@ -231,7 +237,7 @@ END;
 $party_scope$;
 
 CREATE TRIGGER trg_contract_party_role_scope
-BEFORE INSERT OR UPDATE OF contract_id, party_organization_id, party_role
+BEFORE INSERT OR UPDATE OF contract_id, party_organization_id, party_counterparty_id, party_role
 ON app.contract_party
 FOR EACH ROW EXECUTE FUNCTION app.enforce_contract_party_role_scope();
 
@@ -248,7 +254,7 @@ CREATE TABLE app.contract_party_snapshot (
     CONSTRAINT ck_contract_party_snapshot_shape CHECK (
         jsonb_typeof(snapshot_data) = 'object'
         AND snapshot_data ?& ARRAY['organizationId','subjectType','countryCode','registrationKey','inn','legalName','legalAddress']
-        AND jsonb_typeof(snapshot_data->'organizationId') = 'string'
+        AND (jsonb_typeof(snapshot_data->'organizationId') = 'string' OR (party_role = 'CUSTOMER' AND jsonb_typeof(snapshot_data->'organizationId') = 'null'))
         AND jsonb_typeof(snapshot_data->'subjectType') = 'string'
         AND snapshot_data->>'subjectType' IN ('LEGAL_ENTITY','SOLE_PROPRIETOR')
         AND snapshot_data->>'countryCode' = 'RU'

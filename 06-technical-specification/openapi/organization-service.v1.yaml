@@ -264,7 +264,7 @@ components:
       required: [decision, registrationRequestId]
       properties:
         registrationRequestId: { type: string, format: uuid }
-        decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW] }
+        decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW], description: MATCH_EXISTING допускается независимо от доступа; REGISTER_NEW требует основания FR-001. }
         matchedOrganizationId: { type: string, format: uuid }
     IdentityMatchDecisionResult:
       type: object

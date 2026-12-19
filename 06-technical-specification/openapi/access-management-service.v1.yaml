@@ -230,7 +230,7 @@ paths:
     post:
       operationId: grantClientAccess
       summary: Предоставить доступ организации-Клиенту
-      description: Только уполномоченный Исполнитель. Contract и Tenant Lifecycle должны подтвердить основание и готовность тенанта. До обязательного Audit acknowledgement Grant находится в PENDING_AUDIT и не предоставляет доступ. Клиент не выдаёт доступ самому себе.
+      description: Только уполномоченный Исполнитель. Contract проверяет SIGNED основание по локальной карточке Исполнителя и её подтверждённую связь с clientOrganizationId; Tenant Lifecycle подтверждает готовность. До обязательного Audit acknowledgement Grant находится в PENDING_AUDIT и не предоставляет доступ. Клиент не выдаёт доступ самому себе.
       tags: [ClientAccess]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'

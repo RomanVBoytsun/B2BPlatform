@@ -45,7 +45,7 @@ paths:
       operationId: createTransportContract
       summary: Создать проект договора организации перевозок
       x-required-permissions: [contract.create]
-      description: На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены.
+      description: На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены. Сторона CUSTOMER задаётся customerCounterpartyId; проверяется владелец карточки. Глобальный ID не обязателен.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -67,7 +67,7 @@ paths:
     post:
       operationId: registerConcludedContract
       summary: Зарегистрировать ранее заключённый вне платформы договор как SIGNED
-      description: "Штатная регистрация существующего юридического основания по ADR-147, когда Заказчик ещё не подключён. Команду выполняет уполномоченный сотрудник организации-владельца (Исполнителя) с contract.create. Сервер назначает ownerOrganizationId из Actor Context и проверяет стороны/идентичность Organization; customerOrganizationId может не иметь Tenant и ClientGrant. Обязательны фактическая conclusionDate и внутренний номер владельца. Contract создаётся сразу в SIGNED с системным signedAt и снимками реквизитов в одной транзакции; Workflow не запускается, ClientGrant не создаётся. Доступ предоставляется отдельной командой FR-026. Повтор идемпотентен."
+      description: "Штатная регистрация существующего юридического основания по ADR-147, когда Заказчик ещё не подключён. Команду выполняет уполномоченный сотрудник организации-владельца (Исполнителя) с contract.create. Сервер назначает ownerOrganizationId из Actor Context и проверяет собственную Organization и принадлежность customerCounterpartyId Исполнителю; глобальный ID Заказчика может отсутствовать. Обязательны фактическая conclusionDate и внутренний номер владельца. Contract создаётся сразу в SIGNED с системным signedAt и снимками реквизитов в одной транзакции; Workflow не запускается, ClientGrant не создаётся. Доступ предоставляется отдельной командой FR-026. Повтор идемпотентен."
       x-required-permissions: [contract.create]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -150,11 +150,13 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [contractId, registeredObjectType, customerOrganizationId, executorOrganizationId, conclusionDate]
+                required: [contractId, registeredObjectType, customerCounterpartyId, customerOrganizationId, executorOrganizationId, conclusionDate, customerRegistrationKey]
                 properties:
                   contractId: { type: string, format: uuid }
                   registeredObjectType: { type: string, const: TRANSPORT_ORGANIZATION }
-                  customerOrganizationId: { type: string, format: uuid }
+                  customerRegistrationKey: { type: string, minLength: 1 }
+                  customerCounterpartyId: { type: string, format: uuid }
+                  customerOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
                   executorOrganizationId: { type: string, format: uuid }
                   conclusionDate: { type: string, format: date }
         '400': { $ref: '#/components/responses/BadRequest' }
@@ -477,17 +479,18 @@ components:
     ContractPartyInput:
       type: object
       additionalProperties: false
-      required: [organizationId, role]
+      required: [role]
       properties:
-        organizationId: { type: string, format: uuid }
+        organizationId: { type: [string, 'null'], format: uuid }
+        counterpartyId: { type: string, format: uuid }
         role: { type: string, enum: [CUSTOMER, EXECUTOR] }
     ContractCreate:
       type: object
       additionalProperties: false
-      required: [contractType, customerOrganizationId, executorOrganizationId, name, subject, validFrom]
+      required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, validFrom]
       properties:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        customerOrganizationId: { type: string, format: uuid }
+        customerCounterpartyId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; изменяется только владельцем договора }
         name: { type: string, minLength: 1 }
@@ -507,11 +510,11 @@ components:
     ConcludedContractRegistration:
       type: object
       additionalProperties: false
-      required: [contractType, customerOrganizationId, executorOrganizationId, name, subject, conclusionDate, validFrom, internalNumber]
+      required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, conclusionDate, validFrom, internalNumber]
       description: Фактические реквизиты уже заключённого вне платформы договора; не запускает Workflow и не выдаёт ClientGrant.
       properties:
         contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        customerOrganizationId: { type: string, format: uuid }
+        customerCounterpartyId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         internalNumber: { type: string, minLength: 1, pattern: '.*\\S.*' }
         name: { type: string, minLength: 1 }
@@ -600,7 +603,8 @@ components:
               source: { type: string }
               externalNumberDate: { type: string, format: date }
               conclusionDate: { type: string, format: date }
-        customerOrganizationId: { type: string, format: uuid }
+        customerCounterpartyId: { type: string, format: uuid, readOnly: true, description: Только в контуре владельца }
+        customerOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
         executorOrganizationId: { type: string, format: uuid }
         name: { type: string }
         subject: { type: string }

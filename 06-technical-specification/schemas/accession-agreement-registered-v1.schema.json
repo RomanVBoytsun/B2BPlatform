@@ -50,7 +50,8 @@
             "ownerOrganizationId",
             "joiningOrganizationId",
             "effectiveDate",
-            "registeredAt"
+            "registeredAt",
+            "joiningCounterpartyId"
           ],
           "properties": {
             "agreementId": {
@@ -62,7 +63,10 @@
               "format": "uuid"
             },
             "joiningOrganizationId": {
-              "type": "string",
+              "type": [
+                "string",
+                "null"
+              ],
               "format": "uuid"
             },
             "effectiveDate": {
@@ -72,6 +76,10 @@
             "registeredAt": {
               "type": "string",
               "format": "date-time"
+            },
+            "joiningCounterpartyId": {
+              "type": "string",
+              "format": "uuid"
             }
           }
         }

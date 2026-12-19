@@ -18,6 +18,7 @@ CREATE TABLE app.local_counterparty (
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+    CONSTRAINT ck_counterparty_not_owner CHECK (organization_id IS NULL OR organization_id <> owner_organization_id),
     CONSTRAINT ck_counterparty_local_name
         CHECK (length(trim(local_name)) > 0),
     CONSTRAINT ck_counterparty_registration_numbers_array
@@ -94,3 +95,18 @@ CREATE INDEX ix_client_grant_projection_client
 -- Organization identity is checked through Organization Service before organization_id is linked.
 -- Global legal/registration details are read-only from Organization Service; no editable duplicate is stored.
 -- No bank details are stored. registration_numbers is an array of confirmed local registration identifiers.
+
+CREATE OR REPLACE FUNCTION app.prevent_counterparty_identity_change()
+RETURNS trigger LANGUAGE plpgsql AS $identity$
+BEGIN
+    IF NEW.counterparty_id IS DISTINCT FROM OLD.counterparty_id
+       OR NEW.owner_organization_id IS DISTINCT FROM OLD.owner_organization_id
+       OR (OLD.organization_id IS NOT NULL AND NEW.organization_id IS DISTINCT FROM OLD.organization_id) THEN
+        RAISE EXCEPTION 'Confirmed counterparty identity is immutable' USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END;
+$identity$;
+CREATE TRIGGER trg_counterparty_identity_immutable
+BEFORE UPDATE ON app.local_counterparty
+FOR EACH ROW EXECUTE FUNCTION app.prevent_counterparty_identity_change();

@@ -38,7 +38,8 @@ CREATE TABLE app.external_legal_number (
     registered_object_type text NOT NULL,
     registered_object_id uuid NOT NULL,
     document_type text NOT NULL,
-    customer_organization_id uuid NOT NULL,
+    customer_registration_key text NOT NULL CHECK (length(btrim(customer_registration_key)) > 0),
+    customer_organization_id uuid, -- global ID at registration, if known
     executor_organization_id uuid NOT NULL,
     conclusion_date date NOT NULL,
     external_number text NOT NULL,
@@ -48,7 +49,7 @@ CREATE TABLE app.external_legal_number (
     CONSTRAINT ck_external_legal_number_object_type
         CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
     CONSTRAINT uq_external_legal_number_legal_identity
-        UNIQUE (customer_organization_id, executor_organization_id, document_type, conclusion_date, external_number),
+        UNIQUE (customer_registration_key, executor_organization_id, document_type, conclusion_date, external_number),
     CONSTRAINT uq_external_legal_number_object
         UNIQUE (external_number_id, registered_object_type, registered_object_id)
 );

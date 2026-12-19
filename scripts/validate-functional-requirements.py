@@ -72,7 +72,7 @@ for fr, marker in {
 doc_sql = (root / '06-technical-specification/sql/document-registry-service-draft.sql').read_text(encoding='utf-8')
 if 'CREATE TABLE app.external_legal_number_registration' not in doc_sql:
     fail.append('Document Registry: party registration table missing')
-if 'UNIQUE (customer_organization_id, executor_organization_id, document_type, conclusion_date, external_number)' not in doc_sql:
+if 'UNIQUE (customer_registration_key, executor_organization_id, document_type, conclusion_date, external_number)' not in doc_sql:
     fail.append('Document Registry: legal identity UNIQUE must use conclusion_date')
 if re.search(r'UNIQUE\s*\([^)]*external_number_date', doc_sql, re.I):
     fail.append('Document Registry: external_number_date must not be part of legal identity UNIQUE')
@@ -90,6 +90,40 @@ if 'Договор остаётся в состоянии REGISTERED' not in acc
 contract_api = (root / '06-technical-specification/openapi/contract-service.v1.yaml').read_text(encoding='utf-8')
 if 'operationId: registerConcludedContract' not in contract_api:
     fail.append('Contract: first concluded contract registration operation missing')
+
+# A-01: contract/participation registration must not depend on Organization of the counterparty.
+for api, schema_name, local_id, global_id in (
+    (contract_api, 'ContractCreate', 'customerCounterpartyId', 'customerOrganizationId'),
+    (contract_api, 'ConcludedContractRegistration', 'customerCounterpartyId', 'customerOrganizationId'),
+    (accession_api, 'AccessionAgreementCreate', 'joiningCounterpartyId', 'joiningOrganizationId'),
+):
+    schema = re.search(r'^    ' + schema_name + r':\n(.*?)(?=^    [A-Za-z]+:)', api, re.M | re.S)
+    required = re.search(r'^      required: \[(.*)\]', schema.group(1), re.M) if schema else None
+    if not required or local_id not in required.group(1) or global_id in required.group(1):
+        fail.append(f'A-01: {schema_name} must require local ID, not global ID')
+    if schema and re.search(r'^        ' + global_id + ':', schema.group(1), re.M):
+        fail.append(f'A-01: {schema_name} must not accept a client-supplied global ID')
+contract_sql = (root / '06-technical-specification/sql/contract-service-draft.sql').read_text(encoding='utf-8')
+counterparty_sql = (root / '06-technical-specification/sql/counterparty-service-draft.sql').read_text(encoding='utf-8')
+for body, marker in (
+    (contract_sql, 'customer_counterparty_id uuid NOT NULL'),
+    (contract_sql, 'customer_organization_id uuid,'),
+    (accession_sql, 'joining_counterparty_id uuid NOT NULL'),
+    (accession_sql, 'joining_organization_id uuid,'),
+    (counterparty_sql, 'trg_counterparty_identity_immutable'),
+    (doc_sql, 'customer_registration_key text NOT NULL'),
+):
+    if marker not in body:
+        fail.append(f'A-01: missing {marker}')
+import json
+for name, local_id, global_id in (
+    ('contract-created-v1', 'customerCounterpartyId', 'customerOrganizationId'),
+    ('accession-agreement-registered-v1', 'joiningCounterpartyId', 'joiningOrganizationId'),
+):
+    event = json.loads((root / f'06-technical-specification/schemas/{name}.schema.json').read_text(encoding='utf-8'))
+    payload = event['allOf'][1]['properties']['payload']
+    if local_id not in payload['required'] or 'null' not in payload['properties'][global_id]['type']:
+        fail.append(f'A-01: event {name} requires local ID and nullable global ID')
 
 fr048 = (d / 'FR-048.md').read_text(encoding='utf-8')
 if '## Уточнение F-03 / ADR-146' in fr048:

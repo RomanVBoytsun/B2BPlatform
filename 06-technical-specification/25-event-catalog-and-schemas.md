@@ -222,7 +222,7 @@
 | [organization.details-changed.v1](schemas/organization-details-changed-v1.schema.json) | Organization | organizationId | organizationId |
 | [organization.identity-match-confirmed.v1](schemas/organization-identity-match-confirmed-v1.schema.json) | IdentityMatchDecision | decisionId | decisionId, registrationRequestId, matchedOrganizationId |
 | [organization.verification-recorded.v1](schemas/organization-verification-recorded-v1.schema.json) | IdentityVerification | verificationId | verificationId, registrationRequestId, result, checkedAt |
-| [accession.agreement-registered.v1](schemas/accession-agreement-registered-v1.schema.json) | AccessionAgreement | agreementId | agreementId, ownerOrganizationId, joiningOrganizationId, effectiveDate, registeredAt |
+| [accession.agreement-registered.v1](schemas/accession-agreement-registered-v1.schema.json) | AccessionAgreement | agreementId | agreementId, ownerOrganizationId, joiningCounterpartyId, joiningOrganizationId (nullable), effectiveDate, registeredAt |
 | [participation.activated.v1](schemas/participation-activated-v1.schema.json) | Participation | participationId | participationId, organizationId, agreementId, activatedAt |
 | [participation.terminated.v1](schemas/participation-terminated-v1.schema.json) | Participation | participationId | participationId, organizationId, agreementId, previousState, terminatedAt |
 | [tenant.provisioning-started.v1](schemas/tenant-provisioning-started-v1.schema.json) | Tenant | tenantId | tenantId, organizationId, setupState |
@@ -251,7 +251,7 @@
 |---|---|---|---|
 | counterparty.created.v1 / counterparty.updated.v1 | LocalCounterparty | counterpartyId | counterpartyId, ownerOrganizationId |
 | counterparty.organization-linked.v1 | LocalCounterparty | counterpartyId | counterpartyId, ownerOrganizationId, organizationId |
-| contract.created.v1 | Contract | contractId | contractId, ownerOrganizationId, customerOrganizationId, executorOrganizationId |
+| contract.created.v1 | Contract | contractId | contractId, ownerOrganizationId, customerCounterpartyId, customerOrganizationId (nullable), executorOrganizationId |
 | contract.completed.v1 / contract.cancelled.v1 | Contract | contractId | contractId, ownerOrganizationId |
 | contract.document-linked.v1 / contract.document-unlinked.v1 | Contract | contractId | contractId, documentCardId, contractDocumentReferenceId |
 | contract.submitted-for-approval.v1 | Contract | contractId | contractId, processInstanceId, approvalRevision |
@@ -286,3 +286,5 @@
 6. Наличие 38 межсервисных payload-схем закрывает проектную задачу определения структуры; фактическая совместимость producer/consumer подтверждается только испытаниями по 06.34.
 
 Критические операции и необходимость синхронного ACK определяются исключительно ADR-132; отдельный дублирующий каталог в 06.25 не ведётся.
+
+A-01: contract.created.v1 и accession.agreement-registered.v1 передают локальный ID и nullable глобальный ID на момент создания; потребители не выдают доступ и не переписывают прошлые события после counterparty.organization-linked.v1. Событие связи инициирует сверку актуальной проекции, но не создаёт Grant.
