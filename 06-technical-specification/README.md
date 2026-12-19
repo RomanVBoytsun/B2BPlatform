@@ -92,7 +92,7 @@
 | Communication | [communication-service.v1.yaml](openapi/communication-service.v1.yaml) |
 | Independent Audit | [independent-audit-service.v1.yaml](openapi/independent-audit-service.v1.yaml) |
 
-Counterparty OpenAPI ограничен подтверждёнными FR-033/034 полями. Полный DTO и расширенные операции остаются незавершёнными до решения Q-010.
+Counterparty OpenAPI, DTO и DDL синхронизированы с закрытым Q-010/06.28: LocalCounterparty, ContactPerson 0..N, локальные поля и privacy boundary после ClientGrant. Дополнительные неподтверждённые поля не вводятся.
 
 ## Физические модели PostgreSQL (DDL drafts)
 
