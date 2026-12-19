@@ -61,7 +61,7 @@ paths:
     post:
       operationId: assignUserRole
       summary: Назначить фиксированную системную роль
-      description: Для критического назначения права вступают в силу только после обязательного подтверждения Independent Audit по ADR-132; до этого состояние PENDING_AUDIT.
+      description: Для критического назначения права вступают в силу только после обязательного подтверждения Independent Audit по ADR-132; до этого состояние PENDING_AUDIT. Обычная команда не назначает второго или заменяющего ADMINISTRATOR; единственное первоначальное назначение выполняется специальной процедурой FR-022/ADR-148.
       tags: [Roles]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'

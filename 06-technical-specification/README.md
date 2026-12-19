@@ -70,6 +70,7 @@
 | [25. Каталог событий](25-event-catalog-and-schemas.md) | Общий envelope и каталог событий |
 | [26. Стандарт физической модели PostgreSQL](26-postgresql-physical-model-standard.md) | Типы, ограничения, индексы и миграции |
 | [35. Матрица DTO → физическая модель PostgreSQL](35-dto-physical-model-mapping.md) | Связь 12 сервисных DDL с таблицами и колонками |
+| [36. Первоначальное подключение Клиента и приглашения (Z-02)](36-client-onboarding-invitations.md) | Утверждённые условия и границы; синхронизация API/DDL новых приглашений перед разработкой |
 | [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Permission codes и вопросы распределения по ролям |
 | [29. Исполнение процессов согласования](29-workflow-execution-specification.md) | Шаги, решения, маршруты, задачи и транзакционные правила |
 | [30. Формы и состояния UI](30-ui-form-and-state-specification.md) | Поля, состояния и проверяемое поведение frontend |

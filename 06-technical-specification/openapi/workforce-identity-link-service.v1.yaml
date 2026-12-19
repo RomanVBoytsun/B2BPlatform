@@ -432,7 +432,7 @@ paths:
     post:
       operationId: initiateAccountRecovery
       summary: Инициировать восстановление через Keycloak
-      description: "Workforce передаёт пользователя в Keycloak recovery flow. Проверка личности и восстановление секрета выполняются Keycloak; блокировки и основания доступа не снимаются. Операция передаёт инициирование в Keycloak recovery flow, не изменяет предметную БД, учётные данные или права Workforce. Idempotency-Key для локальной команды не требуется; повторное обращение к recovery регулируется Keycloak, а не повторной записью в Workforce."
+      description: "Workforce передаёт пользователя в Keycloak recovery flow. Проверка личности и восстановление секрета выполняются Keycloak; блокировки и основания доступа не снимаются. Восстановление УЗ единственного администратора при компрометации не входит в этап 0 (ADR-148); не допускается обход этого ограничения через recovery. Операция передаёт инициирование в Keycloak recovery flow, не изменяет предметную БД, учётные данные или права Workforce. Idempotency-Key для локальной команды не требуется; повторное обращение к recovery регулируется Keycloak, а не повторной записью в Workforce."
       requestBody:
         required: true
         content:

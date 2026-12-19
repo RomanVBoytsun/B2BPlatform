@@ -72,7 +72,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-029"></a>[FR-029](03-requirements/FR-029.md) | Управление общими и локальными настройками | [W091–W093](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#L13-L15) | Отложено до этапа 2 (W093 — архитектурная граница этапа 0) |
+| <a name="fr-029"></a>[FR-029](03-requirements/FR-029.md) | Управление общими и локальными настройками | [W091–W093](https://github.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#L13-L15) | Частично: W091 только срок приглашения, W093 — этап 0; остальные W091/W092 — этап 2 |
 
 ### 01.12. Независимый аудит
 

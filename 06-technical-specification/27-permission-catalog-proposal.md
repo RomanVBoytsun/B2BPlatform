@@ -29,7 +29,7 @@
 | counterparty.read | Контрагенты | Просмотр локальной карточки | Own organization |
 | counterparty.create | Контрагенты | Создание локальной карточки | Own organization |
 | counterparty.update | Контрагенты | Изменение локальных полей | Own organization |
-| client_access.grant | Клиентский доступ | Предоставление | Executor organization for pair |
+| client_access.grant | Клиентский доступ | Предоставление и инициирование адресного приглашения по FR-026/ADR-148 | Executor organization for pair |
 | client_access.revoke | Клиентский доступ | Отзыв | Executor organization for pair |
 | contract.read | Договоры | Просмотр | Own organization / active ClientGrant |
 | contract.create | Договоры | Создание проекта | Contract party in own scope |
@@ -122,3 +122,5 @@
 A-03: для обычного изменения conclusionDate используется существующий contract.update с обязательным owner scope; отдельный permission не вводится. Для подтверждения/ввода итоговой даты при SIGNED применяется действующий contract.mark_signed и проверка owner scope/If-Match. Права редактирования внутреннего номера не расширяются.
 
 **A-04.** Сценарий создания (creation_mode) назначается сервером неизменяемо: NEW (новый договор) либо CONCLUDED (ранее заключённый вне платформы). Обе команды создают только DRAFT. Единая команда markContractSigned с contract.mark_signed и scope владельца допускает DRAFT → SIGNED только для CONCLUDED, APPROVED → SIGNED только для NEW. При наличии предварительно указанных внешних номеров обязательны атомарная проверка и резервирование всех юридических ключей в авторитетной БД Document Registry до SIGNED; при конфликте или недоступности до подтверждения резервирования исходное состояние сохраняется. Отсутствие номера допустимо, явное «б/н» входит в ключ. Предварительный список proposedExternalNumbers (proposed_external_numbers JSONB: externalNumber, source, externalNumberDate) изменяется владельцем с contract.update + document.register до SIGNED; при создании contract.create + document.register. После согласования изменение предварительных номеров/даты/внутреннего номера не сбрасывает решения. Фиксация выполняется владельцем с contract.mark_signed (и document.register при наличии списка). Авторитетный резерв принадлежит Document Registry; Contract хранит долговечную операцию фиксации; прямого межбазового доступа нет.
+
+**Z-02:** право client_access.grant не передаёт Исполнителю полномочий role.assign в организации Клиента; первоначальный единственный ADMINISTRATOR назначает Платформа через ограниченный процесс FR-022. Плановый и аварийный переход ADMINISTRATOR и специальное восстановление его УЗ — этап 2. Единственная настройка срока приглашения принадлежит уполномоченному Владельцу (ограниченный контрольный контур; отдельный технический permission и endpoint детализируются по [06.36](36-client-onboarding-invitations.md)).
