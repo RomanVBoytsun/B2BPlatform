@@ -8,7 +8,9 @@
 
 ### Contract
 
-contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (explicitly selected from the parties; no automatic default), internal_number (nullable до SIGNED, изменяется только владельцем до подписания, обязателен и неизменяем при SIGNED), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable; отсутствие означает бессрочность), actual_termination_date (nullable), status, signed_at (nullable until SIGNED), customer_organization_id, executor_organization_id, contract_version, approval_revision, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
+contract_id, contract_type=TRANSPORT_ORGANIZATION, owner_organization_id (назначается сервером как executor_organization_id из проверенного Actor Context; выбор клиентом и ручное изменение запрещены), internal_number (nullable до SIGNED, изменяется только владельцем до подписания, обязателен и неизменяем при SIGNED), name, subject, conclusion_date, registration_date, effective_date, valid_from, valid_to (nullable; отсутствие означает бессрочность), actual_termination_date (nullable), status, signed_at (nullable until SIGNED), customer_organization_id, executor_organization_id, contract_version, approval_revision, created_at, updated_at. Внешние юридические номера, их источник и дата принадлежат Document Registry и доступны Contract только как read-only представление.
+
+Владелец хозяйственного договора на этапе 0 всегда определяется сервером как Исполнитель из проверенного Actor Context при создании. Значение `owner_organization_id` неизменяемо; клиент не передаёт его как управляющее поле и не выбирает владельца из списка сторон (FR-044, FR-048, ADR-145).
 
 ### ContractParty и ContractPartySnapshot
 
