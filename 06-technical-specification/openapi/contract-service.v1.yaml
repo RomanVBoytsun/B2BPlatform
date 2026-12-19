@@ -134,7 +134,7 @@ paths:
     get:
       operationId: getContractRegistrationReference
       summary: Подтвердить договорный объект для регистрации внешнего номера
-      description: "Закрытый вызов Document Registry для подтверждения договорного объекта. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются contractId, registeredObjectType, обе стороны договора и conclusionDate. Внешний юридический номер разрешён только при SIGNED/COMPLETED, signedAt != null и заполненной окончательной conclusionDate; до фиксации подписания возвращается 409; остальные реквизиты не раскрываются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Закрытый вызов Document Registry для подтверждения договорного объекта при регистрации и чтении внешнего юридического номера. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Допустимы только SIGNED и COMPLETED при signedAt != null и заполненной окончательной conclusionDate; DRAFT, ON_APPROVAL, APPROVED и CANCELLED возвращают 409. COMPLETED сохраняет историческую юридическую идентичность. Вызов не изменяет статус и не предоставляет доступ сам по себе. Получатель проверяет service identity, пользователя, полномочия, сторону и scope; межорганизационный доступ дополнительно требует действующий ClientGrant и Operation Permit по ADR-131. Возвращаются только минимальные реквизиты объекта; источник и дата регистрации другой стороны не раскрываются."
       security:
         - serviceAuth: []
       parameters:
