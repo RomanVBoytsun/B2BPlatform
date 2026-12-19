@@ -132,5 +132,6 @@
 <path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M105,-82.86C105,-72.51 105,-59.11 105,-47.43"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="107.52,-47.25 105,-40.05 102.48,-47.25 107.52,-47.25"/>
 </g>
+<text text-anchor="middle" x="510" y="-7" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Первый ранее заключённый договор: сразу SIGNED без Workflow (ADR&#45;147); ClientGrant — отдельно по FR&#45;026</text>
 </g>
 </svg>
