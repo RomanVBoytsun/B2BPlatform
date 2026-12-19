@@ -69,6 +69,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | joining_organization_id | UUID | Да; неизменяем после регистрации |
 | internal_number | Строка или NULL | Может отсутствовать до подписания; изменяется только Владельцем платформы; обязателен и неизменяем после подписания |
 | effective_date | date | Да |
+| conclusion_date | date или NULL | Фактическая юридическая дата; обязательна при signed_at; после фиксации неизменяема |
 | termination_date | date | До прекращения отсутствует |
 | state | REGISTERED / TERMINATED | Да |
 | registered_at | timestamptz | Да, системная отметка регистрации |
@@ -76,7 +77,7 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 | version | integer | Положительная версия для If-Match и aggregateVersion событий; увеличивается при каждом изменении |
 | terminated_at | timestamptz | До прекращения отсутствует |
 
-Полный набор статусов и реквизитов, включая дату заключения/регистрации, необходимо подтвердить по FR-018/019 и соответствующему документу карточки договора. Договор присоединения не является договором перевозки.
+`conclusion_date` — фактическая юридическая дата заключения, вводимая Владельцем отдельно от `signed_at`; `signed_at` — системное UTC-время фиксации. Состояние договора после фиксации подписания остаётся REGISTERED. Document Registry получает `conclusion_date` только через registration-reference для договора с заполненным signed_at. Договор присоединения не является договором перевозки.
 
 <a id="participation-period"></a>
 
