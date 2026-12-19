@@ -230,7 +230,7 @@ paths:
     post:
       operationId: grantClientAccess
       summary: Предоставить доступ организации-Клиенту
-      description: Только уполномоченный Исполнитель. Contract проверяет SIGNED основание по локальной карточке Исполнителя и её подтверждённую связь с clientOrganizationId; Tenant Lifecycle подтверждает готовность. До обязательного Audit acknowledgement Grant находится в PENDING_AUDIT и не предоставляет доступ. Клиент не выдаёт доступ самому себе.
+      description: Только уполномоченный Исполнитель. Contract проверяет SIGNED основание по локальной карточке Исполнителя и её подтверждённую связь с clientOrganizationId; Tenant Lifecycle подтверждает готовность. До обязательного Audit acknowledgement Grant находится в PENDING_AUDIT и не предоставляет доступ. После ACK непосредственно перед ACTIVE повторно проверяются обязательные условия FR-026, в том числе SIGNED выбранного договора, участие и полномочие Исполнителя, идентичность сторон и готовность тенанта. При утрате или неподтверждении условия доступ не открывается; поздний ACK не авторизует выдачу. Клиент не выдаёт доступ самому себе.
       tags: [ClientAccess]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -243,7 +243,7 @@ paths:
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '202':
-          description: Решение о выдаче принято; ожидается обязательное подтверждение Independent Audit, Grant пока не ACTIVE
+          description: Решение о выдаче принято; до ACK Independent Audit и повторной проверки обязательных условий Grant не становится ACTIVE
           content:
             application/json:
               schema:

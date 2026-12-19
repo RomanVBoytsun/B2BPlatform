@@ -1,70 +1,169 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="790" viewBox="0 0 900 790">
-  <title>FR-026 — Предоставление клиентского доступа с обязательным ACK аудита</title>
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
-      <path d="M0,0 L0,6 L9,3 z" fill="#59718b"/>
-    </marker>
-    <style>
-      .node{fill:#eaf2fa;stroke:#52749a;stroke-width:2}
-      .pending{fill:#fff1cb;stroke:#997128;stroke-width:2}
-      .active{fill:#e5f4e9;stroke:#388653;stroke-width:2}
-      .wait{fill:#fff7ed;stroke:#c46b27;stroke-width:2;stroke-dasharray:7 5}
-      .deny{fill:#f5f5f5;stroke:#737373;stroke-width:2}
-      .edge{fill:none;stroke:#59718b;stroke-width:2;marker-end:url(#arrow)}
-      .dashed{fill:none;stroke:#c46b27;stroke-width:2;stroke-dasharray:7 5;marker-end:url(#arrow)}
-      text{font-family:"DejaVu Sans",Arial,sans-serif;fill:#18344d;text-anchor:middle}
-      .heading{font-size:22px;font-weight:700}
-      .label{font-size:15px;font-weight:600}
-      .small{font-size:12px;fill:#40566d}
-    </style>
-  </defs>
-  <rect x="0" y="0" width="900" height="790" fill="#ffffff"/>
-  <text x="450" y="38" class="heading">FR-026 — Предоставление клиентского доступа</text>
-
-  <rect x="270" y="65" width="360" height="58" rx="12" class="node"/>
-  <text x="450" y="99" class="label">Локальная карточка контрагента</text>
-
-  <path d="M450 123 V155" class="edge"/>
-  <polygon points="450,155 600,205 450,255 300,205" fill="#fff1cb" stroke="#997128" stroke-width="2"/>
-  <text x="450" y="201" class="label">Есть договор в</text>
-  <text x="450" y="221" class="label">SIGNED?</text>
-
-  <path d="M300 205 H145 V290" class="edge"/>
-  <text x="205" y="190" class="small">Нет</text>
-  <rect x="25" y="290" width="240" height="62" rx="12" class="deny"/>
-  <text x="145" y="316" class="label">Доступ не предоставлен</text>
-  <text x="145" y="336" class="small">Хозяйственные данные закрыты</text>
-
-  <path d="M600 205 H750 V290" class="edge"/>
-  <text x="680" y="190" class="small">Да</text>
-  <rect x="620" y="290" width="260" height="62" rx="12" class="node"/>
-  <text x="750" y="316" class="label">Решение Исполнителя</text>
-  <text x="750" y="336" class="small">Запуск процедуры, не активация</text>
-
-  <path d="M750 352 V390 H450 V420" class="edge"/>
-  <rect x="285" y="420" width="330" height="66" rx="12" class="node"/>
-  <text x="450" y="447" class="label">Проверка идентичности сторон</text>
-  <text x="450" y="468" class="small">FR-001 / FR-034 и готовность тенанта</text>
-
-  <path d="M450 486 V525" class="edge"/>
-  <rect x="270" y="525" width="360" height="82" rx="12" class="pending"/>
-  <text x="450" y="555" class="label">PENDING_AUDIT</text>
-  <text x="450" y="578" class="small">Outbox зафиксирован · ACK ожидается</text>
-  <text x="450" y="596" class="small">Доступ закрыт · ClientFlag=false</text>
-
-  <path d="M450 607 V650" class="edge"/>
-  <rect x="275" y="650" width="350" height="78" rx="12" class="active"/>
-  <text x="450" y="680" class="label">ACK Independent Audit получен</text>
-  <text x="450" y="703" class="small">ACTIVE · ClientFlag=true · доступ открыт</text>
-
-  <path d="M630 565 H760 V610" class="dashed"/>
-  <rect x="675" y="610" width="205" height="85" rx="12" class="wait"/>
-  <text x="777" y="640" class="label">Аудит недоступен</text>
-  <text x="777" y="661" class="small">Ожидание</text>
-  <text x="777" y="679" class="small">Идемпотентный повтор</text>
-  <path d="M777 610 V570 H630" class="dashed"/>
-  <text x="700" y="553" class="small">Повтор доставки</text>
-
-  <text x="450" y="765" class="small">Только ACTIVE является основанием клиентского доступа; проекция карточки не авторизует операции.</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="687pt" height="835pt"
+ viewBox="0.00 0.00 687.06 834.56" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(17.28 817.28)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-17.28,17.28 -17.28,-817.28 669.78,-817.28 669.78,17.28 -17.28,17.28"/>
+<text text-anchor="middle" x="326.25" y="-781.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;026 — Предоставление клиентского доступа</text>
+<!-- C -->
+<g id="node1" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" d="M170,-772C170,-772 47,-772 47,-772 41,-772 35,-766 35,-760 35,-760 35,-748 35,-748 35,-742 41,-736 47,-736 47,-736 170,-736 170,-736 176,-736 182,-742 182,-748 182,-748 182,-760 182,-760 182,-766 176,-772 170,-772"/>
+<text text-anchor="middle" x="108.5" y="-751.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальная карточка</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<path fill="#fff1cb" stroke="#997128" d="M97.37,-696.51C97.37,-696.51 15.63,-663.49 15.63,-663.49 10.06,-661.25 10.06,-656.75 15.63,-654.51 15.63,-654.51 97.37,-621.49 97.37,-621.49 102.94,-619.25 114.06,-619.25 119.63,-621.49 119.63,-621.49 201.37,-654.51 201.37,-654.51 206.94,-656.75 206.94,-661.25 201.37,-663.49 201.37,-663.49 119.63,-696.51 119.63,-696.51 114.06,-698.75 102.94,-698.75 97.37,-696.51"/>
+<text text-anchor="middle" x="108.5" y="-662.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Есть договор</text>
+<text text-anchor="middle" x="108.5" y="-650.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">SIGNED?</text>
+</g>
+<!-- C&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>C&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" d="M108.5,-735.94C108.5,-728.09 108.5,-718.34 108.5,-708.48"/>
+<polygon fill="#59718b" stroke="#59718b" points="110.95,-708.29 108.5,-701.29 106.05,-708.29 110.95,-708.29"/>
+</g>
+<!-- N -->
+<g id="node3" class="node">
+<title>N</title>
+<path fill="#f5f5f5" stroke="#52749a" d="M161,-572C161,-572 12,-572 12,-572 6,-572 0,-566 0,-560 0,-560 0,-548 0,-548 0,-542 6,-536 12,-536 12,-536 161,-536 161,-536 167,-536 173,-542 173,-548 173,-548 173,-560 173,-560 173,-566 167,-572 161,-572"/>
+<text text-anchor="middle" x="86.5" y="-551.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ не предоставлен</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" d="M100.43,-620.23C97.48,-606.41 94.22,-591.16 91.6,-578.89"/>
+<polygon fill="#59718b" stroke="#59718b" points="94,-578.37 90.14,-572.04 89.21,-579.39 94,-578.37"/>
+<text text-anchor="middle" x="106.5" y="-592" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" d="M340,-572C340,-572 205,-572 205,-572 199,-572 193,-566 193,-560 193,-560 193,-548 193,-548 193,-542 199,-536 205,-536 205,-536 340,-536 340,-536 346,-536 352,-542 352,-548 352,-548 352,-560 352,-560 352,-566 346,-572 340,-572"/>
+<text text-anchor="middle" x="272.5" y="-551.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Решение Исполнителя</text>
+</g>
+<!-- Q&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" d="M148.62,-632.8C176.36,-615.38 212.84,-592.47 239.02,-576.03"/>
+<polygon fill="#59718b" stroke="#59718b" points="240.49,-578 245.11,-572.2 237.88,-573.85 240.49,-578"/>
+<text text-anchor="middle" x="222.5" y="-592" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- I -->
+<g id="node5" class="node">
+<title>I</title>
+<path fill="#eaf2fa" stroke="#52749a" d="M365.5,-501C365.5,-501 179.5,-501 179.5,-501 173.5,-501 167.5,-495 167.5,-489 167.5,-489 167.5,-471 167.5,-471 167.5,-465 173.5,-459 179.5,-459 179.5,-459 365.5,-459 365.5,-459 371.5,-459 377.5,-465 377.5,-471 377.5,-471 377.5,-489 377.5,-489 377.5,-495 371.5,-501 365.5,-501"/>
+<text text-anchor="middle" x="272.5" y="-483.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подтверждение идентичности</text>
+<text text-anchor="middle" x="272.5" y="-471.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">FR&#45;001 / FR&#45;034</text>
+</g>
+<!-- D&#45;&gt;I -->
+<g id="edge4" class="edge">
+<title>D&#45;&gt;I</title>
+<path fill="none" stroke="#59718b" d="M272.5,-535.94C272.5,-527.67 272.5,-517.54 272.5,-508.23"/>
+<polygon fill="#59718b" stroke="#59718b" points="274.95,-508.01 272.5,-501.01 270.05,-508.01 274.95,-508.01"/>
+</g>
+<!-- T -->
+<g id="node6" class="node">
+<title>T</title>
+<path fill="#eaf2fa" stroke="#52749a" d="M322,-424C322,-424 223,-424 223,-424 217,-424 211,-418 211,-412 211,-412 211,-394 211,-394 211,-388 217,-382 223,-382 223,-382 322,-382 322,-382 328,-382 334,-388 334,-394 334,-394 334,-412 334,-412 334,-418 328,-424 322,-424"/>
+<text text-anchor="middle" x="272.5" y="-406.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Готовый тенант</text>
+<text text-anchor="middle" x="272.5" y="-394.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">FR&#45;021 / FR&#45;022</text>
+</g>
+<!-- I&#45;&gt;T -->
+<g id="edge5" class="edge">
+<title>I&#45;&gt;T</title>
+<path fill="none" stroke="#59718b" d="M272.5,-458.9C272.5,-450.41 272.5,-440.39 272.5,-431.25"/>
+<polygon fill="#59718b" stroke="#59718b" points="274.95,-431.15 272.5,-424.15 270.05,-431.15 274.95,-431.15"/>
+</g>
+<!-- P -->
+<g id="node7" class="node">
+<title>P</title>
+<path fill="#fff1cb" stroke="#997128" d="M377,-347C377,-347 168,-347 168,-347 162,-347 156,-341 156,-335 156,-335 156,-305 156,-305 156,-299 162,-293 168,-293 168,-293 377,-293 377,-293 383,-293 389,-299 389,-305 389,-305 389,-335 389,-335 389,-341 383,-347 377,-347"/>
+<text text-anchor="middle" x="272.5" y="-329.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">PENDING_AUDIT</text>
+<text text-anchor="middle" x="272.5" y="-317.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Ожидание подтверждения аудита</text>
+<text text-anchor="middle" x="272.5" y="-305.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ закрыт</text>
+</g>
+<!-- T&#45;&gt;P -->
+<g id="edge6" class="edge">
+<title>T&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" d="M272.5,-381.98C272.5,-373.62 272.5,-363.67 272.5,-354.27"/>
+<polygon fill="#59718b" stroke="#59718b" points="274.95,-354.21 272.5,-347.21 270.05,-354.21 274.95,-354.21"/>
+</g>
+<!-- W -->
+<g id="node8" class="node">
+<title>W</title>
+<path fill="#fff7ed" stroke="#52749a" d="M640.5,-341C640.5,-341 472.5,-341 472.5,-341 466.5,-341 460.5,-335 460.5,-329 460.5,-329 460.5,-311 460.5,-311 460.5,-305 466.5,-299 472.5,-299 472.5,-299 640.5,-299 640.5,-299 646.5,-299 652.5,-305 652.5,-311 652.5,-311 652.5,-329 652.5,-329 652.5,-335 646.5,-341 640.5,-341"/>
+<text text-anchor="middle" x="556.5" y="-323.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Аудит недоступен</text>
+<text text-anchor="middle" x="556.5" y="-311.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подключение не завершено</text>
+</g>
+<!-- P&#45;&gt;W -->
+<g id="edge10" class="edge">
+<title>P&#45;&gt;W</title>
+<path fill="none" stroke="#59718b" stroke-dasharray="5,2" d="M389.24,-320C410.32,-320 432.16,-320 452.83,-320"/>
+<polygon fill="#59718b" stroke="#59718b" points="453.09,-322.45 460.09,-320 453.09,-317.55 453.09,-322.45"/>
+<text text-anchor="middle" x="424.75" y="-326" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Временно</text>
+</g>
+<!-- R -->
+<g id="node9" class="node">
+<title>R</title>
+<path fill="#fff1cb" stroke="#997128" d="M260.81,-245.29C260.81,-245.29 103.19,-208.71 103.19,-208.71 97.34,-207.36 97.34,-204.64 103.19,-203.29 103.19,-203.29 260.81,-166.71 260.81,-166.71 266.66,-165.36 278.34,-165.36 284.19,-166.71 284.19,-166.71 441.81,-203.29 441.81,-203.29 447.66,-204.64 447.66,-207.36 441.81,-208.71 441.81,-208.71 284.19,-245.29 284.19,-245.29 278.34,-246.64 266.66,-246.64 260.81,-245.29"/>
+<text text-anchor="middle" x="272.5" y="-209.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Все условия выдачи</text>
+<text text-anchor="middle" x="272.5" y="-197.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">подтверждены повторно?</text>
+</g>
+<!-- P&#45;&gt;R -->
+<g id="edge7" class="edge">
+<title>P&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" d="M272.5,-292.74C272.5,-281.61 272.5,-268.28 272.5,-255.47"/>
+<polygon fill="#59718b" stroke="#59718b" points="274.95,-255.43 272.5,-248.43 270.05,-255.43 274.95,-255.43"/>
+<text text-anchor="middle" x="306.5" y="-268" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">ACK получен</text>
+</g>
+<!-- W&#45;&gt;P -->
+<g id="edge11" class="edge">
+<title>W&#45;&gt;P</title>
+<path fill="none" stroke="#59718b" stroke-dasharray="5,2" d="M460.31,-307.25C454.72,-306.76 449.16,-306.33 443.75,-306 428.52,-305.06 412.53,-305.05 396.71,-305.64"/>
+<polygon fill="#59718b" stroke="#59718b" points="396.34,-303.21 389.45,-305.96 396.55,-308.1 396.34,-303.21"/>
+<text text-anchor="middle" x="424.75" y="-309" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Повтор</text>
+</g>
+<!-- A -->
+<g id="node10" class="node">
+<title>A</title>
+<path fill="#e5f4e9" stroke="#388653" d="M258,-116C258,-116 97,-116 97,-116 91,-116 85,-110 85,-104 85,-104 85,-92 85,-92 85,-86 91,-80 97,-80 97,-80 258,-80 258,-80 264,-80 270,-86 270,-92 270,-92 270,-104 270,-104 270,-110 264,-116 258,-116"/>
+<text text-anchor="middle" x="177.5" y="-95.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Клиентский доступ ACTIVE</text>
+</g>
+<!-- R&#45;&gt;A -->
+<g id="edge8" class="edge">
+<title>R&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" d="M241.92,-170.88C227.46,-154.74 210.59,-135.92 197.74,-121.59"/>
+<polygon fill="#59718b" stroke="#59718b" points="199.35,-119.71 192.85,-116.13 195.7,-122.98 199.35,-119.71"/>
+<text text-anchor="middle" x="226.5" y="-139" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- Z -->
+<g id="node11" class="node">
+<title>Z</title>
+<path fill="#fce4e4" stroke="#b25959" d="M434.5,-119C434.5,-119 302.5,-119 302.5,-119 296.5,-119 290.5,-113 290.5,-107 290.5,-107 290.5,-89 290.5,-89 290.5,-83 296.5,-77 302.5,-77 302.5,-77 434.5,-77 434.5,-77 440.5,-77 446.5,-83 446.5,-89 446.5,-89 446.5,-107 446.5,-107 446.5,-113 440.5,-119 434.5,-119"/>
+<text text-anchor="middle" x="368.5" y="-101.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ закрыт</text>
+<text text-anchor="middle" x="368.5" y="-89.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Выдача не завершена</text>
+</g>
+<!-- R&#45;&gt;Z -->
+<g id="edge9" class="edge">
+<title>R&#45;&gt;Z</title>
+<path fill="none" stroke="#59718b" d="M303.4,-170.88C317.05,-155.81 332.82,-138.4 345.41,-124.49"/>
+<polygon fill="#59718b" stroke="#59718b" points="347.37,-125.98 350.25,-119.15 343.74,-122.69 347.37,-125.98"/>
+<text text-anchor="middle" x="397" y="-139" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет / не подтверждены</text>
+</g>
+<!-- F -->
+<g id="node12" class="node">
+<title>F</title>
+<path fill="#e5f4e9" stroke="#388653" d="M266,-42C266,-42 89,-42 89,-42 83,-42 77,-36 77,-30 77,-30 77,-12 77,-12 77,-6 83,0 89,0 89,0 266,0 266,0 272,0 278,-6 278,-12 278,-12 278,-30 278,-30 278,-36 272,-42 266,-42"/>
+<text text-anchor="middle" x="177.5" y="-24.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Признак «Клиент» действует</text>
+<text text-anchor="middle" x="177.5" y="-12.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ открыт</text>
+</g>
+<!-- A&#45;&gt;F -->
+<g id="edge12" class="edge">
+<title>A&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" d="M177.5,-79.98C177.5,-70.94 177.5,-59.61 177.5,-49.36"/>
+<polygon fill="#59718b" stroke="#59718b" points="179.95,-49.14 177.5,-42.14 175.05,-49.14 179.95,-49.14"/>
+</g>
+</g>
 </svg>

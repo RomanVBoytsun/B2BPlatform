@@ -103,7 +103,7 @@
 
 - access.role-assigned.v1 публикуется только после перехода RoleAssignment в ACTIVE и необходимого подтверждения Independent Audit по ADR-132. PENDING_AUDIT не предоставляет права и не публикует событие о действующем назначении.
 - access.role-revoked.v1 публикуется после окончательного перехода RoleAssignment в REVOKED и выполнения обязательного аудита. При переходе в REVOKING права, обеспечиваемые только этим назначением, перестают предоставляться; оставшиеся ACTIVE роли продолжают действовать.
-- access.client-granted.v1 публикуется только после ClientGrant ACTIVE и необходимого Audit acknowledgement. До этого отношения доступа не существует. Для ClientGrant lifecycle событий aggregateVersion равен версии записи ClientGrant, зафиксированной с Outbox.
+- access.client-granted.v1 публикуется только после ClientGrant ACTIVE, необходимого Audit acknowledgement и повторной проверки обязательных условий выдачи по FR-026. До этого отношения доступа не существует. Для ClientGrant lifecycle событий aggregateVersion равен версии записи ClientGrant, зафиксированной с Outbox.
 - access.client-revoking.v1 публикуется после атомарного перехода в REVOKING и увеличения access_version; потребители немедленно прекращают допуск новых операций по этому Grant.
 - access.client-revoked.v1 публикуется только после отсутствия активных permit, подтверждённого исхода незавершённых операций и обязательного Audit acknowledgement.
 - События содержат минимальные идентификаторы и состояние; не передают permission decisions как постоянный источник истины. Потребитель проверяет актуальное состояние у Access Management для защищённых операций.
