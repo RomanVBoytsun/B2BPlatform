@@ -311,6 +311,7 @@ components:
         ownerOrganizationId: { type: string, format: uuid, readOnly: true }
         joiningOrganizationId: { type: string, format: uuid, readOnly: true }
         effectiveDate: { type: string, format: date }
+        conclusionDate: { type: [string, 'null'], format: date, description: Фактическая юридическая дата договора; отдельна от signedAt }
         terminationDate: { type: [string, 'null'], format: date }
         internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Может отсутствовать до подписания; после signedAt обязателен и неизменяем }
         signedAt: { type: [string, 'null'], format: date-time, readOnly: true }
