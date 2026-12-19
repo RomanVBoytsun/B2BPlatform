@@ -1,0 +1,741 @@
+# 06.35. Матрица соответствия DTO и физической модели PostgreSQL
+
+- **Статус:** нормативная cross-reference к активным сервисным DDL drafts раздела 06.
+- **Назначение:** связать DTO/API-контракты с таблицами и физическими колонками, не дублируя OpenAPI и SQL.
+- **Граница:** документ описывает проектируемую физическую модель. Он не утверждает, что EF Core migrations или код уже реализованы.
+
+## 1. Правила трассировки
+
+1. HTTP request/response DTO и их поля определяются соответствующими OpenAPI 3.1 schema; список всех 102 операций приведён в [06.31](31-fr-technical-traceability-matrix.md).
+2. Физическая колонка, SQL-тип, NULL/NOT NULL, DEFAULT, PK/FK/UNIQUE/CHECK и индексы определяются только активным DDL соответствующего сервиса из каталога ниже.
+3. Поле DTO, отсутствующее в DDL, является вычисляемым, проекционным, серверным или принадлежащим другому сервису. Оно не добавляется в таблицу без изменения владельца/контракта и согласованного ADR.
+4. Имена JSON camelCase отображаются в SQL snake_case по точному преобразованию, если таблица/сервис не указывает специальное отображение. JSON payload и snapshot поля могут храниться в JSONB и не раскладываются на колонки без прямого требования.
+5. Межсервисные идентификаторы хранятся как значения/ссылки без межбазовых FK. Каждый сервис изменяет только собственные таблицы.
+6. При расхождении OpenAPI и DDL это дефект документации: исправляются оба артефакта в одном изменении; нельзя самостоятельно добавлять колонку в реализации.
+
+## 2. Активные физические таблицы и поля
+
+### Organization
+
+**`organization`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `organization_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `subject_type` | text NOT NULL |
+| `country_code` | char(2) NOT NULL |
+| `registration_key` | varchar(20) NOT NULL |
+| `inn` | varchar(12) NOT NULL |
+| `legal_name` | text NOT NULL |
+| `legal_address` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`identity_registration_request`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `registration_request_id` | uuid PRIMARY KEY |
+| `subject_type` | text NOT NULL |
+| `country_code` | char(2) NOT NULL |
+| `registration_key` | varchar(20) NOT NULL |
+| `inn` | varchar(12) NOT NULL |
+| `legal_name` | text NOT NULL |
+| `legal_address` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`identity_verification`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `verification_id` | uuid PRIMARY KEY |
+| `registration_request_id` | uuid NOT NULL |
+| `REFERENCES` | app.identity_registration_request(registration_request_id) ON DELETE RESTRICT |
+| `result` | text NOT NULL CHECK (result IN ('PASSED', 'FAILED')) |
+| `responsible_user_id` | uuid NOT NULL |
+| `checked_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`identity_match_decision`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `decision_id` | uuid PRIMARY KEY |
+| `registration_request_id` | uuid NOT NULL |
+| `REFERENCES` | app.identity_registration_request(registration_request_id) ON DELETE RESTRICT |
+| `decision_type` | text NOT NULL |
+| `matched_organization_id` | uuid |
+| `REFERENCES` | app.organization(organization_id) ON DELETE RESTRICT |
+| `resulting_organization_id` | uuid |
+| `REFERENCES` | app.organization(organization_id) ON DELETE RESTRICT |
+| `responsible_user_id` | uuid NOT NULL |
+| `decided_at` | timestamptz NOT NULL DEFAULT now() |
+
+### Participation & Accession
+
+**`accession_agreement`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `accession_agreement_id` | uuid PRIMARY KEY |
+| `owner_organization_id` | uuid NOT NULL |
+| `joining_organization_id` | uuid NOT NULL |
+| `internal_number` | text |
+| `signed_at` | timestamptz |
+| `effective_date` | date NOT NULL |
+| `termination_date` | date |
+| `state` | text NOT NULL DEFAULT 'REGISTERED' |
+| `registered_at` | timestamptz NOT NULL DEFAULT now() |
+| `version` | integer NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `terminated_at` | timestamptz |
+
+**`participation`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `participation_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `organization_id` | uuid NOT NULL |
+| `accession_agreement_id` | uuid NOT NULL |
+| `REFERENCES` | app.accession_agreement(accession_agreement_id) ON DELETE RESTRICT |
+| `participation_type` | text NOT NULL CHECK (participation_type = 'USER') |
+| `state` | text NOT NULL DEFAULT 'PENDING' |
+| `effective_from` | date NOT NULL |
+| `effective_to` | date |
+| `activated_at` | timestamptz |
+| `terminated_at` | timestamptz |
+
+### Tenant Lifecycle
+
+**`tenant`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `tenant_id` | uuid PRIMARY KEY |
+| `organization_id` | uuid NOT NULL UNIQUE |
+| `tenant_type` | text NOT NULL CHECK (tenant_type IN ('CLIENT', 'USER')) |
+| `tenant_state` | text NOT NULL CHECK (tenant_state IN ('CREATING', 'ACTIVE', 'TERMINATED', 'DECOMMISSIONED')) |
+| `setup_state` | text NOT NULL DEFAULT 'NOT_STARTED' |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+| `activated_at` | timestamptz |
+| `terminated_at` | timestamptz |
+| `decommissioned_at` | timestamptz |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `AND` | activated_at <= terminated_at) |
+| `AND` | activated_at <= terminated_at AND terminated_at <= decommissioned_at) |
+
+**`tenant_database_placement`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `placement_id` | uuid PRIMARY KEY |
+| `tenant_id` | uuid NOT NULL |
+| `organization_id` | uuid NOT NULL |
+| `service_id` | varchar(32) NOT NULL |
+| `database_name` | varchar(63) NOT NULL UNIQUE |
+| `placement_state` | text NOT NULL |
+| `last_operation_id` | uuid NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+| `REFERENCES` | app.tenant(tenant_id, organization_id) ON DELETE RESTRICT |
+
+**`provisioning_operation`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `operation_id` | uuid PRIMARY KEY |
+| `tenant_id` | uuid NOT NULL REFERENCES app.tenant(tenant_id) ON DELETE RESTRICT |
+| `state` | text NOT NULL CHECK (state IN ('ACCEPTED', 'RUNNING', 'SUCCEEDED', 'FAILED')) |
+| `started_at` | timestamptz NOT NULL DEFAULT now() |
+| `completed_at` | timestamptz |
+| `failure_code` | text |
+
+### Workforce & Identity Link
+
+**`person`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `person_id` | uuid PRIMARY KEY |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`employee`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `employee_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `organization_id` | uuid NOT NULL |
+| `surname` | text NOT NULL |
+| `given_name` | text NOT NULL |
+| `patronymic` | text |
+| `email` | text NOT NULL |
+| `phone` | text NOT NULL |
+| `person_id` | uuid REFERENCES app.person(person_id) ON DELETE RESTRICT |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`position`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `position_id` | uuid PRIMARY KEY |
+| `organization_id` | uuid NOT NULL |
+| `name` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`employment`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `employment_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `employee_id` | uuid NOT NULL |
+| `organization_id` | uuid NOT NULL |
+| `position_id` | uuid NOT NULL |
+| `effective_from` | date NOT NULL |
+| `effective_to` | date |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `REFERENCES` | app.employee(organization_id, employee_id) ON DELETE RESTRICT |
+| `REFERENCES` | app.position(organization_id, position_id) ON DELETE RESTRICT |
+
+**`platform_user`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `user_id` | uuid PRIMARY KEY |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`user_person_link`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `user_person_link_id` | uuid PRIMARY KEY |
+| `user_id` | uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT |
+| `person_id` | uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT |
+| `linked_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`account_reference`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `account_reference_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `person_id` | uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT |
+| `external_account_id` | text NOT NULL |
+| `account_state` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+| `terminated_at` | timestamptz |
+
+**`external_identity_link`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `identity_link_id` | uuid PRIMARY KEY |
+| `user_id` | uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT |
+| `issuer` | text NOT NULL |
+| `subject` | text NOT NULL |
+| `account_reference_id` | uuid REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT |
+| `linked_at` | timestamptz NOT NULL DEFAULT now() |
+
+### Access Management
+
+**`permission`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `permission_code` | text PRIMARY KEY |
+| `resource_code` | text NOT NULL |
+| `action_code` | text NOT NULL |
+| `description` | text NOT NULL |
+
+**`role`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `role_code` | text PRIMARY KEY |
+| `role_name` | text NOT NULL |
+| `role_scope` | text NOT NULL DEFAULT 'SYSTEM' |
+| `is_system` | boolean NOT NULL DEFAULT true CHECK (is_system) |
+
+**`role_permission`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `role_code` | text NOT NULL REFERENCES app.role(role_code) ON DELETE RESTRICT |
+| `permission_code` | text NOT NULL REFERENCES app.permission(permission_code) ON DELETE RESTRICT |
+
+**`role_assignment`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `role_assignment_id` | uuid PRIMARY KEY |
+| `organization_id` | uuid NOT NULL |
+| `user_id` | uuid NOT NULL |
+| `role_code` | text NOT NULL REFERENCES app.role(role_code) ON DELETE RESTRICT |
+| `assigned_by_user_id` | uuid NOT NULL |
+| `state` | text NOT NULL CHECK (state IN ('PENDING_AUDIT', 'ACTIVE', 'REVOKING', 'REVOKED')) |
+| `assigned_at` | timestamptz NOT NULL DEFAULT now() |
+| `audit_acknowledged_at` | timestamptz |
+| `revocation_started_at` | timestamptz |
+| `revocation_audit_acknowledged_at` | timestamptz |
+| `revoked_at` | timestamptz |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `AND` | revocation_started_at IS NULL AND revocation_audit_acknowledged_at IS NULL AND revoked_at IS NULL) |
+| `AND` | revocation_started_at IS NULL AND revocation_audit_acknowledged_at IS NULL AND revoked_at IS NULL) |
+| `AND` | revocation_started_at IS NOT NULL AND revocation_audit_acknowledged_at IS NULL AND revoked_at IS NULL) |
+| `AND` | revocation_started_at IS NOT NULL AND revocation_audit_acknowledged_at IS NOT NULL AND revoked_at IS NOT NULL |
+| `AND` | audit_acknowledged_at <= revocation_started_at |
+| `AND` | revocation_started_at <= revocation_audit_acknowledged_at |
+| `AND` | revocation_audit_acknowledged_at <= revoked_at) |
+
+**`client_grant`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `client_grant_id` | uuid PRIMARY KEY |
+| `executor_organization_id` | uuid NOT NULL |
+| `client_organization_id` | uuid NOT NULL |
+| `contract_basis_id` | uuid NOT NULL |
+| `state` | text NOT NULL CHECK (state IN ('PENDING_AUDIT', 'ACTIVE', 'REVOKING', 'REVOKED')) |
+| `access_version` | bigint NOT NULL DEFAULT 1 CHECK (access_version > 0) |
+| `granted_by_user_id` | uuid NOT NULL |
+| `granted_at` | timestamptz NOT NULL DEFAULT now() |
+| `audit_acknowledged_at` | timestamptz |
+| `revocation_started_at` | timestamptz |
+| `revocation_audit_acknowledged_at` | timestamptz |
+| `revoked_at` | timestamptz |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `AND` | revocation_started_at IS NULL AND revocation_audit_acknowledged_at IS NULL AND revoked_at IS NULL) |
+| `AND` | revocation_started_at IS NULL AND revocation_audit_acknowledged_at IS NULL AND revoked_at IS NULL) |
+| `AND` | revocation_started_at IS NOT NULL AND revocation_audit_acknowledged_at IS NULL AND revoked_at IS NULL) |
+| `AND` | revocation_started_at IS NOT NULL AND revocation_audit_acknowledged_at IS NOT NULL AND revoked_at IS NOT NULL |
+| `AND` | audit_acknowledged_at <= revocation_started_at |
+| `AND` | revocation_started_at <= revocation_audit_acknowledged_at |
+| `AND` | revocation_audit_acknowledged_at <= revoked_at) |
+
+**`operation_permit`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `operation_id` | uuid PRIMARY KEY |
+| `client_grant_id` | uuid NOT NULL REFERENCES app.client_grant(client_grant_id) ON DELETE RESTRICT |
+| `access_version` | bigint NOT NULL |
+| `caller_service_id` | text NOT NULL |
+| `operation_kind` | text NOT NULL |
+| `state` | text NOT NULL CHECK (state IN ('ACQUIRED', 'RELEASED')) |
+| `acquired_at` | timestamptz NOT NULL DEFAULT now() |
+| `released_at` | timestamptz |
+| `reconciliation_state` | text NOT NULL DEFAULT 'NOT_REQUIRED' |
+| `reconciled_at` | timestamptz |
+| `reconciliation_evidence_id` | text |
+
+### Counterparty
+
+**`local_counterparty`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `counterparty_id` | uuid PRIMARY KEY |
+| `owner_organization_id` | uuid NOT NULL |
+| `organization_id` | uuid |
+| `local_name` | text NOT NULL |
+| `country_code` | text NOT NULL |
+| `registration_numbers` | jsonb NOT NULL DEFAULT '[]'::jsonb |
+| `legal_address` | text |
+| `postal_address` | text |
+| `interaction_description` | text |
+| `responsible_employee_id` | uuid |
+| `internal_comment` | text |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+
+**`contact_person`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `contact_person_id` | uuid PRIMARY KEY |
+| `counterparty_id` | uuid NOT NULL |
+| `REFERENCES` | app.local_counterparty(counterparty_id) ON DELETE RESTRICT |
+| `full_name` | text NOT NULL CHECK (char_length(btrim(full_name)) > 0) |
+| `position_title` | text |
+| `phone` | text |
+| `email` | text |
+| `comment` | text |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`counterparty_contract_reference`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `counterparty_contract_reference_id` | uuid PRIMARY KEY |
+| `counterparty_id` | uuid NOT NULL |
+| `REFERENCES` | app.local_counterparty(counterparty_id) ON DELETE RESTRICT |
+| `contract_id` | uuid NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`counterparty_document_reference`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `counterparty_document_reference_id` | uuid PRIMARY KEY |
+| `counterparty_id` | uuid NOT NULL |
+| `REFERENCES` | app.local_counterparty(counterparty_id) ON DELETE RESTRICT |
+| `document_card_id` | uuid NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`client_grant_projection`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `owner_organization_id` | uuid NOT NULL |
+| `client_organization_id` | uuid NOT NULL |
+| `grant_id` | uuid NOT NULL |
+| `grant_state` | text NOT NULL CHECK (grant_state IN ('PENDING_AUDIT', 'ACTIVE', 'REVOKING', 'REVOKED')) |
+| `access_version` | bigint NOT NULL CHECK (access_version > 0) |
+| `aggregate_version` | bigint NOT NULL CHECK (aggregate_version > 0) |
+| `source_event_id` | uuid NOT NULL |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+### Contract
+
+**`contract`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `contract_id` | uuid PRIMARY KEY |
+| `contract_type` | text NOT NULL CHECK (contract_type = 'TRANSPORT_ORGANIZATION') |
+| `internal_number` | text |
+| `owner_organization_id` | uuid NOT NULL |
+| `name` | text NOT NULL |
+| `subject` | text NOT NULL |
+| `conclusion_date` | date |
+| `registration_date` | date |
+| `effective_date` | date |
+| `valid_from` | date NOT NULL |
+| `valid_to` | date |
+| `actual_termination_date` | date |
+| `status` | text NOT NULL CHECK (status IN ('DRAFT','ON_APPROVAL','APPROVED','SIGNED','COMPLETED','CANCELLED')) |
+| `signed_at` | timestamptz |
+| `customer_organization_id` | uuid NOT NULL |
+| `executor_organization_id` | uuid NOT NULL |
+| `contract_version` | integer NOT NULL DEFAULT 1 CHECK (contract_version > 0) |
+| `approval_revision` | integer NOT NULL DEFAULT 1 CHECK (approval_revision > 0) |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_party`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `contract_party_id` | uuid PRIMARY KEY |
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `party_organization_id` | uuid NOT NULL |
+| `party_role` | text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')) |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_party_snapshot`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `snapshot_id` | uuid PRIMARY KEY |
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `party_role` | text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')) |
+| `snapshot_data` | jsonb NOT NULL |
+| `captured_at` | timestamptz NOT NULL |
+| `AND` | snapshot_data ?& ARRAY['organizationId','subjectType','countryCode','registrationKey','inn','legalName','legalAddress'] |
+| `AND` | jsonb_typeof(snapshot_data->'organizationId') = 'string' |
+| `AND` | jsonb_typeof(snapshot_data->'subjectType') = 'string' |
+| `AND` | snapshot_data->>'subjectType' IN ('LEGAL_ENTITY','SOLE_PROPRIETOR') |
+| `AND` | snapshot_data->>'countryCode' = 'RU' |
+| `AND` | jsonb_typeof(snapshot_data->'registrationKey') = 'string' |
+| `AND` | char_length(btrim(snapshot_data->>'registrationKey')) > 0 |
+| `AND` | jsonb_typeof(snapshot_data->'inn') = 'string' |
+| `AND` | char_length(btrim(snapshot_data->>'inn')) > 0 |
+| `AND` | jsonb_typeof(snapshot_data->'legalName') = 'string' |
+| `AND` | char_length(btrim(snapshot_data->>'legalName')) > 0 |
+| `AND` | jsonb_typeof(snapshot_data->'legalAddress') = 'string' |
+| `AND` | char_length(btrim(snapshot_data->>'legalAddress')) > 0 |
+| `AND` | snapshot_data - ARRAY['organizationId','subjectType','countryCode','registrationKey','inn','legalName','legalAddress'] = '{}'::jsonb |
+
+**`contract_representative`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `representative_id` | uuid PRIMARY KEY |
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `party_role` | text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')) |
+| `representative_data` | jsonb NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_signatory`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `signatory_id` | uuid PRIMARY KEY |
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `party_role` | text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')) |
+| `signatory_data` | jsonb NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_terms`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `contract_id` | uuid PRIMARY KEY REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `subject` | text NOT NULL CHECK (char_length(btrim(subject)) > 0) |
+| `main_conditions` | text NOT NULL CHECK (char_length(btrim(main_conditions)) > 0) |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_responsible`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `party_role` | text NOT NULL CHECK (party_role IN ('CUSTOMER','EXECUTOR')) |
+| `employee_id` | uuid NOT NULL |
+| `assigned_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_document_reference`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `contract_document_reference_id` | uuid PRIMARY KEY |
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `document_card_id` | uuid NOT NULL |
+| `linked_by_user_id` | uuid NOT NULL |
+| `linked_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`contract_history`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `history_id` | uuid PRIMARY KEY |
+| `contract_id` | uuid NOT NULL REFERENCES app.contract(contract_id) ON DELETE RESTRICT |
+| `change_type` | text NOT NULL |
+| `previous_status` | text |
+| `new_status` | text |
+| `initiated_by_user_id` | uuid NOT NULL |
+| `operation_id` | uuid NOT NULL |
+| `occurred_at` | timestamptz NOT NULL DEFAULT now() |
+| `change_context` | jsonb |
+
+### Document Registry
+
+**`document_card`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `document_id` | uuid NOT NULL |
+| `document_type` | text |
+| `document_number` | text |
+| `document_date` | date |
+| `author_sender` | text |
+| `owner_organization_id` | uuid NOT NULL |
+| `status` | text |
+| `responsible_employee_id` | uuid |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`external_legal_number`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `external_number_id` | uuid NOT NULL |
+| `registered_object_type` | text NOT NULL |
+| `registered_object_id` | uuid NOT NULL |
+| `registering_organization_id` | uuid NOT NULL |
+| `document_type` | text NOT NULL |
+| `customer_organization_id` | uuid NOT NULL |
+| `executor_organization_id` | uuid NOT NULL |
+| `external_number` | text NOT NULL |
+| `source` | text NOT NULL |
+| `external_number_date` | date NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+### Workflow & Approval
+
+**`process_instance`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `process_instance_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `contract_id` | uuid NOT NULL |
+| `approval_revision` | integer NOT NULL |
+| `process_definition_code` | text NOT NULL CHECK (process_definition_code = 'CONTRACT_PARTY_APPROVAL_V1') |
+| `process_definition_version` | integer NOT NULL CHECK (process_definition_version = 1) |
+| `state` | text NOT NULL |
+| `started_by_user_id` | uuid NOT NULL |
+| `started_at` | timestamptz NOT NULL DEFAULT now() |
+| `completed_at` | timestamptz |
+| `outcome` | text |
+
+**`process_route`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `route_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `process_instance_id` | uuid NOT NULL |
+| `REFERENCES` | app.process_instance (process_instance_id) ON DELETE RESTRICT |
+| `organization_id` | uuid NOT NULL |
+| `route_state` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `completed_at` | timestamptz |
+
+**`process_step`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `step_id` | uuid PRIMARY KEY |
+| `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
+| `route_id` | uuid NOT NULL |
+| `process_instance_id` | uuid NOT NULL |
+| `step_definition_code` | text NOT NULL |
+| `sequence_number` | integer NOT NULL |
+| `parallel_group` | text |
+| `assigned_user_id` | uuid NOT NULL |
+| `assigned_role_code` | text |
+| `state` | text NOT NULL |
+| `opened_at` | timestamptz |
+| `closed_at` | timestamptz |
+| `REFERENCES` | app.process_route (route_id, process_instance_id) ON DELETE RESTRICT |
+| `OR` | (step_definition_code = 'PARTY_APPROVAL' AND sequence_number = 2 AND parallel_group IS NULL) |
+
+**`approval_decision`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `decision_id` | uuid PRIMARY KEY |
+| `step_id` | uuid NOT NULL |
+| `process_instance_id` | uuid NOT NULL |
+| `contract_id` | uuid NOT NULL |
+| `decision_type` | text NOT NULL |
+| `participant_user_id` | uuid NOT NULL |
+| `comment` | text |
+| `decided_at` | timestamptz NOT NULL DEFAULT now() |
+| `REFERENCES` | app.process_step (step_id, process_instance_id) ON DELETE RESTRICT |
+| `REFERENCES` | app.process_instance (process_instance_id, contract_id) ON DELETE RESTRICT |
+
+### Workspace
+
+**`task_projection`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `task_id` | uuid PRIMARY KEY |
+| `source_step_id` | uuid NOT NULL |
+| `process_instance_id` | uuid NOT NULL |
+| `contract_id` | uuid NOT NULL |
+| `organization_id` | uuid NOT NULL |
+| `assigned_user_id` | uuid |
+| `assigned_role_code` | text |
+| `task_state` | text NOT NULL |
+| `title` | text |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `updated_at` | timestamptz NOT NULL DEFAULT now() |
+| `source_version` | bigint NOT NULL |
+
+### Communication
+
+**`chat`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `chat_id` | uuid PRIMARY KEY |
+| `chat_type` | text NOT NULL |
+| `owner_organization_id` | uuid |
+| `executor_organization_id` | uuid |
+| `client_organization_id` | uuid |
+| `client_grant_id` | uuid |
+| `state` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+| `AND` | executor_organization_id IS NULL AND client_organization_id IS NULL AND client_grant_id IS NULL) OR |
+| `AND` | executor_organization_id IS NOT NULL AND client_organization_id IS NOT NULL |
+| `AND` | executor_organization_id <> client_organization_id AND client_grant_id IS NOT NULL) |
+
+**`chat_participant`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `chat_id` | uuid NOT NULL REFERENCES app.chat (chat_id) ON DELETE RESTRICT |
+| `organization_id` | uuid NOT NULL |
+| `user_id` | uuid NOT NULL |
+| `membership_state` | text NOT NULL |
+| `joined_at` | timestamptz NOT NULL DEFAULT now() |
+| `left_at` | timestamptz |
+| `OR` | (membership_state IN ('LEFT', 'REMOVED') AND left_at IS NOT NULL AND left_at >= joined_at) |
+
+**`chat_message`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `message_id` | uuid PRIMARY KEY |
+| `chat_id` | uuid NOT NULL REFERENCES app.chat (chat_id) ON DELETE RESTRICT |
+| `sender_user_id` | uuid NOT NULL |
+| `sender_organization_id` | uuid NOT NULL |
+| `message_sequence` | bigint NOT NULL |
+| `text_body` | text NOT NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
+
+**`notification`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `notification_id` | uuid PRIMARY KEY |
+| `recipient_user_id` | uuid NOT NULL |
+| `category` | text NOT NULL |
+| `source_reference` | text NOT NULL |
+| `importance` | text NOT NULL |
+| `relevance` | text |
+| `delivery_state` | text NOT NULL |
+| `occurred_at` | timestamptz NOT NULL |
+| `delivered_at` | timestamptz |
+| `read_at` | timestamptz |
+| `processed_state` | text NOT NULL DEFAULT 'PENDING' |
+| `processed_at` | timestamptz |
+| `OR` | (processed_state = 'PROCESSED' AND processed_at IS NOT NULL) |
+
+### Independent Audit
+
+**`audit_event`**
+
+| Физическая колонка | SQL-тип и ограничение |
+|---|---|
+| `audit_event_id` | uuid PRIMARY KEY |
+| `event_id` | uuid NOT NULL UNIQUE |
+| `producer_service_id` | text NOT NULL CHECK (char_length(btrim(producer_service_id)) > 0) |
+| `category` | text NOT NULL CHECK (category IN ( |
+| `actor_reference` | text NOT NULL CHECK (char_length(btrim(actor_reference)) > 0) |
+| `organization_id` | uuid NOT NULL |
+| `object_type` | text NOT NULL CHECK (char_length(btrim(object_type)) > 0) |
+| `object_id` | uuid NOT NULL |
+| `occurred_at` | timestamptz NOT NULL |
+| `operation_id` | uuid NOT NULL |
+| `correlation_id` | uuid NOT NULL |
+| `result` | text NOT NULL CHECK (char_length(btrim(result)) > 0) |
+| `accepted_at` | timestamptz NOT NULL DEFAULT now() |
+
+
+## 3. Индексы и ограничения
+
+Полный перечень PK, FK, UNIQUE, CHECK, partial/functional indexes, триггеров и функций остаётся в соответствующем активном SQL-файле. Эта матрица намеренно не пересказывает выражения ограничений: ссылка на исходный DDL является нормативной, чтобы избежать расхождения копий. Проверка выполнения 12 активных DDL на PostgreSQL 18.7 ранее пройдена; это не подтверждает EF Core Migration Bundle или upgrade path.
+
+## 4. Связь с API и тестированием
+
+- DTO schema и operationId: [06.31, раздел 5](31-fr-technical-traceability-matrix.md).
+- EventType, producer, consumer и payload schema: [06.31, раздел 4](31-fr-technical-traceability-matrix.md).
+- FR/AC и диапазоны проверок: сервисные спецификации S01–S12, [06.34](34-api-event-data-verification-plan.md) и [06.24](24-remaining-service-test-cases.md).
+- Фактическая привязка к исполняемым тестовым методам появится вместе с исходным кодом и не может быть подтверждена до реализации.
+
+## 5. Критерий изменения
+
+Изменение DTO-поля, типа, nullable, владельца или поведения требует проверки соответствующей колонки/ограничения и обратной совместимости. Изменение DDL требует синхронного обновления OpenAPI/DTO, [06.31](31-fr-technical-traceability-matrix.md), миграционного описания и тестовых сценариев. Для межсервисного изменения дополнительно проверяются producer/consumer и JSON Schema. Не допускается обновлять только один слой контракта.
