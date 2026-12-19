@@ -23,6 +23,7 @@ CREATE TABLE app.process_step_definition (
     process_definition_version integer NOT NULL,
     step_definition_code text NOT NULL,
     step_type_code text NOT NULL,
+    step_type_version integer NOT NULL CHECK (step_type_version > 0),
     execution_mode text NOT NULL CHECK (execution_mode IN ('SEQUENTIAL', 'PARALLEL')),
     decision_policy_code text,
     assignment_policy_code text,
@@ -39,14 +40,15 @@ CREATE TABLE app.process_transition_definition (
     to_step_definition_code text NOT NULL,
     transition_type text NOT NULL CHECK (transition_type IN ('SEQUENTIAL', 'PARALLEL', 'CONDITIONAL')),
     condition_code text,
+    condition_version integer,
     priority integer NOT NULL DEFAULT 1 CHECK (priority > 0),
     FOREIGN KEY (process_definition_code, process_definition_version, from_step_definition_code)
         REFERENCES app.process_step_definition (process_definition_code, process_definition_version, step_definition_code) ON DELETE RESTRICT,
     FOREIGN KEY (process_definition_code, process_definition_version, to_step_definition_code)
         REFERENCES app.process_step_definition (process_definition_code, process_definition_version, step_definition_code) ON DELETE RESTRICT,
     CHECK (
-        (transition_type = 'CONDITIONAL' AND condition_code IS NOT NULL AND length(btrim(condition_code)) > 0)
-        OR (transition_type <> 'CONDITIONAL' AND condition_code IS NULL)
+        (transition_type = 'CONDITIONAL' AND condition_code IS NOT NULL AND length(btrim(condition_code)) > 0 AND condition_version IS NOT NULL AND condition_version > 0)
+        OR (transition_type <> 'CONDITIONAL' AND condition_code IS NULL AND condition_version IS NULL)
     ),
     UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, to_step_definition_code, priority)
 );
