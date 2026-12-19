@@ -101,7 +101,7 @@ Producer фиксирует бизнес-изменение и Outbox одной
 | Операции, DTO, API и ошибки | [OpenAPI Independent Audit](openapi/independent-audit-service.v1.yaml), [06.07](07-api-contract-design.md) |
 | Состояния и переходы | Настоящий документ; [06.14](14-state-transition-catalog.md) |
 | События и payload | [06.25](25-event-catalog-and-schemas.md), настоящий документ |
-| Транзакции, Inbox, ACK и аудит | Настоящий документ; [06.03](03-api-requirements.md), [ADR-132](../project-management/06-decision-log/ADR-132-independent-audit-acknowledgement.md) |
+| Транзакции, Inbox, ACK и аудит | Настоящий документ; [06.03](03-api-requirements.md), [ADR-132](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md) |
 | Полномочия и безопасность | [06.10](10-authorization-and-access-matrix.md), [06.27](27-permission-catalog-proposal.md) |
 | Отказы и повторная доставка | Настоящий документ; [06.34](34-api-event-data-verification-plan.md) |
 | NFR и тесты | [06.16](16-nfr-verification-matrix.md), [AUD-01–AUD-08](24-remaining-service-test-cases.md), [06.06](06-control-and-acceptance.md) |
