@@ -84,7 +84,7 @@ if 'conclusion_date date' not in accession_sql or 'signed_at IS NULL OR (interna
 accession_api = (root / '06-technical-specification/openapi/participation-accession-service.v1.yaml').read_text(encoding='utf-8')
 if 'state: { type: string, enum: [REGISTERED, TERMINATED] }' not in accession_api:
     fail.append('Participation & Accession: AccessionAgreement states must remain REGISTERED/TERMINATED')
-if 'state remains REGISTERED' not in accession_api and 'state=REGISTERED' not in accession_api:
+if 'Договор остаётся в состоянии REGISTERED' not in accession_api:
     fail.append('Participation & Accession: signing operation must explicitly retain REGISTERED state')
 
 contract_api = (root / '06-technical-specification/openapi/contract-service.v1.yaml').read_text(encoding='utf-8')
