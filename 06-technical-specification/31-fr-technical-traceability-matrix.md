@@ -1,7 +1,7 @@
 # 06.31. Матрица технической трассировки FR к компонентам и испытаниям
 
 - **Назначение:** связать функциональные требования этапа 0 с владельцами технической реализации и существующими проверками.
-- **Статус:** все 102 operationId связаны с HTTP-методом/маршрутом и request/response DTO-схемами; все 41 eventType связаны с producer/consumer и payload-схемой либо отмечены как внутренние. Остаток: привязка DTO-полей к физическим колонкам/ограничениям конкретных DDL, ссылки на исполняемые тестовые методы и фактические результаты.
+- **Статус:** все 103 operationId связаны с HTTP-методом/маршрутом и request/response DTO-схемами; все 41 eventType связаны с producer/consumer и payload-схемой либо отмечены как внутренние. Остаток: привязка DTO-полей к физическим колонкам/ограничениям конкретных DDL, ссылки на исполняемые тестовые методы и фактические результаты.
 - **Источник функционального смысла:** карточки FR-001–FR-062. Настоящий документ не переопределяет FR.
 
 | Группа FR | Функциональная область | Владелец реализации | Основные технические артефакты | Проверки |
@@ -38,7 +38,7 @@
 
 ## 2. Статус трассировки и границы проверки
 
-Полевая и физическая трассировка DTO → логические атрибуты → таблицы/колонки/ограничения/индексы приведена в [06.35](35-dto-physical-model-mapping.md). Для 102 operationId зафиксированы HTTP-маршруты и request/response schemas в разделе 4; для 41 eventType — producer/consumer/payload schema в разделе 3.
+Полевая и физическая трассировка DTO → логические атрибуты → таблицы/колонки/ограничения/индексы приведена в [06.35](35-dto-physical-model-mapping.md). Для 103 operationId зафиксированы HTTP-маршруты и request/response schemas в разделе 4; для 41 eventType — producer/consumer/payload schema в разделе 3.
 
 Тестовые сценарии FR/AC и EVT-V имеют идентификаторы и ожидаемые результаты в 06.24, 06.34 и соответствующих сервисных спецификациях. Привязка к исполняемым тестовым методам/файлам возможна после создания исходного кода; она не является отсутствующим требованием ТЗ. Фактические contract, security, concurrency, integration/E2E результаты фиксируются после реализации и не заявляются до выполнения.
 
@@ -164,6 +164,7 @@
 | Counterparty | `linkCounterpartyToOrganization` | `POST /api/v1/counterparties/{counterpartyId}/identity-link` | `inline` | — |
 | Contract | `listContracts` | `GET /api/v1/contracts` | — | — |
 | Contract | `createTransportContract` | `POST /api/v1/contracts` | — | — |
+| Contract | `registerConcludedContract` | `POST /api/v1/contracts/register-concluded` | `ConcludedContractRegistration` | `Contract` |
 | Contract | `getContract` | `GET /api/v1/contracts/{contractId}` | — | — |
 | Contract | `updateContractDraft` | `PATCH /api/v1/contracts/{contractId}` | — | — |
 | Contract | `getContractRegistrationReference` | `GET /internal/api/v1/contracts/{contractId}/registration-reference` | — | `inline` |
