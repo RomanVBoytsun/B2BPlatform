@@ -50,8 +50,8 @@ CREATE TABLE app.process_transition_definition (
         (transition_type = 'CONDITIONAL' AND condition_code IS NOT NULL AND length(btrim(condition_code)) > 0 AND condition_version IS NOT NULL AND condition_version > 0)
         OR (transition_type <> 'CONDITIONAL' AND condition_code IS NULL AND condition_version IS NULL)
     ),
-    UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, priority)
-    ,UNIQUE (transition_definition_id, process_definition_code, process_definition_version)
+    UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, priority),
+    UNIQUE (transition_definition_id, process_definition_code, process_definition_version)
 );
 
 -- Published process definitions and their step/transition rows are immutable.
