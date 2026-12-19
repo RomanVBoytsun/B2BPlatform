@@ -193,7 +193,7 @@ paths:
     get:
       operationId: listExternalLegalNumbers
       summary: Получить внешние юридические номера договорного объекта для стороны из Actor Context
-      description: "Трассировка: FR-049 / AC-49. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора; возвращаются только номера этой организации. Для собственной области permit не требуется; межорганизационное чтение по ClientGrant требует permit по ADR-131."
+      description: "Трассировка: FR-049 / AC-49 / A-05. Требуется permission document.read. Перед чтением Document Registry проверяет актуальный registration-reference и допустимое состояние: хозяйственный договор SIGNED/COMPLETED; договор присоединения REGISTERED/TERMINATED с signedAt и conclusionDate. Для собственной области permit не требуется. Межорганизационное чтение требует действующий ClientGrant и Operation Permit по ADR-131; после отзыва ClientGrant доступ запрещён. Возвращаются только регистрации организации из проверенного Actor Context; source и externalNumberDate другой стороны не раскрываются. Повторная выдача ранее сохранённого ответа не обходит повторную проверку доступа."
       security:
         - bearerAuth: []
         - serviceAuth: []
