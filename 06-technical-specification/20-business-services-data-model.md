@@ -140,7 +140,7 @@ A-04: contract_signing_operation и legal_number_reservation, их поля и �
 Модель Workflow разделяет версионируемое определение и фактическое исполнение:
 
 - `ProcessDefinition`: `process_definition_code`, `process_definition_version`, `definition_state`, `definition_hash`, `published_at`. Составной ключ code/version; опубликованные и выведенные из использования версии неизменяемы.
-- `ProcessStepDefinition`: code/version определения, `step_definition_code`, `step_type_code`, `execution_mode`, `decision_policy_code`, `assignment_policy_code`. Составной FK на ProcessDefinition.
+- `ProcessStepDefinition`: code/version определения, `step_definition_code`, `step_type_code`, `step_type_version`, `execution_mode`, `decision_policy_code`, `assignment_policy_code`. Составной FK на ProcessDefinition.
 - `ProcessTransitionDefinition`: идентификатор перехода, code/version определения, исходный и целевой коды шага, `transition_type` (`SEQUENTIAL`, `PARALLEL`, `CONDITIONAL`), `condition_code` и `priority`. Для CONDITIONAL обязателен condition_code; для остальных типов он отсутствует. Переходы ссылаются на шаги того же определения.
 - `ProcessInstance` сохраняет code/version определения, по которому создан. Ссылка обязательна и неизменяема на протяжении исполнения.
 - `ProcessStep` ссылается на экземпляр и соответствующее определение шага через code/version; его `step_definition_code` не ограничивается глобальным перечнем двух текущих шагов.
