@@ -61,7 +61,7 @@ if registry_map != card_map:
 
 matrix = (root / '09-testing-and-acceptance/functional-acceptance-matrix.md').read_text(encoding='utf-8')
 for fr, marker in {
-    'FR-029 / AC-29': 'W093 in scope',
+    'FR-029 / AC-29': 'W093 в объёме',
     'FR-036 / AC-36': 'Отложено',
     'FR-057 / AC-57': 'W188',
 }.items():
