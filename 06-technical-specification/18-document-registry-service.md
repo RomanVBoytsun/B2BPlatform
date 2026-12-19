@@ -140,7 +140,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 | listDocumentCards | Получить полные разрешённые карточки документов без пагинации | FR-045/AC-45, FR-047/AC-47 | DOC-01, DOC-04, DOC-08 |
 | createDocumentCard | Создать карточку по команде Contract Service в рамках FR-047 | FR-047/AC-47 | DOC-01–31 |
 | getDocumentCard | Получить карточку в разрешённом scope | FR-045/AC-45, FR-047/AC-47 | DOC-04, DOC-08 |
-| registerExternalLegalNumber | Зарегистрировать внешний юридический номер, источник и пользовательскую дату | FR-049/AC-49 | DOC-34–50, DOC-98–104 |
+| registerExternalLegalNumber | Зарегистрировать внешний юридический номер, источник и пользовательскую дату | FR-049/AC-49 | DOC-34–50, DOC-98–108 |
 | listExternalLegalNumbers | Получить полную коллекцию номеров текущей стороны в разрешённом scope | FR-049/AC-49 | DOC-34–42, DOC-102–103 |
 | verifyDocumentCardReference | Проверить существование и доступность карточки для Contract Service | FR-045/AC-45 | DOC-08, DOC-51–56 |
 
