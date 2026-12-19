@@ -2,13 +2,62 @@
 CREATE SCHEMA IF NOT EXISTS app;
 CREATE SCHEMA IF NOT EXISTS infra;
 
+-- Versioned, immutable-after-publication process definitions.
+-- Stage 0 seeds only CONTRACT_PARTY_APPROVAL_V1 v1; future stages may add
+-- definitions and transition kinds without changing the execution core.
+CREATE TABLE app.process_definition (
+    process_definition_code text NOT NULL,
+    process_definition_version integer NOT NULL CHECK (process_definition_version > 0),
+    definition_state text NOT NULL CHECK (definition_state IN ('DRAFT', 'PUBLISHED', 'RETIRED')),
+    definition_hash text,
+    published_at timestamptz,
+    PRIMARY KEY (process_definition_code, process_definition_version),
+    CHECK (
+        (definition_state = 'DRAFT' AND published_at IS NULL)
+        OR (definition_state IN ('PUBLISHED', 'RETIRED') AND published_at IS NOT NULL)
+    )
+);
+
+CREATE TABLE app.process_step_definition (
+    process_definition_code text NOT NULL,
+    process_definition_version integer NOT NULL,
+    step_definition_code text NOT NULL,
+    step_type_code text NOT NULL,
+    execution_mode text NOT NULL CHECK (execution_mode IN ('SEQUENTIAL', 'PARALLEL')),
+    decision_policy_code text,
+    assignment_policy_code text,
+    PRIMARY KEY (process_definition_code, process_definition_version, step_definition_code),
+    FOREIGN KEY (process_definition_code, process_definition_version)
+        REFERENCES app.process_definition (process_definition_code, process_definition_version) ON DELETE RESTRICT
+);
+
+CREATE TABLE app.process_transition_definition (
+    transition_definition_id uuid PRIMARY KEY,
+    process_definition_code text NOT NULL,
+    process_definition_version integer NOT NULL,
+    from_step_definition_code text NOT NULL,
+    to_step_definition_code text NOT NULL,
+    transition_type text NOT NULL CHECK (transition_type IN ('SEQUENTIAL', 'PARALLEL', 'CONDITIONAL')),
+    condition_code text,
+    priority integer NOT NULL DEFAULT 1 CHECK (priority > 0),
+    FOREIGN KEY (process_definition_code, process_definition_version, from_step_definition_code)
+        REFERENCES app.process_step_definition (process_definition_code, process_definition_version, step_definition_code) ON DELETE RESTRICT,
+    FOREIGN KEY (process_definition_code, process_definition_version, to_step_definition_code)
+        REFERENCES app.process_step_definition (process_definition_code, process_definition_version, step_definition_code) ON DELETE RESTRICT,
+    CHECK (
+        (transition_type = 'CONDITIONAL' AND condition_code IS NOT NULL AND length(btrim(condition_code)) > 0)
+        OR (transition_type <> 'CONDITIONAL' AND condition_code IS NULL)
+    ),
+    UNIQUE (process_definition_code, process_definition_version, from_step_definition_code, to_step_definition_code, priority)
+);
+
 CREATE TABLE app.process_instance (
     process_instance_id uuid PRIMARY KEY,
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     contract_id uuid NOT NULL,
     approval_revision integer NOT NULL,
-    process_definition_code text NOT NULL CHECK (process_definition_code = 'CONTRACT_PARTY_APPROVAL_V1'),
-    process_definition_version integer NOT NULL CHECK (process_definition_version = 1),
+    process_definition_code text NOT NULL,
+    process_definition_version integer NOT NULL,
     state text NOT NULL,
     started_by_user_id uuid NOT NULL,
     started_at timestamptz NOT NULL DEFAULT now(),
@@ -18,6 +67,9 @@ CREATE TABLE app.process_instance (
         CHECK (approval_revision > 0 AND process_definition_version > 0),
     CONSTRAINT uq_process_contract_revision UNIQUE (contract_id, approval_revision),
     CONSTRAINT uq_process_instance_contract UNIQUE (process_instance_id, contract_id),
+    CONSTRAINT uq_process_instance_definition UNIQUE (process_instance_id, process_definition_code, process_definition_version),
+    CONSTRAINT fk_process_instance_definition FOREIGN KEY (process_definition_code, process_definition_version)
+        REFERENCES app.process_definition (process_definition_code, process_definition_version) ON DELETE RESTRICT,
     CONSTRAINT ck_process_instance_state
         CHECK (state IN ('STARTED', 'RUNNING', 'COMPLETED', 'REJECTED', 'CANCELLED'))
 );
@@ -45,6 +97,8 @@ CREATE TABLE app.process_step (
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     route_id uuid NOT NULL,
     process_instance_id uuid NOT NULL,
+    process_definition_code text NOT NULL,
+    process_definition_version integer NOT NULL,
     step_definition_code text NOT NULL,
     sequence_number integer NOT NULL,
     parallel_group text,
@@ -56,13 +110,12 @@ CREATE TABLE app.process_step (
     CONSTRAINT fk_process_step_route_instance FOREIGN KEY (route_id, process_instance_id)
         REFERENCES app.process_route (route_id, process_instance_id) ON DELETE RESTRICT,
     CONSTRAINT uq_process_step_instance UNIQUE (step_id, process_instance_id),
+    CONSTRAINT fk_process_step_instance_definition FOREIGN KEY (process_instance_id, process_definition_code, process_definition_version)
+        REFERENCES app.process_instance (process_instance_id, process_definition_code, process_definition_version) ON DELETE RESTRICT,
+    CONSTRAINT fk_process_step_definition FOREIGN KEY (process_definition_code, process_definition_version, step_definition_code)
+        REFERENCES app.process_step_definition (process_definition_code, process_definition_version, step_definition_code) ON DELETE RESTRICT,
     CONSTRAINT ck_process_step_order
         CHECK (sequence_number > 0),
-    CONSTRAINT ck_process_step_definition
-        CHECK (
-            (step_definition_code = 'PARTY_REVIEW' AND sequence_number = 1 AND parallel_group = 'REVIEW')
-            OR (step_definition_code = 'PARTY_APPROVAL' AND sequence_number = 2 AND parallel_group IS NULL)
-        ),
     CONSTRAINT uq_process_step_route_assignee
         UNIQUE (route_id, step_definition_code, assigned_user_id),
     CONSTRAINT ck_process_step_state
@@ -100,4 +153,5 @@ CREATE INDEX ix_approval_decision_contract
 -- Each aggregate version is incremented on every successful local change in the same transaction as its Outbox record.
 -- A process is bound to approval_revision, not the mutable contract_version. Local composite FKs enforce step, process and contract consistency.
 -- Contract/user/organization identifiers are cross-service references.
--- Fixed route CONTRACT_PARTY_APPROVAL_V1: PARTY_REVIEW (parallel, sequence 1, all CONFIRM) then PARTY_APPROVAL (single assignee, sequence 2, APPROVE).
+-- Stage 0 seed: CONTRACT_PARTY_APPROVAL_V1 v1 with PARTY_REVIEW and PARTY_APPROVAL step definitions and sequential/parallel transitions. Do not hard-code this definition as the only allowed process in schema constraints.
+-- Conditional transitions are represented by allow-listed condition_code values; arbitrary scripts/expressions are not stored or executed.
