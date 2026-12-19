@@ -243,8 +243,8 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 | Уровень | Область проверки | Сценарии |
 |---|---|---|
 | Unit | Бизнес-правила карточки и внешнего номера, уникальность FR-049, валидация типа объекта и отсутствие внутренней нумерации | DOC-01–DOC-06, DOC-14, DOC-19, DOC-21–DOC-24, DOC-32–DOC-37, DOC-93, DOC-100 |
-| Integration | Contract coordinator, owner reference API, Document Registry, Access Management, Outbox/Inbox и восстановление частичных сбоев | DOC-09–DOC-10, DOC-13–DOC-20, DOC-25–DOC-31, DOC-34–DOC-41, DOC-47–DOC-50, DOC-53–DOC-65, DOC-72–DOC-80, DOC-97, DOC-102–DOC-103 |
-| Contract | OpenAPI, JSON Schema, event schema, operationId, HTTP/error contracts и трассируемость FR/AC | DOC-21–DOC-24, DOC-57, DOC-63, DOC-67, DOC-71–DOC-72, DOC-81–DOC-97, DOC-100, DOC-102–DOC-103–DOC-103 |
+| Integration | Contract coordinator, owner reference API, Document Registry, Access Management, Outbox/Inbox и восстановление частичных сбоев | DOC-09–DOC-10, DOC-13–DOC-20, DOC-25–DOC-31, DOC-34–DOC-41, DOC-47–DOC-50, DOC-53–DOC-65, DOC-72–DOC-80, DOC-97–DOC-108 |
+| Contract | OpenAPI, JSON Schema, event schema, operationId, HTTP/error contracts и трассируемость FR/AC | DOC-21–DOC-24, DOC-57, DOC-63, DOC-67, DOC-71–DOC-72, DOC-81–DOC-97, DOC-100, DOC-102–DOC-108 |
 | Security | Actor Context, service identity, permission, organization scope, ClientGrant, Operation Permit и IDOR | DOC-08, DOC-11–DOC-20, DOC-51–DOC-56, DOC-60–DOC-65, DOC-75, DOC-78–DOC-83, DOC-101 |
 | Concurrency | Конкурирующая регистрация одинакового внешнего номера и конкурентный повтор одной идемпотентной команды | DOC-05, DOC-49–DOC-50, DOC-98–DOC-99, DOC-104 |
 | Failure | Недоступность зависимостей, потеря ответа, неизвестный исход, повтор доставки и восстановление после частичной фиксации | DOC-09–DOC-10, DOC-25–DOC-31, DOC-54, DOC-58, DOC-64–DOC-66, DOC-70, DOC-74, DOC-92 |
@@ -260,7 +260,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 |---|---|---|---|---|
 | FR-045/AC-45 | Связать существующую карточку с договором | Contract Service linkDocumentToContract; Document Registry verifyDocumentCardReference | ContractDocumentReference, DocumentCard | Связь конкретна для договора; повтор не создаёт копию; доступ не расширяется |
 | FR-047/AC-47 | Зарегистрировать карточку и связать с договором | Contract Service coordinator → createDocumentCard → ContractDocumentReference | DocumentCard, ContractDocumentReference | Полный успех только после обеих локальных фиксаций; повтор после частичного сбоя не создаёт дубликат |
-| FR-049/AC-49 | Зарегистрировать и просмотреть внешние номера | registerExternalLegalNumber, listExternalLegalNumbers | ExternalLegalNumber | Уникальность Заказчик + Исполнитель + вид договора + дата юридического договора + внешний номер (либо явный признак «б/н»); несколько номеров объекта допускаются в пределах правила FR-049 |
+| FR-049/AC-49 | Зарегистрировать и просмотреть внешние номера | registerExternalLegalNumber, listExternalLegalNumbers | ExternalLegalNumber | Юридическая идентичность: Заказчик + Исполнитель + вид + conclusion_date + внешний номер/«б/н»; source и external_number_date принадлежат отдельной регистрации каждой стороны |
 
 ## Уточнение F-03
 
