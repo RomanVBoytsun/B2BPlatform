@@ -46,6 +46,56 @@
 
 
 
+## 4. Пооперационная трассировка событий producer/consumer
+
+Каталог 06.25 является нормативным источником eventType, producer и consumer. Таблица ниже фиксирует трассировку каждого из 41 событий к payload-схеме. Для 38 межсервисных событий схема обязательна. Три внутренних события не имеют отдельного межсервисного payload-контракта и не должны трактоваться как внешние события интеграции. Наличие ссылки на схему не означает прохождения проверки реального payload или producer/consumer compatibility; это выполняется по EVT-V01–EVT-V27 в 06.34 после появления исполняемых producer/consumer.
+
+| EventType | Producer | Consumer | Payload schema |
+|---|---|---|---|
+| `organization.identity-registered.v1` | Organization | Participation, Tenant Lifecycle, Counterparty | [organization-identity-registered-v1.schema.json](schemas/organization-identity-registered-v1.schema.json) |
+| `organization.details-changed.v1` | Organization | Counterparty | [organization-details-changed-v1.schema.json](schemas/organization-details-changed-v1.schema.json) |
+| `organization.identity-match-confirmed.v1` | Organization | Counterparty | [organization-identity-match-confirmed-v1.schema.json](schemas/organization-identity-match-confirmed-v1.schema.json) |
+| `organization.verification-recorded.v1` | Organization | Participation | [organization-verification-recorded-v1.schema.json](schemas/organization-verification-recorded-v1.schema.json) |
+| `accession.agreement-registered.v1` | Participation | Tenant Lifecycle | [accession-agreement-registered-v1.schema.json](schemas/accession-agreement-registered-v1.schema.json) |
+| `accession.agreement-signed.v1` | Participation | Independent Audit | [accession-agreement-signed-v1.schema.json](schemas/accession-agreement-signed-v1.schema.json) |
+| `participation.activated.v1` | Participation | Tenant Lifecycle, Access Management, Communication | [participation-activated-v1.schema.json](schemas/participation-activated-v1.schema.json) |
+| `participation.terminated.v1` | Participation | Tenant Lifecycle, Access Management, Communication | [participation-terminated-v1.schema.json](schemas/participation-terminated-v1.schema.json) |
+| `tenant.created.v1` | Tenant Lifecycle | Tenant Lifecycle (внутреннее) | Внутреннее событие без отдельной payload-схемы |
+| `tenant.provisioning-started.v1` | Tenant Lifecycle | Internal Provisioner | [tenant-provisioning-started-v1.schema.json](schemas/tenant-provisioning-started-v1.schema.json) |
+| `tenant.ready.v1` | Tenant Lifecycle | Participation, Workforce | [tenant-ready-v1.schema.json](schemas/tenant-ready-v1.schema.json) |
+| `tenant.type-changed.v1` | Tenant Lifecycle | Access Management, Workspace, Communication | [tenant-type-changed-v1.schema.json](schemas/tenant-type-changed-v1.schema.json) |
+| `tenant.state-changed.v1` | Tenant Lifecycle | Access Management, Workspace, Communication | [tenant-state-changed-v1.schema.json](schemas/tenant-state-changed-v1.schema.json) |
+| `workforce.employee-changed.v1` | Workforce | Workspace | [workforce-employee-changed-v1.schema.json](schemas/workforce-employee-changed-v1.schema.json) |
+| `workforce.employment-started.v1` | Workforce | Access Management | [workforce-employment-started-v1.schema.json](schemas/workforce-employment-started-v1.schema.json) |
+| `workforce.employment-ended.v1` | Workforce | Access Management | [workforce-employment-ended-v1.schema.json](schemas/workforce-employment-ended-v1.schema.json) |
+| `workforce.user-created.v1` | Workforce | Access Management, Independent Audit, Communication | [workforce-user-created-v1.schema.json](schemas/workforce-user-created-v1.schema.json) |
+| `workforce.account-state-changed.v1` | Workforce | Access Management, Keycloak adapter, Independent Audit, Communication | [workforce-account-state-changed-v1.schema.json](schemas/workforce-account-state-changed-v1.schema.json) |
+| `access.role-assigned.v1` | Access Management | Workspace, Audit, Communication | [access-role-assigned-v1.schema.json](schemas/access-role-assigned-v1.schema.json) |
+| `access.role-revoked.v1` | Access Management | Workspace, Audit, Communication | [access-role-revoked-v1.schema.json](schemas/access-role-revoked-v1.schema.json) |
+| `access.client-granted.v1` | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | [access-client-granted-v1.schema.json](schemas/access-client-granted-v1.schema.json) |
+| `access.client-revoking.v1` | Access Management | Counterparty, Communication, Audit | [access-client-revoking-v1.schema.json](schemas/access-client-revoking-v1.schema.json) |
+| `access.client-revoked.v1` | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | [access-client-revoked-v1.schema.json](schemas/access-client-revoked-v1.schema.json) |
+| `counterparty.created.v1` | Counterparty | Workspace | [counterparty-created-v1.schema.json](schemas/counterparty-created-v1.schema.json) |
+| `counterparty.updated.v1` | Counterparty | Workspace | [counterparty-updated-v1.schema.json](schemas/counterparty-updated-v1.schema.json) |
+| `counterparty.organization-linked.v1` | Counterparty | Workspace | [counterparty-organization-linked-v1.schema.json](schemas/counterparty-organization-linked-v1.schema.json) |
+| `contract.created.v1` | Contract | Communication, Audit | [contract-created-v1.schema.json](schemas/contract-created-v1.schema.json) |
+| `contract.signed.v1` | Contract | Counterparty, Communication, Audit | [contract-signed-v1.schema.json](schemas/contract-signed-v1.schema.json) |
+| `contract.completed.v1` | Contract | Counterparty, Communication, Audit | [contract-completed-v1.schema.json](schemas/contract-completed-v1.schema.json) |
+| `contract.cancelled.v1` | Contract | Workflow, Counterparty, Communication, Audit | [contract-cancelled-v1.schema.json](schemas/contract-cancelled-v1.schema.json) |
+| `contract.document-linked.v1` | Contract | Counterparty | [contract-document-linked-v1.schema.json](schemas/contract-document-linked-v1.schema.json) |
+| `contract.document-unlinked.v1` | Contract | Counterparty | [contract-document-unlinked-v1.schema.json](schemas/contract-document-unlinked-v1.schema.json) |
+| `contract.submitted-for-approval.v1` | Contract | Workflow, Communication, Audit | [contract-submitted-for-approval-v1.schema.json](schemas/contract-submitted-for-approval-v1.schema.json) |
+| `approval.task-created.v1` | Workflow | Workspace, Communication | [approval-task-created-v1.schema.json](schemas/approval-task-created-v1.schema.json) |
+| `approval.decision-recorded.v1` | Workflow | Contract, Workspace, Communication, Audit | [approval-decision-recorded-v1.schema.json](schemas/approval-decision-recorded-v1.schema.json) |
+| `approval.route-completed.v1` | Workflow | Contract, Workspace, Communication, Audit | [approval-route-completed-v1.schema.json](schemas/approval-route-completed-v1.schema.json) |
+| `contract.status-changed.v1` | Contract | Counterparty, Communication, Audit | [contract-status-changed-v1.schema.json](schemas/contract-status-changed-v1.schema.json) |
+| `document.registered.v1` | Document Registry | Independent Audit | [document-registered-v1.schema.json](schemas/document-registered-v1.schema.json) |
+| `chat.message-created.v1` | Communication | Communication Notification module | [chat-message-created-v1.schema.json](schemas/chat-message-created-v1.schema.json) |
+| `notification.created.v1` | Communication | Workspace/UI delivery | [notification-created-v1.schema.json](schemas/notification-created-v1.schema.json) |
+| `notification.delivered.v1` | Communication | Communication | Внутреннее событие без отдельной payload-схемы |
+
+**Контроль полноты:** 41 eventType; 39 payload-схемных связей; 38 межсервисных схем и 3 внутренних события. Два внутренних события (`tenant.created.v1`, `notification.delivered.v1`) не имеют отдельной схемы; `chat.message-created.v1` имеет внутреннюю межмодульную схему, но не является межсервисным контрактом.
+
 ## 5. Пооперационная трассировка DTO и HTTP-контрактов
 
 Для всех 102 operationId зафиксированы HTTP-метод/маршрут и request/response schema, определяющие состав полей DTO. Полный перечень полей, типы, required/nullability, enum и ограничения содержатся в соответствующей OpenAPI-схеме; повторное копирование тех же полей в матрицу не создаётся. Обозначение `inline` означает, что схема задана непосредственно в операции; `—` означает, что тело запроса или успешный ответ не предусмотрены; `response:Name` ссылается на общий компонент ответа OpenAPI. Владение предметными полями определяется 06.13, 06.17, 06.20 и 06.26; межсервисные идентификаторы не создают межбазовые FK.
