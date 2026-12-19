@@ -592,13 +592,14 @@ components:
           items:
             type: object
             additionalProperties: false
-            required: [registeringOrganizationId, documentType, externalNumber, source, externalNumberDate]
+            required: [registeringOrganizationId, documentType, externalNumber, source, externalNumberDate, conclusionDate]
             properties:
               registeringOrganizationId: { type: string, format: uuid }
               documentType: { type: string }
               externalNumber: { type: string }
               source: { type: string }
               externalNumberDate: { type: string, format: date }
+              conclusionDate: { type: string, format: date }
         customerOrganizationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         name: { type: string }
