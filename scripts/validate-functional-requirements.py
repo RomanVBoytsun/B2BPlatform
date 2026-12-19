@@ -91,6 +91,10 @@ contract_api = (root / '06-technical-specification/openapi/contract-service.v1.y
 if 'operationId: registerConcludedContract' not in contract_api:
     fail.append('Contract: first concluded contract registration operation missing')
 
+fr048 = (d / 'FR-048.md').read_text(encoding='utf-8')
+if '## Уточнение F-03 / ADR-146' in fr048:
+    fail.append('FR-048: duplicated ADR-146 legal identity text must remain in FR-049/ADR-146 only')
+
 fr029 = (d / 'FR-029.md').read_text(encoding='utf-8')
 if 'пользовательский сценарий изменения параметров отсутствует' not in fr029:
     fail.append('FR-029: prototype must not expose user-managed settings')
