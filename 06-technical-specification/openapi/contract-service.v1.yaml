@@ -63,6 +63,30 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/contracts/register-concluded:
+    post:
+      operationId: registerConcludedContract
+      summary: Зарегистрировать ранее заключённый вне платформы договор как SIGNED
+      description: "Штатная регистрация существующего юридического основания по ADR-147, когда Заказчик ещё не подключён. Команду выполняет уполномоченный сотрудник организации-владельца (Исполнителя) с contract.register_concluded. Сервер назначает ownerOrganizationId из Actor Context и проверяет стороны/идентичность Organization; customerOrganizationId может не иметь Tenant и ClientGrant. Обязательны фактическая conclusionDate и внутренний номер владельца. Contract создаётся сразу в SIGNED с системным signedAt и снимками реквизитов в одной транзакции; Workflow не запускается, ClientGrant не создаётся. Доступ предоставляется отдельной командой FR-026. Повтор идемпотентен."
+      x-required-permissions: [contract.register_concluded]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ConcludedContractRegistration' }
+      responses:
+        '201':
+          description: Ранее заключённый договор зарегистрирован как SIGNED
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Contract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/contracts/{contractId}:
     parameters:
       - $ref: '#/components/parameters/ContractId'
@@ -472,6 +496,30 @@ components:
         conclusionDate: { type: [string, 'null'], format: date }
         registrationDate: { type: [string, 'null'], format: date }
         effectiveDate: { type: [string, 'null'], format: date }
+        terms: { $ref: '#/components/schemas/ContractTerms' }
+        representatives:
+          type: array
+          items: { $ref: '#/components/schemas/ContractRepresentative' }
+        signatories:
+          type: array
+          items: { $ref: '#/components/schemas/ContractSignatory' }
+    ConcludedContractRegistration:
+      type: object
+      additionalProperties: false
+      required: [contractType, customerOrganizationId, executorOrganizationId, name, subject, conclusionDate, validFrom, internalNumber]
+      description: Фактические реквизиты уже заключённого вне платформы договора; не запускает Workflow и не выдаёт ClientGrant.
+      properties:
+        contractType: { type: string, const: TRANSPORT_ORGANIZATION }
+        customerOrganizationId: { type: string, format: uuid }
+        executorOrganizationId: { type: string, format: uuid }
+        internalNumber: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        name: { type: string, minLength: 1 }
+        subject: { type: string, minLength: 1 }
+        conclusionDate: { type: string, format: date }
+        registrationDate: { type: [string, 'null'], format: date }
+        effectiveDate: { type: [string, 'null'], format: date }
+        validFrom: { type: string, format: date }
+        validTo: { type: [string, 'null'], format: date }
         terms: { $ref: '#/components/schemas/ContractTerms' }
         representatives:
           type: array
