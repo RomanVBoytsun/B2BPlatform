@@ -184,3 +184,29 @@ Producer:
 ## 10. Отказные и конкурентные сценарии
 
 Проверяются: назначение без Employment/актуального User; назначение роли вне своего scope; несколько ролей и объединение permissions; отзыв одной роли; конкурентные назначения; отсутствие Audit acknowledgement; выдача ClientGrant без заключённого договора или готового тенанта; повторная выдача; две конкурентные выдачи одной пары; отзыв при активных permit; гонка acquire/revoke/release; повтор release; неизвестный исход; перезапуск и reconciliation; недоступность Contract/Tenant/Audit; независимость других Исполнителей; сохранение полученных grants; отказ в чтении текущих и исторических хозяйственных данных после отзыва (включая завершённые договоры, старые URL и производные представления) по FR-027, ADR-036 и OP-11; сохранение данных и независимых связей.
+
+
+## Соответствие стандарту спецификации 06.00
+
+Настоящий документ является нормативной спецификацией Access Management. Для исключения дублирования обязательные разделы стандарта 06.00 распределены по следующим источникам:
+
+| Раздел стандарта | Нормативный источник |
+|---|---|
+| 1. Паспорт, FR/AC, ADR и статус | Настоящий документ; FR-026–028, FR-030; соответствующие ADR из раздела 06 |
+| 2. Границы ответственности и владельцы данных | Настоящий документ; [06.13](13-domain-entity-contracts.md); [модель данных]( 17-core-services-data-model.md ) |
+| 3. Акторы, сценарии, предусловия и результаты | Настоящий документ; соответствующие FR/AC; [06.30](30-ui-form-and-state-specification.md) |
+| 4. Операции, входы/выходы и побочные эффекты | Настоящий документ; [каталог API](15-api-operation-inventory.md); [контрактные таблицы]( 18-core-services-api-contracts.md ) |
+| 5. Модель данных, типы и ограничения | [логическая модель](13-domain-entity-contracts.md); [модель сервиса]( 17-core-services-data-model.md ); [06.26](26-postgresql-physical-model-standard.md); [06.35](35-dto-physical-model-mapping.md) |
+| 6. Состояния, переходы и конкурентность | Настоящий документ; [06.14](14-state-transition-catalog.md); [06.24](24-remaining-service-test-cases.md) |
+| 7. HTTP API, DTO, ошибки и scope | [OpenAPI Access Management]( openapi/access-management-service.v1.yaml ); [06.07](07-api-contract-design.md); [06.31](31-fr-technical-traceability-matrix.md) |
+| 8. События, producer/consumer и payload | [06.25](25-event-catalog-and-schemas.md); [06.31](31-fr-technical-traceability-matrix.md); [06.34](34-api-event-data-verification-plan.md) |
+| 9. Транзакции, Б3, Outbox/Inbox, миграции и восстановление | Настоящий документ; [06.03](03-api-requirements.md); [06.05](05-ef-core-migration-bundle-execution.md); [06.08](08-data-dictionary-and-integrity.md) |
+| 10. Идентичность, полномочия и безопасность | [06.10](10-authorization-and-access-matrix.md); [06.27](27-permission-catalog-proposal.md); [ADR-131](../project-management/06-decision-log/ADR-131-versioned-serialized-client-access-revocation.md) |
+| 11. Ошибки, retry, частичный отказ и сверка | Настоящий документ; [06.07](07-api-contract-design.md); [06.24](24-remaining-service-test-cases.md); [06.34](34-api-event-data-verification-plan.md) |
+| 12. Аудит и наблюдаемость | [06.22](22-independent-audit-service.md); [ADR-132](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md); [06.16](16-nfr-verification-matrix.md) |
+| 13. NFR | [06.16](16-nfr-verification-matrix.md); параметры, не установленные для прототипа, явно отмечены там |
+| 14. Тесты | ACM-01–ACM-23 в [06.19](19-core-service-test-cases.md) и [06.24](24-remaining-service-test-cases.md); [06.34](34-api-event-data-verification-plan.md) |
+| 15. Трассировка FR/AC → API/event → data → test | [06.31](31-fr-technical-traceability-matrix.md); [06.34](34-api-event-data-verification-plan.md) |
+| 16. Открытые вопросы и блокирующий статус | [06.23](23-development-readiness-assessment.md); настоящий документ |
+
+Таблица является навигационной трассировкой стандарта, а не дублирующей копией требований. При изменении нормативного источника обновляется соответствующая ссылка/содержание настоящей спецификации.
