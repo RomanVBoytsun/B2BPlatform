@@ -31,7 +31,8 @@ READY отдельной БД не означает готовность все�
 Договор присоединения и период участия — отдельные объекты с независимыми состояниями.
 
 **AccessionAgreement:**
-- REGISTERED — договор зарегистрирован; дата вступления в силу учитывается отдельно;
+- REGISTERED — договор зарегистрирован; `conclusion_date` и `signed_at` учитываются отдельно; фиксация подписания не меняет состояние договора;
+- юридически подписанный договор присоединения остаётся в REGISTERED с заполненными `conclusion_date` и `signed_at` — SIGNED не является состоянием AccessionAgreement;
 - TERMINATED — договор прекращён.
 
 Наступление effective_date не активирует участие автоматически.
@@ -46,7 +47,7 @@ READY отдельной БД не означает готовность все�
 |---|---|---|---|---|
 | AccessionAgreement | отсутствует | Регистрация уполномоченным сотрудником Владельца | REGISTERED | Внутренний номер может отсутствовать |
 | AccessionAgreement | REGISTERED | Владелец платформы вводит/исправляет номер до signed_at | REGISTERED | Изменяется только внутренний номер; после signed_at запрещено |
-| AccessionAgreement | REGISTERED | Фиксация подписания при наличии номера | REGISTERED | signed_at фиксируется; номер неизменяем; участие не активируется |
+| AccessionAgreement | REGISTERED | Фиксация подписания при наличии internal_number и conclusion_date | REGISTERED | signed_at фиксируется; conclusion_date и номер неизменяемы; участие не активируется |
 | AccessionAgreement | REGISTERED | Прекращение договора | TERMINATED | Дата прекращения фиксируется отдельно |
 | Participation | отсутствует | Создано договорное основание | PENDING | Не открывает функции Пользователя |
 | Participation | PENDING | effective_date наступила, договор не прекращён, TenantReady подтверждён, есть полномочие Владельца | ACTIVE | Tenant Lifecycle не заменяется Participation |
