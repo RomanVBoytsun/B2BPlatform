@@ -75,3 +75,22 @@ Workspace обновляет TaskProjection по событиям/контрак
 - Отказ закрывает текущий цикл без утверждения договора.
 - Contract получает положительный итог только при совпадении approval_revision результатов обеих сторон.
 - Workflow не изменяет бизнес-статус и данные договора самостоятельно.
+
+
+## Соответствие стандарту спецификации 06.00
+
+Документ является краткой сервисной точкой входа. Нормативные детали обязательных разделов стандарта расположены без дублирования:
+
+| Раздел стандарта 06.00 | Нормативный источник |
+|---|---|
+| Паспорт, FR/AC и границы | Настоящий документ; [FR-035–042](../02-functional-requirements/stage-0/02-register.md), [FR-050–051](../02-functional-requirements/stage-0/02-register.md), [ADR-132](../project-management/06-decision-log/ADR-132-independent-audit-acknowledgement.md) |
+| Границы данных и владельцы | [06.13](13-domain-entity-contracts.md), [06.20](20-business-services-data-model.md#4-workflow--approval), [06.26](26-postgresql-physical-model-standard.md) |
+| Акторы и сценарии | [06.29](29-workflow-execution-specification.md) |
+| Операции, DTO, API, ошибки, concurrency | [OpenAPI Workflow](openapi/workflow-approval-service.v1.yaml), [06.07](07-api-contract-design.md), [06.29](29-workflow-execution-specification.md) |
+| Состояния и переходы | [06.14](14-state-transition-catalog.md), [06.29](29-workflow-execution-specification.md) |
+| События и схемы | [06.25](25-event-catalog-and-schemas.md), [06.34](34-api-event-data-verification-plan.md) |
+| Транзакции, Outbox/Inbox, аудит | [06.03](03-api-requirements.md), [06.22](22-independent-audit-service.md), [ADR-132](../project-management/06-decision-log/ADR-132-independent-audit-acknowledgement.md) |
+| Полномочия и безопасность | [06.10](10-authorization-and-access-matrix.md), [06.27](27-permission-catalog-proposal.md) |
+| Отказы и повторная обработка | [06.29](29-workflow-execution-specification.md), [06.34](34-api-event-data-verification-plan.md) |
+| NFR и тесты | [06.16](16-nfr-verification-matrix.md), [WF-01–WF-17](24-remaining-service-test-cases.md), [06.06](06-control-and-acceptance.md) |
+| Трассировка и открытые ограничения | [06.31](31-fr-technical-traceability-matrix.md), [06.34](34-api-event-data-verification-plan.md) |
