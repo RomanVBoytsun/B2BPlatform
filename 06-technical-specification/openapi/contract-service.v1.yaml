@@ -67,8 +67,8 @@ paths:
     post:
       operationId: registerConcludedContract
       summary: Зарегистрировать ранее заключённый вне платформы договор как SIGNED
-      description: "Штатная регистрация существующего юридического основания по ADR-147, когда Заказчик ещё не подключён. Команду выполняет уполномоченный сотрудник организации-владельца (Исполнителя) с contract.register_concluded. Сервер назначает ownerOrganizationId из Actor Context и проверяет стороны/идентичность Organization; customerOrganizationId может не иметь Tenant и ClientGrant. Обязательны фактическая conclusionDate и внутренний номер владельца. Contract создаётся сразу в SIGNED с системным signedAt и снимками реквизитов в одной транзакции; Workflow не запускается, ClientGrant не создаётся. Доступ предоставляется отдельной командой FR-026. Повтор идемпотентен."
-      x-required-permissions: [contract.register_concluded]
+      description: "Штатная регистрация существующего юридического основания по ADR-147, когда Заказчик ещё не подключён. Команду выполняет уполномоченный сотрудник организации-владельца (Исполнителя) с contract.create. Сервер назначает ownerOrganizationId из Actor Context и проверяет стороны/идентичность Organization; customerOrganizationId может не иметь Tenant и ClientGrant. Обязательны фактическая conclusionDate и внутренний номер владельца. Contract создаётся сразу в SIGNED с системным signedAt и снимками реквизитов в одной транзакции; Workflow не запускается, ClientGrant не создаётся. Доступ предоставляется отдельной командой FR-026. Повтор идемпотентен."
+      x-required-permissions: [contract.create]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
