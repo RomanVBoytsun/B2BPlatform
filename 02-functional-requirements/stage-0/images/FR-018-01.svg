@@ -7,5 +7,5 @@
 <rect x="275" y="65" width="350" height="60" class="node"/><text x="450" y="101" class="text">Уполномоченный сотрудник Владельца</text>
 <path d="M450 125 V160" class="arrow"/><rect x="260" y="160" width="380" height="66" class="node"/><text x="450" y="188" class="text">Создание договора и указание даты</text><text x="450" y="210" class="small">Внутренний номер может отсутствовать</text>
 <path d="M450 226 V260" class="arrow"/><rect x="235" y="260" width="430" height="66" class="node"/><text x="450" y="287" class="text">До подписания: Владелец вводит/исправляет номер</text><text x="450" y="309" class="small">Другие организации не могут изменить номер</text>
-<path d="M450 326 V360" class="arrow"/><polygon points="450,360 640,410 450,460 260,410" class="decision"/><text x="450" y="405" class="text">Подписание</text><text x="450" y="427" class="small">Номер обязателен; затем неизменяем</text>
+<path d="M450 326 V360" class="arrow"/><polygon points="450,360 640,410 450,460 260,410" class="decision"/><text x="450" y="405" class="text">Подписание</text><text x="450" y="427" class="small">Номер, conclusion_date, signed_at</text>
 </svg>

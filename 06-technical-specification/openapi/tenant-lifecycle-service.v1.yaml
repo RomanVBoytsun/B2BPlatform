@@ -11,7 +11,7 @@ paths:
     post:
       operationId: createOrGetTenant
       summary: Идемпотентно создать или получить тенант организации
-      description: "Только доверенный внутренний сервис. Один tenant на organizationId. Не принимает физические имена БД или connection strings. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Только доверенный внутренний сервис. Один tenant на organizationId. Для основания USER требуется подтверждённый подписанный вступивший в силу договор по FR-020; unsigned REGISTERED недостаточен. Не активирует участие. Не принимает физические имена БД или connection strings. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       tags: [Tenant]
       parameters:
         - $ref: '#/components/parameters/XRequestId'
@@ -152,7 +152,7 @@ paths:
         - $ref: '#/components/parameters/XActorOrganizationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Изменить тип тенанта
-      description: "Tenant ID и Organization ID сохраняются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Tenant ID и Organization ID сохраняются. CLIENT → USER только при готовом тенанте и авторитетном ACTIVE Participation после проверки подписания, вступления в силу и ACK; до этого CLIENT и его действующие доступы сохраняются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [Tenant]
       requestBody:
         required: true

@@ -15,7 +15,7 @@
 <g id="node2" class="node">
 <title>A</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M354,-208C354,-208 144,-208 144,-208 138,-208 132,-202 132,-196 132,-196 132,-180 132,-180 132,-174 138,-168 144,-168 144,-168 354,-168 354,-168 360,-168 366,-174 366,-180 366,-180 366,-196 366,-196 366,-202 360,-208 354,-208"/>
-<text text-anchor="middle" x="249" y="-191.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор вступил в силу; активация</text>
+<text text-anchor="middle" x="249" y="-191.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подписан, вступил в силу; ACTIVE</text>
 <text text-anchor="middle" x="249" y="-179.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">FR&#45;020</text>
 </g>
 <!-- C&#45;&gt;A -->

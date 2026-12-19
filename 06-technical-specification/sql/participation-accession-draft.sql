@@ -111,3 +111,39 @@ CREATE INDEX ix_participation_agreement
 -- The internal_number is manually entered by the Owner and stored in this organization's AccessionAgreement. Document Registry does not issue or store it.
 -- Historical participation periods are retained; repeat participation uses a new period record.
 -- responsible organization/user references are cross-service references; no cross-database FKs.
+
+-- A-02: a REGISTERED agreement is not necessarily signed.
+-- Application serializes activation and termination by locking agreement first,
+-- checks calendar effectiveness in configured business timezone, identity, TenantReady and Audit ACK.
+CREATE OR REPLACE FUNCTION app.enforce_participation_signed_basis()
+RETURNS trigger
+LANGUAGE plpgsql
+AS $signed_basis$
+DECLARE
+    basis app.accession_agreement%ROWTYPE;
+BEGIN
+    IF NEW.state <> 'ACTIVE' THEN
+        RETURN NEW;
+    END IF;
+    SELECT * INTO STRICT basis
+      FROM app.accession_agreement
+     WHERE accession_agreement_id = NEW.accession_agreement_id
+     FOR UPDATE;
+    IF basis.state <> 'REGISTERED'
+       OR basis.terminated_at IS NOT NULL
+       OR basis.termination_date IS NOT NULL
+       OR basis.signed_at IS NULL
+       OR basis.internal_number IS NULL
+       OR btrim(basis.internal_number) = ''
+       OR basis.conclusion_date IS NULL THEN
+        RAISE EXCEPTION 'Active participation requires signed, non-terminated agreement'
+            USING ERRCODE = '23514';
+    END IF;
+    RETURN NEW;
+END;
+$signed_basis$;
+
+CREATE TRIGGER trg_participation_signed_basis
+BEFORE INSERT OR UPDATE OF state, accession_agreement_id
+ON app.participation
+FOR EACH ROW EXECUTE FUNCTION app.enforce_participation_signed_basis();

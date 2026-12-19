@@ -21,3 +21,7 @@
 - [Типы тенантов](../../01-task-statement/05-platform-functionality/01-yadro/07-upravlenie-tenantami/README.md#типы-тенантов)
 - [Переходы](../../01-task-statement/05-platform-functionality/01-yadro/07-upravlenie-tenantami/04-zhiznennyi-tsikl-tenanta.md#смена-типа-тенанта)
 - [Обязательное ограничение](../../01-task-statement/06-project-constraints.md#ограничение-хозяйственной-деятельности-тенанта-клиента)
+
+## Уточнение A-02
+
+CLIENT → USER разрешается только по ACTIVE Participation, зафиксированному после подписания, наступления effective_date, готовности, подтверждения идентичности и ACK согласно FR-020. До этого сохраняются тип CLIENT и действующие полученные права.

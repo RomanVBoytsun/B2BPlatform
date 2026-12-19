@@ -39,7 +39,7 @@ READY отдельной БД не означает готовность все�
 
 **Participation period:**
 - PENDING — период создан на основании зарегистрированного договора, но ещё не активирован;
-- ACTIVE — период активирован после effective_date, подтверждения TenantReady и команды уполномоченного сотрудника Владельца;
+- ACTIVE — период активирован после подтверждённого подписания и вступления договора в силу, идентичности, TenantReady, команды уполномоченного сотрудника Владельца и ACK;
 - TERMINATED — период участия прекращён.
 
 Переходы:
@@ -50,7 +50,7 @@ READY отдельной БД не означает готовность все�
 | AccessionAgreement | REGISTERED | Фиксация подписания при наличии internal_number и conclusion_date | REGISTERED | signed_at фиксируется; conclusion_date и номер неизменяемы; участие не активируется |
 | AccessionAgreement | REGISTERED | Прекращение договора | TERMINATED | Дата прекращения фиксируется отдельно |
 | Participation | отсутствует | Создано договорное основание | PENDING | Не открывает функции Пользователя |
-| Participation | PENDING | effective_date наступила, договор не прекращён, TenantReady подтверждён, есть полномочие Владельца | ACTIVE | Tenant Lifecycle не заменяется Participation |
+| Participation | PENDING | REGISTERED, signed_at заполнен, номер непустой, conclusion_date заполнена, effective_date наступила, договор не прекращён, подтверждены глобальная идентичность, TenantReady, полномочие Владельца и ACK | ACTIVE | Tenant Lifecycle не заменяется Participation |
 | Participation | PENDING | Договор прекращён до активации | TERMINATED | Активного периода не возникает |
 | Participation | ACTIVE | Договор прекращён | TERMINATED | Инициируется downstream обработка FR-019 |
 

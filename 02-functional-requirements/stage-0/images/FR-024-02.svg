@@ -16,8 +16,8 @@
 <g id="node2" class="node">
 <title>B</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M355.5,-200C355.5,-200 160.5,-200 160.5,-200 154.5,-200 148.5,-194 148.5,-188 148.5,-188 148.5,-172 148.5,-172 148.5,-166 154.5,-160 160.5,-160 160.5,-160 355.5,-160 355.5,-160 361.5,-160 367.5,-166 367.5,-172 367.5,-172 367.5,-188 367.5,-188 367.5,-194 361.5,-200 355.5,-200"/>
-<text text-anchor="middle" x="258" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Присоединение вступило в силу;</text>
-<text text-anchor="middle" x="258" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">участие активировано</text>
+<text text-anchor="middle" x="258" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подписано, вступило в силу;</text>
+<text text-anchor="middle" x="258" y="-171.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ACTIVE после ACK</text>
 </g>
 <!-- A&#45;&gt;B -->
 <g id="edge1" class="edge">

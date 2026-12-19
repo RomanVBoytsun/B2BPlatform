@@ -125,6 +125,15 @@ for name, local_id, global_id in (
     if local_id not in payload['required'] or 'null' not in payload['properties'][global_id]['type']:
         fail.append(f'A-01: event {name} requires local ID and nullable global ID')
 
+# A-02: unsigned REGISTERED does not authorize ACTIVE Participation.
+for marker in ('trg_participation_signed_basis', 'basis.signed_at IS NULL', 'basis.conclusion_date IS NULL', 'FOR UPDATE'):
+    if marker not in accession_sql:
+        fail.append(f'A-02: missing local participation guard: {marker}')
+activation_api = re.search(r'operationId: activateParticipation(.*?)(?=^  /)', accession_api, re.M | re.S)
+for marker in ('signedAt != null', 'conclusionDate != null', 'internalNumber', 'effectiveDate', 'TenantReady', 'ACK'):
+    if not activation_api or marker not in activation_api.group(1):
+        fail.append(f'A-02: activation API must explicitly require {marker}')
+
 fr048 = (d / 'FR-048.md').read_text(encoding='utf-8')
 if '## Уточнение F-03 / ADR-146' in fr048:
     fail.append('FR-048: duplicated ADR-146 legal identity text must remain in FR-049/ADR-146 only')

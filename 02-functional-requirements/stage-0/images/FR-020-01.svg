@@ -9,13 +9,13 @@
 <g id="node1" class="node">
 <title>D</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M415,-224C415,-224 275,-224 275,-224 269,-224 263,-218 263,-212 263,-212 263,-200 263,-200 263,-194 269,-188 275,-188 275,-188 415,-188 415,-188 421,-188 427,-194 427,-200 427,-200 427,-212 427,-212 427,-218 421,-224 415,-224"/>
-<text text-anchor="middle" x="345" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Договор вступил в силу</text>
+<text text-anchor="middle" x="345" y="-203.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подписан; вступил в силу</text>
 </g>
 <!-- Q -->
 <g id="node2" class="node">
 <title>Q</title>
 <polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="345,-147 238,-119 345,-91 452,-119 345,-147"/>
-<text text-anchor="middle" x="345" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Тенант готов?</text>
+<text text-anchor="middle" x="345" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ID и тенант готовы?</text>
 </g>
 <!-- D&#45;&gt;Q -->
 <g id="edge1" class="edge">
@@ -27,8 +27,8 @@
 <g id="node3" class="node">
 <title>A</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M232,-40C232,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 232,0 232,0 238,0 244,-6 244,-12 244,-12 244,-28 244,-28 244,-34 238,-40 232,-40"/>
-<text text-anchor="middle" x="122" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Активация участия уполномоченным</text>
-<text text-anchor="middle" x="122" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сотрудником Владельца</text>
+<text text-anchor="middle" x="122" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Активация по команде Владельца</text>
+<text text-anchor="middle" x="122" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">после ACK аудита</text>
 </g>
 <!-- Q&#45;&gt;A -->
 <g id="edge2" class="edge">
