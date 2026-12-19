@@ -78,8 +78,8 @@
 <title>Q&#45;&gt;E</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M296.04,-110.9C241.96,-97.66 178,-82 178,-82 178,-82 157.79,-62.43 140.26,-45.46"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="141.86,-43.5 134.93,-40.3 138.35,-47.12 141.86,-43.5"/>
-<text text-anchor="middle" x="271.5" y="-74" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Все обязательные положительные</text>
-<text text-anchor="middle" x="271.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">решения</text>
+<text text-anchor="middle" x="271.5" y="-74" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Все обязательные положительные</text>
+<text text-anchor="middle" x="271.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">решения</text>
 </g>
 <!-- W -->
 <g id="node7" class="node">
@@ -92,7 +92,7 @@
 <title>Q&#45;&gt;W</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M370,-101.75C370,-84.41 370,-62.14 370,-45.39"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="372.52,-45.31 370,-38.11 367.48,-45.31 372.52,-45.31"/>
-<text text-anchor="middle" x="462.5" y="-68.5" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Ожидается обязательное решение</text>
+<text text-anchor="middle" x="462.5" y="-68.5" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Ожидается обязательное решение</text>
 </g>
 <!-- X -->
 <g id="node8" class="node">
@@ -105,7 +105,7 @@
 <title>Q&#45;&gt;X</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M443.46,-110.83C496.92,-97.6 560,-82 560,-82 560,-82 579.35,-61.3 595.5,-44.01"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="597.74,-45.3 600.82,-38.32 594.06,-41.86 597.74,-45.3"/>
-<text text-anchor="middle" x="657.5" y="-68.5" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Окончательный отказ FR&#45;051</text>
+<text text-anchor="middle" x="657.5" y="-68.5" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Окончательный отказ FR&#45;051</text>
 </g>
 </g>
 </svg>

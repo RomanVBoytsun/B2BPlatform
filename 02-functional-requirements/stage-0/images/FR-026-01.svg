@@ -22,7 +22,7 @@
   <rect x="0" y="0" width="900" height="790" fill="#ffffff"/>
   <text x="450" y="38" class="heading">FR-026 — Предоставление клиентского доступа</text>
 
-  <rect x="305" y="65" width="290" height="58" rx="12" class="node"/>
+  <rect x="270" y="65" width="360" height="58" rx="12" class="node"/>
   <text x="450" y="99" class="label">Локальная карточка контрагента</text>
 
   <path d="M450 123 V155" class="edge"/>
@@ -32,7 +32,7 @@
 
   <path d="M300 205 H145 V290" class="edge"/>
   <text x="205" y="190" class="small">Нет</text>
-  <rect x="45" y="290" width="200" height="62" rx="12" class="deny"/>
+  <rect x="25" y="290" width="240" height="62" rx="12" class="deny"/>
   <text x="145" y="316" class="label">Доступ не предоставлен</text>
   <text x="145" y="336" class="small">Хозяйственные данные закрыты</text>
 

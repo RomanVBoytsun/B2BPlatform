@@ -22,7 +22,7 @@
 <title>A&#45;&gt;K</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M106,-163.94C106,-150.15 106,-133 106,-133 106,-133 120.05,-125.24 135.29,-116.83"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="136.77,-118.89 141.85,-113.2 134.33,-114.47 136.77,-118.89"/>
-<text text-anchor="middle" x="160.5" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Предоставил доступ</text>
+<text text-anchor="middle" x="143" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Предоставил доступ</text>
 </g>
 <!-- D1 -->
 <g id="node4" class="node">
@@ -70,7 +70,7 @@
 <g id="edge2" class="edge">
 <title>B&#45;&gt;K</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" stroke-dasharray="5,2" d="M231.47,-163.94C224.57,-150.15 216,-133 216,-133 216,-133 204.22,-122.86 192.99,-113.2"/>
-<text text-anchor="middle" x="254" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет доступа</text>
+<text text-anchor="middle" x="271" y="-136" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Нет доступа</text>
 </g>
 </g>
 </svg>

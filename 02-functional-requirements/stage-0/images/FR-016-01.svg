@@ -34,7 +34,7 @@
 <title>S&#45;&gt;E</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M204.27,-91.66C159.53,-81.75 111,-71 111,-71 111,-71 99.7,-57.22 88.96,-44.12"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="90.62,-42.18 84.11,-38.21 86.73,-45.37 90.62,-42.18"/>
-<text text-anchor="middle" x="192" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Выход или блокировка записи</text>
+<text text-anchor="middle" x="178" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Выход или блокировка записи</text>
 </g>
 <!-- O -->
 <g id="node4" class="node">
@@ -48,7 +48,7 @@
 <title>S&#45;&gt;O</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M278,-90.81C278,-78.53 278,-61.76 278,-47.74"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="280.52,-47.47 278,-40.27 275.48,-47.47 280.52,-47.47"/>
-<text text-anchor="middle" x="369" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Утрата принадлежности или прав</text>
+<text text-anchor="middle" x="380" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Утрата принадлежности или прав</text>
 </g>
 <!-- C -->
 <g id="node5" class="node">
@@ -62,7 +62,7 @@
 <title>S&#45;&gt;C</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M351.64,-93.43C403.97,-83.08 465,-71 465,-71 465,-71 480.64,-57.74 495.82,-44.88"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="497.49,-46.77 501.36,-40.19 494.24,-42.92 497.49,-46.77"/>
-<text text-anchor="middle" x="547.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Отзыв клиентской связи А</text>
+<text text-anchor="middle" x="547.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Отзыв клиентской связи А</text>
 </g>
 </g>
 </svg>

@@ -47,7 +47,7 @@
 <title>Q&#45;&gt;E</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M234.48,-99.15C199.42,-86.08 159,-71 159,-71 159,-71 134.19,-55.69 112.03,-42.01"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="113.33,-39.84 105.88,-38.21 110.68,-44.13 113.33,-39.84"/>
-<text text-anchor="middle" x="219.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Существующая запись</text>
+<text text-anchor="middle" x="205" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Существующая запись</text>
 </g>
 <!-- N -->
 <g id="node5" class="node">
@@ -60,7 +60,7 @@
 <title>Q&#45;&gt;N</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M285,-90.98C285,-76.7 285,-59.3 285,-45.42"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="287.52,-45.32 285,-38.12 282.48,-45.32 287.52,-45.32"/>
-<text text-anchor="middle" x="336.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Новая организация</text>
+<text text-anchor="middle" x="345" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Новая организация</text>
 </g>
 <!-- X -->
 <g id="node6" class="node">
@@ -74,7 +74,7 @@
 <title>Q&#45;&gt;X</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M333.3,-98.72C373.68,-82.6 431.26,-59.61 473.33,-42.82"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="474.45,-45.09 480.21,-40.08 472.59,-40.41 474.45,-45.09"/>
-<text text-anchor="middle" x="475" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Неоднозначность</text>
+<text text-anchor="middle" x="475" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Неоднозначность</text>
 </g>
 </g>
 </svg>

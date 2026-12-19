@@ -14,8 +14,8 @@
 <g id="clust2" class="cluster">
 <title>cluster_B3</title>
 <path fill="#f5f7fa" stroke="#a5b7c9" d="M20,-8C20,-8 523,-8 523,-8 529,-8 535,-14 535,-20 535,-20 535,-98 535,-98 535,-104 529,-110 523,-110 523,-110 20,-110 20,-110 14,-110 8,-104 8,-98 8,-98 8,-20 8,-20 8,-14 14,-8 20,-8"/>
-<text text-anchor="middle" x="271.5" y="-96.4" font-family="DejaVu Sans" font-size="12.00">После связывания: две независимые локальные</text>
-<text text-anchor="middle" x="271.5" y="-83.4" font-family="DejaVu Sans" font-size="12.00">карточки</text>
+<text text-anchor="middle" x="130" y="-96.4" font-family="DejaVu Sans" font-size="12.00" stroke="#f5f7fa" stroke-width="3" paint-order="stroke fill">После связывания:</text>
+<text text-anchor="middle" x="130" y="-83.4" font-family="DejaVu Sans" font-size="12.00" stroke="#f5f7fa" stroke-width="3" paint-order="stroke fill">две независимые карточки</text>
 </g>
 <!-- A0 -->
 <g id="node1" class="node">
@@ -61,7 +61,7 @@
 <title>G&#45;&gt;A1</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M350.39,-148.89C314.25,-130.96 272,-110 272,-110 272,-110 223.15,-84.83 185.34,-65.34"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="186.46,-63.08 178.91,-62.02 184.15,-67.56 186.46,-63.08"/>
-<text text-anchor="middle" x="348" y="-121" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">organization_id</text>
+<text text-anchor="middle" x="348" y="-121" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">organization_id</text>
 </g>
 <!-- B2 -->
 <g id="node5" class="node">
@@ -75,7 +75,7 @@
 <title>G&#45;&gt;B2</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M401,-148.74C401,-126.03 401,-92.78 401,-69.65"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="403.52,-69.42 401,-62.22 398.48,-69.42 403.52,-69.42"/>
-<text text-anchor="middle" x="439" y="-121" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">organization_id</text>
+<text text-anchor="middle" x="439" y="-121" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">organization_id</text>
 </g>
 <!-- X -->
 <g id="node6" class="node">
