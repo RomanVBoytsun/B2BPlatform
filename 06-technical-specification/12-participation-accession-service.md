@@ -95,7 +95,7 @@ Participation проверяет основание, подтверждённу�
 | updateAccessionAgreement | Указать/исправить внутренний номер до подписания; только Владелец платформы | FR-018/AC-18, FR-048/AC-48 | ACC-08–10, ACC-14, ACC-18–19, ACC-22 |
 | markAccessionAgreementSigned | Зафиксировать подписание; номер обязателен | FR-018/AC-18, FR-048/AC-48 | ACC-11–12, ACC-15–18 |
 | getAccessionAgreement | Получить договор и его состояние | FR-018/AC-18, FR-019/AC-19 | ACC-01, ACC-08–12 |
-| getAccessionRegistrationReference | Закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: agreementId, подтверждённый тип, ownerOrganizationId, joiningOrganizationId и conclusionDate; ответ предоставляется только при signed_at и conclusion_date, остальные реквизиты не раскрываются | FR-049/AC-49 | DOC-32–37, DOC-85 |
+| getAccessionRegistrationReference | Закрытый минимальный ответ для Document Registry при регистрации/чтении внешнего юридического номера по FR-049: agreementId, подтверждённый тип, ownerOrganizationId, joiningOrganizationId и conclusionDate; допустимы REGISTERED/TERMINATED только при signed_at и conclusion_date; TERMINATED — только историческое чтение/регистрация без реактивации | FR-049/AC-49 | DOC-32–37, DOC-85 |
 | activateParticipation | Активировать период при подписанном вступившем в силу договоре, подтверждённой идентичности, TenantReady и ACK | FR-020/AC-20 | ACC-02–05 |
 | terminateAccessionAgreement | Прекратить договор и связанный период участия; инициировать downstream обработку события | FR-019/AC-19 | ACC-06–07, ACC-20–21 |
 | getOrganizationParticipation | Получить текущий и исторический периоды участия | FR-019/AC-19, FR-020/AC-20 | ACC-04–07 |
