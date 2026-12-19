@@ -4,9 +4,9 @@
 
 Технологический стек прототипа согласован Заказчиком 17.12.2026. Основание: [ADR-139](../project-management/06-decision-log/ADR-139-technology-stack-approval.md).
 
-![Согласованный технологический стек B2BPlatform](technology-stack-overview.webp)
+![Согласованный технологический стек B2BPlatform](technology-stack-overview.svg)
 
-[PNG-версия](technology-stack-overview.png)
+Векторная схема является нормативной иллюстрацией и отражает утверждённую топологию на 17.12.2026. Ранее подготовленные PNG/WebP сохранены как архивные иллюстрации и не используются как актуальное описание маршрутизации и размещения.
 
 ## Каталог технологий
 
@@ -33,7 +33,8 @@
 | Резервирование | pgBackRest | 2.60.1 | Full backup, WAL archiving и PITR |
 | Frontend runtime/build | Node.js / npm | 26.15.1 LTS / 11.21.3 | Установка зависимостей и сборка frontend |
 | UI framework | React / React DOM | 19.3.1 | Одностраничный веб-клиент |
-| Язык frontend | TypeScript | 7.0.2 | Типизация frontend |
+| Язык frontend | TypeScript | 7.0.2; fallback 6.0.3 только при воспроизводимой несовместимости | Основной компилятор и условный резервный вариант по T12 |
+| Типы React | @types/react / @types/react-dom | 19.3.4 / 19.3.0 | Типы, совместимые с React / React DOM 19.3.1; проверяются совместно в T12 |
 | UI components | Ant Design / @ant-design/icons | 6.7.4 / 6.3.4 | Компоненты пользовательского интерфейса |
 | Frontend build | Vite / @vitejs/plugin-react | 8.4.4 / 6.3.1 | Сборка статических ресурсов |
 | Маршрутизация | React Router | 8.5.5 | Клиентская маршрутизация SPA |
@@ -48,8 +49,8 @@
 | Интеграционные тесты | Testcontainers | 4.17.0 · PostgreSql · Keycloak | Реальные контейнеры PostgreSQL и Keycloak в тестах |
 | Браузерные тесты | Playwright for .NET | 1.66.0 | Сквозные браузерные сценарии |
 | Нагрузочные тесты | k6 | 2.4.0 | Нагрузочное тестирование; отдельный инструмент, не входит в продуктовый образ |
-| Наблюдаемость | OpenTelemetry .NET | Hosting / OTLP 1.22.0; ASP.NET Core / Http instrumentation 1.21.0 | Метрики, журналы и трассировки приложений |
-| Просмотр трассировок | Jaeger | 2.23.0 | Диагностика; не заменяет аудит и долговременное хранилище |
+| Наблюдаемость | OpenTelemetry .NET | Hosting / OTLP 1.22.0; ASP.NET Core / Http instrumentation 1.21.0 | Инструментирование сигналов; маршруты экспорта определены в testing-toolchain.md |
+| Просмотр трассировок | Jaeger | 2.23.0 | Только распределённые трассировки; не принимает журналы/метрики и не заменяет аудит или долговременное хранилище |
 | Анализ поставки | Trivy | 0.77.0 | CVE, секреты, конфигурации, лицензии и SBOM |
 | Формат SBOM | SPDX | SPDX JSON | Инвентаризация состава образов и зависимостей |
 
@@ -63,13 +64,13 @@
 - Keycloak использует PostgreSQL 18.x. Адаптер keycloak-js имеет собственную версию и не обязан совпадать с версией сервера.
 - Асинхронная доставка реализуется PostgreSQL Outbox/Inbox и .NET Workers. RabbitMQ и Temporal в прототип не входят.
 - Caddy является внешним Reverse Proxy. Отдельный YARP API Gateway не используется.
-- Jaeger применяется для диагностики трассировок и не заменяет Independent Audit Service.
+- Jaeger принимает только трассировки по OTLP; структурированные журналы выводятся в stdout/stderr и собираются средствами среды, показатели нагрузки снимаются k6 и доступными локальными средствами PostgreSQL/контейнеров. Отдельный backend метрик и отдельная система централизованных журналов в прототип не вводятся. Jaeger не заменяет Independent Audit Service.
 - PostgreSQL резервируется через pgBackRest: full backup + WAL/PITR. Incremental backups не используются.
 
 ## Защищённый транспорт
 
 - Все синхронные API используют HTTPS с TLS 1.2 или TLS 1.3.
-- TLS с проверкой цепочки доверия и имени сервера применяется на каждом сетевом участке: браузер—Caddy, Caddy—upstream, межсервисные вызовы, PostgreSQL—PgBouncer и Keycloak—PostgreSQL.
+- TLS с проверкой цепочки доверия и имени сервера применяется на каждом сетевом участке: браузер—Caddy, Caddy—upstream, межсервисные вызовы, микросервис—PgBouncer, PgBouncer—PostgreSQL, Keycloak—PostgreSQL и диагностические соединения с Jaeger (OTLP receivers и Query UI).
 - Отключение проверки сертификатов и plaintext fallback запрещены.
 - PostgreSQL использует TLS; это PostgreSQL/TLS, а не HTTPS.
 - Keycloak работает за Caddy с TLS re-encryption. Административные интерфейсы не публикуются в открытый Интернет.
