@@ -52,3 +52,22 @@ Workspace потребляет только события Workflow, необх�
 - Отзыв доступа блокирует переход к договору по ранее сохранённой ссылке.
 - Повтор события не создаёт дубликат; запоздалое событие не откатывает проекцию.
 - Workspace не становится источником истины по состоянию процесса или договора.
+
+
+## Соответствие стандарту спецификации 06.00
+
+Документ является краткой сервисной точкой входа. Нормативные детали обязательных разделов стандарта расположены без дублирования:
+
+| Раздел стандарта 06.00 | Нормативный источник |
+|---|---|
+| Паспорт, FR/AC и границы | Настоящий документ; FR-052–055 |
+| Границы данных и владельцы | [06.13](13-domain-entity-contracts.md), [06.20](20-business-services-data-model.md#5-workspace), [06.26](26-postgresql-physical-model-standard.md) |
+| Акторы и сценарии | Настоящий документ; [06.30](30-ui-form-and-state-specification.md) |
+| Операции, DTO, API и ошибки | [OpenAPI Workspace](openapi/workspace-service.v1.yaml), [06.07](07-api-contract-design.md) |
+| Состояния и переходы | [06.14](14-state-transition-catalog.md), [06.19](19-workflow-approval-service.md) |
+| События и payload | [06.25](25-event-catalog-and-schemas.md), [06.34](34-api-event-data-verification-plan.md) |
+| Транзакции, Outbox/Inbox и согласованность | [06.03](03-api-requirements.md), настоящий документ |
+| Полномочия и безопасность | [06.10](10-authorization-and-access-matrix.md), [06.27](27-permission-catalog-proposal.md) |
+| Отказы и повторная обработка | Настоящий документ; [06.34](34-api-event-data-verification-plan.md) |
+| NFR и тесты | [06.16](16-nfr-verification-matrix.md), [WS-01–WS-07](24-remaining-service-test-cases.md), [06.06](06-control-and-acceptance.md) |
+| Трассировка и открытые ограничения | [06.31](31-fr-technical-traceability-matrix.md), [06.34](34-api-event-data-verification-plan.md) |
