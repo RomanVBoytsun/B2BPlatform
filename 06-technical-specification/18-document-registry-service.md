@@ -141,7 +141,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 | createDocumentCard | Создать карточку по команде Contract Service в рамках FR-047 | FR-047/AC-47 | DOC-01–31 |
 | getDocumentCard | Получить карточку в разрешённом scope | FR-045/AC-45, FR-047/AC-47 | DOC-04, DOC-08 |
 | registerExternalLegalNumber | Зарегистрировать внешний юридический номер, источник и пользовательскую дату | FR-049/AC-49 | DOC-34–50, DOC-98–108 |
-| listExternalLegalNumbers | Получить полную коллекцию номеров текущей стороны в разрешённом scope | FR-049/AC-49 | DOC-34–42, DOC-102–103 |
+| listExternalLegalNumbers | Получить полную коллекцию номеров текущей стороны в разрешённом scope | FR-049/AC-49 | DOC-34–42, DOC-102–108 |
 | verifyDocumentCardReference | Проверить существование и доступность карточки для Contract Service | FR-045/AC-45 | DOC-08, DOC-51–56 |
 
 `conclusionDate` передаётся из подтверждённой записи договорного объекта и является юридической датой для уникального ключа. `externalNumberDate` передаётся пользователем как дата факта регистрации внешнего номера конкретной стороной. `source` и `externalNumberDate` сохраняются в `ExternalLegalNumberRegistration`; `created_at` фиксирует системное время отдельно. Registration-reference операции принадлежат Contract и Participation & Accession и описаны в их OpenAPI; в Document Registry это исходящие вызовы, а не собственные endpoints. Внутренние вызовы используют общий transport-контракт ADR-133/06.7: `X-Request-Id`, `X-Correlation-Id`, при применимости `X-Causation-Id`, а для вызова по инициативе пользователя — `X-Actor-Id` и `X-Organization-Id` вместе с service identity. `calling_service` определяется по проверенному service token.
