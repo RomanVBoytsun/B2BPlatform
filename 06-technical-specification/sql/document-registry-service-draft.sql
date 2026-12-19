@@ -37,27 +37,38 @@ CREATE TABLE app.external_legal_number (
     CONSTRAINT pk_external_legal_number PRIMARY KEY (external_number_id),
     registered_object_type text NOT NULL,
     registered_object_id uuid NOT NULL,
-    registering_organization_id uuid NOT NULL,
     document_type text NOT NULL,
     customer_organization_id uuid NOT NULL,
     executor_organization_id uuid NOT NULL,
+    conclusion_date date NOT NULL,
     external_number text NOT NULL,
     -- Application canonicalizes explicit no-number marker to б/н; blank is invalid.
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT ck_external_legal_number_value CHECK (char_length(btrim(external_number)) > 0),
+    CONSTRAINT ck_external_legal_number_object_type
+        CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
+    CONSTRAINT uq_external_legal_number_legal_identity
+        UNIQUE (customer_organization_id, executor_organization_id, document_type, conclusion_date, external_number),
+    CONSTRAINT uq_external_legal_number_object
+        UNIQUE (external_number_id, registered_object_type, registered_object_id)
+);
+
+-- Each party records its own source and external-number date against the shared legal identity.
+CREATE TABLE app.external_legal_number_registration (
+    registration_id uuid NOT NULL,
+    CONSTRAINT pk_external_legal_number_registration PRIMARY KEY (registration_id),
+    external_number_id uuid NOT NULL REFERENCES app.external_legal_number(external_number_id),
+    registering_organization_id uuid NOT NULL,
     source text NOT NULL,
     external_number_date date NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT ck_external_legal_number_value CHECK (char_length(btrim(external_number)) > 0),
-    CONSTRAINT ck_external_legal_number_source CHECK (char_length(btrim(source)) > 0),
-    CONSTRAINT ck_external_legal_number_object_type
-        CHECK (registered_object_type IN ('TRANSPORT_ORGANIZATION', 'ACCESSION_AGREEMENT')),
-    CONSTRAINT uq_external_legal_number_scope
-        UNIQUE (customer_organization_id, executor_organization_id, document_type, external_number_date, external_number)
+    CONSTRAINT ck_external_legal_number_registration_source CHECK (char_length(btrim(source)) > 0),
+    CONSTRAINT uq_external_legal_number_registration_party UNIQUE (external_number_id, registering_organization_id)
 );
 
--- Supports party-scoped retrieval of external numbers for a confirmed contract object.
+-- Supports party-scoped retrieval of registrations for a confirmed contract object.
 CREATE INDEX ix_external_legal_number_object_party
-    ON app.external_legal_number
-       (registered_object_type, registered_object_id, registering_organization_id);
+    ON app.external_legal_number_registration (registering_organization_id, external_number_id);
 
 -- Cross-service references (object IDs and employee IDs) have no cross-database FK.
 -- ContractDocumentReference is owned and persisted by Contract Service, not here.
