@@ -36,7 +36,7 @@ contract_document_reference_id, contract_id, document_card_id, linked_by_user_id
 
 ### ContractHistory
 
-history_id, contract_id, change_type, previous_status, new_status, initiated_by_user_id, operation_id, occurred_at, change_context. Append-only история; изменение internal_number фиксирует инициатора, прежнее и новое значение в минимальном контексте без дублирования всего договора; не заменяет Independent Audit.
+history_id, contract_id, change_type, previous_status, new_status, initiated_by_user_id, operation_id, occurred_at, change_context. Append-only история; изменение internal_number или conclusion_date фиксирует инициатора, прежнее и новое значение в минимальном контексте без дублирования всего договора; не заменяет Independent Audit.
 
 ## Counterparty Service
 
@@ -85,7 +85,7 @@ ExternalLegalNumber — юридическая идентичность: externa
 
 ## 4. Workflow & Approval
 
-ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer, положительная; UNIQUE(contract_id, approval_revision)), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome, version (положительная bigint). ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
+ProcessInstance содержит process_instance_id, contract_id, approval_revision (integer, положительная; UNIQUE(contract_id, approval_revision)), process_definition_code/version, state, started_by_user_id, started_at, completed_at, outcome, version (положительная bigint). ApprovalDecision и итог каждого маршрута относятся к одной approval_revision. Изменение только internal_number и/или conclusion_date увеличивает contract_version, но не меняет approval_revision и не сбрасывает решения.
 
 ProcessRoute содержит route_id, process_instance_id, organization_id стороны маршрута, route_state и version (положительная bigint). У сторон независимые маршруты.
 
@@ -126,3 +126,5 @@ AuditEvent содержит audit_event_id, event_id, producer_service_id, categ
 ## Уточнение F-03 / ADR-146 (2026-12-19)
 
 На этапе 0 все операции регистрации юридических реквизитов направляются в БД Document Registry организации-владельца договора: Исполнителя для хозяйственного договора, Владельца платформы для присоединения. Владелец и обе стороны определяются сервером через подтверждённый registration-reference, права и действующее основание доступа проверяются до маршрутизации. Организация-регистратор сохраняется для аудита, но не входит в юридический ключ. Глобальный реестр не создаётся; межтенантный поиск, объединение и переход владения относятся к этапу 3. Полный ключ (Заказчик, Исполнитель, вид, юридическая дата, номер либо каноническое «б/н») закрепляется за одним договорным объектом. При совпадении ключа и объекта возвращается существующая запись без нового юридического объекта; при совпадении ключа и другом объекте — 409 EXTERNAL_NUMBER_CONFLICT. Проверка и запись атомарны; конкурентный конфликт разрешается чтением победившей записи. Доступ к существующей записи проверяется повторно; чужие реквизиты не раскрываются. Повтор с тем же Idempotency-Key и телом возвращает исходный результат; новый ключ для того же юридического ключа и объекта возвращает существующий результат (200).
+
+A-03: conclusion_date — nullable date до SIGNED, обязательна при SIGNED/COMPLETED и неизменяема затем. signed_at — timestamptz UTC факта регистрации подписания; не входит в юридический ключ. Изменения conclusion_date и internal_number не принадлежат approval_revision, но увеличивают contract_version; окончательная дата и снимки сохраняются в той же транзакции, что SIGNED и Outbox.

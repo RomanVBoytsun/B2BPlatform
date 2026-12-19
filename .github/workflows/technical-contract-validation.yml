@@ -261,6 +261,11 @@ jobs:
                           service_db.execute(regression, prepare=False)
                           print("PASS: A-02 unsigned and terminated participation guard")
 
+                      if service_name == "contract":
+                          regression = pathlib.Path("scripts/test-a03-conclusion-date.sql").read_text(encoding="utf-8")
+                          service_db.execute(regression, prepare=False)
+                          print("PASS: A-03 mutable pre-sign and immutable signed conclusion date")
+
                   print(f"PASS: {service_name} ({filename}; {len(expected_tables[service_name])} domain tables + 4 infra tables)")
 
           print(f"Executed shared infrastructure v1.0.2 and {len(service_ddls)} service DDL drafts.")

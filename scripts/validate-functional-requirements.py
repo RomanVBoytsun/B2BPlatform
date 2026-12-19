@@ -134,6 +134,21 @@ for marker in ('signedAt != null', 'conclusionDate != null', 'internalNumber', '
     if not activation_api or marker not in activation_api.group(1):
         fail.append(f'A-02: activation API must explicitly require {marker}')
 
+# A-03: legal date is editable during approval, mandatory and immutable on signing.
+frozen = contract_sql.split("IF OLD.status IN ('ON_APPROVAL', 'APPROVED') THEN", 1)[1].split("IF OLD.status = 'CANCELLED'", 1)[0]
+signed = contract_sql.split("IF OLD.signed_at IS NOT NULL THEN", 1)[1]
+if "NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date" in frozen:
+    fail.append("A-03: editable conclusion_date incorrectly frozen during approval")
+for marker in ("NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date", "NEW.signed_at IS DISTINCT FROM OLD.signed_at"):
+    if marker not in signed:
+        fail.append(f"A-03: missing signed immutability {marker}")
+if "ck_contract_signed_conclusion_date" not in contract_sql:
+    fail.append("A-03: missing mandatory signed conclusion_date check")
+mark_api = re.search(r'operationId: markContractSigned(.*?)(?=^  /)', contract_api, re.M | re.S)
+for marker in ('conclusionDate:', 'requestBody:', 'IfMatch', 'signedAt не передаётся'):
+    if not mark_api or marker not in mark_api.group(1):
+        fail.append(f"A-03: signing contract missing {marker}")
+
 fr048 = (d / 'FR-048.md').read_text(encoding='utf-8')
 if '## Уточнение F-03 / ADR-146' in fr048:
     fail.append('FR-048: duplicated ADR-146 legal identity text must remain in FR-049/ADR-146 only')

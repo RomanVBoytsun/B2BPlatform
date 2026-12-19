@@ -99,7 +99,7 @@ paths:
   /api/v1/external-legal-numbers:
     post:
       operationId: registerExternalLegalNumber
-      description: ADR-146. Маршрутизация в БД владельца договора; стороны, вид и conclusionDate определяются сервером. Юридическая идентичность общая для сторон; source и externalNumberDate сохраняются в отдельной регистрации текущей стороны. Полный ключ того же объекта возвращает существующую идентичность; другой объект — конфликт. б/н является явным каноническим значением.
+      description: ADR-146. Маршрутизация в БД владельца договора; стороны, вид и окончательная conclusionDate определяются сервером из подписанного договора; до фиксации подписания регистрация отклоняется. Юридическая идентичность общая для сторон; source и externalNumberDate сохраняются в отдельной регистрации текущей стороны. Полный ключ того же объекта возвращает существующую идентичность; другой объект — конфликт. б/н является явным каноническим значением.
       summary: Зарегистрировать внешний юридический номер для договорного объекта
       description: "Трассировка: FR-049 / AC-49. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
       security:
@@ -290,7 +290,7 @@ components:
       type: object
       additionalProperties: false
       required: [registeredObjectType, registeredObjectId, externalNumber, source, externalNumberDate]
-      description: "Юридическая идентичность определяется сервером по подтверждённому owner reference: стороны, вид, conclusionDate и externalNumber. externalNumberDate и source принадлежат факту регистрации текущей стороны. Caller-supplied documentType, стороны и conclusionDate не принимаются."
+      description: "Юридическая идентичность определяется сервером по подтверждённому owner reference: стороны, вид, conclusionDate и externalNumber. externalNumberDate и source принадлежат факту регистрации текущей стороны. Caller-supplied documentType, стороны и conclusionDate не принимаются. До подтверждения подписания authoritative registration-reference возвращает 409."
       properties:
         registeredObjectType:
           type: string

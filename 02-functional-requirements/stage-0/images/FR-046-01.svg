@@ -82,8 +82,8 @@
 <title>U&#45;&gt;G</title>
 <path fill="none" stroke="#59718b" stroke-width="1.2" d="M251.14,-282.89C224.27,-272.42 195,-261 195,-261 195,-261 195,-242.57 195,-226.31"/>
 <polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="197.52,-226.27 195,-219.07 192.48,-226.27 197.52,-226.27"/>
-<text text-anchor="middle" x="264.5" y="-253" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Фактически подписан вне</text>
-<text text-anchor="middle" x="264.5" y="-242" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">платформы</text>
+<text text-anchor="middle" x="264.5" y="-253" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Внешнее подписание;</text>
+<text text-anchor="middle" x="264.5" y="-242" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">номер и дата</text>
 </g>
 <!-- U&#45;&gt;O -->
 <g id="edge7" class="edge">

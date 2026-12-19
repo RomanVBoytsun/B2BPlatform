@@ -66,15 +66,17 @@ BEGIN
     IF OLD.status IN ('ON_APPROVAL', 'APPROVED') THEN
         IF NEW.name IS DISTINCT FROM OLD.name
            OR NEW.subject IS DISTINCT FROM OLD.subject
-           OR NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date
            OR NEW.registration_date IS DISTINCT FROM OLD.registration_date
            OR NEW.effective_date IS DISTINCT FROM OLD.effective_date
            OR NEW.valid_from IS DISTINCT FROM OLD.valid_from
            OR NEW.valid_to IS DISTINCT FROM OLD.valid_to
            OR NEW.approval_revision IS DISTINCT FROM OLD.approval_revision THEN
-            RAISE EXCEPTION 'Only internal_number may change after approval submission'
+            RAISE EXCEPTION 'Only internal_number and conclusion_date may change after approval submission'
                 USING ERRCODE = '23514';
         END IF;
+    END IF;
+    IF OLD.status = 'CANCELLED' AND NEW.conclusion_date IS DISTINCT FROM OLD.conclusion_date THEN
+        RAISE EXCEPTION 'Cancelled contract conclusion_date is immutable' USING ERRCODE = '23514';
     END IF;
     IF OLD.signed_at IS NOT NULL THEN
         IF NEW.internal_number IS DISTINCT FROM OLD.internal_number

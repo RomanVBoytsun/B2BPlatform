@@ -106,9 +106,9 @@ paths:
     patch:
       operationId: updateContractDraft
       summary: Изменить разрешённые поля до подписания
-      description: ownerOrganizationId был автоматически определён при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. После запуска согласования изменять можно только internalNumber; результаты согласования сохраняются. Подписание без номера отклоняется.
+      description: ownerOrganizationId был автоматически определён при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. Только владелец с contract.update может менять conclusionDate в DRAFT, ON_APPROVAL, APPROVED, включая null до SIGNED. После запуска согласования изменять можно только internalNumber и conclusionDate; результаты согласования и approvalRevision сохраняются. Подписание без номера или итоговой conclusionDate отклоняется.
       x-required-permissions: [contract.update]
-      x-conditional-permissions: internalNumber requires contract.internal_number.update and Actor Context organization_id = ownerOrganizationId
+      x-conditional-permissions: internalNumber requires contract.internal_number.update; conclusionDate requires contract.update; both require Actor Context organization_id = ownerOrganizationId
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/IfMatch'
@@ -132,7 +132,7 @@ paths:
     get:
       operationId: getContractRegistrationReference
       summary: Подтвердить договорный объект для регистрации внешнего номера
-      description: "Закрытый вызов Document Registry для подтверждения договорного объекта. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются contractId, registeredObjectType, обе стороны договора и conclusionDate. Внешний юридический номер разрешён только при заполненной conclusionDate; остальные реквизиты не раскрываются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Закрытый вызов Document Registry для подтверждения договорного объекта. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Возвращаются contractId, registeredObjectType, обе стороны договора и conclusionDate. Внешний юридический номер разрешён только при SIGNED/COMPLETED, signedAt != null и заполненной окончательной conclusionDate; до фиксации подписания возвращается 409; остальные реквизиты не раскрываются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceAuth: []
       parameters:
@@ -163,6 +163,7 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
         '500': { $ref: '#/components/responses/InternalServerError' }
         '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/contracts/{contractId}/submit-for-approval:
@@ -217,18 +218,28 @@ paths:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
-      description: "Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести его из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion и непустой internalNumber. signedAt не передаётся клиентом: он устанавливается сервером как время перехода. Ручная регистрация даты/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). Изменение и Outbox фиксируются атомарно."
+      description: "Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести его из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion, непустой internalNumber и фактическая conclusionDate (сохранённая либо переданная в теле команды). Отсутствие итоговой даты даёт 409. signedAt не передаётся клиентом: он устанавливается сервером как UTC-время фиксации факта внешнего подписания, не юридическая дата и не реальное время подписания сторонами. Ручная регистрация реального времени/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). Изменение и Outbox фиксируются атомарно."
       x-required-permissions: [contract.mark_signed]
       parameters:
         - $ref: '#/components/parameters/ContractId'
         - $ref: '#/components/parameters/IdempotencyKey'
         - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                conclusionDate: { type: string, format: date, description: Фактическая юридическая дата; при отсутствии поля используется сохранённая дата }
       responses:
         '200':
-          description: Статус SIGNED зафиксирован только при наличии internalNumber; снимки реквизитов сторон и окончательный внутренний номер сохранены
+          description: Статус SIGNED зафиксирован только при наличии internalNumber и conclusionDate; окончательные реквизиты, signedAt и снимки сторон сохранены
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Contract' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
