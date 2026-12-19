@@ -114,3 +114,5 @@ Participation & Accession фиксирует прекращение догово
 |---|---|---|
 | Contract → Document Registry | reserveContractLegalNumbers | Один атомарный набор до SIGNED, конфликт любого ключа отклоняет весь набор; owner scope |
 | Contract → Document Registry | settleContractLegalNumbers | Долговечный COMMITTED/ABORTED, повтор до ACK, tombstone при раннем abort |
+
+**A-06 — ClientGrant issuance:** Access Management атомарно фиксирует PENDING_AUDIT и Outbox обязательного аудиторского события. До ACK Independent Audit Grant не предоставляет permit; только после ACK Access Management переводит его в ACTIVE и публикует access.client-granted.v1 для Counterparty. Counterparty обновляет отображаемую проекцию, где clientFlag=true только для ACTIVE. Повтор/конкуренция не создают второй Grant или аудиторский факт; авторизация всегда проверяется в Access Management.
