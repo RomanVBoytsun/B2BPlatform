@@ -107,7 +107,7 @@ paths:
     get:
       operationId: getAccessionRegistrationReference
       summary: Подтвердить договор присоединения для регистрации внешнего номера
-      description: "Закрытый вызов Document Registry для проверки договорного объекта. Возвращает agreementId, тип, обе стороны и фактическую conclusionDate. Доступен только для договора с заполненным signedAt и conclusionDate; состояние AccessionAgreement при этом остаётся REGISTERED. При отсутствии подтверждённой фиксации подписания или юридической даты возвращается 409. Только serviceAuth; Actor Context проверяется по API-012."
+      description: "Закрытый вызов Document Registry для проверки договорного объекта при регистрации и чтении внешнего юридического номера. Допустимы состояния REGISTERED и TERMINATED, но только при signedAt != null и заполненной неизменяемой conclusionDate. REGISTERED без signedAt и TERMINATED без signedAt возвращают 409. TERMINATED доступен только как исторический объект: вызов не меняет договор, Participation или Tenant и не реактивирует участие. Только serviceAuth; Actor Context, полномочия, сторону и scope проверяет получатель по API-012. Межорганизационный доступ дополнительно требует действующий ClientGrant и Operation Permit по ADR-131."
       security:
         - serviceAuth: []
       parameters:
