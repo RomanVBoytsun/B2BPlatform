@@ -31,5 +31,5 @@
 
 - [Каталог технологического стека](../../04-technology-stack/README.md)
 - [Программа технической верификации](../../04-technology-stack/verification.md)
-- [Единый план работ](../02-project-plan/README.md)
+- [Единый план работ](../../project-plan/README.md)
 - [Текущий статус проекта](../01-project-status/README.md)

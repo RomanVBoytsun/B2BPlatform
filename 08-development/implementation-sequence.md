@@ -417,7 +417,7 @@ Communication:
 
 ## 10. Связанные документы
 
-- [Единый план работ проекта](../project-management/02-project-plan/README.md)
+- [Единый план работ проекта](../project-plan/README.md)
 - [Техническое задание](../06-technical-specification/README.md)
 - [План контрактной верификации 06.34](../06-technical-specification/34-api-event-data-verification-plan.md)
 - [Архитектурная основа прототипа](../03-architecture/prototype-baseline.md)

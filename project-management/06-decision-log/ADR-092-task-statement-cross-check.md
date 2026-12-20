@@ -30,7 +30,7 @@
 - [Участники и бизнес-модель](../../01-task-statement/03-participants-and-business-model.md)
 - [Этапы развития платформы](../../01-task-statement/04-development-stages.md)
 - [Функционал платформы](../../01-task-statement/05-platform-functionality/README.md)
-- [Единый план работ](../02-project-plan/README.md)
+- [Единый план работ](../../project-plan/README.md)
 - [ADR-055. Договор сопровождения Владельца с Пользователем в прототипе](ADR-055-owner-user-support-agreement-in-prototype.md)
 - [ADR-086. Уточнение границ задач, почты, уведомлений и клиентского чата](ADR-086-workspace-task-mail-notification-chat-boundaries.md)
 - [ADR-091. Уточнение границ специализированной деятельности Владельца](ADR-091-owner-specialized-activity-boundaries.md)

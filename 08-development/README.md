@@ -35,7 +35,7 @@
 
 ## Связанные документы
 
-- [Единый план работ проекта](../project-management/02-project-plan/README.md)
+- [Единый план работ проекта](../project-plan/README.md)
 - [Техническое задание](../06-technical-specification/README.md)
 - [Методика тестирования](../07-testing-methodology/README.md)
 - [Модель развёртывания](../05-deployment/README.md)

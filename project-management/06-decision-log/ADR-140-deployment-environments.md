@@ -32,4 +32,4 @@
 - [Модель развёртывания](../../05-deployment/README.md)
 - [ADR-139 — согласование технологического стека](ADR-139-technology-stack-approval.md)
 - [Согласованная архитектурная основа прототипа](../../03-architecture/prototype-baseline.md)
-- [Единый план работ](../02-project-plan/README.md)
+- [Единый план работ](../../project-plan/README.md)
