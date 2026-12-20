@@ -1,5 +1,7 @@
 # 04. Технологический стек
 
+[← На главную](../README.md)
+
 ## Утверждённый baseline
 
 Технологический стек прототипа согласован Заказчиком 17.12.2026. Основание: [ADR-139](../project-management/06-decision-log/ADR-139-technology-stack-approval.md).
