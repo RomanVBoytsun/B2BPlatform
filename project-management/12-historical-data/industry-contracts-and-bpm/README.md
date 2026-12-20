@@ -107,6 +107,8 @@
 - [wagon-maintenance-contract-group](images/wagon-maintenance-contract-group.svg).
 - [wagon-storage-disposal-contract-group](images/wagon-storage-disposal-contract-group.svg).
 
+- [Восемь предметных DDD-моделей железнодорожной деятельности](railway-domain-candidates.md) — исторические кандидаты объектов, инвариантов и обмена фактами.
+
 [К историческим данным](../README.md)
 
 - [Профильные UC и отраслевые испытания](verification-scenarios/README.md) — исторические проектные сценарии, не действующая программа.
