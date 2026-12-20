@@ -306,7 +306,7 @@
 
 Локальный SQL-тест A03-CON-01/03/04 проверяет DDL-ограничения (не заменяет сценарии сервиса, полномочий и Workflow).
 
-SQL-регрессия A-03: [scripts/test-a03-conclusion-date.sql](../scripts/test-a03-conclusion-date.sql) выполняется в CI в откатываемой транзакции на временной БД Contract.
+SQL-регрессия A-03: [09-testing-and-acceptance/scripts/test-a03-conclusion-date.sql](../09-testing-and-acceptance/scripts/test-a03-conclusion-date.sql) выполняется в CI в откатываемой транзакции на временной БД Contract.
 
 ### A-04. Регрессия
 | ID | Сценарий | Ожидаемое поведение |

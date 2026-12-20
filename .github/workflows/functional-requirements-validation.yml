@@ -18,4 +18,4 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Validate functional requirement structure and traceability
-        run: python3 scripts/validate-functional-requirements.py
+        run: python3 02-functional-requirements/scripts/validate-functional-requirements.py

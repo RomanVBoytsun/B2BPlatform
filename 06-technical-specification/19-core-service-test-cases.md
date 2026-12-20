@@ -110,7 +110,7 @@
 | A02-TEN-01 | Создать USER tenant по неподписанному REGISTERED, global ID существует | Отказ; самостоятельные основания CLIENT/OWNER не затрагиваются |
 | A02-TEN-02 | Существующий CLIENT: unsigned, подписан до effective_date, ожидание ACK, успешная активация | До ACTIVE тип CLIENT и полученные права сохранены; после ACTIVE тот же tenant_id USER; отозванные выдачи не восстановлены |
 
-A02-ACC-04: локальный регрессионный SQL выполняется в CI из [scripts/test-a02-participation.sql](../scripts/test-a02-participation.sql) в откатываемой транзакции на временной БД. Остальные сценарии проверяют сервисную реализацию.
+A02-ACC-04: локальный регрессионный SQL выполняется в CI из [09-testing-and-acceptance/scripts/test-a02-participation.sql](../09-testing-and-acceptance/scripts/test-a02-participation.sql) в откатываемой транзакции на временной БД. Остальные сценарии проверяют сервисную реализацию.
 
 ### A-06. Выдача ClientGrant и обязательный ACK аудита
 

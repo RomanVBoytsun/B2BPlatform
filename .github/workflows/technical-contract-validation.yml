@@ -259,19 +259,19 @@ jobs:
                           raise RuntimeError(f"{service_name}: missing tables after DDL execution: {', '.join(missing_tables)}")
 
                       if service_name == "participation_accession":
-                          regression = pathlib.Path("scripts/test-a02-participation.sql").read_text(encoding="utf-8")
+                          regression = pathlib.Path("09-testing-and-acceptance/scripts/test-a02-participation.sql").read_text(encoding="utf-8")
                           service_db.execute(regression, prepare=False)
                           print("PASS: A-02 unsigned and terminated participation guard")
 
                       if service_name == "contract":
-                          regression = pathlib.Path("scripts/test-a03-conclusion-date.sql").read_text(encoding="utf-8")
+                          regression = pathlib.Path("09-testing-and-acceptance/scripts/test-a03-conclusion-date.sql").read_text(encoding="utf-8")
                           service_db.execute(regression, prepare=False)
                           print("PASS: A-03 mutable pre-sign and immutable signed conclusion date")
-                          service_db.execute(pathlib.Path("scripts/test-a04-contract.sql").read_text(encoding="utf-8"), prepare=False)
+                          service_db.execute(pathlib.Path("09-testing-and-acceptance/scripts/test-a04-contract.sql").read_text(encoding="utf-8"), prepare=False)
                           print("PASS: A-04 both DRAFT modes and local signing guard")
 
                       if service_name == "document_registry":
-                          subprocess.run([sys.executable, "scripts/test-a04-registry.py", database_name], check=True)
+                          subprocess.run([sys.executable, "09-testing-and-acceptance/scripts/test-a04-registry.py", database_name], check=True)
 
                   print(f"PASS: {service_name} ({filename}; {len(expected_tables[service_name])} domain tables + 4 infra tables)")
 
