@@ -10,7 +10,7 @@
 
 **Статус:** Design Ready / Not Run; лицензия MinIO AIStor Enterprise и тестовый стенд не подтверждены.
 
-**Связь:** этап 11, Data Architecture P1, Security Architecture P1, DP-26 Independent Audit, ADR-028.
+**Связь:** Data Architecture P1, Security Architecture P1, DP-26 Independent Audit, ADR-028.
 
 **Граница:** проверяет Object Lock/WORM и независимость хранения; не меняет исходные 8 обязательных PoC и 95 сценариев.
 
