@@ -94,7 +94,7 @@
 
 - **Границы:** Договорные и операционные транзакции предоставления/передачи, лизинга, аренды и продажи; не авторитетный титул и не глобальная доступность автоматически.
 - **Кандидаты предметных объектов:** ProvisionOrder, ProvisionFact, ReleaseRecord, LeaseSchedule, RentPeriod, HandoverRecord, OwnershipTransferFact.
-- **Кандидаты агрегатов и инвариантов:** Единичность заказа и факта предоставления/передачи; отсутствие двойного начисления; независимые даты титула и фактической передачи.
+- **Функциональные инварианты:** См. [раздел 02](../../../02-functional-requirements/future-stage-additions.md), 09.04–09.06 и 07.04; технические гарантии и границы агрегатов уточняются при проектировании.
 - **Источники сведений:** Предметный владелец и физическое размещение определяются при проектировании; титул подтверждается по назначенному источнику.
 - **Кандидаты команд:** RegisterProvisionOrder; ConfirmProvision; RecordRelease; RecordAssetHandover; ExtendRentPeriod.
 - **Кандидаты событий:** ProvisionOrderRegistered; WagonProvisionConfirmed; WagonReleased; AssetHandoverRecorded; RentPeriodExtended.
