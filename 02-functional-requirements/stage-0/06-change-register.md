@@ -158,3 +158,7 @@
 ## 21.12.2026 — перенос W119–W120 и FR-036 на этап 1
 
 По согласованию Заказчика [W119–W120](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/05-usloviya-i-marshruty.md#w119) перенесены на этап 1 без изменения формулировок и идентификаторов. [FR-036 и AC-36](../stage-1/03-requirements/FR-036.md), схема и запись реестра перенесены на этап 1. Объём и приёмка прототипа не расширены; реестр этапа 0 содержит 61 FR, 206 W и 74 SVG.
+
+## 21.12.2026 — разделение ручной и автоматической нумерации по этапам
+
+По согласованию Заказчика [W156](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w156) уточнена как ручной ввод и изменение внутренних номеров договоров организации перевозок и договоров присоединения организацией-владельцем до подписания с обязательной фиксацией при подписании. Автоматическая выдача и резервирование выделены в [W839](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w839) этапа 2 по ADR-145. FR-048, реестр, состав этапов и трассировка актуализированы; AC-48 и границы прототипа сохранены. 61 FR, 206 W этапа 0.
