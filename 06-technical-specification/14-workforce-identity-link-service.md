@@ -48,7 +48,7 @@ FR-009 устанавливает конкретное ограничение: �
 
 ### 2.3. Регистрация пользователя и доступ к организации
 
-Последовательность FR-011:
+Последовательность подключения сотрудника (сквозной процесс):
 1. существует Employee;
 2. создаётся внутренний User и связывается с физическим лицом на подтверждённом основании;
 3. создаётся/связывается внешняя Account через Keycloak;
@@ -123,10 +123,10 @@ Workforce инициирует команду Keycloak и фиксирует р�
 | listPositions / createPosition / updatePosition | Должности организации | FR-006/AC-06 | WFL-03 |
 | startEmployment / terminateEmployment | Начало и завершение периода работы | FR-007/AC-07 | WFL-04, WFL-08 |
 | listUsers / getUser | Реестр и карточка внутреннего пользователя с данными о ролях из Access Management | FR-008/AC-08 | WFL-05–06 |
-| createUser | Создание внутреннего User на подтверждённом основании | FR-009/AC-09, FR-011/AC-11 | WFL-05–06 |
-| createOrLinkAccount | Создание/связывание внешней Account через Keycloak; проверка подтверждённого основания | FR-009/AC-09, FR-011/AC-11 | WFL-05–06 |
+| createUser | Создание внутреннего User на подтверждённом основании | FR-009/AC-09 | WFL-05–06 |
+| createOrLinkAccount | Создание/связывание внешней Account через Keycloak; проверка подтверждённого основания | FR-009/AC-09 | WFL-05–06 |
 | changeAccountState | Активация, блокировка, разблокировка, прекращение или замена через Keycloak | FR-010/AC-10, FR-016/AC-16 | WFL-07–09 |
-| resolveUserByExternalIdentity | Разрешение проверенного issuer/subject в User | FR-011/AC-11, FR-012/AC-12, FR-014/AC-14 | WFL-06 |
+| resolveUserByExternalIdentity | Разрешение проверенного issuer/subject в User | FR-012/AC-12, FR-014/AC-14 | WFL-06 |
 | getAccountState | Получение синхронизированного состояния внешней учётной записи | FR-010/AC-10, FR-016/AC-16 | WFL-07–09 |
 | getAccountOperation | Получить состояние синхронизации/команды Keycloak | FR-017/AC-17 | WFL-07, WFL-09 |
 | initiateAccountRecovery | Инициация перехода к Keycloak recovery flow; не реализует восстановление пароля в Workforce | FR-012/AC-12, FR-017/AC-17 | WFL-06, WFL-09 |
@@ -175,7 +175,7 @@ Workforce — producer:
 - FR-008/AC-08 — список и карточка User; назначенные роли читаются из Access Management.
 - FR-009/AC-09 — Person и не более одной текущей Account на Person.
 - FR-010/AC-10 — состояния внешней Account через Keycloak.
-- FR-011/AC-11 — последовательность Employee → User → Account → организационное основание; роли принадлежат Access Management.
+- Сквозной процесс подключения (FR-005/009/014/015) — последовательность Employee → User → Account → организационное основание; роли принадлежат Access Management.
 - FR-012/AC-12 — OIDC-вход/выход и парольная политика Keycloak.
 - FR-014/AC-14 — организационный доступ на основании Employment.
 - FR-017/AC-17 — восстановление через Keycloak с подтверждением личности.
