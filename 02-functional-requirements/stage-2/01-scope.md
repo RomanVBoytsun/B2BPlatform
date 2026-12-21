@@ -16,6 +16,7 @@
 - Индивидуальное назначение, изменение и отзыв отдельных разрешений пользователя вне ролевой модели ([W836](../../01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/05-roli-i-razresheniya.md#w836)).
 - Предоставление, изменение и прекращение прав доступа пользователя на основании индивидуально назначенных разрешений ([W044](../../01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/07-naznacheniya-i-prava-dostupa.md#w044)).
 - Самостоятельное распределение Клиентом индивидуальных разрешений между своими пользователями в пределах предоставленного организации доступа ([W837](../../01-task-statement/05-platform-functionality/01-yadro/08-klientskii-i-gostevoy-dostup/02-individualnye-prava-klienta.md#w837)).
+- Ведение каталога общих настроек платформы и управление Владельцем значениями системных параметров ([W838](../../01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#w838)).
 - Самостоятельное управление каждой организацией настройками своего рабочего пространства ([W092](../../01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#w092)).
 - Коммерческое управление платформой, в том числе коммерческая тарификация платформы и услуг Владельца.
 - Самостоятельный договор сопровождения между Владельцем (Исполнителем) и Пользователем (Заказчиком); единые правила клиентского доступа для всех видов хозяйственных договоров.
