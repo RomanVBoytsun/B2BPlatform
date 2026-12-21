@@ -157,7 +157,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-052"></a>[FR-&#8288;052](03-requirements/FR-052.md) | Отображение персональной стартовой страницы | [W172&#8288;–&#8288;W174](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/01-personalnoe-rabochee-prostranstvo/01-glavnaya-stranitsa.md#w172) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-052"></a>[FR-&#8288;052](03-requirements/FR-052.md) | Отображение персональной стартовой страницы | [W172](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/01-personalnoe-rabochee-prostranstvo/01-glavnaya-stranitsa.md#w172) | Согласовано |
 
 ### 04.02. Управление задачами
 
