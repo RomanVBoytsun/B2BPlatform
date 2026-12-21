@@ -140,7 +140,7 @@
 |---|---|---|---|
 | <a name="fr-047"></a>[FR-&#8288;047](03-requirements/FR-047.md) | Регистрация учётной карточки документа | [W153](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/01-reestr-dokumentov.md#w153) | Согласовано |
 | <a name="fr-048"></a>[FR-&#8288;048](03-requirements/FR-048.md) | Ручной ввод внутреннего номера договора | [W156](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w156) | Согласовано |
-| <a name="fr-049"></a>[FR-&#8288;049](03-requirements/FR-049.md) | Регистрация внешнего юридического номера | [W157&#8288;–&#8288;W160](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w157) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-049"></a>[FR-&#8288;049](03-requirements/FR-049.md) | Регистрация внешнего юридического номера | [W157](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w157), [W160](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w160) | Согласовано |
 
 ### 03.03. Согласование и утверждение
 
