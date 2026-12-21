@@ -194,3 +194,7 @@
 ## 21.12.2026 — уточнение работ управления учётными записями этапа 2
 
 По согласованию Заказчика [W279](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/02-uchyotnye-zapisi.md#w279) выделена для автоматизации создания учётной записи, [W281](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/02-uchyotnye-zapisi.md#w281) — для автоматизации изменения её состояния, [W280](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/02-uchyotnye-zapisi.md#w280) перенесена в подфункцию управления состоянием с уточнением ведения журнала. W282 перенесена в бизнес-правила без идентификатора работы; идентификатор W282 выведен из обращения без повторного использования. Состав и критерии приёмки этапа 0 не изменены (61 FR, 201 W, 74 SVG).
+
+## 21.12.2026 — устранение дублирования корпоративного единого входа
+
+По согласованию Заказчика W286 объединена с [W284](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/04-autentifikatsiya.md#w284) этапа 2. Идентификатор W286 выведен из обращения без повторного использования. Формулировки и этапность остальных работ сохранены; состав этапа 0 не изменён (61 FR, 201 W, 74 SVG).
