@@ -44,7 +44,7 @@ if mermaid_count != len(svg_refs): fail.append(f'Mermaid/SVG mismatch: Mermaid={
 
 # Semantic cross-checks for the prototype's agreed scope and critical contracts.
 registry = root / '02-functional-requirements/stage-0/02-register.md'
-registry_text = registry.read_text(encoding='utf-8')
+registry_text = registry.read_text(encoding='utf-8').replace('&#8288;', '')
 registry_map = {}
 for line in registry_text.splitlines():
     fr = re.search(r'\[FR-(\d{3})\]', line)

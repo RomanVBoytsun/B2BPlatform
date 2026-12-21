@@ -45,7 +45,7 @@ def validate(root):
         if not registry.is_file():
             errors.append(f"{stage}: missing registry")
             continue
-        for line in registry.read_text(encoding="utf-8").splitlines():
+        for line in registry.read_text(encoding="utf-8").replace("&#8288;", "").splitlines():
             if not line.startswith("|"):
                 continue
             cells = line.split("|")
