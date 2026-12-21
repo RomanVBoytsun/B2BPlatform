@@ -26,3 +26,8 @@
 - [ADR-031](ADR-031-contract-before-access.md), [ADR-132](ADR-132-audit-acknowledgement-policy-for-prototype.md).
 
 Новые исключения заменяют только прямо затронутые правила прошлых решений; другие требования и границы не пересматриваются.
+
+
+## Сверка с постановкой задачи от 2026-12-21
+
+[W050](../../01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/09-vosstanovlenie-i-administrirovanie-dostupa.md#w050) закрепляет восстановление доступа обычного пользователя на этапе 0. [W842](../../01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/09-vosstanovlenie-i-administrirovanie-dostupa.md#w842) закрепляет восстановление скомпрометированной УЗ единственного администратора без смены лица на этапе 2. Правила настоящего ADR и этапность остальных процедур администрирования не изменяются.
