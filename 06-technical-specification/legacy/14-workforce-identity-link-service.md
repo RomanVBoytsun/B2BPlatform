@@ -2,7 +2,7 @@
 
 - **Назначение:** Person, Employee, Employment, User и связь внутреннего пользователя с субъектом Keycloak.
 - **FR:** FR-005–FR-012, FR-014, FR-017.
-- **Архитектура:** [baseline](03-architecture/prototype-baseline.md), ADR-010 и ADR-130.
+- **Архитектура:** [baseline](../../03-architecture/prototype-baseline.md), ADR-010 и ADR-130.
 - **Статус:** начальная спецификация; не готова к реализации.
 
 ## Границы ответственности
