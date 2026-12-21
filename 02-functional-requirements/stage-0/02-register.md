@@ -59,7 +59,7 @@
 |---|---|---|---|
 | <a name="fr-018"></a>[FR-&#8288;018](03-requirements/FR-018.md) | Регистрация договора присоединения | [W051](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/06-prisoedinenie-k-platforme/02-dogovor-prisoedineniya-k-platforme.md#w051) | Согласовано |
 | <a name="fr-019"></a>[FR-&#8288;019](03-requirements/FR-019.md) | Прекращение договора присоединения | [W052&#8288;–&#8288;W053](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/06-prisoedinenie-k-platforme/02-dogovor-prisoedineniya-k-platforme.md#w052) | Согласовано |
-| <a name="fr-020"></a>[FR-&#8288;020](03-requirements/FR-020.md) | Активация участия организации как Пользователя | [W056&#8288;–&#8288;W060](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/06-prisoedinenie-k-platforme/03-aktivatsiya-organizatsii.md#w056) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-020"></a>[FR-&#8288;020](03-requirements/FR-020.md) | Активация участия организации как Пользователя | [W056&#8288;–&#8288;W058](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/06-prisoedinenie-k-platforme/03-aktivatsiya-organizatsii.md#w056) | Согласовано |
 
 ### 01.07. Управление тенантами
 
