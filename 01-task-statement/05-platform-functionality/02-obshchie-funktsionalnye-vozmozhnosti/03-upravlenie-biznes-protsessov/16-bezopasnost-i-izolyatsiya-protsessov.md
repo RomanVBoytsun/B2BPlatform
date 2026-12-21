@@ -5,7 +5,7 @@
 Работы объединены в основной карточке без изменения этапности и сокращения функционального содержания.
 
 - W462 → [W130](../03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w130)
-- W463 → [W131](../03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w131)
+- W463 → W131 (выведена из обращения; содержание сохранено в бизнес-правилах [W130](../03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w130))
 - W465 → [W448](../03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w448)
 - W466 → [W449](../03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w449)
 - W467 → [W450](../03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w450)
