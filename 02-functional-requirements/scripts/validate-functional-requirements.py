@@ -6,7 +6,7 @@ root = Path('.')
 d = root / '02-functional-requirements/stage-0/03-requirements'
 files = sorted(d.glob('FR-[0-9][0-9][0-9].md'))
 sources, fail = source_index(root)
-if len(files) != 62: fail.append(f'Expected 62 FR cards, found {len(files)}')
+if len(files) != 61: fail.append(f'Expected 61 FR cards, found {len(files)}')
 wmap = {}
 svg_refs = set()
 mermaid_count = 0
@@ -32,8 +32,8 @@ for p in files:
     for ref in re.findall(r'!\[[^\]]*\]\((\.\./images/[^)]+\.svg)\)', s):
         svg_refs.add((p.parent / ref).resolve())
     mermaid_count += len(re.findall(r'```mermaid\s', s))
-# W044 and W092 were explicitly moved to stage 2 by the customer (2026-12-21).
-expected = ({f'{i:03d}' for i in range(1,207)} - {'044', '092'}) | {'455', '456', '462', '463'}
+# W044 and W092 moved to stage 2; W119 and W120 moved to stage 1 (2026-12-21).
+expected = ({f'{i:03d}' for i in range(1,207)} - {'044', '092', '119', '120'}) | {'455', '456', '462', '463'}
 if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
 img_dir = root / '02-functional-requirements/stage-0/images'
 svg_files = {p.resolve() for p in img_dir.glob('*.svg')}
@@ -41,7 +41,7 @@ if svg_refs != svg_files: fail.append(f'SVG reference mismatch: missing={sorted(
 for svg in sorted(svg_files):
     try: ET.parse(svg)
     except ET.ParseError as exc: fail.append(f'{svg}: invalid SVG/XML: {exc}')
-if len(svg_files) != 75: fail.append(f'Expected 75 SVG files, found {len(svg_files)}')
+if len(svg_files) != 74: fail.append(f'Expected 74 SVG files, found {len(svg_files)}')
 if mermaid_count != len(svg_refs): fail.append(f'Mermaid/SVG mismatch: Mermaid={mermaid_count}, SVG references={len(svg_refs)}')
 
 # Semantic cross-checks for the prototype's agreed scope and critical contracts.
@@ -77,6 +77,19 @@ for fr, marker in {
     row = next((x for x in matrix.splitlines() if fr in x), '')
     if not row or marker not in row:
         fail.append(f'{fr}: applicability marker missing ({marker})')
+
+# FR-036 retains its acceptance criteria and scheme in stage 1.
+stage1 = root / '02-functional-requirements/stage-1'
+moved = stage1 / '03-requirements/FR-036.md'
+moved_svg = stage1 / 'images/FR-036-01.svg'
+if not moved.is_file() or not moved_svg.is_file():
+    fail.append('FR-036: stage 1 card or SVG missing')
+else:
+    moved_text = moved.read_text(encoding='utf-8')
+    if '### AC-36' not in moved_text or '../images/FR-036-01.svg' not in moved_text:
+        fail.append('FR-036: AC-36 or scheme reference missing')
+    try: ET.parse(moved_svg)
+    except ET.ParseError as exc: fail.append(f'{moved_svg}: invalid SVG/XML: {exc}')
 
 doc_sql = (root / '06-technical-specification/sql/document-registry-service-draft.sql').read_text(encoding='utf-8')
 if 'CREATE TABLE app.external_legal_number_registration' not in doc_sql:

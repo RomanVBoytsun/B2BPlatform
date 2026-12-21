@@ -40,7 +40,7 @@
 
 **Задача:** развитие Workflow & Approval Service до конфигурируемого механизма исполнения бизнес-процессов. Статус — запланировано, не начато.
 
-**Основания:** [FR-036](../02-functional-requirements/stage-0/03-requirements/FR-036.md), [FR-050](../02-functional-requirements/stage-0/03-requirements/FR-050.md), [06.29](../06-technical-specification/29-workflow-execution-specification.md).
+**Основания:** [FR-036](../02-functional-requirements/stage-1/03-requirements/FR-036.md), [FR-050](../02-functional-requirements/stage-0/03-requirements/FR-050.md), [06.29](../06-technical-specification/29-workflow-execution-specification.md).
 
 **Критерии завершения:**
 
