@@ -146,7 +146,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-050"></a>[FR-&#8288;050](03-requirements/FR-050.md) | Организация независимых маршрутов согласования сторон | [W161&#8288;–&#8288;W162](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/01-marshruty-soglasovaniya.md#w161), [W163&#8288;–&#8288;W166](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/01-marshruty-soglasovaniya.md#w163) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-050"></a>[FR-&#8288;050](03-requirements/FR-050.md) | Организация независимых маршрутов согласования сторон | [W161](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/01-marshruty-soglasovaniya.md#w161), [W162](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/01-marshruty-soglasovaniya.md#w162) | Согласовано |
 | <a name="fr-051"></a>[FR-&#8288;051](03-requirements/FR-051.md) | Принятие решения по карточке договора | [W167&#8288;–&#8288;W171](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/03-soglasovanie-i-utverzhdenie/02-resheniya-po-dokumentam.md#w167) | Согласовано; этап 0 — все указанные W в объёме. |
 
 <a name="group-04"></a>
