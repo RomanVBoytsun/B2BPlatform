@@ -1,68 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg width="668pt" height="268pt"
- viewBox="0.00 0.00 668.00 268.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 250)">
-<title>G</title>
-<polygon fill="white" stroke="transparent" points="-18,18 -18,-250 650,-250 650,18 -18,18"/>
-<text text-anchor="middle" x="316" y="-213.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;016 — Функциональная схема</text>
-<!-- I -->
-<g id="node1" class="node">
-<title>I</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M323.5,-204C323.5,-204 232.5,-204 232.5,-204 226.5,-204 220.5,-198 220.5,-192 220.5,-192 220.5,-180 220.5,-180 220.5,-174 226.5,-168 232.5,-168 232.5,-168 323.5,-168 323.5,-168 329.5,-168 335.5,-174 335.5,-180 335.5,-180 335.5,-192 335.5,-192 335.5,-198 329.5,-204 323.5,-204"/>
-<text text-anchor="middle" x="278" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Успешный вход</text>
-</g>
-<!-- S -->
-<g id="node2" class="node">
-<title>S</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M339.5,-127C339.5,-127 216.5,-127 216.5,-127 210.5,-127 204.5,-121 204.5,-115 204.5,-115 204.5,-103 204.5,-103 204.5,-97 210.5,-91 216.5,-91 216.5,-91 339.5,-91 339.5,-91 345.5,-91 351.5,-97 351.5,-103 351.5,-103 351.5,-115 351.5,-115 351.5,-121 345.5,-127 339.5,-127"/>
-<text text-anchor="middle" x="278" y="-106.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Действующая сессия</text>
-</g>
-<!-- I&#45;&gt;S -->
-<g id="edge1" class="edge">
-<title>I&#45;&gt;S</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M278,-167.98C278,-158.08 278,-145.43 278,-134.47"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="280.52,-134.41 278,-127.21 275.48,-134.41 280.52,-134.41"/>
-</g>
-<!-- E -->
-<g id="node3" class="node">
-<title>E</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M128,-38C128,-38 12,-38 12,-38 6,-38 0,-32 0,-26 0,-26 0,-14 0,-14 0,-8 6,-2 12,-2 12,-2 128,-2 128,-2 134,-2 140,-8 140,-14 140,-14 140,-26 140,-26 140,-32 134,-38 128,-38"/>
-<text text-anchor="middle" x="70" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Сессия прекращена</text>
-</g>
-<!-- S&#45;&gt;E -->
-<g id="edge2" class="edge">
-<title>S&#45;&gt;E</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M204.27,-91.66C159.53,-81.75 111,-71 111,-71 111,-71 99.7,-57.22 88.96,-44.12"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="90.62,-42.18 84.11,-38.21 86.73,-45.37 90.62,-42.18"/>
-<text text-anchor="middle" x="178" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Выход или блокировка записи</text>
-</g>
-<!-- O -->
-<g id="node4" class="node">
-<title>O</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M384,-40C384,-40 172,-40 172,-40 166,-40 160,-34 160,-28 160,-28 160,-12 160,-12 160,-6 166,0 172,0 172,0 384,0 384,0 390,0 396,-6 396,-12 396,-12 396,-28 396,-28 396,-34 390,-40 384,-40"/>
-<text text-anchor="middle" x="278" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ в соответствующей области</text>
-<text text-anchor="middle" x="278" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">прекращён</text>
-</g>
-<!-- S&#45;&gt;O -->
-<g id="edge3" class="edge">
-<title>S&#45;&gt;O</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M278,-90.81C278,-78.53 278,-61.76 278,-47.74"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="280.52,-47.47 278,-40.27 275.48,-47.47 280.52,-47.47"/>
-<text text-anchor="middle" x="380" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Утрата принадлежности или прав</text>
-</g>
-<!-- C -->
-<g id="node5" class="node">
-<title>C</title>
-<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M620,-40C620,-40 428,-40 428,-40 422,-40 416,-34 416,-28 416,-28 416,-12 416,-12 416,-6 422,0 428,0 428,0 620,0 620,0 626,0 632,-6 632,-12 632,-12 632,-28 632,-28 632,-34 626,-40 620,-40"/>
-<text text-anchor="middle" x="524" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ к А закрыт; независимая</text>
-<text text-anchor="middle" x="524" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">связь Б сохранена</text>
-</g>
-<!-- S&#45;&gt;C -->
-<g id="edge4" class="edge">
-<title>S&#45;&gt;C</title>
-<path fill="none" stroke="#59718b" stroke-width="1.2" d="M351.64,-93.43C403.97,-83.08 465,-71 465,-71 465,-71 480.64,-57.74 495.82,-44.88"/>
-<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="497.49,-46.77 501.36,-40.19 494.24,-42.92 497.49,-46.77"/>
-<text text-anchor="middle" x="547.5" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68" stroke="white" stroke-width="2.2" stroke-linejoin="round" paint-order="stroke fill">Отзыв клиентской связи А</text>
-</g>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+<title>FR-016 — Создание, проверка и отзыв сессии</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#59718b"/></marker></defs>
+<rect width="880" height="360" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#18344d" text-anchor="middle">
+<text x="440" y="25" font-size="18">FR-016 — Управление пользовательскими сессиями</text>
+<g fill="#eaf2fa" stroke="#52749a" stroke-width="1.2"><rect x="285" y="44" width="310" height="40" rx="8"/><rect x="285" y="110" width="310" height="40" rx="8"/><rect x="285" y="177" width="310" height="54" rx="8"/><rect x="655" y="110" width="205" height="40" rx="8"/><rect x="14" y="290" width="256" height="55" rx="8"/><rect x="304" y="290" width="272" height="55" rx="8"/><rect x="610" y="290" width="256" height="55" rx="8"/></g>
+<g fill="none" stroke="#59718b" stroke-width="1.4" marker-end="url(#arrow)"><path d="M440 84 V110"/><path d="M440 150 V177"/><path d="M595 130 H655"/><path d="M365 231 L142 290"/><path d="M440 231 V290"/><path d="M515 231 L738 290"/></g>
+<g font-size="12"><text x="440" y="69">Успешная аутентификация</text><text x="440" y="135">W046. Сессия создана</text><text x="440" y="199">W049. Проверка действительности</text><text x="440" y="216">сессии и актуальности доступа</text><text x="758" y="135">Текущая сессия завершена</text><text x="142" y="312">W047. Все сессии отозваны</text><text x="440" y="312">W047. Доступ в соответствующей</text><text x="440" y="328">области прекращён</text><text x="738" y="320">Работа продолжается</text></g>
+<g font-size="10" fill="#2f4d68"><text x="625" y="120">Выход</text><text x="160" y="254">Блокировка учётной записи</text><rect x="362" y="244" width="156" height="16" fill="white"/><text x="440" y="255">Утрата основания или прав</text><text x="690" y="256">Доступ актуален</text></g>
+</g></svg>
