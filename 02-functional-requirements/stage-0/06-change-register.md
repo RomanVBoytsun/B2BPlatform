@@ -222,3 +222,7 @@
 ## 21.12.2026 — отделение ограничения от состава работ учёта доверенностей
 
 По согласованию Заказчика [W319](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/05-polnomochiya-i-doverennosti/01-uchyot-doverennostei.md#w319) содержит только фиксацию результата проверки и проверившего сотрудника. Автоматическая юридическая проверка и формирование МЧД вынесены в ограничение этапа 2 без W-ID; состав и этап реализации остаются предметом отдельного согласования по Q-009. Все пять идентификаторов работ, этапность и состав прототипа сохранены (61 FR, 201 W, 74 SVG).
+
+## 21.12.2026 — объединение повторяющихся блоков этапа 2 подключаемой функциональности
+
+По согласованию Заказчика в [каталоге Core / Basic / Industry](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/09-podklyuchaemaya-funktsionalnost/01-katalog-core-basic-industry.md) и [подключении модулей](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/09-podklyuchaemaya-funktsionalnost/02-podklyuchenie-modulei.md) объединены повторяющиеся блоки этапа 2 в пределах одной подфункции. Все восемь работ W365–W372, их порядок, формулировки, идентификаторы и этапность сохранены. Состав прототипа не изменён (61 FR, 201 W, 74 SVG).
