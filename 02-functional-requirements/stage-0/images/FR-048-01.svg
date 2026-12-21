@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="570" viewBox="0 0 1000 570" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="title desc">
 <title id="title">FR-048 — Внутренний номер до подписания</title>
-<desc id="desc">Один номер организации-владельца договора. Он может отсутствовать до подписания, изменяется только владельцем и обязателен при подписании.</desc>
+<desc id="desc">Один номер организации-владельца договора. Он может отсутствовать до подписания, изменяется только владельцем и обязателен при подписании. Автоматические нумераторы и шаблоны относятся к этапу 2.</desc>
 <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#52749a"/></marker><style>.title{font:700 24px sans-serif;fill:#18344d}.node{fill:#eaf2fa;stroke:#52749a;stroke-width:2;rx:12}.decision{fill:#fff1cb;stroke:#997128;stroke-width:2}.text{font:16px sans-serif;fill:#18344d;text-anchor:middle}.small{font:14px sans-serif;fill:#2f4d68;text-anchor:middle}.arrow{stroke:#52749a;stroke-width:2;fill:none;marker-end:url(#arrow)}</style></defs>
-<rect width="1000" height="570" fill="#fff"/>
+<rect width="1000" height="660" fill="#fff"/>
 <text x="500" y="42" class="title" text-anchor="middle">FR-048 — Внутренний номер договора</text>
 <rect x="350" y="75" width="300" height="58" class="node"/><text x="500" y="110" class="text">Создание договора</text>
 <path d="M500 133 V170" class="arrow"/><polygon points="500,170 670,225 500,280 330,225" class="decision"/><text x="500" y="220" class="text">Вид договора?</text><text x="500" y="243" class="small">Перевозки / присоединение</text>
@@ -13,4 +13,5 @@
 <path d="M175 392 V430 H500" class="arrow"/><path d="M825 392 V430 H500" class="arrow"/>
 <rect x="275" y="430" width="450" height="72" class="node"/><text x="500" y="458" class="text">До подписания: номер может отсутствовать</text><text x="500" y="482" class="small">Только владелец может ввести или исправить номер</text>
 <path d="M500 502 V530" class="arrow"/><rect x="335" y="530" width="330" height="32" class="decision"/><text x="500" y="552" class="small">Подписание: номер обязателен и фиксируется</text>
+<path d="M275 466 H230 V615 H275" class="arrow" stroke-dasharray="5,3"/><rect x="275" y="590" width="450" height="50" rx="12" fill="#f5f7fa" stroke="#52749a" stroke-width="2"/><text x="500" y="611" class="small">Автоматические нумераторы и шаблоны</text><text x="500" y="630" class="small">относятся к этапу 2</text>
 </svg>
