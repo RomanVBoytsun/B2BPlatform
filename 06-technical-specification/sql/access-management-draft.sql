@@ -16,9 +16,7 @@ CREATE TABLE app.role (
     role_name text NOT NULL,
     role_scope text NOT NULL DEFAULT 'SYSTEM'
         CHECK (role_scope IN ('SYSTEM')),
-    is_system boolean NOT NULL DEFAULT true CHECK (is_system),
-    CONSTRAINT ck_prototype_role_code
-        CHECK (role_code IN ('ADMINISTRATOR', 'MANAGER', 'EMPLOYEE'))
+    is_system boolean NOT NULL DEFAULT true CHECK (is_system)
 );
 
 CREATE TABLE app.role_permission (

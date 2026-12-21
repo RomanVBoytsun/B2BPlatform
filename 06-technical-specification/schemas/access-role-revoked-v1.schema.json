@@ -67,11 +67,8 @@
             },
             "roleCode": {
               "type": "string",
-              "enum": [
-                "ADMINISTRATOR",
-                "MANAGER",
-                "EMPLOYEE"
-              ]
+              "minLength": 1,
+              "description": "Код роли из управляемого платформой каталога"
             },
             "revokedAt": {
               "type": "string",

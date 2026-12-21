@@ -43,7 +43,7 @@
 
 На этапе 2 согласованы создание и настройка организационных ролей ([W835](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/05-roli-i-razresheniya.md#w835)) и индивидуальное назначение, изменение и отзыв отдельных разрешений пользователя вне ролевой модели ([W836](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/05-roli-i-razresheniya.md#w836)); применение индивидуально назначенных разрешений при предоставлении, изменении и прекращении прав доступа — этап 2 ([W044](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/07-naznacheniya-i-prava-dostupa.md#w044)); самостоятельное распределение Клиентом индивидуальных разрешений между своими пользователями в пределах предоставленного организации доступа — этап 2 ([W837](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/08-klientskii-i-gostevoy-dostup/02-individualnye-prava-klienta.md#w837)). Такие роли и назначения ограничиваются полномочиями самой организации, доступными ей функциями и межорганизационными основаниями платформы. Организация не может расширить собственные права за пределы платформенной политики или ClientGrant.
 
-Создание организационных ролей, редактирование их permissions и индивидуальные назначения вне ролевой модели не входят в прототип. Их схема и API не должны считаться реализованными только потому, что архитектура допускает расширение.
+Роли и разрешения являются самостоятельными сущностями; связь между ними задаётся данными RolePermission. Три предопределённые роли этапа 0 определяются начальными данными управляемого платформой каталога, а не закрытым перечнем кодов в схемах и бизнес-логике. Доступ к хозяйственной операции проверяется по разрешению и необходимым условиям области действия, а не по имени роли. Добавление ролей и изменение состава их разрешений не должны требовать изменения программного кода хозяйственных операций. Контроль существования роли в каталоге, допустимости назначения и специальное правило единственного ADMINISTRATOR по ADR-148 обязательны. Создание организационных ролей, редактирование их permissions и индивидуальные назначения вне ролевой модели не входят в прототип. Их схема и API не должны считаться реализованными только потому, что архитектура допускает расширение.
 
 ## 3. RoleAssignment и аудит
 
@@ -139,8 +139,8 @@ OpenAPI: [access-management-service.v1.yaml](openapi/access-management-service.v
 | assignUserRole | Назначить фиксированную роль с проверкой кадрового основания | FR-015/AC-15, FR-016/AC-16 | ACM-01, ACM-13–14 |
 | getRoleAssignment | Получить назначение роли | FR-015/AC-15 | ACM-13–15 |
 | revokeRoleAssignment | Отозвать назначение роли | FR-015/AC-15, FR-016/AC-16 | ACM-02, ACM-14, ACM-22 |
-| evaluatePermission | Проверить permission для конкретной операции и scope | FR-013/AC-13, FR-014/AC-14, FR-016/AC-16 | ACM-13–22 |
-| getEffectivePermissions | Получить эффективный набор разрешений пользователя | FR-013/AC-13, FR-015/AC-15 | ACM-01–02, ACM-22 |
+| evaluatePermission | Проверить permission для конкретной операции и scope | FR-014/AC-14, FR-015/AC-15, FR-016/AC-16 | ACM-13–22 |
+| getEffectivePermissions | Получить эффективный набор разрешений пользователя | FR-015/AC-15 | ACM-01–02, ACM-22 |
 | grantClientAccess | Предоставить ClientGrant при подтверждённом договорном основании | FR-026/AC-26 | ACM-04–06 |
 | getClientGrant | Получить состояние конкретного ClientGrant | FR-026/AC-26, FR-027/AC-27 | ACM-05, ACM-07–11 |
 | getGrantByPair | Получить актуальный Grant по паре организаций | FR-026/AC-26, FR-027/AC-27 | ACM-05, ACM-09–11 |

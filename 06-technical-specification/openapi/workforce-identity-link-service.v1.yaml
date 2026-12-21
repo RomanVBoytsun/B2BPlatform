@@ -562,7 +562,7 @@ components:
           items:
             type: object
             properties:
-              roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+              roleCode: { type: string, minLength: 1, description: Код предопределённой роли из управляемого платформой каталога }
               organizationId: { type: string, format: uuid }
     AccountReference:
       type: object

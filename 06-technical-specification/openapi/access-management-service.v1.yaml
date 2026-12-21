@@ -74,7 +74,7 @@ paths:
               additionalProperties: false
               required: [roleCode]
               properties:
-                roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+                roleCode: { type: string, minLength: 1, description: Код предопределённой роли из управляемого платформой каталога }
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '202':
@@ -125,7 +125,7 @@ paths:
       - name: roleCode
         in: path
         required: true
-        schema: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+        schema: { type: string, minLength: 1, description: Код предопределённой роли из управляемого платформой каталога }
     get:
       operationId: listRolePermissions
       summary: Получить системные permissions фиксированной роли
@@ -600,7 +600,7 @@ components:
       additionalProperties: false
       required: [roleCode]
       properties:
-        roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+        roleCode: { type: string, minLength: 1, description: Код предопределённой роли из управляемого платформой каталога }
         displayName: { type: string, readOnly: true }
     Permission:
       type: object
@@ -618,7 +618,7 @@ components:
       properties:
         assignmentId: { type: string, format: uuid, readOnly: true }
         userId: { type: string, format: uuid, readOnly: true }
-        roleCode: { type: string, enum: [ADMINISTRATOR, MANAGER, EMPLOYEE] }
+        roleCode: { type: string, minLength: 1, description: Код предопределённой роли из управляемого платформой каталога }
         state: { type: string, enum: [PENDING_AUDIT, ACTIVE, REVOKING, REVOKED] }
         version: { type: integer, minimum: 1, readOnly: true }
         auditAcknowledgedAt: { type: [string, 'null'], format: date-time, readOnly: true }
