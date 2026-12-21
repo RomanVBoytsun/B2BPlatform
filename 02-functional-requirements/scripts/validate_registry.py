@@ -5,7 +5,7 @@ import sys
 from urllib.parse import unquote
 
 SOURCE = "https://github.com/RomanVBoytsun/B2BPlatform/blob/main/"
-RETIRED_WORK_IDS = {"W282", "W286", "W298", "W455", "W456", "W458", "W459", "W460", "W461", "W462", "W463", "W465", "W466", "W467", "W554", "W566"}
+RETIRED_WORK_IDS = {"W282", "W286", "W298", "W308", "W455", "W456", "W458", "W459", "W460", "W461", "W462", "W463", "W465", "W466", "W467", "W554", "W566"}
 WORK_LABEL = r"W\d{3,}(?:[–-]W?\d{3,})?"
 LEGACY = {f"FR-{i:03d}" for i in range(1, 63)}
 FR = r"FR-\d{3,}"
