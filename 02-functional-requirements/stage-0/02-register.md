@@ -163,7 +163,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-053"></a>[FR-&#8288;053](03-requirements/FR-053.md) | Отображение очереди задач согласования | [W175&#8288;–&#8288;W176](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/02-upravlenie-zadachami/01-ochered-zadach.md#w175) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-053"></a>[FR-&#8288;053](03-requirements/FR-053.md) | Отображение очереди задач согласования | [W175](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/02-upravlenie-zadachami/01-ochered-zadach.md#w175) | Согласовано; этап 0 — все указанные W в объёме. |
 | <a name="fr-054"></a>[FR-&#8288;054](03-requirements/FR-054.md) | Исполнение задачи согласования | [W177&#8288;–&#8288;W178](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/02-upravlenie-zadachami/02-ispolnenie-zadach.md#w177) | Согласовано; этап 0 — все указанные W в объёме. |
 | <a name="fr-055"></a>[FR-&#8288;055](03-requirements/FR-055.md) | Просмотр контекста задачи согласования | [W179&#8288;–&#8288;W180](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/02-upravlenie-zadachami/03-rabota-s-zadachei.md#w179) | Согласовано; этап 0 — все указанные W в объёме. |
 
