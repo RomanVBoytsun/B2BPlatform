@@ -45,8 +45,8 @@
 <g id="node4" class="node">
 <title>N</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M268,-200C268,-200 12,-200 12,-200 6,-200 0,-194 0,-188 0,-188 0,-172 0,-172 0,-166 6,-160 12,-160 12,-160 268,-160 268,-160 274,-160 280,-166 280,-172 280,-172 280,-188 280,-188 280,-194 274,-200 268,-200"/>
-<text text-anchor="middle" x="140" y="-183.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">До подписания Владелец может</text>
-<text text-anchor="middle" x="140" y="-170.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">ввести или исправить внутренний номер</text>
+<text text-anchor="middle" x="140" y="-183.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">Ведение внутреннего номера</text>
+<text text-anchor="middle" x="140" y="-170.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">по FR-048</text>
 </g>
 <!-- R&#45;&gt;N -->
 <g id="edge3" class="edge">
@@ -71,8 +71,8 @@
 <g id="node5" class="node">
 <title>S</title>
 <path fill="#fff1cb" stroke="#997128" stroke-width="1.2" d="M244.5,-120C244.5,-120 35.5,-120 35.5,-120 29.5,-120 23.5,-114 23.5,-108 23.5,-108 23.5,-92 23.5,-92 23.5,-86 29.5,-80 35.5,-80 35.5,-80 244.5,-80 244.5,-80 250.5,-80 256.5,-86 256.5,-92 256.5,-92 256.5,-108 256.5,-108 256.5,-114 250.5,-120 244.5,-120"/>
-<text text-anchor="middle" x="140" y="-103.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">Фиксация подписания</text>
-<text text-anchor="middle" x="140" y="-90.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">Номер, conclusion_date, signed_at</text>
+<text text-anchor="middle" x="140" y="-103.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">Фиксация факта внешнего</text>
+<text text-anchor="middle" x="140" y="-90.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">подписания</text>
 </g>
 <!-- N&#45;&gt;S -->
 <g id="edge4" class="edge">
