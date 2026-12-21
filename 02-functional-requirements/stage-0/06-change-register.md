@@ -198,3 +198,7 @@
 ## 21.12.2026 — устранение дублирования корпоративного единого входа
 
 По согласованию Заказчика W286 объединена с [W284](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/04-autentifikatsiya.md#w284) этапа 2. Идентификатор W286 выведен из обращения без повторного использования. Формулировки и этапность остальных работ сохранены; состав этапа 0 не изменён (61 FR, 201 W, 74 SVG).
+
+## 21.12.2026 — устранение дублирования работ системной принадлежности
+
+По согласованию Заказчика W298 объединена с [W297](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/06-sistemnaya-prinadlezhnost-polzovatelya-k-organizatsii.md#w297) этапа 2 с явным сохранением действующих оснований доступа и прав пользователя в других организациях. Идентификатор W298 выведен из обращения без повторного использования. Остальные работы, этапность и состав этапа 0 сохранены (61 FR, 201 W, 74 SVG).
