@@ -19,7 +19,7 @@
 Дополнительные правила:
 
 - Внутренние статусы договора, участия, тенанта, ClientGrant, Workflow, задач и уведомлений принадлежат соответствующим сервисам и не дублируются в общей НСИ.
-- `DocumentCard.document_type` и `DocumentCard.status` в прототипе — nullable-строки без enum-каталогов и статусной машины (решение S08-Q02).
+- `DocumentCard.document_type` и `DocumentCard.status` в прототипе — nullable-строки без enum-каталогов и статусной машины (решение S08-Q02). Ведение справочников этих реквизитов относится к этапу 2 ([W840](../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/01-nsi-normativno-spravochnaya-informatsiya/01-vnutrennie-spravochniki.md#w840)).
 - Технические роли пользователей `ADMINISTRATOR`, `MANAGER`, `EMPLOYEE` принадлежат модели полномочий 06.27; они не смешиваются с договорными ролями.
 - Значения не редактируются организациями. Расширение перечня допускается только при появлении подтверждённого FR/ADR.
 

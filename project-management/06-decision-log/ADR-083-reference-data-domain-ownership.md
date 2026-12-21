@@ -32,3 +32,7 @@
 - [Пользователи, роли и права доступа](../../01-task-statement/05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/README.md)
 - [Управление контрагентами](../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/02-upravlenie-kontragentami/README.md)
 - [Открытые вопросы](../04-open-questions/README.md)
+
+## Сверка с постановкой задачи от 2026-12-21
+
+[W096](../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/01-nsi-normativno-spravochnaya-informatsiya/01-vnutrennie-spravochniki.md#w096) уточняет минимальный состав общесистемных справочных наборов этапа 0 согласно 06.28. [W840](../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/01-nsi-normativno-spravochnaya-informatsiya/01-vnutrennie-spravochniki.md#w840) закрепляет ведение справочников видов и статусов учётных карточек документов на этапе 2. Предметное владение и разграничение справочных данных и жизненного цикла не изменяются.

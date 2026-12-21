@@ -96,7 +96,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-031"></a>[FR-&#8288;031](03-requirements/FR-031.md) | Использование общесистемных справочников | [W096&#8288;–&#8288;W099](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/01-nsi-normativno-spravochnaya-informatsiya/01-vnutrennie-spravochniki.md#w096) | Частично; раздел 01: W096–W099 — этап 0. W097–W099 в объёме; W096 — фиксированные наборы организаций и договорных объектов, но вид/статус учётной карточки документа — свободный текст (FR-047, 06.28). |
+| <a name="fr-031"></a>[FR-&#8288;031](03-requirements/FR-031.md) | Использование общесистемных справочников | [W096&#8288;–&#8288;W099](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/01-nsi-normativno-spravochnaya-informatsiya/01-vnutrennie-spravochniki.md#w096) | Согласовано; этап 0 — W096–W099 в объёме; вид и статус учётной карточки документа — свободный текст по FR-047, справочники этих реквизитов — этап 2. |
 
 ### 02.02. Управление контрагентами
 
