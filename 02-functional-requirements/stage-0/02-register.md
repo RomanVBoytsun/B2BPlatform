@@ -4,7 +4,7 @@
 
 Реестр содержит **62 функциональных требования** этапа 0, объединённых в **19 функционалов**. Требования сгруппированы по направлениям платформы. Для каждого указаны идентификатор, название, основание в постановке задачи и статус согласования. Идентификатор FR открывает карточку с описанием поведения и критериями приёмки; обозначение W ведёт к исходному пункту работ. Уровень сложности S/M/L указан в карточке.
 
-**Сверка с разделом 01 (21.12.2026).** В разделе 01 все W001–W206 и ещё шесть работ W455–W457, W462–W464 расположены в блоках этапа 0. Статус ниже отражает этапность источника и отдельно согласованную применимость в прототипе; он не означает фактическую реализацию или прохождение приёмки. При расхождениях ограничения карточек FR и ранее согласованные решения не отменяются изменением статуса. Для шести дополнительных W без прямой трассировки в основаниях FR приведена отдельная сверка в конце реестра.
+**Сверка с разделом 01 (21.12.2026).** В разделе 01 все W001–W206 и ещё шесть работ W455–W457, W462–W464 расположены в блоках этапа 0. Статус ниже отражает этапность источника и отдельно согласованную применимость в прототипе; он не означает фактическую реализацию или прохождение приёмки. При расхождениях ограничения карточек FR и ранее согласованные решения не отменяются изменением статуса. Все 212 W непосредственно распределены по карточкам FR. Ограничения и исключения из объёма прототипа отмечены в статусах соответствующих требований.
 
 ## Содержание реестра
 
@@ -13,7 +13,6 @@
 - [03. Документооборот](#group-03) — документы, их согласование и утверждение.
 - [04. Рабочее пространство](#group-04) — личное рабочее пространство, задачи, чаты и уведомления.
 - [05. Управление информацией](#group-05) — поиск и универсальные реестры.
-- [Дополнительные работы этапа 0 без прямой трассировки FR](#additional-stage-0-work).
 
 <a name="group-01"></a>
 
@@ -117,8 +116,8 @@
 | <a name="fr-038"></a>[FR-&#8288;038](03-requirements/FR-038.md) | Запуск процесса согласования карточки договора | [W124&#8288;–&#8288;W125](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/08-zapusk-protsessov.md#w124) | Согласовано; этап 0: W125 и запуск по команде W124; отдельный автоматический запуск по предусмотренному событию W124 не описан в FR, требуется уточнение. |
 | <a name="fr-039"></a>[FR-&#8288;039](03-requirements/FR-039.md) | Просмотр текущего состояния процесса | [W126](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/09-ekzemplyary-protsessov.md#w126) | Согласовано; этап 0 — все указанные W в объёме. |
 | <a name="fr-040"></a>[FR-&#8288;040](03-requirements/FR-040.md) | Создание и обновление задач процесса | [W127](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/11-integratsiya-s-zadachami-i-soglasovaniyami.md#w127) | Согласовано; этап 0 — все указанные W в объёме. |
-| <a name="fr-041"></a>[FR-&#8288;041](03-requirements/FR-041.md) | Выполнение предметных действий из процесса | [W128&#8288;–&#8288;W129](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/12-integratsiya-s-predmetnymi-domenami.md#w128) | Согласовано; этап 0 — все указанные W в объёме. |
-| <a name="fr-042"></a>[FR-&#8288;042](03-requirements/FR-042.md) | Контроль прав и изоляции при исполнении процессов | [W130&#8288;–&#8288;W131](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w130) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-041"></a>[FR-&#8288;041](03-requirements/FR-041.md) | Выполнение предметных действий из процесса | [W128&#8288;–&#8288;W129](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/12-integratsiya-s-predmetnymi-domenami.md#w128), [W455&#8288;–&#8288;W457](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/12-integratsiya-s-predmetnymi-domenami.md#w455) | Согласовано; этап 0: W128–W129, W455–W456 (только необходимые зарегистрированные предметные операции; перечень подлежит уточнению при проектировании). W457 — производственная и специализированная интеграция вне прототипа. |
+| <a name="fr-042"></a>[FR-&#8288;042](03-requirements/FR-042.md) | Контроль прав и изоляции при исполнении процессов | [W130&#8288;–&#8288;W131](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w130), [W462&#8288;–&#8288;W464](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/16-bezopasnost-i-izolyatsiya-protsessov.md#w462) | Согласовано; этап 0: W130–W131, W462–W463 (права, организационный контекст и изоляция). W464 — юридическая проверка доверенностей и полномочий вне прототипа по ADR-064. |
 
 ### 02.04. Управление договорами
 
@@ -191,18 +190,3 @@
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
 | <a name="fr-062"></a>[FR-&#8288;062](03-requirements/FR-062.md) | Поиск организаций и контрагентов по идентификационным сведениям | [W206](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/05-upravlenie-informatsiei/01-poisk-i-universalnye-reestry/02-globalnyi-poisk.md#w206) | Согласовано; этап 0 — все указанные W в объёме. |
-
-<a name="additional-stage-0-work"></a>
-
-## Дополнительные работы этапа 0 без прямой трассировки FR
-
-Шесть идентификаторов находятся в отдельных карточках управления бизнес-процессами раздела 01. Приведённые связи являются содержательной сверкой, а не изменением оснований FR или критериев приёмки. Идентификаторы W, ранее закреплённые за FR, сохранены.
-
-| W | Связанные FR | Статус этапа 0 |
-|---|---|---|
-| [W455](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/12-integratsiya-s-predmetnymi-domenami.md#w455) | [FR-041 — предметные действия](03-requirements/FR-041.md) | Частично покрыто по смыслу: вызов необходимых предметных функций описан W128/W129; требование именно зарегистрированного перечня операций отдельно не определено. Требуется уточнение трассировки. |
-| [W456](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/12-integratsiya-s-predmetnymi-domenami.md#w456) | [FR-041 — предметные действия](03-requirements/FR-041.md) | Покрыто по смыслу W128/W129 и правилом запрета изменения объекта в обход предметной функции. Прямой ссылки W456 в основании FR нет. |
-| [W457](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/12-integratsiya-s-predmetnymi-domenami.md#w457) | [FR-041 — предметные действия](03-requirements/FR-041.md) | Не входит в объём этапа 0: сама формулировка W457 переносит производственную и специализированную интеграцию на последующие этапы. |
-| [W462](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/16-bezopasnost-i-izolyatsiya-protsessov.md#w462) | [FR-038 — запуск процесса](03-requirements/FR-038.md), [FR-042 — права и изоляция](03-requirements/FR-042.md) | Покрыто по смыслу: проверки полномочий инициатора, прав и организационного контекста при запуске и выполнении. Прямой ссылки W462 в основаниях FR нет. |
-| [W463](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/16-bezopasnost-i-izolyatsiya-protsessov.md#w463) | [FR-042 — права и изоляция](03-requirements/FR-042.md) | Покрыто по смыслу W130/W131 и ограничениями scope. Прямой ссылки W463 в основании FR нет. |
-| [W464](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessov/16-bezopasnost-i-izolyatsiya-protsessov.md#w464) | [FR-042 — права и изоляция](03-requirements/FR-042.md), [FR-044 — карточка договора](03-requirements/FR-044.md) | Не входит в объём этапа 0: сама формулировка W464 исключает юридическую проверку доверенностей и полномочий по ADR-064; реквизиты представителей и подписантов не являются такой проверкой. |
