@@ -9,8 +9,8 @@
 <g id="node1" class="node">
 <title>A</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M319.5,-333C319.5,-333 159.5,-333 159.5,-333 153.5,-333 147.5,-327 147.5,-321 147.5,-321 147.5,-305 147.5,-305 147.5,-299 153.5,-293 159.5,-293 159.5,-293 319.5,-293 319.5,-293 325.5,-293 331.5,-299 331.5,-305 331.5,-305 331.5,-321 331.5,-321 331.5,-327 325.5,-333 319.5,-333"/>
-<text text-anchor="middle" x="239.5" y="-316.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Учётная запись и карточка</text>
-<text text-anchor="middle" x="239.5" y="-304.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сотрудника</text>
+<text text-anchor="middle" x="239.5" y="-316.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Связь учётной записи</text>
+<text text-anchor="middle" x="239.5" y="-304.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">с карточкой сотрудника</text>
 </g>
 <!-- Q -->
 <g id="node2" class="node">
@@ -29,8 +29,8 @@
 <g id="node3" class="node">
 <title>O</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M212,-121C212,-121 25,-121 25,-121 19,-121 13,-115 13,-109 13,-109 13,-93 13,-93 13,-87 19,-81 25,-81 25,-81 212,-81 212,-81 218,-81 224,-87 224,-93 224,-93 224,-109 224,-109 224,-115 218,-121 212,-121"/>
-<text text-anchor="middle" x="118.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ к своей организации по</text>
-<text text-anchor="middle" x="118.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">organization_id</text>
+<text text-anchor="middle" x="118.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Системная принадлежность</text>
+<text text-anchor="middle" x="118.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">установлена</text>
 </g>
 <!-- Q&#45;&gt;O -->
 <g id="edge2" class="edge">
@@ -43,7 +43,8 @@
 <g id="node4" class="node">
 <title>N</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M464.5,-119C464.5,-119 256.5,-119 256.5,-119 250.5,-119 244.5,-113 244.5,-107 244.5,-107 244.5,-95 244.5,-95 244.5,-89 250.5,-83 256.5,-83 256.5,-83 464.5,-83 464.5,-83 470.5,-83 476.5,-89 476.5,-95 476.5,-95 476.5,-107 476.5,-107 476.5,-113 470.5,-119 464.5,-119"/>
-<text text-anchor="middle" x="360.5" y="-98.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Доступ к организации отсутствует</text>
+<text text-anchor="middle" x="360.5" y="-104.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Системная принадлежность</text>
+<text text-anchor="middle" x="360.5" y="-92.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">отсутствует</text>
 </g>
 <!-- Q&#45;&gt;N -->
 <g id="edge3" class="edge">
