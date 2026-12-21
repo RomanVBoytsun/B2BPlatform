@@ -89,7 +89,7 @@
 
 | ID | Функциональное требование | Основание | Статус |
 |---|---|---|---|
-| <a name="fr-030"></a>[FR-&#8288;030](03-requirements/FR-030.md) | Независимый аудит значимых действий | [W094&#8288;–&#8288;W095](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/12-nezavisimyi-audit/01-audit-deistvii.md#w094) | Согласовано; этап 0 — все указанные W в объёме. |
+| <a name="fr-030"></a>[FR-&#8288;030](03-requirements/FR-030.md) | Независимый аудит значимых действий | [W094](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/12-nezavisimyi-audit/01-audit-deistvii.md#w094), [W095](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/12-nezavisimyi-audit/01-audit-deistvii.md#w095) | Согласовано |
 
 <a name="group-02"></a>
 
