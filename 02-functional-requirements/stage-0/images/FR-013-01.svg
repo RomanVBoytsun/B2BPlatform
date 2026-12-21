@@ -91,8 +91,8 @@
 <title>X</title>
 <path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M566,-301C566,-301 341,-301 341,-301 335,-301 329,-295 329,-289 329,-289 329,-261 329,-261 329,-255 335,-249 341,-249 341,-249 566,-249 566,-249 572,-249 578,-255 578,-261 578,-261 578,-289 578,-289 578,-295 572,-301 566,-301"/>
 <text text-anchor="middle" x="453.5" y="-284.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Собственные роли и индивидуальные</text>
-<text text-anchor="middle" x="453.5" y="-272.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">разрешения вне ролей не</text>
-<text text-anchor="middle" x="453.5" y="-260.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">предусмотрены</text>
+<text text-anchor="middle" x="453.5" y="-272.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">разрешения вне ролей</text>
+<text text-anchor="middle" x="453.5" y="-260.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">не предусмотрены в прототипе</text>
 </g>
 </g>
 </svg>
