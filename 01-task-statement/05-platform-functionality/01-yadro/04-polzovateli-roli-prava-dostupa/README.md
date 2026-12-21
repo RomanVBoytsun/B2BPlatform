@@ -14,7 +14,6 @@
 
 1. [Реестр пользователей](01-reestr-polzovatelei.md)
 2. [Учётные записи](02-uchyotnye-zapisi.md)
-3. [Регистрация и активация пользователей](03-registratsiya-i-aktivatsiya-polzovatelei.md)
 4. [Аутентификация](04-autentifikatsiya.md)
 5. [Роли и разрешения](05-roli-i-razresheniya.md)
 6. [Системная принадлежность пользователя к организации](06-sistemnaya-prinadlezhnost-polzovatelya-k-organizatsii.md)
