@@ -137,7 +137,7 @@
 
 ## 21.12.2026 — уточнение формулировки W089
 
-По согласованию Заказчика [W089](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/08-klientskii-i-gostevoy-dostup/02-individualnye-prava-klienta.md#w089) сформулирована как контроль исключительного права Клиента назначать, изменять и отзывать роли и права своих пользователей. FR-028 синхронизирован. Этап 0, действующее разграничение полномочий, исключение первоначального ADMINISTRATOR по ADR-148 и критерии приёмки AC-28 сохранены.
+По согласованию Заказчика W089 сформулирована как контроль исключительного права Клиента назначать, изменять и отзывать роли и права своих пользователей. FR-028 синхронизирован. Этап 0, действующее разграничение полномочий, исключение первоначального ADMINISTRATOR по ADR-148 и критерии приёмки AC-28 сохранены.
 
 ## 21.12.2026 — уточнение формулировки W090
 
@@ -145,7 +145,7 @@
 
 ## 21.12.2026 — уточнение формулировки W093
 
-По согласованию Заказчика [W093](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/11-nastroiki-sistemy/01-nastroiki-platformy-i-organizatsii.md#w093) сформулирована как обеспечение изоляции настроек организаций при изменении параметров их рабочих пространств. FR-029 синхронизирован. Этап 0, действующее ограничение пользовательского управления настройками и критерии приёмки AC-29 сохранены; W091 и W092 не изменены.
+По согласованию Заказчика W093 сформулирована как обеспечение изоляции настроек организаций при изменении параметров их рабочих пространств. FR-029 синхронизирован. Этап 0, действующее ограничение пользовательского управления настройками и критерии приёмки AC-29 сохранены; W091 и W092 не изменены.
 
 ## 21.12.2026 — перенос W092 на этап 2
 
@@ -181,7 +181,7 @@
 
 ## 21.12.2026 — объединение карточек интеграции с предметными доменами
 
-По согласованию Заказчика W455 и W456 выведены из обращения без повторного использования идентификаторов. Их функциональное содержание сохранено в [W128–W129](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/12-integratsiya-s-predmetnymi-domenami.md#w128), ограничения сохранены отдельно. Работы W457–W461 перенесены в основную карточку без изменения формулировок и этапности; прежняя карточка содержит ссылку на неё. FR-041, AC-41, реестр, проверка W и ссылки на W457 синхронизированы; объём функциональности прототипа не сокращён. 61 FR, 203 W, 74 SVG этапа 0.
+По согласованию Заказчика W455 и W456 выведены из обращения без повторного использования идентификаторов. Их функциональное содержание сохранено в W128–W129, ограничения сохранены отдельно. Работы W457–W461 перенесены в основную карточку без изменения формулировок и этапности; прежняя карточка содержит ссылку на неё. FR-041, AC-41, реестр, проверка W и ссылки на W457 синхронизированы; объём функциональности прототипа не сокращён. 61 FR, 203 W, 74 SVG этапа 0.
 
 ## 21.12.2026 — устранение дублей работ интеграции этапов 2 и 3
 
@@ -189,7 +189,7 @@
 
 ## 21.12.2026 — объединение карточек безопасности и изоляции процессов
 
-По согласованию Заказчика W462 объединена с [W130](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w130), W463 объединена с [W131](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w131), W465 объединена с [W448](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w448), W466 объединена с [W449](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w449), W467 объединена с [W450](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w450). Идентификаторы объединённых работ выведены из обращения без повторного использования. [W464](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w464) перенесена в основную карточку на этапе 2 с сохранением формулировки; ограничение юридической проверки по ADR-064 сохранено отдельно. FR-042, реестр и проверки W синхронизированы; критерии приёмки и функциональный объём прототипа сохранены. 61 FR, 201 W, 74 SVG этапа 0.
+По согласованию Заказчика W462 объединена с [W130](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w130), W463 объединена с W131, W465 объединена с [W448](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w448), W466 объединена с [W449](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w449), W467 объединена с [W450](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w450). Идентификаторы объединённых работ выведены из обращения без повторного использования. [W464](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/16-bezopasnost-i-izolyatsiya-protsessov.md#w464) перенесена в основную карточку на этапе 2 с сохранением формулировки; ограничение юридической проверки по ADR-064 сохранено отдельно. FR-042, реестр и проверки W синхронизированы; критерии приёмки и функциональный объём прототипа сохранены. 61 FR, 201 W, 74 SVG этапа 0.
 
 ## 21.12.2026 — уточнение работ управления учётными записями этапа 2
 
