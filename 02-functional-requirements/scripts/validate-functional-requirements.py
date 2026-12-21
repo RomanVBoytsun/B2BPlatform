@@ -32,7 +32,7 @@ for p in files:
     for ref in re.findall(r'!\[[^\]]*\]\((\.\./images/[^)]+\.svg)\)', s):
         svg_refs.add((p.parent / ref).resolve())
     mermaid_count += len(re.findall(r'```mermaid\s', s))
-expected = {f'{i:03d}' for i in range(1,207)} | {'455', '456', '457', '462', '463', '464'}
+expected = {f'{i:03d}' for i in range(1,207)} | {'455', '456', '457', '462', '463'}
 if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
 img_dir = root / '02-functional-requirements/stage-0/images'
 svg_files = {p.resolve() for p in img_dir.glob('*.svg')}
