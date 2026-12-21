@@ -47,7 +47,7 @@
 <title>K</title>
 <path fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.2" d="M1034.5,-307C1034.5,-307 847.5,-307 847.5,-307 841.5,-307 835.5,-301 835.5,-295 835.5,-295 835.5,-279 835.5,-279 835.5,-273 841.5,-267 847.5,-267 847.5,-267 1034.5,-267 1034.5,-267 1040.5,-267 1046.5,-273 1046.5,-279 1046.5,-279 1046.5,-295 1046.5,-295 1046.5,-301 1040.5,-307 1034.5,-307"/>
 <text text-anchor="middle" x="941" y="-290.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">W188 — Владелец ↔ Клиент</text>
-<text text-anchor="middle" x="941" y="-277.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">отложено; не входит в этап 0</text>
+<text text-anchor="middle" x="941" y="-277.4" font-family="DejaVu Sans" font-size="12.00" fill="#18344d">этап 2; не входит в этап 0</text>
 </g>
 <!-- A&#45;&gt;K -->
 <g id="edge3" class="edge">

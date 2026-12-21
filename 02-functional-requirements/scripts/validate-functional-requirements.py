@@ -32,8 +32,8 @@ for p in files:
     for ref in re.findall(r'!\[[^\]]*\]\((\.\./images/[^)]+\.svg)\)', s):
         svg_refs.add((p.parent / ref).resolve())
     mermaid_count += len(re.findall(r'```mermaid\s', s))
-# W044 and W092 moved to stage 2; W119 and W120 moved to stage 1 (2026-12-21).
-expected = ({f'{i:03d}' for i in range(1,207)} - {'044', '092', '119', '120'}) | {'455', '456', '462', '463'}
+# W044, W092 and W188 moved to stage 2; W119 and W120 moved to stage 1 (2026-12-21).
+expected = ({f'{i:03d}' for i in range(1,207)} - {'044', '092', '119', '120', '188'}) | {'455', '456', '462', '463'}
 if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
 img_dir = root / '02-functional-requirements/stage-0/images'
 svg_files = {p.resolve() for p in img_dir.glob('*.svg')}
@@ -72,7 +72,7 @@ matrix = (root / '09-testing-and-acceptance/functional-acceptance-matrix.md').re
 for fr, marker in {
     'FR-029 / AC-29': 'W093 в объёме',
     'FR-036 / AC-36': 'Отложено',
-    'FR-057 / AC-57': 'W188',
+    'FR-057 / AC-57': 'W188 — этап 2',
 }.items():
     row = next((x for x in matrix.splitlines() if fr in x), '')
     if not row or marker not in row:
@@ -186,8 +186,8 @@ fr029 = (d / 'FR-029.md').read_text(encoding='utf-8')
 if 'пользовательский сценарий изменения параметров отсутствует' not in fr029:
     fail.append('FR-029: prototype must not expose user-managed settings')
 fr057_svg = (img_dir / 'FR-057-01.svg').read_text(encoding='utf-8')
-if 'W188' not in fr057_svg or 'отложено' not in fr057_svg:
-    fail.append('FR-057 SVG: W188 must be visibly marked deferred')
+if 'W188' not in fr057_svg or 'этап 2' not in fr057_svg:
+    fail.append('FR-057 SVG: W188 must be visibly marked stage 2')
 
 print(f'FR cards={len(files)}; unique W={len(wmap)}; AC groups={len(files)}; SVG={len(svg_files)}; Mermaid={mermaid_count}')
 if fail:

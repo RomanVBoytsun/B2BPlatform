@@ -162,3 +162,7 @@
 ## 21.12.2026 — разделение ручной и автоматической нумерации по этапам
 
 По согласованию Заказчика [W156](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w156) уточнена как ручной ввод и изменение внутренних номеров договоров организации перевозок и договоров присоединения организацией-владельцем до подписания с обязательной фиксацией при подписании. Автоматическая выдача и резервирование выделены в [W839](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/03-dokumentooborot/01-dokumentooborot/06-numeratory.md#w839) этапа 2 по ADR-145. FR-048, реестр, состав этапов и трассировка актуализированы; AC-48 и границы прототипа сохранены. 61 FR, 206 W этапа 0.
+
+## 21.12.2026 — перенос W188 на этап 2
+
+По согласованию Заказчика [W188](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/04-rabochee-prostranstvo/05-chaty-i-kommunikatsii/02-klientskii-chat.md#w188) перенесена на этап 2 без изменения формулировки и идентификатора. FR-057 сохраняет W186, W187 и W189; AC-57, сквозные процессы, схема и границы прототипа приведены в соответствие с этапностью. Отдельное подтверждённое основание для чата Владельца с организацией только в роли Клиента подлежит детализации этапа 2. Реестр и CI-проверка актуализированы: 61 FR, 205 W, 74 SVG этапа 0.
