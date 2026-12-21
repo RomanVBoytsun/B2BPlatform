@@ -138,3 +138,7 @@
 ## 21.12.2026 — уточнение формулировки W089
 
 По согласованию Заказчика [W089](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/08-klientskii-i-gostevoy-dostup/02-individualnye-prava-klienta.md#w089) сформулирована как контроль исключительного права Клиента назначать, изменять и отзывать роли и права своих пользователей. FR-028 синхронизирован. Этап 0, действующее разграничение полномочий, исключение первоначального ADMINISTRATOR по ADR-148 и критерии приёмки AC-28 сохранены.
+
+## 21.12.2026 — уточнение формулировки W090
+
+По согласованию Заказчика [W090](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/01-yadro/08-klientskii-i-gostevoy-dostup/02-individualnye-prava-klienta.md#w090) сформулирована как контроль неизменности объёма доступа, предоставленного организации-Клиенту Исполнителем, при внутреннем распределении ролей Клиентом. FR-028 синхронизирован. Этап 0, действующее разграничение полномочий и критерии приёмки AC-28 сохранены.
