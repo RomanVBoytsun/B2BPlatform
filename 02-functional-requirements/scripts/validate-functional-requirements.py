@@ -1,10 +1,11 @@
 from pathlib import Path
 import re, sys
 import xml.etree.ElementTree as ET
+from validate_registry import source_index, source_link_ok
 root = Path('.')
 d = root / '02-functional-requirements/stage-0/03-requirements'
 files = sorted(d.glob('FR-[0-9][0-9][0-9].md'))
-fail = []
+sources, fail = source_index(root)
 if len(files) != 62: fail.append(f'Expected 62 FR cards, found {len(files)}')
 wmap = {}
 svg_refs = set()
@@ -26,8 +27,8 @@ for p in files:
     if len(src_ws) != len(set(src_ws)) or set(src_ws) != set(re.findall(r'\bW(\d{3})\b', m.group(0))):
         fail.append(f'{p}: W source references do not match the card')
     for w, url in source_refs:
-        if not re.fullmatch(r'https://github\.com/RomanVBoytsun/B2BPlatform/blob/25b328ff397851ad2e3e35ef1acfee9f1bb68770/01-task-statement/.+\.md#L\d+', url):
-            fail.append(f'{p}: W{w} source is not pinned to the approved baseline')
+        if not source_link_ok('W' + w, url, sources):
+            fail.append(f'{p}: W{w} source does not resolve to its main anchor')
     for ref in re.findall(r'!\[[^\]]*\]\((\.\./images/[^)]+\.svg)\)', s):
         svg_refs.add((p.parent / ref).resolve())
     mermaid_count += len(re.findall(r'```mermaid\s', s))

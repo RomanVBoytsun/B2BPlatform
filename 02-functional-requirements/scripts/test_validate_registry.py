@@ -1,5 +1,7 @@
 import unittest
-from validate_registry import structure_ok, work_ids
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from validate_registry import SOURCE, source_index, source_link_ok, structure_ok, work_ids
 
 
 def card(n):
@@ -25,6 +27,40 @@ class StructureTests(unittest.TestCase):
 
     def test_ranges(self):
         self.assertEqual(work_ids("W001–W003, W005"), {1, 2, 3, 5})
+
+
+class SourceLinkTests(unittest.TestCase):
+    path = "01-task-statement/card.md"
+
+    def test_links(self):
+        sources = {"W001": self.path, "W002": self.path, "W003": "01-task-statement/other.md"}
+        url = SOURCE + self.path + "#w001"
+        self.assertTrue(source_link_ok("W001", url, sources))
+        self.assertTrue(source_link_ok("W001–W002", url, sources))
+        self.assertFalse(source_link_ok("W001–W003", url, sources))
+        self.assertFalse(source_link_ok("W001–W004", url, sources))
+        self.assertFalse(source_link_ok("W002", url, sources))
+        self.assertFalse(source_link_ok("W001", url.replace("#w001", "#L1"), sources))
+        self.assertFalse(source_link_ok("W001", url.replace("/main/", "/old-commit/"), sources))
+
+    def test_anchor_index(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / self.path
+            path.parent.mkdir()
+            path.write_text('- **W001.** <a name="w001"></a>Work\n', encoding="utf-8")
+            sources, errors = source_index(root)
+            self.assertEqual(sources, {"W001": self.path})
+            self.assertEqual(errors, [])
+            # Moving the line cannot invalidate the stable anchor.
+            path.write_text('\n\n' + path.read_text(encoding="utf-8"), encoding="utf-8")
+            self.assertEqual(source_index(root), (sources, []))
+            path.write_text('- **W001.** Work\n', encoding="utf-8")
+            self.assertTrue(source_index(root)[1])
+            path.write_text('- **W001.** <a name="w002"></a>Work\n', encoding="utf-8")
+            self.assertTrue(source_index(root)[1])
+            path.write_text('- **W001.** <a name="w001"></a>Work\n' * 2, encoding="utf-8")
+            self.assertTrue(source_index(root)[1])
 
 
 if __name__ == "__main__":

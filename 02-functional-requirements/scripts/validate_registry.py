@@ -4,8 +4,8 @@ import re
 import sys
 from urllib.parse import unquote
 
-BASELINE = "25b328ff397851ad2e3e35ef1acfee9f1bb68770"
-SOURCE = "https://github.com/RomanVBoytsun/B2BPlatform/blob/" + BASELINE + "/01-task-statement/"
+SOURCE = "https://github.com/RomanVBoytsun/B2BPlatform/blob/main/"
+WORK_LABEL = r"W\d{3,}(?:[–-]W?\d{3,})?"
 LEGACY = {f"FR-{i:03d}" for i in range(1, 63)}
 FR = r"FR-\d{3,}"
 W = r"\bW(\d{3,})\b"
@@ -35,8 +35,41 @@ def work_ids(text):
     return result
 
 
+def source_index(repo_root):
+    """Index unique, permanently anchored work items in the task statement."""
+    sources, errors = {}, []
+    for path in sorted((repo_root / "01-task-statement").rglob("*.md")):
+        text = path.read_text(encoding="utf-8")
+        relative = path.relative_to(repo_root).as_posix()
+        ids = re.findall(r"^- \*\*(W\d{3,})\.\*\* ", text, re.M)
+        anchors = re.findall(r'<a name="(w\d{3,})"></a>', text)
+        if sorted(anchors) != sorted(w.lower() for w in ids):
+            errors.append(f"{relative}: missing, duplicate or orphan W anchor")
+        for w in ids:
+            if not re.search(rf'^- \*\*{w}\.\*\* <a name="{w.lower()}"></a>', text, re.M):
+                errors.append(f"{relative}: {w} anchor must be on its work item")
+            if w in sources:
+                errors.append(f"{w}: duplicate work identifier ({sources[w]}, {relative})")
+            sources[w] = relative
+    return sources, errors
+
+
+def source_link_ok(label, url, sources):
+    """A range links to its first W; every member must exist in the same file."""
+    if not re.fullmatch(WORK_LABEL, label):
+        return False
+    first = re.match(r"W\d{3,}", label).group()
+    path = sources.get(first)
+    ids = work_ids(label)
+    if not path or not ids or min(ids) != int(first[1:]):
+        return False
+    if url != SOURCE + path + "#" + first.lower():
+        return False
+    return all(sources.get(f"W{n:03d}") == path for n in ids)
+
+
 def validate(root):
-    errors = []
+    sources, errors = source_index(root.parent)
     cards, rows = {}, {}
     for stage in sorted(root.glob("stage-*")):
         if not stage.is_dir():
@@ -58,6 +91,14 @@ def validate(root):
             if fr in rows:
                 errors.append(f"{fr}: duplicate registry row")
             rows[fr] = (stage, work_ids(cells[3]))
+            basis = re.findall(rf"\[({WORK_LABEL})\]\(([^)]+)\)", cells[3])
+            basis_ids = set()
+            for label, url in basis:
+                if not source_link_ok(label, url, sources):
+                    errors.append(f"{fr}: {label} registry link does not resolve to its main anchor")
+                basis_ids.update(work_ids(label))
+            if basis_ids != rows[fr][1] or not basis_ids:
+                errors.append(f"{fr}: registry must link every W basis")
             targets = re.findall(r"\]\(([^)]+)\)", line)
             expected = (stage / "03-requirements" / (fr + ".md")).resolve()
             if not any((stage / unquote(t.split("#")[0])).resolve() == expected
@@ -98,8 +139,8 @@ def validate(root):
         if not source_ids or len(source_ids) != len(refs) or source_ids != work_ids(action):
             errors.append(f"{fr}: W basis/action mismatch")
         for w, url in refs:
-            if not url.startswith(SOURCE) or not re.search(r"\.md#L\d+(?:-L\d+)?$", url):
-                errors.append(f"{fr}: W{w} not pinned to approved source")
+            if not source_link_ok("W" + w, url, sources):
+                errors.append(f"{fr}: W{w} source does not resolve to its main anchor")
         if fr in rows and rows[fr] != (stage, source_ids):
             errors.append(f"{fr}: registry stage/W mismatch")
         for target in re.findall(r"\]\(([^)]+)\)", text):
