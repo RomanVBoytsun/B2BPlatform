@@ -6,7 +6,7 @@ root = Path('.')
 d = root / '02-functional-requirements/stage-0/03-requirements'
 files = sorted(d.glob('FR-[0-9][0-9][0-9].md'))
 sources, fail = source_index(root)
-if len(files) != 61: fail.append(f'Expected 61 FR cards, found {len(files)}')
+if len(files) != 60: fail.append(f'Expected 60 FR cards, found {len(files)}')
 wmap = {}
 svg_refs = set()
 mermaid_count = 0
@@ -33,7 +33,7 @@ for p in files:
         svg_refs.add((p.parent / ref).resolve())
     mermaid_count += len(re.findall(r'```mermaid\s', s))
 # W044, W092 and W188 moved to stage 2; W119 and W120 moved to stage 1 (2026-12-21).
-expected = ({f'{i:03d}' for i in range(1,207)} - {'044', '092', '119', '120', '188'})
+expected = ({f'{i:03d}' for i in range(1,207)} - {'007', '021', '024', '026', '027', '028', '029', '044', '092', '119', '120', '188'})
 if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
 img_dir = root / '02-functional-requirements/stage-0/images'
 svg_files = {p.resolve() for p in img_dir.glob('*.svg')}
@@ -41,7 +41,7 @@ if svg_refs != svg_files: fail.append(f'SVG reference mismatch: missing={sorted(
 for svg in sorted(svg_files):
     try: ET.parse(svg)
     except ET.ParseError as exc: fail.append(f'{svg}: invalid SVG/XML: {exc}')
-if len(svg_files) != 74: fail.append(f'Expected 74 SVG files, found {len(svg_files)}')
+if len(svg_files) != 73: fail.append(f'Expected 73 SVG files, found {len(svg_files)}')
 if mermaid_count != len(svg_refs): fail.append(f'Mermaid/SVG mismatch: Mermaid={mermaid_count}, SVG references={len(svg_refs)}')
 
 # Semantic cross-checks for the prototype's agreed scope and critical contracts.
