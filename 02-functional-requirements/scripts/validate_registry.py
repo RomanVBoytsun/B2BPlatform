@@ -5,6 +5,7 @@ import sys
 from urllib.parse import unquote
 
 SOURCE = "https://github.com/RomanVBoytsun/B2BPlatform/blob/main/"
+RETIRED_WORK_IDS = {"W554", "W566"}
 WORK_LABEL = r"W\d{3,}(?:[–-]W?\d{3,})?"
 LEGACY = {f"FR-{i:03d}" for i in range(1, 63)}
 FR = r"FR-\d{3,}"
@@ -46,6 +47,8 @@ def source_index(repo_root):
         if sorted(anchors) != sorted(w.lower() for w in ids):
             errors.append(f"{relative}: missing, duplicate or orphan W anchor")
         for w in ids:
+            if w in RETIRED_WORK_IDS:
+                errors.append(f"{relative}: retired work identifier {w} must not be reused")
             if not re.search(rf'^- \*\*{w}\.\*\* <a name="{w.lower()}"></a>', text, re.M):
                 errors.append(f"{relative}: {w} anchor must be on its work item")
             if w in sources:

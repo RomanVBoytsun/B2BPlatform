@@ -21,7 +21,7 @@
 
 ## Границы и порядок детализации
 
-Регистрация внешнего подписания не включает проведение бумажного подписания и юридическую проверку подписантов ([W554](../../01-task-statement/05-platform-functionality/03-dokumentooborot/04-elektronnoe-podpisanie/01-registratsiya-vneshnego-podpisaniya.md#w554)).
+Регистрация внешнего подписания не включает проведение бумажного подписания и юридическую проверку подписантов ([ограничение регистрации внешнего подписания](../../01-task-statement/05-platform-functionality/03-dokumentooborot/04-elektronnoe-podpisanie/01-registratsiya-vneshnego-podpisaniya.md#external-signing-limits)). Регистрация сведений о проведённой внешней юридической проверке не подтверждает полномочия подписантов платформой ([ограничение](../../01-task-statement/05-platform-functionality/03-dokumentooborot/04-elektronnoe-podpisanie/01-registratsiya-vneshnego-podpisaniya.md#external-legal-verification-limits)).
 
 Подготовка ведения глобальных записей организаций других юрисдикций, импорт и массовая регистрация организаций ([W253–W254](../../01-task-statement/05-platform-functionality/01-yadro/02-upravlenie-organizatsiyami/01-globalnyi-reestr-organizatsii.md#w253)), подготовка и настройка модели регистрационных и налоговых идентификаторов других стран ([W255–W256](../../01-task-statement/05-platform-functionality/01-yadro/02-upravlenie-organizatsiyami/03-yuridicheskie-i-registratsionnye-svedeniya.md#w255)) и подключение иностранных организаций в качестве участников платформы не входят в этап 2 и относятся к этапу 4.
 

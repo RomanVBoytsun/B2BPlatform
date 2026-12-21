@@ -43,6 +43,15 @@ class SourceLinkTests(unittest.TestCase):
         self.assertFalse(source_link_ok("W001", url.replace("#w001", "#L1"), sources))
         self.assertFalse(source_link_ok("W001", url.replace("/main/", "/old-commit/"), sources))
 
+    def test_retired_ids(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / self.path
+            path.parent.mkdir()
+            for w in ("W554", "W566"):
+                path.write_text(f'- **{w}.** <a name="{w.lower()}"></a>Work\n', encoding="utf-8")
+                self.assertTrue(any(f"retired work identifier {w}" in e for e in source_index(root)[1]))
+
     def test_anchor_index(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
