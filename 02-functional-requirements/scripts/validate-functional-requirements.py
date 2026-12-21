@@ -41,7 +41,7 @@ if svg_refs != svg_files: fail.append(f'SVG reference mismatch: missing={sorted(
 for svg in sorted(svg_files):
     try: ET.parse(svg)
     except ET.ParseError as exc: fail.append(f'{svg}: invalid SVG/XML: {exc}')
-if len(svg_files) != 73: fail.append(f'Expected 73 SVG files, found {len(svg_files)}')
+if len(svg_files) != 72: fail.append(f'Expected 72 SVG files, found {len(svg_files)}')
 if mermaid_count != len(svg_refs): fail.append(f'Mermaid/SVG mismatch: Mermaid={mermaid_count}, SVG references={len(svg_refs)}')
 
 # Semantic cross-checks for the prototype's agreed scope and critical contracts.
