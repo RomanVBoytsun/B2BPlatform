@@ -21,7 +21,7 @@
 ## Подготовленные материалы и ограничения
 
 - Существующие [архитектурный baseline](../../03-architecture/prototype-baseline.md), [технологический стек](../../04-technology-stack/README.md), [модель развёртывания](../../05-deployment/README.md) и [техническое задание](../../06-technical-specification/README.md) сохранены; их применимость и согласованность проверяются на соответствующих этапах.
-- Изменения требований зафиксированы в [реестре изменений](../../02-functional-requirements/stage-0/06-change-register.md) и [ADR](../06-decision-log/README.md).
+- Изменения требований зафиксированы в [реестре изменений](../../02-functional-requirements/stage-0/05-change-register.md) и [ADR](../06-decision-log/README.md).
 - По согласованному [ADR-148](../06-decision-log/ADR-148-initial-client-administrator-and-invitations.md) требуется синхронизировать [спецификацию подключения Клиента](../../06-technical-specification/36-client-onboarding-invitations.md) с OpenAPI, DDL и схемами аудита до разработки.
 - Документарные проверки, структурная валидация контрактов и исполнение DDL на проверочных БД не являются приёмкой прототипа. Оставшиеся технические проверки ведутся в [плане верификации](../../06-technical-specification/34-api-event-data-verification-plan.md); фактические испытания по программе T01–T38 не проведены.
 

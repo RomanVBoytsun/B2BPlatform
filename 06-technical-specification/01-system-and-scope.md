@@ -48,7 +48,7 @@
 ## Нормативные источники
 
 - [Постановка задачи](../01-task-statement/README.md) — неизменяемый источник целей и границ.
-- [Реестр FR этапа 0](../02-functional-requirements/stage-0/02-register.md), [состав прототипа](../02-functional-requirements/stage-0/01-scope.md), [сквозные процессы](../02-functional-requirements/stage-0/04-processes.md), [ограничения](../02-functional-requirements/stage-0/05-constraints.md).
+- [Реестр FR этапа 0](../02-functional-requirements/stage-0/02-register.md), [состав прототипа](../02-functional-requirements/stage-0/01-scope.md), [сквозные процессы](../02-functional-requirements/stage-0/03-processes.md), [ограничения](../02-functional-requirements/stage-0/04-constraints.md).
 - [Архитектурная основа](../03-architecture/prototype-baseline.md), [ADR](../project-management/06-decision-log/README.md).
 - [Технологический стек](../04-technology-stack/README.md), [модель развёртывания](../05-deployment/README.md).
 
