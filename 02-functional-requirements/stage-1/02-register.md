@@ -8,4 +8,4 @@
 
 | ID | Функциональное требование | Основание | Статус | Карточка |
 |---|---|---|---|---|
-| <a name="fr-036"></a>[FR-036](03-requirements/FR-036.md) | Выбор следующего шага по условию | [W119–W120](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/05-usloviya-i-marshruty.md#w119) | Согласовано для этапа 1; реализация и приёмка не выполнялись | [Карточка](03-requirements/FR-036.md) |
+| <a name="fr-036"></a>[FR-036](03-requirements/FR-036.md) | Выбор следующего шага по условию | [W119](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/05-usloviya-i-marshruty.md#w119), [W120](https://github.com/RomanVBoytsun/B2BPlatform/blob/main/01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/03-upravlenie-biznes-protsessami/05-usloviya-i-marshruty.md#w120) | Согласовано для этапа 1; реализация и приёмка не выполнялись | [Карточка](03-requirements/FR-036.md) |
