@@ -134,6 +134,8 @@
 
 На этапе 2 реализуется восстановление доступа к скомпрометированной учётной записи единственного администратора организации без смены администратора ([W842](05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/09-vosstanovlenie-i-administrirovanie-dostupa.md#w842)).
 
+На этапе 2 реализуются [инициирование проверки достоверности сведений по сообщению участника платформы (W843–W846)](05-platform-functionality/01-yadro/02-upravlenie-organizatsiyami/07-kontrol-dostovernosti-svedenii.md#w843), [восстановление второго фактора аутентификации (W847–W851)](05-platform-functionality/01-yadro/04-polzovateli-roli-prava-dostupa/09-vosstanovlenie-i-administrirovanie-dostupa.md#w847), [учёт юридических полномочий без доверенности (W852–W855)](05-platform-functionality/01-yadro/05-polnomochiya-i-doverennosti/03-uchyot-yuridicheskikh-polnomochii-bez-doverennosti.md#w852) и [внутреннее делегирование полномочий (W856–W859)](05-platform-functionality/01-yadro/05-polnomochiya-i-doverennosti/04-vnutrennee-delegirovanie-polnomochii.md#w856). В прототип эти функции не входят.
+
 На этапе 2 также предусматривается коммерческое управление платформой, включая коммерческую тарификацию платформы и услуг Владельца, в составе и объёме, определённом функциональной моделью и согласованной этапностью.
 
 На этапе 2 предусматривается самостоятельный договор сопровождения между Владельцем (Исполнителем) и Пользователем (Заказчиком). Правила предоставления клиентского доступа едины для всех видов хозяйственных договоров.
