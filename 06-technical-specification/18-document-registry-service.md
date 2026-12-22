@@ -292,7 +292,7 @@ OpenAPI draft: [document-registry-service.v1.yaml](openapi/document-registry-ser
 | 13. NFR | [06.16](16-nfr-verification-matrix.md); параметры, не установленные для прототипа, явно отмечены там |
 | 14. Тесты | DOC-01–DOC-104 в [06.19](19-core-service-test-cases.md) и [06.24](24-remaining-service-test-cases.md); [06.34](34-api-event-data-verification-plan.md) |
 | 15. Трассировка FR/AC → API/event → data → test | [06.31](31-fr-technical-traceability-matrix.md); [06.34](34-api-event-data-verification-plan.md) |
-| 16. Открытые вопросы и блокирующий статус | [06.23](23-development-readiness-assessment.md); настоящий документ |
+| 16. Открытые вопросы и блокирующий статус | [Реестр открытых вопросов](../project-management/04-open-questions/README.md); [статус проекта](../project-management/01-project-status/README.md); настоящий документ |
 
 Таблица является навигационной трассировкой стандарта, а не дублирующей копией требований. При изменении нормативного источника обновляется соответствующая ссылка/содержание настоящей спецификации.
 
