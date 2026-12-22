@@ -34,9 +34,9 @@
 
 | ID | Согласованное правило |
 |---|---|
-| UM-09-01 | WorkResult и Acceptance разделяются; решение приёмки относится к конкретной версии, объёму и договорному основанию. |
-| UM-09-02 | Частичная приёмка допустима только при прямом договорном основании; совокупный принятый объём контролируется авторитетно. |
-| UM-09-03 | Технический выпуск, прибытие, передача, взвешивание и установка обновления не равны юридической приёмке автоматически. |
+| UM-09-01 | [Требования к самостоятельности и основанию решения о приёмке](../../../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/04-upravlenie-dogovorami/08-priyomka-po-dogovoru.md#w479). |
+| UM-09-02 | [Требования к частичной приёмке и контролю принятого объёма](../../../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/04-upravlenie-dogovorami/08-priyomka-po-dogovoru.md#w479). |
+| UM-09-03 | [Требования к разграничению исполнения и юридической приёмки](../../../../01-task-statement/05-platform-functionality/02-obshchie-funktsionalnye-vozmozhnosti/04-upravlenie-dogovorami/08-priyomka-po-dogovoru.md#w479). |
 
 ## 10. Финансовые расчёты
 
