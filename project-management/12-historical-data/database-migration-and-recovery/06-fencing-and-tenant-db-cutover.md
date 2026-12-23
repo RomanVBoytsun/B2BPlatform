@@ -1,20 +1,21 @@
 # Fencing и переключение Tenant DB
 
-Область адаптации: ключ размещения «организация × микросервис» модели Б3.
+**Граница применимости:** проектный кандидат, не действующее решение прототипа. `placement_key` означает пару `(organization_id, service_id)`, а не идентификатор тенанта; Tenant DB в описании означает БД конкретной пары. Жизненный цикл организации/тенанта остаётся отдельным от размещения. Каталог принадлежит Tenant Lifecycle Service. Отдельная LOGIN identity на эпоху, WriteGuard, выдача credentials, управление пулами и offline/online перенос требуют проверки совместимости с ADR-127/135/136 и PgBouncer session pooling; они не заменяют действующую runtime-роль на микросервис. Численные RTO/RPO и критерии PoC — кандидаты, не утверждённые показатели. Для восстановления проверить применимость pgBackRest и WAL/PITR.
+
 
 **Область:** логическая модель Prototype и обязательные инварианты MVP/Production.
 
 **Граница:** документ фиксирует механизм защиты от устаревшего писателя и безопасную последовательность cutover. Он не утверждает, что PostgreSQL guard, триггеры, роли, Resolver или процедура переноса реализованы. Числовые тайм-ауты, продуктовые средства и эксплуатационные параметры требуют отдельного PoC.
 
-Нормативные документы: [перенос Tenant DB и восстановление](08-tenant-db-migration-and-recovery.md), [Tenant Placement Registry](05-tenant-placement-registry.md), матрица Service Identity и PostgreSQL roles, [жизненный цикл tenant-bound credentials](credential-revocation-and-cutover.md), изоляция БД и Tenant DB Resolver, VT-36.
+Связанные проектные материалы: [перенос Tenant DB и восстановление](08-tenant-db-migration-and-recovery.md), [Tenant Placement Registry](05-tenant-placement-registry.md), матрица Service Identity и PostgreSQL roles, [жизненный цикл tenant-bound credentials](credential-revocation-and-cutover.md), изоляция БД и Tenant DB Resolver, VT-36.
 
 ## 1. Цель и ключевой инвариант
 
-После завершения cutover старый DB target не должен принимать бизнес-записи для tenant_id даже если старый экземпляр приложения не получил событие о переносе, процесс продолжает работать, PostgreSQL-соединение осталось открытым, credential находится в памяти процесса, connection pool не был инвалидирован или запрос поступил по устаревшей placement_version.
+После завершения cutover старый DB target не должен принимать бизнес-записи для placement_key даже если старый экземпляр приложения не получил событие о переносе, процесс продолжает работать, PostgreSQL-соединение осталось открытым, credential находится в памяти процесса, connection pool не был инвалидирован или запрос поступил по устаревшей placement_version.
 
-**Ключевой инвариант:** в каждый момент существует не более одного DB target, который способен принять авторитетную бизнес-запись для данного tenant_id. При неопределённости запись запрещается в обоих target до восстановления однозначного состояния.
+**Ключевой инвариант:** в каждый момент существует не более одного DB target, который способен принять авторитетную бизнес-запись для данного placement_key. При неопределённости запись запрещается в обоих target до восстановления однозначного состояния.
 
-Fencing не должен зависеть только от добровольного поведения Tenant Business API, Resolver, брокера событий или процесса ротации секретов. Последний рубеж отказа должен находиться внутри каждой Tenant DB.
+Fencing не должен зависеть только от добровольного поведения предметный микросервис, Resolver, брокера событий или процесса ротации секретов. Последний рубеж отказа должен находиться внутри каждой Tenant DB.
 
 ## 2. Выбранная логическая модель
 
@@ -35,8 +36,8 @@ Fencing не должен зависеть только от доброволь�
 
 | Объект | Назначение |
 |---|---|
-| TenantWriteFence | Одна авторитетная запись: tenant_id, active_epoch, active_writer_login, write_enabled, migration_operation_id |
-| TenantWriterIdentity | Реестр LOGIN identities: login identity, tenant_id, db_target_id, fencing_epoch, DB role profile, credential version/status |
+| TenantWriteFence | Одна авторитетная запись: placement_key, active_epoch, active_writer_login, write_enabled, migration_operation_id |
+| TenantWriterIdentity | Реестр LOGIN identities: login identity, placement_key, db_target_id, fencing_epoch, DB role profile, credential version/status |
 | WriteGuard function | Проверка текущей сессии и блокировка от гонки с cutover |
 | WriteGuard triggers | Обязательная проверка для всех бизнес-операций изменения данных |
 
@@ -44,12 +45,12 @@ Fencing не должен зависеть только от доброволь�
 
 ### 3.2 Идентификация писателя
 
-- Для каждого tenant_id, db_target_id и fencing_epoch создаётся отдельная LOGIN identity.
+- Для каждого placement_key, db_target_id и fencing_epoch создаётся отдельная LOGIN identity.
 - На уровне PostgreSQL instance/cluster LOGIN identity получает CONNECT только к назначенной Tenant DB; CONNECT к другим логическим БД не выдаётся. Если DB target находится в другом кластере, identity создаётся в пределах соответствующего кластера.
-- Идентификатор LOGIN identity уникален на уровне PostgreSQL instance/cluster и связан с tenant_id, db_target_id, fencing_epoch, service identity и role profile; повторное использование старой identity запрещено. Это учитывает, что PostgreSQL roles создаются на уровне кластера, а не отдельной database.
+- Идентификатор LOGIN identity уникален на уровне PostgreSQL instance/cluster и связан с placement_key, db_target_id, fencing_epoch, service identity и role profile; повторное использование старой identity запрещено. Это учитывает, что PostgreSQL roles создаются на уровне кластера, а не отдельной database.
 - PostgreSQL session_user используется как идентификатор аутентифицированной LOGIN identity. SET ROLE не меняет session_user.
-- Пользовательские GUC, переданные параметры tenant_id, fencing_epoch, application_name и другие значения сессии не считаются доказательством полномочий: клиент может их подменить.
-- Таблица TenantWriterIdentity связывает session_user с tenant_id, db_target_id, fencing_epoch и разрешённым DB role profile.
+- Пользовательские GUC, переданные параметры placement_key, fencing_epoch, application_name и другие значения сессии не считаются доказательством полномочий: клиент может их подменить.
+- Таблица TenantWriterIdentity связывает session_user с placement_key, db_target_id, fencing_epoch и разрешённым DB role profile.
 - Запись разрешается только если identity совпадает с active_writer_login и её эпоха совпадает с TenantWriteFence.active_epoch.
 
 ### 3.3 Проверка каждой записи и блокировка гонки
@@ -58,7 +59,7 @@ Fencing не должен зависеть только от доброволь�
 1. получить блокировку строки TenantWriteFence, совместимую с чтением и конфликтующую с переключением/обновлением fence;
 2. прочитать актуальное состояние fence;
 3. проверить write_enabled = true;
-4. проверить совпадение session_user, tenant_id и fencing_epoch с активной writer identity;
+4. проверить совпадение session_user, placement_key и fencing_epoch с активной writer identity;
 5. отклонить операцию при любом несовпадении или неопределённости.
 
 Рекомендуемый логический шаблон — проверка через защищённую функцию и блокировку строки fence на время транзакции (например, SELECT FOR SHARE), а переключение выполняется транзакцией, изменяющей ту же строку. Cutover update получает конфликтующую блокировку и ждёт завершения всех транзакций, которые уже прошли guard. После commit переключения новые операции старой identity видят отключённый fence/новую эпоху и отклоняются.
@@ -84,7 +85,7 @@ WriteGuard function:
 - принадлежит NOLOGIN owner role;
 - не даёт runtime identity прав на guard tables;
 - при использовании SECURITY DEFINER имеет фиксированный безопасный search_path, квалифицированные имена объектов и минимальные привилегии;
-- не принимает от клиента роль, tenant_id или epoch как доверенный аргумент;
+- не принимает от клиента роль, placement_key или epoch как доверенный аргумент;
 - использует аутентифицированную session_user;
 - не допускает отключения или подмены триггеров runtime identity.
 
@@ -111,16 +112,16 @@ WriteGuard function:
 
 1. Создать migration_operation_id и проверить отсутствие конкурирующей миграции.
 2. Подготовить целевую Tenant DB, инфраструктурные зависимости, совместимую схему и служебные роли. Перенос данных и полная проверка целостности выполняются после source fence по [протоколу переноса Tenant DB](08-tenant-db-migration-and-recovery.md).
-3. Создать LOGIN identity для tenant_id/E+1 и запись TenantWriterIdentity на target; оставить её неактивной.
+3. Создать LOGIN identity для placement_key/E+1 и запись TenantWriterIdentity на target; оставить её неактивной.
 4. Установить на target write_enabled = false.
 5. Убедиться, что target не доступен для бизнес-записи через Resolver и не выдаёт рабочие credentials.
 6. Исходный target остаётся единственным writer эпохи E.
 
 ### Фаза 1 — freeze и drain
 
-1. Tenant Lifecycle переводит migration operation в CutoverInProgress и запрещает приём новых бизнес-команд записи для tenant_id.
+1. Tenant Lifecycle переводит migration operation в CutoverInProgress и запрещает приём новых бизнес-команд записи для placement_key.
 2. Resolver/Command Admission прекращает выдавать новые write permissions для старой placement revision.
-3. Очереди команд для tenant_id приостанавливаются или удерживаются без выполнения; повторы остаются идемпотентными.
+3. Очереди команд для placement_key приостанавливаются или удерживаются без выполнения; повторы остаются идемпотентными.
 4. Connection Pool Manager прекращает выдачу новых соединений для записи и выполняет drain активных транзакций.
 5. Проверяется завершение/отмена активных транзакций; неопределённые бизнес-эффекты сверяются.
 
@@ -207,7 +208,7 @@ Online Copy + CDC (начальная копия и поток изменени�
 
 ## 9. Требования к конкурентности и отказам
 
-- Одновременно допускается только одна migration operation для tenant_id; обеспечивается уникальным активным lock/lease в Tenant Lifecycle с CAS по placement_version.
+- Одновременно допускается только одна migration operation для placement_key; обеспечивается уникальным активным lock/lease в Tenant Lifecycle с CAS по placement_version.
 - Все изменения registry условны относительно ожидаемых placement_version и fencing_epoch.
 - Все записи Tenant DB проходят DB-side guard.
 - WriteGuard удерживает блокировку строки fence до завершения транзакции.
@@ -222,7 +223,7 @@ Online Copy + CDC (начальная копия и поток изменени�
 
 DB-side guard защищает от устаревших/неавторизованных runtime writers при условии, что runtime identity не имеет административных полномочий.
 
-Он не защищает от PostgreSQL superuser или владельца хоста, намеренно отключившего guard; компрометации DB_OWNER/DBA_ADMIN; ошибки в trigger coverage или миграции, оставившей writable table без guard; компрометации активной Tenant Business workload, имеющей право запрашивать credentials активного tenant scope; отката/восстановления БД без сверки fencing state.
+Он не защищает от PostgreSQL superuser или владельца хоста, намеренно отключившего guard; компрометации DB_OWNER/DBA_ADMIN; ошибки в trigger coverage или миграции, оставившей writable table без guard; компрометации активной предметный микросервис, имеющей право запрашивать credentials активного tenant scope; отката/восстановления БД без сверки fencing state.
 
 Эти риски закрываются раздельными DBA identities, SOD, аудитом, ограничением доступа к инфраструктуре, проверками миграций, резервированием и отдельной моделью угроз. Не заявлять абсолютную защиту от привилегированного администратора СУБД.
 

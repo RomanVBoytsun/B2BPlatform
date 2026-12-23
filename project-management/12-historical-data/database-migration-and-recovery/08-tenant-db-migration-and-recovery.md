@@ -1,12 +1,13 @@
 # Перенос Tenant DB, синхронизация, cutover и восстановление
 
-Область адаптации: ключ размещения «организация × микросервис» модели Б3.
+**Граница применимости:** проектный кандидат, не действующее решение прототипа. `placement_key` означает пару `(organization_id, service_id)`, а не идентификатор тенанта; Tenant DB в описании означает БД конкретной пары. Жизненный цикл организации/тенанта остаётся отдельным от размещения. Каталог принадлежит Tenant Lifecycle Service. Отдельная LOGIN identity на эпоху, WriteGuard, выдача credentials, управление пулами и offline/online перенос требуют проверки совместимости с ADR-127/135/136 и PgBouncer session pooling; они не заменяют действующую runtime-роль на микросервис. Численные RTO/RPO и критерии PoC — кандидаты, не утверждённые показатели. Для восстановления проверить применимость pgBackRest и WAL/PITR.
+
 
 **Область:** перемещение действующей Tenant DB между зарегистрированными DB targets; Prototype, MVP и Production.
 
 **Граница:** документ описывает перенос физического размещения Tenant DB. Он не заменяет миграции схемы, восстановление после аварии, реактивацию Terminated или удаление Decommissioned. Конкретный инструмент, CDC-продукт, физическая топология, расписания, пропускная способность и числовые окна простоя не утверждаются.
 
-Нормативные документы: [Tenant Placement Registry](05-tenant-placement-registry.md), [Tenant Placement API и согласованность](07-tenant-placement-api-and-consistency.md), [Fencing и переключение Tenant DB](06-fencing-and-tenant-db-cutover.md), Workload Identity, TD-05 / TL-T03, PoC-4/5, PoC-FENCE-01.
+Связанные проектные материалы: [Tenant Placement Registry](05-tenant-placement-registry.md), [Tenant Placement API и согласованность](07-tenant-placement-api-and-consistency.md), [Fencing и переключение Tenant DB](06-fencing-and-tenant-db-cutover.md), Workload Identity, TD-05 / TL-T03, PoC-4/5, PoC-FENCE-01.
 
 ## 1. Разделение операций
 
@@ -15,10 +16,10 @@
 | Процесс | Что меняется | Основание | Результат |
 |---|---|---|---|
 | Schema Migration (миграция схемы) | Структура одной или нескольких БД: таблицы, ограничения, индексы, функции | Версия приложения/схемы | Та же Tenant DB и тот же DB target, новая schema_version |
-| Tenant DB Placement Migration (перенос размещения) | Физический DB target конкретного tenant_id | Rebalance, изменение инфраструктуры, ёмкости или отказового домена | Тот же tenant_id и бизнес-данные, новый db_target_id, placement_version и fencing_epoch |
-| Tenant DB Recovery (восстановление) | Восстановление данных действующего тенанта из backup/PITR/реплики | Авария, повреждение или потеря доступности/данных | Возвращение действующего tenant_id в обслуживание после Recovery Gate |
+| Tenant DB Placement Migration (перенос размещения) | Физический DB target конкретного placement_key | Rebalance, изменение инфраструктуры, ёмкости или отказового домена | Тот же placement_key и бизнес-данные, новый db_target_id, placement_version и fencing_epoch |
+| Tenant DB Recovery (восстановление) | Восстановление данных действующего тенанта из backup/PITR/реплики | Авария, повреждение или потеря доступности/данных | Возвращение действующего placement_key в обслуживание после Recovery Gate |
 
-Перенос размещения не создаёт новый tenant_id, не меняет юридический статус договора и не активирует Terminated тенанта. Реактивация после Terminated использует прежний tenant_id и свои RA/Activation Gates. После Decommissioned повторное подключение создаёт новый tenant_id по CT-001/TD-05.
+Перенос размещения не создаёт новый placement_key, не меняет юридический статус договора и не активирует Terminated тенанта. Реактивация после Terminated использует прежний placement_key и свои RA/Activation Gates. После Decommissioned повторное подключение создаёт новый placement_key по CT-001/TD-05.
 
 Schema Migration может выполняться отдельно до или после переноса по совместимой версии приложения. Нельзя незаметно смешивать обновление схемы и смену DB target в одной операции: при необходимости оба процесса связываются общей операцией с отдельными checkpoint и доказательствами.
 
@@ -75,7 +76,7 @@ Schema Migration может выполняться отдельно до или 
 
 Нельзя начинать перенос только потому, что target доступен или Registry API вернул db_target_id.
 
-## 4. Offline Consistent Copy — обязательная последовательность Prototype
+## 4. Offline Consistent Copy — кандидат последовательности
 
 Пусть source placement имеет P/E, target получает P+1/E+1.
 
@@ -90,14 +91,14 @@ Schema Migration может выполняться отдельно до или 
 ### Фаза B — Freeze и drain
 
 1. Tenant Lifecycle/Command Admission переводит операцию в CutoverInProgress и прекращает приём новых бизнес-команд записи.
-2. Очереди и фоновые задания для tenant_id приостанавливаются; команды удерживаются или завершаются по идемпотентному протоколу.
+2. Очереди и фоновые задания для placement_key приостанавливаются; команды удерживаются или завершаются по идемпотентному протоколу.
 3. Connection Pool Manager прекращает выдачу новых write connections.
 4. Активные бизнес-транзакции завершаются или контролируемо отменяются; неопределённые эффекты сверяются.
 5. Проверяется отсутствие новых приложенческих write transactions.
 
 ### Фаза C — Source fence
 
-1. На source DB выполняется DB-side fencing по [нормативному протоколу](06-fencing-and-tenant-db-cutover.md).
+1. На source DB выполняется DB-side fencing по [предлагаемому протоколу](06-fencing-and-tenant-db-cutover.md).
 2. Блокировка fence ждёт транзакции, прошедшие WriteGuard.
 3. В одной транзакции source guard переводится в write_enabled=false и fencing_epoch=E+1.
 4. После commit блокируется старая LOGIN identity и прекращаются её оставшиеся сессии.
@@ -133,11 +134,11 @@ Schema Migration может выполняться отдельно до или 
 
 ### Фаза F — Publish, activate и resume
 
-1. Platform Management API выполняет CAS по ожидаемой паре P/E и operation_id; конфликт приводит к остановке и сверке.
+1. Tenant Lifecycle Service выполняет CAS по ожидаемой паре P/E и operation_id; конфликт приводит к остановке и сверке.
 2. Registry публикует target_db_target_id, placement_version=P+1, fencing_epoch=E+1 и промежуточное состояние CutoverInProgress/TargetPendingActivation.
 3. Target DB активирует WriteGuard только для новой LOGIN identity эпохи E+1.
 4. Проверяется успешное подключение новой identity к target и отказ старой identity на source.
-5. Resolver и Credential Issuer подтверждают новый placement; старые пулы инвалидируются, новые создаются с ключом tenant_id/P+1/E+1/target/credential version.
+5. Resolver и Credential Issuer подтверждают новый placement; старые пулы инвалидируются, новые создаются с ключом placement_key/P+1/E+1/target/credential version.
 6. Registry переводится в Active/ActiveOnTarget только после подтверждения единственного writer.
 7. Выполняется smoke test чтения и контролируемой тестовой записи с проверяемым бизнес-эффектом.
 8. Снимается freeze и возобновляются очереди/бизнес-команды.
@@ -169,7 +170,7 @@ Online-режим использует тот же Migration Gate и тот же
 
 Для каждой Tenant DB должны быть доступны:
 - идентифицируемые backup sets и manifest;
-- проверяемая связь backup с tenant_id, db_target_id, placement_version и schema_version;
+- проверяемая связь backup с placement_key, db_target_id, placement_version и schema_version;
 - защищённое хранение и ограниченный доступ;
 - контроль целостности backup;
 - отдельный restore workflow, не открывающий восстановленную БД автоматически;
@@ -180,7 +181,7 @@ Backup одной Tenant DB не должен включать хозяйств�
 ### 6.2 Recovery Gate
 
 Восстановленная БД остаётся изолированной до подтверждения:
-1. tenant_id и исходного авторитетного placement;
+1. placement_key и исходного авторитетного placement;
 2. выбранной точки восстановления и фактического RPO;
 3. schema_version и совместимости с приложением;
 4. целостности данных и бизнес-инвариантов;
@@ -190,11 +191,11 @@ Backup одной Tenant DB не должен включать хозяйств�
 8. выдачи новой LOGIN identity и нового DB-side fence;
 9. Registry CAS и подтверждения единственного writer.
 
-Restore не должен возвращать старые credentials, старую fencing_epoch или отозванные полномочия в рабочее состояние. Recovery может восстановить прежний tenant_id, но не восстанавливает автоматически бизнес-доступ.
+Restore не должен возвращать старые credentials, старую fencing_epoch или отозванные полномочия в рабочее состояние. Recovery может восстановить прежний placement_key, но не восстанавливает автоматически бизнес-доступ.
 
 ### 6.3 RTO/RPO
 
-Сохраняются действующие исходные критерии PoC-5: **RTO ≤ 4 часа, RPO ≤ 1 час** для восстановления действующего тенанта. Это исходные критерии требований, а не измеренные результаты и не автоматически утверждённые показатели миграции размещения.
+Исторические исходные кандидаты критериев PoC-5: **RTO ≤ 4 часа, RPO ≤ 1 час** для восстановления действующего тенанта. Это исходные критерии требований, а не измеренные результаты и не автоматически утверждённые показатели миграции размещения.
 
 Для контролируемого offline placement migration после source fence ожидается перенос всех подтверждённых source commits без потери; фактическое окно недоступности измеряется отдельно, численный порог пока не установлен. RTO/RPO disaster recovery не подменяют допустимое окно cutover.
 
@@ -237,7 +238,7 @@ Restore не должен возвращать старые credentials, ста�
 6. Неподтверждённая целостность означает изоляцию и запрет активации.
 7. Schema migration, placement migration, disaster recovery, reactivation и decommissioning остаются разными операциями.
 8. Неизвестный результат не считается успехом; автоматическое переключение на source/target запрещено.
-9. Данные другого tenant_id не включаются в backup/restore/copy операции.
+9. Данные другого placement_key не включаются в backup/restore/copy операции.
 10. Все действия выполняются по least privilege и аудируются без записи секретов.
 
 ## 10. Открытые технологические решения

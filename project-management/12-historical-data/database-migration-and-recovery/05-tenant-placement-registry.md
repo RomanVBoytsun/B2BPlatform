@@ -1,18 +1,19 @@
 # Tenant Placement Registry — реестр размещения тенантов
 
-Область адаптации: ключ размещения «организация × микросервис» модели Б3.
+**Граница применимости:** проектный кандидат, не действующее решение прототипа. `placement_key` означает пару `(organization_id, service_id)`, а не идентификатор тенанта; Tenant DB в описании означает БД конкретной пары. Жизненный цикл организации/тенанта остаётся отдельным от размещения. Каталог принадлежит Tenant Lifecycle Service. Отдельная LOGIN identity на эпоху, WriteGuard, выдача credentials, управление пулами и offline/online перенос требуют проверки совместимости с ADR-127/135/136 и PgBouncer session pooling; они не заменяют действующую runtime-роль на микросервис. Численные RTO/RPO и критерии PoC — кандидаты, не утверждённые показатели. Для восстановления проверить применимость pgBackRest и WAL/PITR.
+
 
 **Область:** логическая модель Prototype и обязательные принципы для MVP/Production.
 
 **Граница:** документ определяет назначение реестра, модель записи размещения, версии, состояния и протокол переноса. Он не задаёт физические таблицы/индексы, конкретный API, протокол репликации, инструмент миграции, числовые TTL/RPO/RTO или физическую топологию Production. Реализация и испытания не подтверждены.
 
-Нормативные документы: [перенос Tenant DB и восстановление](08-tenant-db-migration-and-recovery.md), [API, модель данных и конкурентное управление Tenant Placement](07-tenant-placement-api-and-consistency.md), [Fencing и переключение Tenant DB](06-fencing-and-tenant-db-cutover.md), жизненный цикл тенанта, TD-05 — подключение и реактивация, владение данными, изоляция БД и Tenant DB Resolver, [жизненный цикл tenant-bound credentials](credential-revocation-and-cutover.md), VT-36.
+Связанные проектные материалы: [перенос Tenant DB и восстановление](08-tenant-db-migration-and-recovery.md), [API, модель данных и конкурентное управление Tenant Placement](07-tenant-placement-api-and-consistency.md), [Fencing и переключение Tenant DB](06-fencing-and-tenant-db-cutover.md), жизненный цикл тенанта, TD-05 — подключение и реактивация, владение данными, изоляция БД и Tenant DB Resolver, [жизненный цикл tenant-bound credentials](credential-revocation-and-cutover.md), VT-36.
 
 ## 1. Назначение и граница ответственности
 
 Tenant Placement Registry (реестр размещения тенантов) — авторитетная часть Tenant Lifecycle в Control Plane. Он отвечает за единственное актуальное соответствие:
 
-**tenant_id → DB target + placement_version + placement_state**
+**placement_key → DB target + placement_version + placement_state**
 
 Реестр определяет, где находится рабочая Tenant DB конкретного тенанта и какая версия размещения разрешена для подключения/записи. Сам физический перенос, backup/restore, CDC и сверка данных выполняются по [модели переноса Tenant DB и восстановления](08-tenant-db-migration-and-recovery.md), а не самим Registry.
 
@@ -22,7 +23,7 @@ Tenant Placement Registry (реестр размещения тенантов) �
 - не хранит DB passwords, connection strings или экспортируемые секреты;
 - не подменяет Tenant Lifecycle и юридическое основание существования тенанта;
 - не является каталогом произвольных PostgreSQL endpoints;
-- не предоставляет Tenant Business прямого доступа к Central Owner DB.
+- не предоставляет предметный микросервис прямого доступа к Central Owner DB.
 
 Tenant DB Resolver получает размещение через Tenant Lifecycle API/контракт. Resolver не читает таблицы Central Owner DB напрямую.
 
@@ -40,7 +41,7 @@ Tenant DB Resolver получает размещение через Tenant Lifec
 
 Изменение размещения само по себе не активирует, не приостанавливает и не прекращает тенант. Активный тенант может проходить управляемый перенос, сохраняя Tenant Lifecycle state. При этом на период cutover запись может быть временно приостановлена технической политикой.
 
-**Decommissioned** не является состоянием размещения. После Decommissioned старый tenant_id не реактивируется; повторное подключение создаёт новый tenant_id и новую Tenant DB по правилам TD-05/CT-001.
+**Decommissioned** не является состоянием размещения. После Decommissioned старый placement_key не реактивируется; повторное подключение создаёт новый placement_key и новую Tenant DB по правилам TD-05/CT-001.
 
 ## 3. Каталог DB targets и запись размещения
 
@@ -62,13 +63,13 @@ DB target создаётся и изменяется только доверен
 
 ### 3.2 Авторитетная запись Placement
 
-Для каждого tenant_id существует одна актуальная запись размещения и неизменяемая история её версий. Логическая модель агрегата, PlacementOperation, TenantPlacementHistory, DB Target Catalog и API приведена в [модели API и согласованности Tenant Placement](07-tenant-placement-api-and-consistency.md).
+Для каждого placement_key существует одна актуальная запись размещения и неизменяемая история её версий. Логическая модель агрегата, PlacementOperation, TenantPlacementHistory, DB Target Catalog и API приведена в [модели API и согласованности Tenant Placement](07-tenant-placement-api-and-consistency.md).
 
 | Атрибут | Назначение |
 |---|---|
-| tenant_id | Неизменяемый идентификатор тенанта |
+| placement_key | Неизменяемый идентификатор тенанта |
 | placement_id | Идентификатор конкретной записи размещения |
-| placement_version | Монотонно возрастающая версия размещения для tenant_id |
+| placement_version | Монотонно возрастающая версия размещения для placement_key |
 | active_db_target_id | Единственный текущий авторитетный DB target |
 | target_db_target_id | Целевой DB target при переносе; отсутствует вне миграции |
 | placement_state | Состояние процесса размещения |
@@ -84,7 +85,7 @@ DB target создаётся и изменяется только доверен
 
 ### 3.3 Инварианты реестра
 
-1. Для каждого tenant_id существует не более одного текущего активного DB target.
+1. Для каждого placement_key существует не более одного текущего активного DB target.
 2. Одна версия placement неизменяема после публикации; изменение создаёт следующую версию.
 3. placement_version и fencing_epoch не уменьшаются и не переиспользуются.
 4. target_db_target_id не становится активным до успешного прохождения всех Gate переноса.
@@ -92,8 +93,8 @@ DB target создаётся и изменяется только доверен
 6. Двойная запись в исходную и целевую БД как способ синхронизации запрещена, если отдельное решение и доказанная модель согласованности не будут утверждены.
 7. Неизвестное, конфликтующее, отозванное или неподтверждённое размещение означает запрет новой записи.
 8. Удаление записи истории размещения запрещено; исправление выполняется новой версией с сохранением происхождения.
-9. tenant_id никогда не меняется при переносе DB placement.
-10. Новый tenant_id создаётся только для нового экземпляра после Decommissioned по правилам жизненного цикла тенанта.
+9. placement_key никогда не меняется при переносе DB placement.
+10. Новый placement_key создаётся только для нового экземпляра после Decommissioned по правилам жизненного цикла тенанта.
 
 ## 4. Состояния Placement Lifecycle
 
@@ -110,18 +111,18 @@ DB target создаётся и изменяется только доверен
 | ActiveOnTarget | Целевой target назначен единственным активным | Разрешена только в целевой target |
 | RollbackRequired | Переключение не завершено или результат неопределён | Запрещена до установления единственного авторитетного target |
 | Failed | Процесс остановлен с зафиксированной причиной | Согласно подтверждённому состоянию; при неопределённости — запрещена |
-| Retired | Старый DB target выведен из обслуживания для этого tenant_id | Запрещена |
+| Retired | Старый DB target выведен из обслуживания для этого placement_key | Запрещена |
 
 Состояния Placement Lifecycle не заменяют Tenant Lifecycle. Например, Suspended tenant не получает доступ только потому, что его placement находится в Active.
 
 ## 5. Чтение реестра и использование Resolver
 
-1. Tenant Business API проверяет пользовательскую идентичность, TenantState и бизнес-полномочия.
+1. предметный микросервис проверяет пользовательскую идентичность, TenantState и бизнес-полномочия.
 2. Tenant DB Resolver запрашивает Tenant Lifecycle API для подтверждения актуального placement.
-3. API возвращает tenant_id, placement_version, fencing_epoch, db_target_id, placement_state и разрешённый режим доступа.
+3. API возвращает placement_key, placement_version, fencing_epoch, db_target_id, placement_state и разрешённый режим доступа.
 4. Resolver проверяет, что db_target_id зарегистрирован для данной среды.
 5. Secrets Management выдаёт credential по правилам tenant-bound credential lifecycle и только для полученного DB target.
-6. Connection Pool Manager использует пул, изолированный по tenant_id, placement_version, fencing_epoch, db_target_id, service identity и credential version.
+6. Connection Pool Manager использует пул, изолированный по placement_key, placement_version, fencing_epoch, db_target_id, service identity и credential version.
 7. При несовпадении версии, эпохи, tenant scope или DB target соединение не используется.
 8. При смене placement старая версия пула инвалидируется и не может обслуживать новые операции записи.
 
@@ -141,11 +142,11 @@ DB target создаётся и изменяется только доверен
 - старый DB target переводится в режим, исключающий продолжение записи после cutover;
 - при невозможности доказать, что старый writer остановлен, cutover не объявляется завершённым.
 
-Для Prototype принят механизм DB-side write guard и отдельной PostgreSQL LOGIN identity на каждую эпоху. Guard проверяет аутентифицированный session_user и fencing_epoch на каждой операции записи, удерживая блокировку строки fence до завершения транзакции; cutover блокирует эту же строку конфликтующей блокировкой. Подробная последовательность, роли, обработка старых сессий и crash recovery закреплены в [модели Fencing и переключения Tenant DB](06-fencing-and-tenant-db-cutover.md). Точная реализация SQL, полное покрытие объектов, уровни изоляции, HA и производительность подлежат PoC. Само поле fencing_epoch без принудительной DB-side проверки не является защитой.
+В качестве кандидата для будущей проверки рассматривается механизм DB-side write guard и отдельной PostgreSQL LOGIN identity на каждую эпоху. Guard проверяет аутентифицированный session_user и fencing_epoch на каждой операции записи, удерживая блокировку строки fence до завершения транзакции; cutover блокирует эту же строку конфликтующей блокировкой. Подробная последовательность, роли, обработка старых сессий и crash recovery закреплены в [модели Fencing и переключения Tenant DB](06-fencing-and-tenant-db-cutover.md). Точная реализация SQL, полное покрытие объектов, уровни изоляции, HA и производительность подлежат PoC. Само поле fencing_epoch без принудительной DB-side проверки не является защитой.
 
 ## 7. Процесс переноса Tenant DB
 
-Перенос — управляемая операция с единственным авторитетным источником записи. Он не меняет tenant_id, договорное основание, организации и независимые бизнес-права.
+Перенос — управляемая операция с единственным авторитетным источником записи. Он не меняет placement_key, договорное основание, организации и независимые бизнес-права.
 
 ### 7.1 Инициация и подготовка
 
@@ -157,9 +158,9 @@ DB target создаётся и изменяется только доверен
 
 ### 7.2 Копирование и проверка
 
-Нормативная модель: [перенос Tenant DB и восстановление](08-tenant-db-migration-and-recovery.md).
+Связанная проектная модель: [перенос Tenant DB и восстановление](08-tenant-db-migration-and-recovery.md).
 
-- Для Prototype применяется Offline Consistent Copy: сначала freeze/drain и source fence, затем backup/copy fenced source, restore target и полная validation.
+- Для проверки рассматривается Offline Consistent Copy: сначала freeze/drain и source fence, затем backup/copy fenced source, restore target и полная validation.
 - Для будущего Online Copy + CDC initial copy и синхронизация выполняются до freeze; после source fence выполняется финальный catch-up и validation. Этот режим допускается только после отдельного PoC.
 - В обоих режимах target не принимает бизнес-запись до Registry publication и активации новой fencing_epoch.
 - Проверяются schema_version, состав объектов, данные, ограничения, sequences, owners/grants, контрольные суммы и отсутствие данных других tenant.
@@ -168,7 +169,7 @@ DB target создаётся и изменяется только доверен
 
 ### 7.3 Cutover — переключение
 
-Нормативный механизм и точная последовательность: [Fencing и переключение Tenant DB](06-fencing-and-tenant-db-cutover.md) и [модель переноса Tenant DB](08-tenant-db-migration-and-recovery.md).
+Предлагаемый механизм и точная последовательность: [Fencing и переключение Tenant DB](06-fencing-and-tenant-db-cutover.md) и [модель переноса Tenant DB](08-tenant-db-migration-and-recovery.md).
 
 1. Заморозить приём новых бизнес-команд записи и выполнить drain активных транзакций.
 2. На исходной БД подтвердить source fence: write_enabled=false, повышение fencing_epoch и отказ старой LOGIN identity, включая уже открытые сессии.
@@ -181,7 +182,7 @@ Source DB, target DB и Registry не участвуют в общей ACID-тр
 
 ### 7.4 После переключения
 
-- Старые connection pools инвалидируются; новые создаются только для tenant_id, P+1, E+1, target и актуальной credential version.
+- Старые connection pools инвалидируются; новые создаются только для placement_key, P+1, E+1, target и актуальной credential version.
 - Старые credentials и LOGIN identities блокируются/отзываются; уже открытые соединения прекращаются по процедуре fencing.
 - Source остаётся fenced/read-only и не используется как автоматический fallback writer.
 - Source retention и его последующее удаление выполняются отдельной утверждённой процедурой после проверки зависимостей, backup и юридических оснований.
@@ -207,14 +208,14 @@ Source DB, target DB и Registry не участвуют в общей ACID-тр
 
 - Удаление БД и Decommissioned — отдельный процесс Tenant Lifecycle, а не побочный эффект переноса.
 - Пока выполняется миграция, незавершённые операции и обязательные проверки блокируют удаление.
-- До подтверждения фактического вывода ресурсов tenant_id не переводится в Decommissioned.
-- После Decommissioned прежняя рабочая БД не восстанавливается как активная; новый экземпляр получает новый tenant_id и новую БД.
+- До подтверждения фактического вывода ресурсов placement_key не переводится в Decommissioned.
+- После Decommissioned прежняя рабочая БД не восстанавливается как активная; новый экземпляр получает новый placement_key и новую БД.
 - История placement, миграций и аудита сохраняется согласно политике хранения и юридическим основаниям.
 
 ## 10. Аудит и доказательства
 
 Для каждого изменения placement сохраняются:
-- tenant_id, placement_id, placement_version и fencing_epoch;
+- placement_key, placement_id, placement_version и fencing_epoch;
 - исходный и целевой db_target_id;
 - migration_operation_id;
 - инициатор, согласовавшие роли, основание и время UTC;

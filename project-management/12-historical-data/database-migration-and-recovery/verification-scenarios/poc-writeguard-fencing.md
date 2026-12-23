@@ -1,5 +1,7 @@
 # PoC-FENCE-01 — проверка PostgreSQL DB-side WriteGuard и fencing
 
+**Граница применимости:** проектный кандидат, не действующее решение прототипа. `placement_key` означает пару `(organization_id, service_id)`, а не идентификатор тенанта; Tenant DB в описании означает БД конкретной пары. Жизненный цикл организации/тенанта остаётся отдельным от размещения. Каталог принадлежит Tenant Lifecycle Service. Отдельная LOGIN identity на эпоху, WriteGuard, выдача credentials, управление пулами и offline/online перенос требуют проверки совместимости с ADR-127/135/136 и PgBouncer session pooling; они не заменяют действующую runtime-роль на микросервис. Численные RTO/RPO и критерии PoC — кандидаты, не утверждённые показатели. Для восстановления проверить применимость pgBackRest и WAL/PITR.
+
 **Тип:** дополнительный архитектурный PoC (Proof of Concept — проверка концепции).
 
 **Связь:** VT-36-J — fencing и stale writer; модель Fencing и переключения Tenant DB.
@@ -22,7 +24,7 @@
 Минимальный стенд PoC:
 - один изолированный PostgreSQL instance поддерживаемой версии; точная версия фиксируется в протоколе;
 - две отдельные логические БД: Tenant DB Source и Tenant DB Target;
-- синтетический tenant_id и контрольные бизнес-таблицы;
+- синтетический placement_key и контрольные бизнес-таблицы;
 - LOGIN identity для tenant/target/epoch E и отдельная LOGIN identity для epoch E+1;
 - NOLOGIN owner role для служебных объектов guard;
 - ограниченные runtime group roles для DML;
@@ -40,8 +42,8 @@ PoC не требует реального Tenant Lifecycle API, Secrets Managem
 
 | Объект | Минимальные поля / назначение |
 |---|---|
-| TenantWriteFence | tenant_id, db_target_id, active_epoch, active_writer_login, write_enabled, migration_operation_id |
-| TenantWriterIdentity | login_identity, tenant_id, db_target_id, fencing_epoch, role_profile, credential_version, status |
+| TenantWriteFence | placement_key, db_target_id, active_epoch, active_writer_login, write_enabled, migration_operation_id |
+| TenantWriterIdentity | login_identity, placement_key, db_target_id, fencing_epoch, role_profile, credential_version, status |
 | WriteGuard function | Проверяет session_user и актуальное состояние fence; получает блокировку guard row |
 | WriteGuard triggers | Применяются ко всем таблицам, в которые runtime identities могут писать |
 | Guard owner role | NOLOGIN, владеет служебными таблицами и функциями |
@@ -51,7 +53,7 @@ PoC не требует реального Tenant Lifecycle API, Secrets Managem
 
 ### 3.2 Правила идентификации и полномочий
 
-1. PostgreSQL LOGIN identity уникальна на уровне instance/cluster и связана с tenant_id, db_target_id и fencing_epoch.
+1. PostgreSQL LOGIN identity уникальна на уровне instance/cluster и связана с placement_key, db_target_id и fencing_epoch.
 2. LOGIN identity получает CONNECT только к назначенной Tenant DB.
 3. Для разных эпох создаются разные LOGIN identities. Пароль той же роли не переиспользуется как механизм fencing.
 4. Guard использует аутентифицированную session_user; SET ROLE и пользовательские session variables не должны менять результат проверки.
@@ -64,7 +66,7 @@ PoC не требует реального Tenant Lifecycle API, Secrets Managem
 Операция записи проходит WriteGuard внутри той же транзакции, что и бизнес-изменение:
 1. Guard получает блокировку строки TenantWriteFence, совместимую с другими проверками записи и конфликтующую с изменением fence.
 2. Блокировка удерживается до завершения транзакции.
-3. Проверяется write_enabled = true, соответствие session_user активной LOGIN identity, tenant_id, db_target_id и fencing_epoch.
+3. Проверяется write_enabled = true, соответствие session_user активной LOGIN identity, placement_key, db_target_id и fencing_epoch.
 4. Любое несовпадение или невозможность проверки приводит к отказу.
 
 Cutover получает конфликтующую блокировку той же строки, ожидает завершения всех уже допущенных транзакций, отключает запись и повышает эпоху. После commit fence любая новая операция старой identity должна увидеть новое состояние или получить serialization failure; оба результата считаются безопасным отказом.

@@ -1,5 +1,7 @@
 # PoC-MOVE-01 — перенос Tenant DB между DB targets
 
+**Граница применимости:** проектный кандидат, не действующее решение прототипа. `placement_key` означает пару `(organization_id, service_id)`, а не идентификатор тенанта; Tenant DB в описании означает БД конкретной пары. Жизненный цикл организации/тенанта остаётся отдельным от размещения. Каталог принадлежит Tenant Lifecycle Service. Отдельная LOGIN identity на эпоху, WriteGuard, выдача credentials, управление пулами и offline/online перенос требуют проверки совместимости с ADR-127/135/136 и PgBouncer session pooling; они не заменяют действующую runtime-роль на микросервис. Численные RTO/RPO и критерии PoC — кандидаты, не утверждённые показатели. Для восстановления проверить применимость pgBackRest и WAL/PITR.
+
 **Тип:** дополнительный архитектурный PoC (Proof of Concept — проверка концепции).
 
 **Связь:** PoC-4/5, PoC-FENCE-01 и VT-36.
@@ -8,11 +10,11 @@
 
 ## 1. Цель
 
-Подтвердить, что Tenant DB может быть перенесена на другой DB target с сохранением tenant_id и подтверждённых бизнес-данных, без dual-write, межтенантной утечки, активации неподтверждённой копии или одновременного права записи на source и target.
+Подтвердить, что Tenant DB может быть перенесена на другой DB target с сохранением placement_key и подтверждённых бизнес-данных, без dual-write, межтенантной утечки, активации неподтверждённой копии или одновременного права записи на source и target.
 
-## 2. Обязательный профиль Prototype
+## 2. Кандидат базового профиля
 
-Prototype использует Offline Consistent Copy:
+Кандидат базового сценария использует Offline Consistent Copy:
 1. freeze и drain бизнес-записей;
 2. source DB fence;
 3. database-scoped backup/copy;
@@ -38,7 +40,7 @@ Online Copy + CDC не входит в обязательный результа
 | ID | Проверка | Действие | Критерий успеха |
 |---|---|---|---|
 | M01 | Preflight и разрешённый target | Начать перенос на зарегистрированный/незарегистрированный target, проверить environment и tenant scope | Только зарегистрированный и разрешённый target допускается; неизвестный target блокирует операцию |
-| M02 | Offline consistent copy | Выполнить freeze, drain, source fence, DB-scoped backup/restore и target validation | Все подтверждённые source commits присутствуют в target; tenant_id и бизнес-инварианты сохранены |
+| M02 | Offline consistent copy | Выполнить freeze, drain, source fence, DB-scoped backup/restore и target validation | Все подтверждённые source commits присутствуют в target; placement_key и бизнес-инварианты сохранены |
 | M03 | Schema/object completeness | Сверить schema fingerprint, таблицы, индексы, constraints, functions, triggers, partitions, extensions, owners/grants | Нет отсутствующих или неподдерживаемых объектов; target не активируется при расхождении |
 | M04 | Data integrity | Сверить counts, контрольные суммы, ключевые агрегаты, FK/unique constraints и sequence/identity state | Критические данные и инварианты совпадают; все расхождения объяснены и разрешены до активации |
 | M05 | Tenant isolation | Перенести A при наличии B; проверить backup/restore manifests и содержимое target | В копию A не попали данные B; B не изменён и не перенаправлен |
@@ -87,7 +89,7 @@ Online Copy + CDC не входит в обязательный результа
 ## 7. Разделение с другими проверками
 
 - PoC-4 продолжает проверять schema migration, drift detection, частичный сбой и повтор, включая старые схемы Terminated.
-- PoC-5 продолжает проверять backup/restore действующего тенанта и исходные RTO ≤ 4 ч / RPO ≤ 1 ч.
+- PoC-5 продолжает проверять backup/restore действующего тенанта и исторические кандидаты RTO ≤ 4 ч / RPO ≤ 1 ч.
 - PoC-FENCE-01 проверяет DB-side guard и fencing semantics независимо от полного процесса копирования.
 - VT-36 проверяет межконтурную/межтенантную изоляцию и прямую запись; он не считается Passed только на основании этого PoC.
 
