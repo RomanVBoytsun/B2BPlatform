@@ -2,7 +2,7 @@
 
 Документ фиксирует общие архитектурные принципы и кандидаты переиспользования для двух типов договоров Owner Business. Он не заменяет нормативные спецификации CT-014 и CT-015 и не является вторым источником их детальных правил.
 
-[CT-014 — договор ИТ-аутсорсинга](07-it-outsourcing-contract.md) · [CT-015 — сопровождение продуктов 1С](08-onec-support-contract.md) · [Общая договорная модель](14-unified-contract-model.md) · [Применимость по типам](15-unified-model-applicability.md)
+[CT-014 — договор ИТ-аутсорсинга](07-it-outsourcing-contract.md) · [CT-015 — сопровождение продуктов 1С](08-onec-support-contract.md) · [Общая договорная модель](../../../08-future-stage-inputs/09-architecture-and-services.md) · [Применимость по типам](15-unified-model-applicability.md)
 
 ![Общие кандидаты](../images/owner-business-ct014-ct015.svg)
 
