@@ -10,7 +10,6 @@
 - [Договоры ремонта и обслуживания — CT-004 / CT-008](contract-model/11-wagon-maintenance-contract-group.md).
 - [Договоры управления вагонным парком — CT-006 / CT-007 / CT-013 / CT-009](contract-model/12-wagon-fleet-contract-group.md).
 - [Договоры отстоя и выбытия подвижного состава — CT-005 / CT-010 / CT-011](contract-model/13-wagon-storage-disposal-contract-group.md).
-- [Общие хозяйственные возможности договоров](contract-model/14-unified-contract-model.md).
 - [Матрица применимости общих возможностей — CT-002–015](contract-model/15-unified-model-applicability.md).
 - [Сквозная матрица договорной модели CT-002–015](contract-model/16-cross-contract-domain-matrix.md).
 
@@ -23,7 +22,6 @@
 - [Contract Management — межконтекстные контракты](contexts/contract-management/context-contracts.md).
 - [Contract Management — владение данными, транзакции и безопасность](contexts/contract-management/data-ownership.md).
 - [Contract Management — доменная модель](contexts/contract-management/domain-model.md).
-- [Contract Management — оценка сервисной границы](contexts/contract-management/service-boundary-assessment.md).
 
 ### it-outsourcing
 
