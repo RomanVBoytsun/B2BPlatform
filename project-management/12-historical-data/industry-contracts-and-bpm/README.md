@@ -2,7 +2,6 @@
 
 ## Отраслевые договорные модели
 
-- [Каталог хозяйственных договоров CT-002–015](contract-model/02-industry-contract-types.md).
 - [CT-014 — договор ИТ-аутсорсинга](contract-model/07-it-outsourcing-contract.md).
 - [CT-015 — договор сопровождения продуктов на платформе 1С](contract-model/08-onec-support-contract.md).
 - [Owner Business — совместная модель CT-014 и CT-015](contract-model/09-owner-business-common-model.md).
@@ -10,8 +9,6 @@
 - [Договоры ремонта и обслуживания — CT-004 / CT-008](contract-model/11-wagon-maintenance-contract-group.md).
 - [Договоры управления вагонным парком — CT-006 / CT-007 / CT-013 / CT-009](contract-model/12-wagon-fleet-contract-group.md).
 - [Договоры отстоя и выбытия подвижного состава — CT-005 / CT-010 / CT-011](contract-model/13-wagon-storage-disposal-contract-group.md).
-- [Матрица применимости общих возможностей — CT-002–015](contract-model/15-unified-model-applicability.md).
-- [Сквозная матрица договорной модели CT-002–015](contract-model/16-cross-contract-domain-matrix.md).
 
 ## Доменные контексты
 
