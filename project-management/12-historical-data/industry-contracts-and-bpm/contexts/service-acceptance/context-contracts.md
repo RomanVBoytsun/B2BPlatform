@@ -1,5 +1,7 @@
 # DP-12 Service Acceptance — межконтекстные контракты
 
+DP-12 — кандидат предметной модели, не утверждённый микросервис. TX-06 охватывает только локальную атомарность у владельца приёмки. Общая транзакция с Contract Service или внешним владельцем полномочий не предполагается; проверка версий, Authorization Commit Confirmation и защита revoke-vs-commit требуют отдельного межсервисного решения и испытаний. Упоминания локальной блокировки внешних фактов ниже применимы только при доказанной общей границе владения.
+
 Логические контракты CT-014. Схемы API/event, транспорт и ACL требуют детализации.
 
 | ID | Источник → получатель | Контракт | Семантика и ограничения |
@@ -20,7 +22,7 @@
 | SA-AUTH-01 | DP-01 Identity & Employment → DP-12 | Активность конкретного Employment и соответствие person/account/organization на версии источника | Только кадровое основание; не подтверждает юридическое представительство или Grant |
 | SA-AUTH-02 | DP-02 Authority & Access → DP-12 | Конкретная версия Authority Decision/IAD/Root Authority и статус проверки применимых доказательств | Только если требуется применимой acceptance/representation policy; внешняя МЧД подтверждается по freshness policy и не получает гарантию отсутствия неизвестного будущего события |
 | CA-08 | DP-06 Contract Access → DP-12 | Активный EmployeeGrant/GrantGeneration для конкретного subject/action/object/scope | Только индивидуальный Grant; не подтверждает Employment, Authority Decision, Permission или Entitlement |
-| Local check | DP-09 Contract Management / Owner Business DB → DP-12 | ContractVersion, Position, Entitlement и Acceptance Terms | Проверка и блокировка версии в той же локальной транзакции Owner Business DB |
+| Local check | DP-09 Contract Management / БД авторитетного владельца приёмки по Б3 → DP-12 | ContractVersion, Position, Entitlement и Acceptance Terms | Проверка у авторитетного владельца договора; локальная блокировка допустима только при доказанной общей границе владения, межсервисный механизм открыт |
 | Local check | CORE-04 → DP-12 | System Role/Permission, Account status | Системное право остаётся отдельным от Employment, Authority и Grant |
 
 **Открытое сопоставление G.2:** Приложение G.2 использует термин IAM для подтверждения администратора/Employment. В архитектуре Keycloak/IAM DB не является источником Person/Employment; для DP-12 источники — DP-01 и CORE-04, а IAM может выступать только серверным фасадом, объединяющим подтверждения. Это требует подтверждения владельцами G/Identity и не должно интерпретироваться как перенос владения Employment в Keycloak.
