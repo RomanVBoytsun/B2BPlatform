@@ -12,14 +12,6 @@
 
 ## Доменные контексты
 
-### contract-management
-
-- [Contract Management — DDD-паспорт](contexts/contract-management/README.md).
-- [Contract Management — команды и события](contexts/contract-management/commands-events.md).
-- [Contract Management — межконтекстные контракты](contexts/contract-management/context-contracts.md).
-- [Contract Management — владение данными, транзакции и безопасность](contexts/contract-management/data-ownership.md).
-- [Contract Management — доменная модель](contexts/contract-management/domain-model.md).
-
 ### it-outsourcing
 
 - [CT-014 — DDD-паспорт](contexts/it-outsourcing/README.md).
