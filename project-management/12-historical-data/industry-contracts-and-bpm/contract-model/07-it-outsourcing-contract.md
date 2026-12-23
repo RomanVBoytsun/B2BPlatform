@@ -103,7 +103,7 @@
 - [Модель состояний](../contexts/it-outsourcing/state-transitions.md).
 - [Транзакции и конкурентные операции](../contexts/it-outsourcing/transactions.md).
 - Полномочия и безопасность.
-- [Оценка сервисных границ](../contexts/it-outsourcing/service-boundary-assessment.md).
+- [Оценка сервисных границ](../../../08-future-stage-inputs/09-architecture-and-services.md).
 - Открытые вопросы проекта.
 
 ## Открытые решения
