@@ -22,8 +22,3 @@
 8. Сохранить проверенный путь rollback/recovery. Средства продвижения, подпись, approval, runner, реестр образов и автоматический rollback выбираются отдельным решением; CI не доказывает факт развёртывания.
 
 Подробности [доверенного выпуска](trusted-deployment.md). Историческая методика допуска — [контроль среды](readiness-and-gates.md).
-
-## Исходники выборки
-
-- `05-deployment/01-deployment-overview/01-deployment-model-p1.md` — SHA-256 `4161688609ee66b8159f5b6f0188d6a5a5d35124539a2c712ac85554de7c9322`.
-- `05-deployment/03-production/01-topology-draft.md` — SHA-256 `d9dfb97150d7ea76cac1a22e5a172fa0521b52d147918e1e1222c9ddd2e27cbf`.

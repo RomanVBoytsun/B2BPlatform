@@ -23,12 +23,3 @@
 ## Доставка статического frontend
 
 Получить исходный commit, toolchain, проверенный build, provenance/SBOM и доверенный SHA256SUMS по отдельному доверенному каналу. Проверить наличие непустого index.html и соответствие файлов переданных checksum; не генерировать эталонный manifest из неизвестных файлов среды. Через доверенный HTTPS проверить корневую страницу, JS/CSS и static assets, клиентскую маршрутизацию, OIDC и применимые API; отдельно проверить запрет административного доступа и запрещённый источник. Сохранить hashes, environment revision, UTC, reviewer, evidence и путь отката. Локальная проверка наличия/хешей не подтверждает весь внешний пользовательский сценарий. Не переносить старый путь dist или названия Gate, не запускать прежние scripts.
-
-## Исходники выборки
-
-- `05-deployment/02-prototype/legacy-reference/05-stage-gate-register.md` — SHA-256 `bd74c84d1c46bff7288b542ca39cba9d15105b5443f9ac2abeeb532c92b6c98c`.
-- `05-deployment/02-prototype/legacy-reference/06-spa-delivery.md` — SHA-256 `b805f39c1bd12f34fbfc709325ccb463197e635ce503dc59edb289de4a42eeb6`.
-- `05-deployment/02-prototype/legacy-reference/07-environment-readiness-checklist.md` — SHA-256 `8247fbbb102bbfa4d4f1ce700101d25590a694f1be9cfb37868851e7c97fb019`.
-- `05-deployment/02-prototype/legacy-reference/03-prototype-installation-plan.md` — SHA-256 `285d1c36dad09eacbe6d276e8d2b653f38708b1b5080b6ee144a4acf36b2922e`.
-- `05-deployment/02-prototype/implementation/scripts/Test-PrototypeGateValidator.ps1` — SHA-256 `561926f42d752a422603d9e6936dee602183233cf6bf1aacfd6cc20c54b0660c`.
-- `05-deployment/02-prototype/implementation/scripts/verify-spa-assets.sh` — SHA-256 `c2f149f429b462b07f38595ae5a82e6d5ae31007cf6027423e7a563a0e8df22d`.

@@ -1,10 +1,10 @@
-# ADR-025 — PostgreSQL HA и отказовые домены
+# Кандидат — PostgreSQL HA и отказовые домены
 
 ## Контекст
 
 Prototype использует один PostgreSQL instance с отдельными логическими БД. Это общий физический, административный и отказовый домен. Production требует отдельного проектирования доступности, восстановления и ограничения радиуса отказа.
 
-## Решение
+## Техническая модель
 
 1. Логическое разделение Central Owner DB, Owner Business DB, IAM DB и Tenant DB сохраняется независимо от физической топологии.
 2. Для Production критичные PostgreSQL clusters проектируются по паттерну единственного Primary, Standby в независимом failure domain, quorum/consensus, failover controller и fencing старого Primary.

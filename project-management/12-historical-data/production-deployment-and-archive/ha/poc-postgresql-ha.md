@@ -4,8 +4,6 @@
 
 **Связь:** [PostgreSQL HA и отказовые домены](postgresql-ha-and-failure-domains.md), PoC-5, PoC-FENCE-01, PoC-MOVE-01.
 
-**Граница:** проверяет выбранную кандидатную HA/backup/DR связку на изолированном стенде. Не изменяет исходные 8 обязательных PoC / 95 сценариев §19–23 и не подтверждает Production SLA до испытаний на целевой инфраструктуре.
-
 ## 1. Цель
 
 Подтвердить:
@@ -104,4 +102,3 @@
 - PoC-FENCE-01 проверяет DB-side WriteGuard и tenant-level stale writer.
 - PoC-MOVE-01 проверяет физический перенос Tenant DB между targets.
 - PoC-HA-01 проверяет кластерную HA, quorum, failover, backup/WAL/PITR и DR. Успех одного PoC не заменяет остальные.
-
