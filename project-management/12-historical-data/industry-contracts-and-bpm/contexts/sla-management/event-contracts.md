@@ -18,7 +18,7 @@ SLA Profile Revision (DP-11) ссылается на ContractVersion/Position и
 | aggregate_type / aggregate_id / aggregate_version | Авторитетный агрегат DP-10 и версия после фиксации события |
 | operation_id / business_operation_id | Идентификаторы команды и бизнес-операции, если применимы |
 | contract_id / contract_version / position_id | Договорное основание; ссылки не заменяют актуальную проверку DP-09 |
-| owner_scope / tenant_id | Хозяйственный контур; tenant_id обязателен для Tenant Business |
+| organization_id / owner_scope | Доверенный организационный контекст; tenant_id при необходимости идентифицирует тенанта, но не заменяет ключ размещения Б3 |
 | subject_type / subject_id | Непосредственный объект события: ServiceRequest, Incident или WorkItem |
 | correlation_id / causation_id | Причинная цепочка, не ключ предметного сопоставления |
 | occurred_at / recorded_at | Предметное UTC-время события и время его фиксации DP-10; хранятся раздельно |
