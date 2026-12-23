@@ -1,6 +1,6 @@
 # DP-12 Service Acceptance — переходы состояний
 
-**Статус:** логическая state model (модель состояний); конкретные Permission, API и тесты — Not Run.
+Логическая модель состояний. Permission, API и критерии испытаний требуют детализации.
 
 ## 1. Acceptance Case
 
