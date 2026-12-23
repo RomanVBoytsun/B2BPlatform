@@ -10,7 +10,6 @@
 - [Безопасный перенос, переключение и восстановление БД](database-migration-and-recovery/README.md) — проверка применимости механизмов к Б3.
 - [Модель угроз, компрометация и аварийное восстановление](security-threats-and-recovery/README.md).
 - [Технологическое доверие и защищённый аудит](technology-enablement-and-protected-audit/README.md) — корень доверия, секреты, ключи, служебные идентичности и независимый аудит.
-- [Исторические предметные вопросы и риски](remaining-domain-and-risk-questions.md) — владение фактами, источники, согласованность, история организаций и безопасность восстановления.
 - [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — идентичность, доступ, версии модулей и конфигурации.
 - [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md).
 - [Профиль адаптеров внешних интеграций](external-integration-adapter-candidate.md).
@@ -31,7 +30,6 @@
 ## 06. Техническое задание
 
 - [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — параметры, форматы, алгоритмы и контракты.
-- [Исторические предметные вопросы и риски](remaining-domain-and-risk-questions.md) — детализация правил, периодичности проверок, защиты данных и восстановления доступа.
 - [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md).
 - [Профиль адаптеров внешних интеграций](external-integration-adapter-candidate.md).
 - [Безопасный перенос, переключение и восстановление БД](database-migration-and-recovery/README.md) — технические контракты и процедуры.
@@ -47,7 +45,6 @@
 - [PoC служебных идентичностей](technology-enablement-and-protected-audit/validation/poc-workload-identity.md).
 - [PoC PostgreSQL HA](production-deployment-and-archive/ha/poc-postgresql-ha.md).
 - [Проверки готовности среды и доказательства](production-deployment-and-archive/readiness-and-gates.md).
-- [Исторические предметные вопросы и риски](remaining-domain-and-risk-questions.md) — конкурентные операции и ошибочная массовая блокировка.
 - [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md) — проверки пагинации и отказов.
 
 ## 08. Разработка и развёртывание
@@ -59,11 +56,9 @@
 - [Промышленная инфраструктура и контролируемый переход](production-deployment-and-archive/production-transition.md).
 - [Промышленное развёртывание, доверенный выпуск и жизненный цикл архивов](production-deployment-and-archive/README.md).
 - [Технологическое доверие, защищённое хранение и промышленный мониторинг](technology-enablement-and-protected-audit/README.md).
-- [Исторические предметные вопросы и риски](remaining-domain-and-risk-questions.md) — юридическая проверка обработки персональных данных до применимого допуска.
 
 ## Управление проектом
 
-- [Исторические предметные вопросы и риски](remaining-domain-and-risk-questions.md) — кандидаты для реестров открытых вопросов и рисков.
 - [Исторические решения по переносу БД](database-migration-and-recovery/historical-decisions.md) — кандидаты для анализа, не действующие ADR.
 - [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — материалы для последующих этапов.
 
