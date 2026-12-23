@@ -186,7 +186,7 @@ Secrets Management принимает запрос только от аутен�
 - SI-S3 — Background Processing: собственная identity Worker и актуальное основание команды.
 - VT-36-F — tenant-bound выдача, ротация и отзыв credentials.
 - PoC-FENCE-01 — DB-side WriteGuard и fencing; использует Workload Identity как предпосылку, но не доказывает её безопасность.
-- Проверки bootstrap, изоляции экземпляров, mTLS, audience/scope, tenant-bound Secrets и отзыва спроектированы в [PoC-WI-01](../validation/poc-workload-identity.md). Его статус Design Ready / Not Run.
+- Проверки bootstrap, изоляции экземпляров, mTLS, audience/scope, tenant-bound Secrets и отзыва спроектированы в [PoC-WI-01](../validation/poc-workload-identity.md).
 
 **Статус технической реализации и эффективности:** Not Verified (Не подтверждено). Архитектурный профиль согласован; продукт и PoC не выбраны/не выполнены.
 
