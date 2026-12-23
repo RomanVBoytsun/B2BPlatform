@@ -2,7 +2,7 @@
 
 Матрица 14 × 15 — классификация применимости разделов, а не физическая модель реализации.
 
-[Общая модель](14-unified-contract-model.md) · [Матрица применимости](15-unified-model-applicability.md) · [Реестр типов](02-industry-contract-types.md)
+[Общая модель](../../../08-future-stage-inputs/09-architecture-and-services.md) · [Матрица применимости](15-unified-model-applicability.md) · [Реестр типов](02-industry-contract-types.md)
 
 ## 1. Матрица 14 типов × 15 разделов
 
