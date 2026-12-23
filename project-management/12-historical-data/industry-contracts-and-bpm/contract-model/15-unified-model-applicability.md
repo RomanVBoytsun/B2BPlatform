@@ -2,7 +2,7 @@
 
 Матрица применимости не означает физического объединения модулей.
 
-[Общая модель](14-unified-contract-model.md) · [Сквозная матрица](16-cross-contract-domain-matrix.md) · [Реестр типов](02-industry-contract-types.md)
+[Общая модель](../../../08-future-stage-inputs/09-architecture-and-services.md) · [Сквозная матрица](16-cross-contract-domain-matrix.md) · [Реестр типов](02-industry-contract-types.md)
 
 ## Легенда
 
