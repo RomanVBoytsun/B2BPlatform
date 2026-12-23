@@ -24,17 +24,6 @@
 - [CT-014 — транзакции и конкурентные операции](contexts/it-outsourcing/transactions.md).
 - [CT-014 — кандидаты специализированных UC](contexts/it-outsourcing/use-cases.md).
 
-### sla-management
-
-- [SLA Management — DP-11: DDD-паспорт](contexts/sla-management/README.md).
-- [SLA Management — команды и события](contexts/sla-management/commands-events.md).
-- [SLA Management — межконтекстные контракты](contexts/sla-management/context-contracts.md).
-- [SLA Management — владение данными, транзакции и безопасность](contexts/sla-management/data-ownership.md).
-- [SLA Management — доменная модель](contexts/sla-management/domain-model.md).
-- [DP-10 → DP-11 — контракт контрольных событий SLA](contexts/sla-management/event-contracts.md).
-- [DP-11 — SLA Pause, Exception, Breach и Escalation](contexts/sla-management/pause-breach-escalation.md).
-- [DP-11 SLA Management — транзакционные сценарии](contexts/sla-management/transaction-test-cases.md).
-
 ### service-acceptance
 
 - [Service Acceptance — DP-12: DDD-паспорт](contexts/service-acceptance/README.md).
