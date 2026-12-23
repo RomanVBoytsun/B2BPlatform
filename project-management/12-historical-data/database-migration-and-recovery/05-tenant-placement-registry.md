@@ -245,7 +245,7 @@ VT-36 дополняется проверками:
 
 1. Физическая ER-модель, индексы и ограничения, а также OpenAPI 3.1 контракты на основе [логической модели API и согласованности](07-tenant-placement-api-and-consistency.md).
 2. Физическая реализация транзакционной согласованности, CAS/row locking, уникального ограничения активной операции и Outbox по логической модели; нагрузочные пределы требуют проверки.
-3. PoC точного SQL lock protocol, реализации WriteGuard, полного покрытия writable объектов и проверки поведения при поддерживаемых уровнях изоляции; логическая модель DB-side guard и отдельной LOGIN identity на эпоху уже согласована в [модели Fencing и переключения Tenant DB](06-fencing-and-tenant-db-cutover.md).
+3. PoC точного SQL lock protocol, реализации WriteGuard, полного покрытия writable объектов и проверки поведения при поддерживаемых уровнях изоляции; логическая модель DB-side guard и отдельной LOGIN identity на эпоху описана в [модели Fencing и переключения Tenant DB](06-fencing-and-tenant-db-cutover.md).
 4. Технология initial copy и переноса изменений (backup/restore, replication, CDC и т. п.).
 5. Условия freeze/quiesce, drain активных транзакций и числовые окна cutover.
 6. Политика кэширования placement, read consistency и подтверждения версии для записи.
