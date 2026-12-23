@@ -17,8 +17,8 @@ text{font-family:Arial,sans-serif;fill:#182230}.h{font-size:30px;font-weight:700
 <rect x="560" y="895" width="470" height="58" rx="10" fill="#fff" stroke="#b58add"/><text x="795" y="932" text-anchor="middle" class="name">12. Independent Audit Service</text>
 <text x="64" y="1005" class="group">Разделение хранилищ данных (логические границы)</text>
 <rect x="55" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#64748b" stroke-width="2"/><text x="230" y="1057" text-anchor="middle" class="name">Central Owner DB</text><text x="230" y="1086" text-anchor="middle" class="desc">Административные данные</text>
-<rect x="430" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="605" y="1057" text-anchor="middle" class="name">Owner Business DB</text><text x="605" y="1086" text-anchor="middle" class="desc">Хозяйственные данные Владельца</text>
+<rect x="430" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#16a34a" stroke-width="2"/><text x="605" y="1057" text-anchor="middle" class="name">Owner Business DBs</text><text x="605" y="1086" text-anchor="middle" class="desc">Хозяйственные данные Владельца</text>
 <rect x="805" y="1020" width="350" height="92" rx="12" fill="#fff" stroke="#2563eb" stroke-width="2"/><text x="980" y="1057" text-anchor="middle" class="name">Tenant Data Stores</text><text x="980" y="1086" text-anchor="middle" class="desc">Данные Пользователей и Клиентов</text>
-<rect x="1180" y="1020" width="365" height="92" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="1362" y="1057" text-anchor="middle" class="name">Independent Audit Store</text><text x="1362" y="1086" text-anchor="middle" class="desc">Отдельное хранилище аудита</text>
+<rect x="1180" y="1020" width="365" height="92" rx="12" fill="#fff" stroke="#7c3aed" stroke-width="2"/><text x="1362" y="1057" text-anchor="middle" class="name">Independent Audit DB</text><text x="1362" y="1086" text-anchor="middle" class="desc">Отдельное хранилище аудита</text>
 <text x="800" y="1142" text-anchor="middle" class="desc">Инфраструктура: PostgreSQL • Caddy • Keycloak • Monitoring / Diagnostics</text>
 </svg>
