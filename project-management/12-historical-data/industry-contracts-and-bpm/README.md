@@ -24,14 +24,6 @@
 - [CT-014 — транзакции и конкурентные операции](contexts/it-outsourcing/transactions.md).
 - [CT-014 — кандидаты специализированных UC](contexts/it-outsourcing/use-cases.md).
 
-### service-fulfilment
-
-- [Service Fulfilment — DDD-паспорт](contexts/service-fulfilment/README.md).
-- [Service Fulfilment — команды и события](contexts/service-fulfilment/commands-events.md).
-- [Service Fulfilment — межконтекстные контракты](contexts/service-fulfilment/context-contracts.md).
-- [Service Fulfilment — владение данными, транзакции и безопасность](contexts/service-fulfilment/data-ownership.md).
-- [Service Fulfilment — доменная модель](contexts/service-fulfilment/domain-model.md).
-
 ### sla-management
 
 - [SLA Management — DP-11: DDD-паспорт](contexts/sla-management/README.md).
