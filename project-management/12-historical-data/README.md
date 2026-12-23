@@ -10,7 +10,6 @@
 - [Безопасный перенос, переключение и восстановление БД](database-migration-and-recovery/README.md) — проверка применимости механизмов к Б3.
 - [Модель угроз, компрометация и аварийное восстановление](security-threats-and-recovery/README.md).
 - [Технологическое доверие и защищённый аудит](technology-enablement-and-protected-audit/README.md) — корень доверия, секреты, ключи, служебные идентичности и независимый аудит.
-- [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — идентичность, доступ, версии модулей и конфигурации.
 - [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md).
 - [Профиль адаптеров внешних интеграций](external-integration-adapter-candidate.md).
 
@@ -29,7 +28,6 @@
 
 ## 06. Техническое задание
 
-- [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — параметры, форматы, алгоритмы и контракты.
 - [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md).
 - [Профиль адаптеров внешних интеграций](external-integration-adapter-candidate.md).
 - [Безопасный перенос, переключение и восстановление БД](database-migration-and-recovery/README.md) — технические контракты и процедуры.
@@ -56,9 +54,5 @@
 - [Промышленная инфраструктура и контролируемый переход](production-deployment-and-archive/production-transition.md).
 - [Промышленное развёртывание, доверенный выпуск и жизненный цикл архивов](production-deployment-and-archive/README.md).
 - [Технологическое доверие, защищённое хранение и промышленный мониторинг](technology-enablement-and-protected-audit/README.md).
-
-## Управление проектом
-
-- [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — материалы для последующих этапов.
 
 [К управлению проектом](../README.md)
