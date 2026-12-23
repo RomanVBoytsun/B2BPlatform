@@ -28,7 +28,6 @@
 ### it-outsourcing
 
 - [CT-014 — DDD-паспорт](contexts/it-outsourcing/README.md).
-- [Навигационный аудит DDD-контекста CT-014](contexts/it-outsourcing/audit.md).
 - [CT-014 — команды и доменные события](contexts/it-outsourcing/commands-events.md).
 - [CT-014 — межконтекстные контракты](contexts/it-outsourcing/context-contracts.md).
 - [CT-014 — оценка сервисных границ](contexts/it-outsourcing/service-boundary-assessment.md).
