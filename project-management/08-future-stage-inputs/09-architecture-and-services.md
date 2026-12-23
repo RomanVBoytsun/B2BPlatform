@@ -636,3 +636,207 @@ Contract Management публикует версионированные Contract
 4. Document Storage владеет содержимым документа; Contract Management владеет ссылкой и юридической применимостью документа к версии договора.
 5. Контракты и схемы версионируются; устаревшее сообщение не должно заменять актуальную применимую версию.
 6. Двусторонняя локальная запись договора не является автоматической синхронизацией сторон: конфликт разрешается процедурой сверки.
+
+## Service Fulfilment — комплект дальнейшего предметного проектирования
+
+Кандидат будущих этапов, не новый сервис прототипа. Гонка с прекращением договора требует отдельного решения в 3.4 и 3.6; технический допуск не подменяет договорное основание. Исторические DP сопоставляются с действующими сервисами.
+
+### Service Fulfilment — DDD-паспорт
+
+логическая capability исполнения обязательств; универсальный Bounded Context и физический сервис не утверждены.
+
+#### Назначение и границы
+
+Service Fulfilment (исполнение обязательств) управляет принятыми к исполнению обязательствами, обращениями/инцидентами/изменениями, работами, задачами, назначением исполнителей, ходом исполнения и результатами. Доменная область принимает Contract Terms / Obligation Basis от Contract Management, но не изменяет юридические условия договора.
+
+Общая модель исполнения повторно используется только там, где семантика совпадает. CT-002–015 имеют типоспецифичные процессы и инварианты; единый универсальный WorkItem для всех договоров без анализа не утверждается.
+
+#### Не входит
+
+- договорные условия, версии и позиции — Contract Management / DP-09;
+- SLA измерения и расчёт — SLA Management;
+- решение о приёмке и принятый объём — Service Acceptance;
+- начисления, расчёты и платежи — Financial Settlement;
+- договорные Entitlement и индивидуальные Grant — DP-09/DP-06;
+- глобальные активы/идентичность организаций и сотрудников — соответствующие домены;
+- прямое изменение чужих агрегатов или юридических условий.
+
+#### Комплект паспорта
+
+Доменная модель, команды и события, контракты, владение и оценка сервисной границы приведены в настоящем документе.
+
+#### Канонический профиль
+
+Для CT-014 профильная модель и транзакционные правила уже подробно описаны в [DDD-паспорте CT-014](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/README.md), [контрактах IC-01–10](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/context-contracts.md), [транзакциях TX-01–10](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/transactions.md) и нормативной [спецификации CT-014](../12-historical-data/industry-contracts-and-bpm/contract-model/07-it-outsourcing-contract.md). Этот паспорт не заменяет их и не расширяет автоматически на другие типы договоров.
+
+#### Открытые вопросы
+
+Группы CT, в которых применима общая модель, типоспецифичные агрегаты и state machines, точная граница обязательства, уникальность основания WorkItem, назначение исполнителя, доказательства результата, отмена/повтор, API/event schemas, безопасность и PoC остаются открытыми.
+
+### Service Fulfilment — доменная модель
+
+#### Концептуальные объекты
+
+| Объект | Назначение |
+|---|---|
+| ObligationReference | Ссылка на возникшее обязательство из договора/позиции/периода/триггера |
+| ServiceRequest | Запрос на исполнение услуги, если предусмотрен типом договора |
+| Incident | Факт нарушения/событие, требующее обработки; сам по себе не создаёт новый заказ |
+| Change | Управляемое изменение действующей услуги/обязательства; не меняет юридические условия |
+| WorkItem | Планируемая/назначенная работа по конкретному основанию |
+| Task | Кандидат дочерней сущности WorkItem для декомпозиции работы |
+| WorkAssignment | Назначение ответственного/исполнителя в допустимом scope |
+| WorkResult | Версионированный результат и доказательства исполнения |
+| ExecutionEvidence | Документированные факты/материалы, подтверждающие выполнение |
+| FulfilmentOperation | Идентифицированная операция исполнения/отмены/повтора/коррекции |
+
+#### Кандидаты агрегатов
+
+| Кандидат | Назначение | Ключевой инвариант |
+|---|---|---|
+| ServiceRequest | Приём и обработка запроса | Запрос принимается только при допустимом договорном основании и scope |
+| Incident | Управление инцидентом | Инцидент не создаёт дополнительное договорное обязательство автоматически |
+| Change | Контролируемое изменение | Change не изменяет ContractVersion и юридические условия |
+| WorkItem | Работа и её жизненный цикл | Уникальность бизнес-основания/периода/триггера и допустимый переход состояния |
+| WorkResult | Результат и доказательства | История версий и исходные факты сохраняются; повторная отправка идемпотентна |
+
+Task первоначально рассматривается как дочерняя сущность WorkItem. Отдельный агрегат допускается только при доказанной независимой конкурентной записи и самостоятельном инварианте.
+
+#### Инварианты
+
+1. Каждый WorkItem имеет конкретное ObligationReference или иной явно допустимый источник (например, отдельно согласованный Change/Incident workflow); создание не основывается только на наличии карточки договора.
+2. Уникальность работы определяется устойчивым business basis, позицией/объектом, периодом или триггером и типом операции; новая версия условий сама по себе не создаёт дубль.
+3. До принятия работы проверяются актуальные Contract Terms, статус/период договора, entitlement/scope и полномочия инициатора.
+4. Между проверкой основания и фиксацией создания/запуска работы должна быть защита от гонки с изменением/прекращением договора.
+5. Назначение исполнителя не расширяет scope работы и защищается версией WorkItem.
+6. Обязательные Task должны быть завершены/обоснованно отменены до завершения WorkItem, если это требует тип договора.
+7. WorkResult ссылается на конкретный WorkItem, его версию и доказательства; корректировка создаёт новую версию, не стирая исходную.
+8. Service Fulfilment не принимает объём самостоятельно: предъявляет результат Service Acceptance.
+9. SLA факты/таймеры не подменяются статусами WorkItem; SLA Management потребляет исходные события.
+10. Изменение ContractVersion не переписывает WorkItem/WorkResult задним числом; применимость к незавершённым работам определяется типоспецифичными правилами.
+11. Повторные команды не создают повторные обязательства/работы; идемпотентность строится по бизнес-основанию, не только по transport message ID.
+12. Отмена, повторное открытие и корректировка результата — отдельные аудируемые операции.
+13. Объекты и данные принадлежат своему Owner/Tenant scope; межтенантное смешение запрещено.
+
+#### Открытые решения
+
+Окончательная модель статусов и переходов по типам CT, точный состав WorkItem/WorkResult, ключи уникальности, правила обязательных задач, доказательства, назначение и отмена требуют спецификации и PoC.
+
+### Service Fulfilment — владение данными, транзакции и безопасность
+
+#### Владение данными
+
+| Факт | Авторитетный владелец |
+|---|---|
+| ContractVersion, ContractPosition, Contract Terms | Contract Management / DP-09 |
+| Entitlement Evidence | Contract Management соответствующего хозяйственного контура |
+| EmployeeGrant | Contract Access / DP-06 |
+| Person/Account/Employment | Identity & Employment / DP-01 |
+| Authority Decision | Authority & Access / DP-02 |
+| ServiceRequest, Incident, Change, WorkItem, Task, WorkAssignment, WorkResult | Service Fulfilment |
+| SLA measurements and results | SLA Management |
+| Acceptance decision and accepted quantity | Service Acceptance |
+| Settlement and financial documents | Financial Settlement |
+| Binary documents/evidence | Document Storage; Service Fulfilment хранит ссылки |
+| Immutable audit evidence | Independent Audit |
+
+#### Транзакционные гарантии
+
+1. Изменение агрегата исполнения, aggregate_version и Outbox intent фиксируются одной локальной транзакцией.
+2. Конкурентные изменения WorkItem/WorkResult защищаются expected version/optimistic concurrency.
+3. Уникальность WorkItem проверяется по устойчивому бизнес-основанию, позиции/объекту, периоду/триггеру и типу операции; повторный transport event не должен создавать второй бизнес-факт.
+4. Для создания/запуска WorkItem актуальность Contract Basis проверяется и защищается от гонки с прекращением/заменой договора в точке принятия решения. Точный механизм — отдельный TD/PoC.
+5. Завершение WorkItem и проверка обязательных Task выполняются атомарно в авторитетной границе WorkItem либо эквивалентной транзакционной границе.
+6. WorkResult создаётся/корректируется с новой версией; исходные версии и evidence references сохраняются.
+7. Передача WorkResult на приёмку идемпотентна по устойчивому submission/business operation ID.
+8. Service Fulfilment не фиксирует Acceptance и Settlement; потребители подтверждают собственные факты.
+9. Неопределённый результат внешнего вызова/публикации требует reconciliation, а не повторного создания работы вслепую.
+
+#### Безопасность и изоляция
+
+- owner_scope определяется доверенным серверным организационным контекстом; размещение БД — по паре organization_id + service_id согласно Б3.
+- Инициатор/исполнитель должен иметь действующие Account/Employment, Permission, Grant/Authority scope, где применимо.
+- Запросы Tenant A не могут читать/изменять WorkItem/WorkResult Tenant B.
+- Роль Владельца сама по себе не предоставляет доступ к рабочим данным другой организации.
+- Работа не даёт прямого доступа к БД другого сервиса; операции выполняются через авторизованные контракты владельца данных.
+- Документы и доказательства выдаются по отдельной проверке доступа; события содержат ссылки, не секреты.
+- Критические операции защищаются CRIT/SOD и независимым аудитом.
+
+Гонки с прекращением договора, уникальность обязательств, версии результатов и изоляция требуют PoC/VT.
+
+### Service Fulfilment — команды и события
+
+#### Команды — кандидаты
+
+- RegisterServiceRequest
+- AcceptServiceRequest
+- RegisterIncident
+- RegisterChange
+- CreateWorkItem
+- AmendWorkItem
+- AssignWorkItem
+- StartWorkItem
+- RecordTaskResult
+- CompleteWorkItem
+- SubmitWorkResult
+- CorrectWorkResult
+- CancelWorkItem
+- ReopenWorkItem
+- ReconcileFulfilmentOperation
+
+Команды проверяют актуальный Contract Terms / Obligation Basis, owner_scope, полномочия и ожидаемую версию. Внешний вызывающий компонент не может произвольно менять tenant scope или источник обязательства.
+
+#### События — кандидаты
+
+- ServiceRequestRegistered / Accepted / Rejected
+- IncidentRegistered / Resolved
+- ChangeRegistered / Approved / Implemented / Rejected
+- WorkItemCreated / Amended / Assigned / Started / Completed / Cancelled / Reopened
+- TaskCompleted
+- WorkResultSubmitted / Corrected
+- FulfilmentReconciliationRequired / Reconciled
+
+Событие WorkItemCompleted не означает Service Acceptance, оплату или закрытие финансового обязательства. WorkResultSubmitted означает предъявление результата на оценку, а не принятие результата.
+
+##### SLA-relevant events — кандидаты расширения DP-10
+
+Существующие ServiceRequestRegistered, IncidentRegistered и WorkItemStarted могут быть исходными фактами SLA при совпадении договорного mapping и scope. Для однозначного разделения IT-49 предлагаются дополнительные типизированные факты:
+- Commands: AcknowledgeServiceRequest, AcknowledgeIncident, RecordWorkaround, RecordServiceRestoration, VerifyIncidentResolution.
+- Events: ServiceRequestAcknowledged, IncidentAcknowledged, WorkaroundProvided, ServiceRestored, IncidentResolutionVerified.
+
+IncidentResolved остаётся событием жизненного цикла инцидента и не считается автоматически подтверждением окончательного устранения. WorkItemAssigned и WorkItemCompleted также не подменяют факты фактического старта, восстановления или верифицированного разрешения. Все события DP-10 сохраняют source event ID/revision, occurred_at, recorded_at, actor/authority reference, subject correlation, owner_scope/tenant_id и evidence reference. Их семантика и применимость к метрике определяются договорным mapping DP-09; DP-11 не становится владельцем исходных событий.
+
+#### Контракт событий для SLA
+
+Подробные поля, авторитетность и доказательства исходных событий определены в [контракте DP-10 → DP-11](../12-historical-data/industry-contracts-and-bpm/contexts/sla-management/event-contracts.md). DP-10 публикует исходные факты; DP-11 не формирует их от имени исполнения.
+
+#### Доставка
+
+Команда/событие содержит operation_id, business_basis_id, contract_id, contract_version, position_id, work_item_id, owner_scope, tenant_id (где применимо), aggregate_version, correlation_id, schema_version, occurred_at и evidence references.
+
+Используются локальная транзакция с Outbox и идемпотентная обработка получателя (Inbox или эквивалент), at-least-once delivery и reconciliation. Exactly-once между доменами не заявляется. Секреты/токены и лишние персональные данные не включаются.
+
+### Service Fulfilment — межконтекстные контракты
+
+| ID | Источник → получатель | Контракт | Правила |
+|---|---|---|---|
+| SF-01 | Contract Management / DP-09 → Service Fulfilment | Contract Terms / Obligation Basis | Версия договора/позиции, период/триггер, объём, условия возникновения обязательства и evidence; проверка актуальности для критической записи |
+| SF-02 | Service Fulfilment → SLA Management | Execution Facts / Milestone Events | ServiceRequestRegistered, IncidentRegistered, WorkItemStarted и типизированные события acknowledgement/workaround/restoration/verified resolution; source revision, occurred_at, recorded_at, subject correlation, scope и evidence. DP-10 остаётся источником фактов; DP-11 применяет только явно разрешённый metric mapping |
+| SF-03 | Service Fulfilment → Service Acceptance | WorkResult / Execution Evidence | Конкретная версия результата, объём, единица, период, основание и доказательства |
+| SF-04 | Service Fulfilment → Contract Management | Fulfilment Status Reference | Информационный статус исполнения; не изменяет юридические условия и версии договора |
+| SF-05 | Service Fulfilment → Independent Audit | Work Lifecycle Evidence | Инициатор, основание, назначения, переходы, версии, коррекция и ссылки на доказательства |
+| SF-06 | Identity & Employment / Authority & Access → Service Fulfilment | Actor/Employment/Authority Reference | Актуальный субъект, Employment, полномочия и scope исполнителя/инициатора |
+| SF-07 | Service Fulfilment → Document Storage | Execution Evidence Reference | Ссылка на материалы результата; бинарное содержимое принадлежит Document Storage |
+
+Подробный состав envelope, типоспецифичных payload, доказательств и временных атрибутов SF-02: [контракт контрольных событий SLA](../12-historical-data/industry-contracts-and-bpm/contexts/sla-management/event-contracts.md).
+
+Для передачи WorkResult в DP-12 контракт SF-03 должен включать стабильный work_result_lineage_id и явную семантику новой revision (замена непринятого остатка, корректировка принятого факта через отдельное решение либо независимый дополнительный результат). DP-10 остаётся владельцем этой семантики; DP-12 не выводит её из совпадения договора, позиции или периода.
+
+#### Правила
+
+1. Contract Management остаётся владельцем договорных условий и позиции.
+2. Service Fulfilment создаёт обязательство/работу только по допустимому источнику и не выводит юридические условия самостоятельно.
+3. SLA, Acceptance и Settlement владеют собственными решениями и данными.
+4. Контракт SF-03 не передаёт Service Fulfilment право самостоятельно принимать результат.
+5. Получатель не изменяет авторитетный агрегат поставщика.
+6. Конкретный транспорт, свежесть проекций и ACL остаются открытыми; для критических операций требуется авторитетная проверка.
