@@ -69,10 +69,6 @@
 - [DP-12 Service Acceptance — транзакционная граница TX-06](contexts/service-acceptance/transaction-boundary.md).
 - [DP-12 Service Acceptance — транзакционные сценарии](contexts/service-acceptance/transaction-test-cases.md).
 
-## Проект развития BPM
-
-- [BPM Platform — расширенная функциональная модель](bpm-platform.md).
-
 ## Схемы
 
 - [ct-014-acceptance-settlement](images/ct-014-acceptance-settlement.svg).
