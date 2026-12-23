@@ -28,7 +28,6 @@
 - [CT-014 — DDD-паспорт](contexts/it-outsourcing/README.md).
 - [CT-014 — команды и доменные события](contexts/it-outsourcing/commands-events.md).
 - [CT-014 — межконтекстные контракты](contexts/it-outsourcing/context-contracts.md).
-- [CT-014 — оценка сервисных границ](contexts/it-outsourcing/service-boundary-assessment.md).
 - [CT-014 — базовые переходы состояний](contexts/it-outsourcing/state-transitions.md).
 - [CT-014 — реестр открытых технических решений](contexts/it-outsourcing/technical-decisions.md).
 - [CT-014 — индивидуальный реестр трассируемости](contexts/it-outsourcing/traceability.md).
@@ -43,7 +42,6 @@
 - [Service Fulfilment — межконтекстные контракты](contexts/service-fulfilment/context-contracts.md).
 - [Service Fulfilment — владение данными, транзакции и безопасность](contexts/service-fulfilment/data-ownership.md).
 - [Service Fulfilment — доменная модель](contexts/service-fulfilment/domain-model.md).
-- [Service Fulfilment — оценка сервисной границы](contexts/service-fulfilment/service-boundary-assessment.md).
 
 ### sla-management
 
