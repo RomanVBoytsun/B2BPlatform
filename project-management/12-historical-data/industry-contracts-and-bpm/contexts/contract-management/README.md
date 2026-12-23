@@ -37,7 +37,7 @@ Contract Management (управление договорами) ведёт юр�
 
 ## Канонические спецификации
 
-- [Реестр типов CT-001–015](../../contract-model/02-industry-contract-types.md).
+- [Реестр типов CT-001–015](../../../../08-future-stage-inputs/09-architecture-and-services.md).
 - [CT-014 — ИТ-аутсорсинг](../../contract-model/07-it-outsourcing-contract.md) и [DDD-паспорт CT-014](../it-outsourcing/README.md).
 - [CT-015 — сопровождение продуктов 1С](../../contract-model/08-onec-support-contract.md).
 - Матрица владения данными.
