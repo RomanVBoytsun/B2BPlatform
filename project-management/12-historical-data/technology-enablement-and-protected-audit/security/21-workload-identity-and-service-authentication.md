@@ -1,7 +1,5 @@
 # Workload Identity и аутентификация служебных компонентов
 
-**Статус:** Architecture Baseline — Accepted (Архитектурная основа согласована); Product Selection / Technology PoC — Pending (продукт и техническая пригодность не подтверждены).
-
 **Область:** Prototype как минимальный профиль; требования усиливаются для Production.
 
 **Граница:** документ определяет логическую модель идентификации экземпляров, bootstrap, аутентификацию service-to-service и доступ к Secrets Management. Он не выбирает конкретный продукт IAM/PKI/Secrets Manager, не задаёт TTL и не подтверждает реализацию.

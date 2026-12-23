@@ -2,8 +2,6 @@
 
 **Тип:** дополнительный архитектурный PoC (Proof of Concept — проверка концепции).
 
-**Статус:** Design Ready / Not Run (Проектирование подготовлено / испытание не выполнено).
-
 **Связь:** [Workload Identity и аутентификация служебных компонентов](../security/21-workload-identity-and-service-authentication.md), SEC-01–20, SI-01–20, VT-36-F и PoC-FENCE-01.
 
 **Граница:** PoC предназначен для выбора и проверки связки IAM + PKI/Workload Identity + Secrets Management. Он не изменяет исходные 8 обязательных PoC / 95 сценариев §19–23 и не подтверждает Production-ready безопасность.
@@ -113,8 +111,6 @@ DB-side WriteGuard и защита stale writer проверяются отде�
 
 **Blocked (Заблокировано):** отсутствует кандидатная связка, стенд, тестовая PKI/issuer, интеграция с PostgreSQL или необходимые доказательства.
 
-**Not Run (Не выполнено):** сценарии не запускались.
-
 ## 8. Обязательные доказательства
 
 - версии Keycloak 26.8.2, OpenBao 2.7.3, PKI/CA и PostgreSQL 18.7;
@@ -135,8 +131,6 @@ DB-side WriteGuard и защита stale writer проверяются отде�
 - Конкретные TTL, SLO отзыва и производительные пороги должны быть утверждены по NFR до итогового выбора.
 
 ## 10. Статус и связи
-
-**PoC-WI-01: Design Ready / Not Run.** Это дополнительный PoC; он не изменяет исходные 8 обязательных PoC / 95 сценариев §19–23.
 
 - [Workload Identity и аутентификация служебных компонентов](../security/21-workload-identity-and-service-authentication.md).
 - [Service Identity SI-01–SI-20](../security/10-service-identity.md).
