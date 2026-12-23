@@ -9,8 +9,6 @@
 - [Безопасный перенос, переключение и восстановление БД](database-migration-and-recovery/README.md) — проверка применимости механизмов к Б3.
 - [Модель угроз, компрометация и аварийное восстановление](security-threats-and-recovery/README.md).
 - [Технологическое доверие и защищённый аудит](technology-enablement-and-protected-audit/README.md) — корень доверия, секреты, ключи, служебные идентичности и независимый аудит.
-- [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md).
-- [Профиль адаптеров внешних интеграций](external-integration-adapter-candidate.md).
 
 ## 04. Технологический стек
 
@@ -27,8 +25,6 @@
 
 ## 06. Техническое задание
 
-- [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md).
-- [Профиль адаптеров внешних интеграций](external-integration-adapter-candidate.md).
 - [Безопасный перенос, переключение и восстановление БД](database-migration-and-recovery/README.md) — технические контракты и процедуры.
 - [Архив, восстановление и контролируемое уничтожение данных](production-deployment-and-archive/archive-and-controlled-destruction.md).
 - [Отраслевые договоры, исполнение, SLA, приёмка и BPM](industry-contracts-and-bpm/README.md) — будущие прикладные спецификации.
@@ -42,7 +38,6 @@
 - [PoC служебных идентичностей](technology-enablement-and-protected-audit/validation/poc-workload-identity.md).
 - [PoC PostgreSQL HA](production-deployment-and-archive/ha/poc-postgresql-ha.md).
 - [Проверки готовности среды и доказательства](production-deployment-and-archive/readiness-and-gates.md).
-- [Алгоритм выдачи из нескольких источников](multi-source-pagination-candidate.md) — проверки пагинации и отказов.
 
 ## 08. Разработка и развёртывание
 
