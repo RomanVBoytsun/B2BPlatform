@@ -26,5 +26,3 @@
 ## Исходники выборки
 
 - `03-architecture/06-data-model/legacy-archive-backup-lifecycle.md` — SHA-256 `21510b618b9cbe5b1d4ac38915b151e175e3f2621cbc1f1b80b80fd3935633ab`.
-- `02-functional-requirements/appendices/h-audit-export-and-archive.md` — SHA-256 `b3d55b974f876c16bb80a343b7057d60a16fb65b47d69c4402219c9bbb728438`.
-- `02-functional-requirements/appendices/legacy-h-audit-export-and-archive.md` — SHA-256 `e944176da634e9318456a35d4010850a4ae34c59419312686cb4e4f6f0c50664`.
