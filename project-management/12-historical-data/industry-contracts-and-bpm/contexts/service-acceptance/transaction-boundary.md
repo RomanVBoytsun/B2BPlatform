@@ -1,6 +1,6 @@
 # DP-12 Service Acceptance — транзакционная граница TX-06
 
-**Статус:** согласованное логическое архитектурное решение для CT-014. Физическая схема БД, SQL, уровень изоляции и реализация не утверждены; VT-152–163 — Not Run (Не выполнено); revoke-vs-commit применяется по Authorization Commit Confirmation и Приложению G.1–G.4; PoC Not Run.
+Логическая модель CT-014. Для revoke-vs-commit применяется Authorization Commit Confirmation.
 
 [DDD-паспорт](README.md) · [Доменная модель](domain-model.md) · [Владение и безопасность](data-ownership.md) · [Контракты](context-contracts.md) · [Тестовые сценарии](transaction-test-cases.md) · TD-03 · Authorization Commit Confirmation
 
@@ -102,4 +102,3 @@ DP-10 передаёт стабильные work_result_lineage_id, work_result_
 
 Требуемые испытания: одновременные команды на один остаток; одновременное создание дела по одной линии результата; несколько scope items в одном решении; конфликт idempotency payload; сбой до/после commit; повтор публикации Outbox; потеря ACK DP-13; попытка записи из Tenant DB; отзыв полномочия перед commit.
 
-Все испытания остаются Not Run до фактического выполнения с сохранением SQL/log/evidence и commit SHA.
