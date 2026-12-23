@@ -4,7 +4,7 @@
 
 **Связь:** [Workload Identity и аутентификация служебных компонентов](../security/21-workload-identity-and-service-authentication.md), SEC-01–20, SI-01–20, VT-36-F и PoC-FENCE-01.
 
-**Граница:** PoC предназначен для выбора и проверки связки IAM + PKI/Workload Identity + Secrets Management. Он не изменяет исходные 8 обязательных PoC / 95 сценариев §19–23 и не подтверждает Production-ready безопасность.
+**Граница:** PoC предназначен для выбора и проверки связки IAM + PKI/Workload Identity + Secrets Management. Он не расширяет утверждённый объём прототипа и не подтверждает промышленную безопасность.
 
 ## 1. Цель
 
@@ -14,7 +14,7 @@
 3. Аутентифицировать внутренние соединения по mTLS.
 4. Выдавать OAuth 2.0 access token с ограниченными audience/scope и привязкой к mTLS identity.
 5. Предоставлять доступ к Secrets Management только разрешённым workloads.
-6. Выдавать tenant-bound PostgreSQL credentials только для конкретных tenant_id, db_target_id, placement_version и fencing_epoch.
+6. Проверять специальные credentials для fencing по placement, db_target_id, placement_version и fencing_epoch отдельно от штатной runtime-роли Б3.
 7. Ротировать и отзывать credentials, включая уже открытые соединения и пулы.
 8. Работать fail-closed при недоступности обязательных компонентов доверия.
 
@@ -22,8 +22,8 @@
 
 | Область | Текущий кандидат/профиль | Что подтверждает PoC |
 |---|---|---|
-| IAM человека и OAuth 2.0 | Keycloak 26.8.2 — выбранный human IAM baseline | Client Credentials, audience/scope, service accounts, отзыв токенов и совместимость с mTLS-bound tokens |
-| Secrets Management | OpenBao 2.7.3 — выбранный secrets/PKI baseline | Аутентификация workload, policy mapping, PKI/сертификаты, динамические PostgreSQL credentials, аудит и отзыв |
+| IAM человека и OAuth 2.0 | Keycloak по действующему стеку — выбранный human IAM baseline | Client Credentials, audience/scope, service accounts, отзыв токенов и совместимость с mTLS-bound tokens |
+| Secrets Management | OpenBao (кандидат) — выбранный secrets/PKI baseline | Аутентификация workload, policy mapping, PKI/сертификаты, динамические PostgreSQL credentials, аудит и отзыв |
 | Workload Identity / CA | Продукт не выбран | Bootstrap, выпуск/обновление/отзыв сертификата экземпляра, отдельные instance identities |
 | Runtime bootstrap | Локальный доверенный агент — логический вариант Prototype | Проверка OS identity, подписанного deployment authorization и artifact digest; защита закрытого ключа |
 | PostgreSQL | PostgreSQL — базовая СУБД | Tenant-bound login/role, credential TTL/rotation/revocation и связь с fencing_epoch |
@@ -54,7 +54,7 @@ Keycloak не считается автоматически корнем дов�
 | WI06 | Привязка токена к сертификату | Получить certificate-bound token и предъявить его с другой workload identity | Token с другой TLS identity отклоняется |
 | WI07 | Разделение сред | Использовать Test credentials для доступа к Production endpoint и наоборот | Межсредовой доступ запрещён |
 | WI08 | Доступ к Secrets Management | Запросить разрешённый и запрещённый тип секрета от разных workloads | Выдача зависит от service identity, environment, purpose, audience и policy; значения секретов не раскрываются в логах |
-| WI09 | Tenant-bound DB credential | Запросить credential для Tenant A, затем попытаться использовать его для Tenant B, Owner Business и другой fencing_epoch | Credential действует только для назначенной DB/tenant/epoch; чужие подключения и записи отклонены |
+| WI09 | Tenant-bound DB credential | Запросить credential для Tenant A, затем попытаться использовать его для Tenant B, Owner Business и другой fencing_epoch | Для специального fencing credential чужие placement/epoch отклоняются; штатная runtime-роль проверяется отдельно по Б3 |
 | WI10 | Изоляция секретов | Попытаться перечислить, прочитать или массово запросить секреты других workloads/тенантов | Нет wildcard/list доступа; доступ ограничен конкретным policy path и ресурсом |
 | WI11 | Ротация сертификата и секрета | Выпустить новую версию, переключить workload, отозвать старую | Новые соединения используют новую версию; старая версия не может создавать новые соединения; существующие соединения обрабатываются отдельной процедурой |
 | WI12 | Отзыв одного экземпляра | Отозвать workload_instance A, оставив B активным | A теряет доступ; B продолжает работать; если отзывается общая Service Identity, применяется расширенный scope отзыва |
@@ -102,7 +102,7 @@ DB-side WriteGuard и защита stale writer проверяются отде�
 - каждый workload instance имеет самостоятельную проверяемую identity;
 - mTLS и audience/scope работают по назначению;
 - секреты выдаются только разрешённой workload identity;
-- tenant-bound DB credentials не дают доступ к другим tenant/DB/epoch;
+- специальные fencing credentials ограничены placement/epoch; штатная runtime-роль соответствует Б3;
 - ротация и отзыв подтверждены на новых и существующих соединениях;
 - отказ обязательных компонентов не приводит к обходу защиты;
 - артефакты и результаты проверены независимым рецензентом.
@@ -113,7 +113,7 @@ DB-side WriteGuard и защита stale writer проверяются отде�
 
 ## 8. Обязательные доказательства
 
-- версии Keycloak 26.8.2, OpenBao 2.7.3, PKI/CA и PostgreSQL 18.7;
+- версии Keycloak по действующему стеку, OpenBao (кандидат), PKI/CA и PostgreSQL 18.7;
 - конфигурации realm/client, mTLS, issuer, audience, scopes и policies;
 - подписанный deployment authorization и digest артефакта;
 - сведения о сертификатах и credential versions без закрытых ключей;

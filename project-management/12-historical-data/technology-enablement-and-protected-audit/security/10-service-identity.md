@@ -49,7 +49,7 @@ OBO/Token Exchange — поддерживаемая архитектурная �
 
 ## Изоляция
 
-Control Plane, Owner Business, Tenant Data Plane, Shared Infrastructure, Security Infrastructure и Deployment Infrastructure — области служебных полномочий; принадлежность к одной области не даёт автоматически прав в другой.
+Микросервисы, общая инфраструктура, инфраструктура безопасности и развёртывания — области служебных полномочий; принадлежность к одной области не даёт автоматически прав в другой.
 
 ![Служебный доступ к тенантам](../images/service-tenant-scope.svg)
 
@@ -59,7 +59,7 @@ Control Plane, Owner Business, Tenant Data Plane, Shared Infrastructure, Securit
 
 Учётные данные непроизводственных сред не дают доступа к Production. MVP — этап продукта, а не обязательно отдельная среда; карта сред открыта.
 
-Подробная согласованная модель Workload Identity, bootstrap, mTLS, OAuth 2.0 Client Credentials, audience/scope, tenant-bound выдачи и отзыва экземпляров закреплена в [модели Workload Identity и аутентификации служебных компонентов](21-workload-identity-and-service-authentication.md). Для внутренних workloads базовый профиль — mTLS с отдельным краткоживущим сертификатом экземпляра; OAuth 2.0 token применяется для ограниченной API-авторизации и связывается с mTLS identity. Private Key JWT — альтернативный механизм по политике; долгоживущий Client Secret не является базовым.
+Проектная модель Workload Identity, bootstrap, mTLS, OAuth 2.0 Client Credentials, audience/scope, tenant-bound выдачи и отзыва экземпляров закреплена в [модели Workload Identity и аутентификации служебных компонентов](21-workload-identity-and-service-authentication.md). Кандидат профиля внутренних workloads — mTLS с отдельным краткоживущим сертификатом экземпляра; OAuth 2.0 token применяется для ограниченной API-авторизации и связывается с mTLS identity. Private Key JWT — альтернативный механизм по политике; долгоживущий Client Secret не является базовым.
 
 ## Механизмы аутентификации — кандидаты
 
