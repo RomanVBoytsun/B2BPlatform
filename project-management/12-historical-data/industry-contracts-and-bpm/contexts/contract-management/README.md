@@ -33,7 +33,7 @@ Contract Management (управление договорами) ведёт юр�
 - [Команды и события](commands-events.md).
 - [Контракты и зависимости](context-contracts.md).
 - [Владение данными, транзакции и безопасность](data-ownership.md).
-- [Оценка сервисной границы](service-boundary-assessment.md).
+- [Оценка сервисной границы](../../../../08-future-stage-inputs/09-architecture-and-services.md).
 
 ## Канонические спецификации
 
