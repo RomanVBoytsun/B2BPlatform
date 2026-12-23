@@ -7,7 +7,6 @@
 - [API размещения, CAS и согласованность](07-tenant-placement-api-and-consistency.md).
 - [Offline Consistent Copy, условный Online Copy + CDC, backup и Recovery Gate](08-tenant-db-migration-and-recovery.md).
 - [Отзыв credentials, открытые соединения и изменение размещения](credential-revocation-and-cutover.md) — релевантные разделы исходного описания.
-- [Исторические ADR 022, 023 и 026](historical-decisions.md).
 
 ## Вопросы для последующего анализа
 

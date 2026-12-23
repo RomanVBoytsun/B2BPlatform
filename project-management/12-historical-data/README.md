@@ -59,7 +59,6 @@
 
 ## Управление проектом
 
-- [Исторические решения по переносу БД](database-migration-and-recovery/historical-decisions.md) — кандидаты для анализа, не действующие ADR.
 - [Историческая детализация функций ядра](core-functional-detail-for-future-stages.md) — материалы для последующих этапов.
 
 [К управлению проектом](../README.md)
