@@ -42,7 +42,6 @@ C4Container
 
     System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2BPlatform система аутентификации.")
 
-    Rel(web, proxy, "HTTPS")
     Rel(proxy, org, "Маршрутизирует пользовательские запросы к публичному API")
     Rel(proxy, part, "Маршрутизирует пользовательские запросы к публичному API")
     Rel(proxy, workforce, "Маршрутизирует пользовательские запросы к публичному API")
