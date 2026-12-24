@@ -138,3 +138,18 @@ flowchart TD
  C -->|Yes| E[Local atomic activation]
 ```
 Next: retry 06.15 correction and resolve owner-specific mutation timing, starting with Contract. 
+
+## 6.2.4.3.294 — Contract authority and SIGNED basis protection
+06.15 item 1 corrected in 5cff4dad08e51bf0a6cdb02dea7d104b078d03fb; existing item 7 rechecks items 1–5, now including participation. DG-02.1 textual omission addressed; runtime serialization remains open.
+FR-046 §08 distinguishes indefinite contracts, scheduled completion on the calendar day after inclusive end date in platform business zone, and explicit early completion with actual calendar date. Do not delay scheduled completion through a hold. SIGNED row alone may be stale if scheduler is delayed; normative interpretation of SIGNED at effective expiry needs explicit reconciliation with FR-026. No new date-start predicate introduced. Early completion hold candidate only if effective timing permits; backdated effective dates require explicit policy. AC-26 selected-contract completion test must remain intact. Multiple SIGNED contracts: existential pair eligibility, but no silent witness replacement within pending operation; restart/re-evaluate under agreed audit binding. Existing active grant unaffected by contract completion alone.
+Proposed local Contract guard serializes witness hold acquisition and controlled completion intent; persist operation ID, pair, witness ID, version, generation and outcome binding. No network under PostgreSQL locks. No TTL as evidence of no effect. Scheduled expiry remains an open cross-service timing boundary; clock checks alone do not guarantee validity through remote commit. No DDL/API/event changes.
+```mermaid
+flowchart TD
+ A[SIGNED witness] --> B{Loss type}
+ B -->|Explicit completion| C[Controlled hold candidate]
+ B -->|Scheduled expiry| D[Do not postpone effective expiry]
+ C --> E[Cancel or resolve]
+ D --> F[Block unsupported activation path]
+ E --> G[Apply change only if timing permitted]
+```
+Next: specify calendar boundary and scheduled-expiry decision options, inspect Contract owner contracts. B02 OPEN; no runtime tests.
