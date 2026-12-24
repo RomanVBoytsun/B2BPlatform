@@ -271,3 +271,29 @@ sequenceDiagram
 ```
 
 Схема иллюстрирует A-04, не вводит новые API или статусы договора. При неизвестном исходе не освобождать резерв по TTL и не формировать противоположный терминальный исход без сверки. SIGNED не создаёт ClientGrant.
+
+## Сверка OpenAPI 6.2.3.7
+
+16 операций сохранены. Уточнено совпадение переданного executorOrganizationId с проверенным контекстом, permission внутреннего номера при создании, повторная авторизация истории и протокол COMMITTED/ABORTED. HTTP 200 markContractSigned подтверждает локальный SIGNED и COMMITTED, но не гарантирует завершение settlement. ACK settlement не заменяет Audit ACK итогов согласования.
+
+Открытые проверки: согласовать conditional permissions создания с 06.27, проверить If-Match для всех изменяющих команд (включая complete/cancel), DTO и физические ограничения signing operation, семантику чтения внешних номеров до settlement. Существующая Mermaid-схема подписания выше сохраняется; дополнительно последовательность восстановления после потери ответа:
+
+```mermaid
+sequenceDiagram
+    actor U as Исполнитель
+    participant C as Contract
+    participant D as Document Registry
+    U->>C: markContractSigned, Idempotency-Key, If-Match
+    C->>D: Reserve по устойчивому operationId
+    D-->>C: RESERVED
+    C->>C: Повторная проверка и локальный COMMITTED
+    Note over U,C: Ответ потерян
+    U->>C: Повтор с тем же ключом и телом
+    C-->>U: Исходный SIGNED без повторной фиксации
+    loop До ACK settlement
+        C->>D: Settlement COMMITTED
+        D-->>C: Идемпотентный ACK
+    end
+```
+
+Схема иллюстрирует успешный локальный commit с потерей ответа; при неизвестном исходе требуется сверка, при ABORTED применяется отдельный терминальный исход. Тесты не исполнены.
