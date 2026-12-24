@@ -10,7 +10,7 @@ paths:
     post:
       operationId: startApprovalProcess
       summary: Запустить фиксированный процесс по договору
-      description: "Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Пользовательский конструктор отсутствует. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: "Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Только NEW; Workflow выбирает опубликованное неизменяемое определение CONTRACT_PARTY_APPROVAL_V1 v1 и сохраняет его версию в экземпляре. Стороны сверяются с авторитетным договором. Пользовательский конструктор отсутствует. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
       security:
         - serviceBearer: []
       parameters:
@@ -52,6 +52,7 @@ paths:
     get:
       operationId: getApprovalProcess
       summary: Получить доступное состояние процесса
+      description: Актуальная проверка членства, полномочий и scope при каждом чтении. Внутренние участники и решения другой стороны не раскрываются. При применимости ADR-131 требуется собственный permit до завершения передачи ответа.
       responses:
         '200':
           description: Состояние процесса без раскрытия внутренних шагов другой стороны
@@ -70,6 +71,7 @@ paths:
     get:
       operationId: getMyApprovalRoute
       summary: Получить маршрут только собственной стороны
+      description: Сторона определяется сервером из проверенного контекста. Повторная авторизация обязательна, включая сохранённые ссылки. При применимости ADR-131 требуется собственный permit.
       responses:
         '200':
           description: Маршрут текущей стороны
@@ -96,7 +98,7 @@ paths:
     put:
       operationId: configureApprovalRouteParticipants
       summary: Настроить участников собственного маршрута
-      description: "Доступно Администратору или Руководителю собственной стороны с approval.route.configure_participants только до активации маршрута. reviewerUserIds содержит одного или нескольких конкретных сотрудников; approverUserId — одного конкретного сотрудника для последовательного финального шага. Workflow проверяет принадлежность и действующий Employment каждого пользователя через Workforce. Роль без конкретного userId не является назначением."
+      description: "Доступно Администратору или Руководителю собственной стороны с approval.route.configure_participants только до активации маршрута. reviewerUserIds содержит одного или нескольких конкретных сотрудников; approverUserId — одного конкретного сотрудника для последовательного финального шага. Workflow проверяет принадлежность и действующий Employment каждого пользователя через Workforce. Роль без конкретного userId не является назначением. Проверяются актуальное системное членство и полномочия; конкурентные настройки сериализуются с активацией маршрута. Настроенный маршрут может исполняться до настройки второй стороны."
       x-required-permissions: [approval.route.configure_participants]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -136,6 +138,8 @@ paths:
     post:
       operationId: submitApprovalDecision
       summary: Принять решение по активному назначенному шагу
+      description: "Требуется approval.step.decide, актуальное членство и назначение текущего пользователя, активный шаг и актуальная approvalRevision. PARTY_REVIEW допускает CONFIRM или REJECT, PARTY_APPROVAL допускает APPROVE или REJECT. Конкурентные решения сериализуются; повтор того же ключа и тела возвращает исходный результат после проверки доступа. Отказ немедленно закрывает незавершённые шаги обоих маршрутов. Локальное решение не означает окончательного результата договора: итог передаётся Contract только после обязательного Audit ACK по ADR-132. При применимости ADR-131 требуется собственный permit."
+      x-required-permissions: [approval.step.decide]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -151,7 +155,7 @@ paths:
                 comment: { type: [string, 'null'] }
       responses:
         '201':
-          description: Решение зафиксировано
+          description: Локальное решение зафиксировано; окончательный итог договора не подтверждается этим ответом
           content:
             application/json:
               schema: { $ref: '#/components/schemas/ApprovalDecision' }
@@ -160,6 +164,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 components:
   securitySchemes:
     bearerAuth:
