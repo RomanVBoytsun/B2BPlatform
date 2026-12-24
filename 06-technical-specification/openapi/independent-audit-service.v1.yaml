@@ -117,6 +117,7 @@ components:
         correlationId: { type: string, format: uuid }
         result: { type: string, minLength: 1, pattern: '.*\S.*' }
     AuditReceipt:
+      description: Подтверждение устойчивой записи конкретного события, не подтверждение предметного commit. Получатель сверяет eventId с ожидаемым событием и сохранённым контекстом операции; поздний ACK не возобновляет терминальную операцию.
       type: object
       required: [eventId, accepted, acceptedAt]
       properties:
@@ -124,6 +125,9 @@ components:
         accepted: { type: boolean, const: true }
         acceptedAt: { type: string, format: date-time }
         duplicate: { type: boolean }
+        operationId: { type: string, format: uuid, description: Идентификатор операции из принятого события }
+        producerServiceId: { type: string, description: Аутентифицированный производитель принятого события }
+        objectId: { type: string, format: uuid, description: Объект принятого события }
     AuditEvent:
       type: object
       additionalProperties: false
