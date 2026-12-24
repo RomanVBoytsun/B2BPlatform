@@ -275,7 +275,7 @@ sequenceDiagram
 
 Основание ADR-148, FR-005–010/012–017, ADR-010/130, [06.36](36-client-onboarding-invitations.md). Локальный ContactPerson не является Person/Employee/User. Email подтверждает владение адресом, не юридическую личность или фактическое трудоустройство; последнее проверяют стороны вне платформы. Не связывать автоматически по совпадению email, имени или должности. Не вводить новый реестр идентичности.
 
-![Границы Workforce](../03-architecture/images/z02-workforce-integration.svg)
+![Границы Workforce](images/z02-workforce-integration.svg)
 
 ### Ветви обработки
 
