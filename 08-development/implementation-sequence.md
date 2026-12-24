@@ -420,7 +420,7 @@ Communication:
 - [Единый план работ проекта](../project-plan/README.md)
 - [Техническое задание](../06-technical-specification/README.md)
 - [План контрактной верификации 06.34](../06-technical-specification/34-api-event-data-verification-plan.md)
-- [Архитектурная основа прототипа](../03-architecture/prototype-baseline.md)
+- [Архитектурная основа прототипа](../03-architecture/README.md#архитектурная-основа-прототипа)
 - [Модель развёртывания](../05-deployment/README.md)
 - [ADR-143 — порядок развёртывания и выпуска](../project-management/06-decision-log/ADR-143-deployment-and-release-sequence.md)
 - [Методика тестирования](../07-testing-methodology/README.md)
