@@ -326,3 +326,11 @@ jobs:
 
       - name: Verify Z02 offline integration readiness gate
         run: python3 09-testing-and-acceptance/scripts/z02-readiness-gate.py -v
+
+      - name: Verify B02 isolated activation constraints
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: python3 09-testing-and-acceptance/scripts/test-z02-b02-ddl.py
