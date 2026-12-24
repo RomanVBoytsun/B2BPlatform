@@ -14,7 +14,7 @@ paths:
     get:
       operationId: listLocalCounterparties
       summary: Получить локальные карточки контрагентов текущей организации
-      description: "Возвращает полный локальный реестр в scope владельца без пагинации. search ищет по local_name и registration_numbers; linked фильтрует по наличию подтверждённой связи с Organization; subjectType фильтрует связанные карточки по подтверждённому Organization.subjectType и не сохраняется в LocalCounterparty. При subjectType несвязанные карточки не возвращаются."
+      description: "Возвращает полный локальный реестр в scope владельца без пагинации. search ищет по local_name и registration_numbers; linked фильтрует по наличию подтверждённой связи с Organization; subjectType фильтрует связанные карточки по подтверждённому Organization.subjectType и не сохраняется в LocalCounterparty. При subjectType несвязанные карточки не возвращаются. FR-062: без этого фильтра поиск включает несвязанные карточки; scope и permission проверяются до поиска и выдачи. Точное совпадение чужой карточки не раскрывает её существование."
       parameters:
         - name: search
           in: query
@@ -74,6 +74,7 @@ paths:
     get:
       operationId: getLocalCounterparty
       summary: Получить локальную карточку в scope её владельца
+      description: Повторная проверка актуального permission и scope при каждом открытии, включая сохранённую ссылку. ClientGrant не предоставляет доступ к локальным контактам и комментариям другого владельца.
       responses:
         '200':
           description: Локальная карточка и доступные подтверждённые глобальные сведения
@@ -115,7 +116,7 @@ paths:
     get:
       operationId: listCounterpartyContracts
       summary: Получить ссылки на договоры организации перевозок локального контрагента
-      description: Возвращаются только ссылки и разрешённые краткие сведения; статус и содержание договора принадлежат Contract Service.
+      description: Возвращаются только ссылки после проверки актуального доступа у Contract Service; недоступные объекты не раскрываются, при невозможности обязательной проверки возвращается 503.
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
@@ -146,7 +147,7 @@ paths:
     get:
       operationId: listCounterpartyDocuments
       summary: Получить ссылки на карточки документов локального контрагента
-      description: Возвращаются только ссылки; карточки документов и их доступность принадлежат Document Registry.
+      description: Возвращаются только ссылки после проверки актуального доступа у Document Registry; недоступные объекты не раскрываются, при невозможности обязательной проверки возвращается 503.
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
@@ -179,7 +180,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Связать локальную карточку с подтверждённой глобальной идентичностью
-      description: "Counterparty вызывает Organization Service GET /api/v1/organizations/{organizationId}; успешный ответ подтверждает существование записи, которая создаётся только после ручного решения FR-003. organizationId не считается подтверждённым только по клиентскому вводу. Связь не создаёт ClientGrant. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Counterparty вызывает Organization Service GET /api/v1/organizations/{organizationId}; успешный ответ подтверждает существование записи, которая создаётся только после ручного решения FR-003. organizationId не считается подтверждённым только по клиентскому вводу. Конкурентное связывание двух карточек одного владельца с одной Organization отклоняется с 409 без слияния. Связь не создаёт ClientGrant. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       requestBody:
         required: true
         content:
@@ -300,7 +301,7 @@ components:
         contacts:
           type: array
           items: { $ref: '#/components/schemas/ContactPerson' }
-        clientFlag: { type: boolean, readOnly: true, description: Только ACTIVE ClientGrant; привязка organizationId сама по себе не даёт доступ. }
+        clientFlag: { type: boolean, readOnly: true, description: Read-only проекция ACTIVE ClientGrant, не источник авторизации; REVOKING применяется даже при неизменном accessVersion по aggregateVersion. Привязка organizationId сама по себе не даёт доступ. }
         clientGrantId: { type: [string, 'null'], format: uuid, readOnly: true }
         clientGrantAccessVersion: { type: [integer, 'null'], minimum: 1, readOnly: true }
         globalDetails:
