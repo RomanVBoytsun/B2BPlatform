@@ -1,6 +1,6 @@
 # Z02-B08 — Machine contract synchronization (proposal, OPEN)
 B01–B07 approaches agreed, not technically closed. ADR-148, FR-022/026/027/029/030 and 06.34 L1–L10 remain authoritative. Do not deploy proposals.
-![Contract gates](../03-architecture/images/z02-b08-machine-contracts.svg)
+![Contract gates](images/z02-b08-machine-contracts.svg)
 
 ## Change inventory
 | Owner | API delta (logical names, not approved operationIds) | Local persistence | Blocking dependency |
