@@ -87,7 +87,8 @@ Organization Service ищет глобальные организации в д�
 | registerOrganizationIdentity | Создать запрос на рассмотрение; не создаёт Organization | FR-003/AC-03, FR-004/AC-04 | Уполномоченный сотрудник Владельца | ORG-01–03 |
 | getOrganization | Получить глобальную карточку в разрешённом scope | FR-002/AC-02 | Разрешение на чтение глобальных сведений | ORG-05–07 |
 | updateOrganizationLegalDetails | Изменить наименование/адрес своей организации | FR-002/AC-02 | Разрешение на изменение своей организации | ORG-05–07 |
-| findOrganizationMatchCandidates | Найти кандидатов по регистрационному ключу | FR-003/AC-03, FR-062/AC-62 | Уполномоченный сотрудник Владельца для идентификации; FR-062 — в пределах разрешённого scope | ORG-04–06 |
+| findOrganizationMatchCandidates | Найти кандидатов по регистрационному ключу | FR-003/AC-03 | Уполномоченный сотрудник Владельца | ORG-04–06 |
+| searchAccessibleOrganizations | Поиск доступных глобальных организаций по имени или регистрационным сведениям | FR-062/AC-62 | Актуальные права и scope | AC-62, технические тесты уточнить |
 | recordOrganizationIdentityVerification | Зафиксировать первичную проверку и ответственного | FR-004/AC-04 | Уполномоченный сотрудник Владельца | ORG-07–08 |
 | decideOrganizationIdentityMatch | Сохранить ручное решение; при REGISTER_NEW создать одну Organization при наличии основания | FR-001/AC-01, FR-003/AC-03 | Уполномоченный сотрудник Владельца | ORG-01–04 |
 
@@ -137,7 +138,7 @@ Organization Service — producer следующих событий из общ�
 | FR-002/AC-02 | Изменение только имени/адреса | getOrganization, updateOrganizationLegalDetails | Organization | details-changed | Защищённые поля, чужой scope, concurrency |
 | FR-003/AC-03 | Ручное сопоставление или решение о новой записи | registerOrganizationIdentity, findOrganizationMatchCandidates, decideOrganizationIdentityMatch | Request, Candidate, Decision | identity-match-confirmed / identity-registered | Нет автопривязки, неоднозначность, повтор решения |
 | FR-004/AC-04 | Первичная проверка | recordOrganizationIdentityVerification | Request, VerificationRecord | verification-recorded | Обязательный ключ, тип субъекта, ответственный |
-| FR-062 | Поиск глобальных организаций | findOrganizationMatchCandidates в предусмотренной области | Organization | Нет события только из-за чтения | Scope и запрет раскрытия |
+| FR-062 | Поиск глобальных организаций | searchAccessibleOrganizations | Organization | Нет события только из-за чтения | Scope и запрет раскрытия |
 
 
 ## Соответствие стандарту спецификации 06.00
@@ -175,7 +176,7 @@ Organization Service — producer следующих событий из общ�
 
 ## Сверка 6.2 — документарный проход
 
-FR-001–004 и FR-062 прослеживаются до сценариев и таблицы операций. Не подтверждено исполнение ORG-тестов. Отдельно проверить, покрывает ли findOrganizationMatchCandidates поиск по наименованию вне административной процедуры сопоставления без расширения scope. До проверки OpenAPI и DTO не считать FR-062 технически закрытым.
+FR-001–004 и FR-062 прослеживаются до сценариев и таблицы операций. Не подтверждено исполнение ORG-тестов. Сверка 6.2.3 выявила отсутствие пользовательского поиска; добавлен отдельный проект операции searchAccessibleOrganizations в OpenAPI. Административный поиск остаётся FR-003. До проверки OpenAPI и DTO не считать FR-062 технически закрытым.
 
 ### Последовательность предметного поиска (целевая)
 
@@ -187,7 +188,7 @@ sequenceDiagram
     participant A as Access Management
     participant D as Organization DB
     U->>UI: Запрос поиска
-    UI->>O: Поиск в текущем scope
+    UI->>O: searchAccessibleOrganizations(query)
     O->>A: Проверка актуальных полномочий
     A-->>O: Разрешённая область или отказ
     alt Разрешено
