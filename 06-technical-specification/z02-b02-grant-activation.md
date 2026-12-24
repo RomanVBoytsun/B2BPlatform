@@ -238,3 +238,30 @@ flowchart TD
  E -->|Unknown| H[Block and reconcile]
 ```
 Next 6.2.4.3.298: compare terminal no-effect representation alternatives and migration compatibility. B02 OPEN; no new tests or machine contract edits.
+
+## 6.2.4.3.298 — Terminal no-effect outcome and PostgreSQL persistence design
+Candidate comparison: A extend ClientGrant state (public enum/history compatibility impact); B separate durable ActivationOperation (preferred, explicit intent and terminal outcome); C separate outcome ledger only (insufficient without immutable intent and admission coordination). B is proposed, not normative.
+Critical compatibility caveat: existing API returns PENDING_AUDIT ClientGrant and existing unique index includes that state. Separate operation alone cannot release this index. Preferred target: operation-owned pending reservation, stable preallocated grant ID, materialize ClientGrant only on successful activation; preserve pending API projection through explicit compatibility mapping, including getClientGrant/getGrantByPair/history semantics. Do not silently delete existing pending rows or expose a new public enum. Requires approval of API semantics and migration before implementation.
+Local Access Management PostgreSQL design: pair admission row keyed by directed pair, locked first for all grant/activation/revocation mutations; immutable operation ID, reserved grant ID, selected contract ID, request digest, expected audit event ID, recovery generation; operation state PENDING/COMMITTED/NO_EFFECT. UNKNOWN is an observation, not a terminal durable outcome. Pair admission references current operation or live grant; enforce same-pair linkage with local constraints and transaction protocol. Keep existing current-grant unique index as defense in depth. Terminal operation retained; no automatic TTL deletion. Lock order pair then operation then grant; no remote calls under local locks.
+Commit path: after externally proven predicate protection, atomically verify pending operation and generation, exact ACK, pair ownership, create ACTIVE grant, mark COMMITTED, transfer admission to grant and insert outbox. Cancel path: atomically verify pending operation, mark NO_EFFECT, release admission; no grant or granted event. Delayed ACK cannot reopen terminal operation. Unknown commit result requires authoritative lookup; no timeout-based release. Local design does not solve FR-026 remote serialization or temporal deadlines.
+Migration: inventory pending rows and existing idempotency/outbox references; block ambiguous rows, reconcile authoritative outcome, preserve existing ACTIVE/REVOKING/REVOKED facts, never infer no-effect from missing ACK. Cutover under fenced writers, verify pair uniqueness and projection compatibility, retain evidence. Rollback only with compatible data and fenced writers; no destructive downgrade.
+| Design vector | Expected |
+|---|---|
+| Cancel wins vs activation | NO_EFFECT, no grant/outbox |
+| Activation wins vs cancel | COMMITTED, one grant/outbox; subsequent loss handled by normative rules |
+| Duplicate ACK after cancellation | No mutation |
+| New operation after no-effect | New ID, old ACK cannot affect it |
+| Commit response lost | Reconcile; no second grant |
+| Restore stale generation | Block until reconciled |
+| Concurrent same-pair requests | One admitted operation |
+| Different directed pairs | Independent admission |
+These are proposed vectors, not executed tests.
+```mermaid
+stateDiagram-v2
+ [*] --> PENDING
+ PENDING --> NO_EFFECT: atomic cancellation
+ PENDING --> COMMITTED: protected atomic activation
+ NO_EFFECT --> [*]
+ COMMITTED --> [*]
+```
+CI for 2b849454e43d572ae745d0208a522ddb77692884: FR 51598053583, Markdown 51598053494, technical 51598053695 completed success at run level. No new runtime tests or machine contract edits. Next 6.2.4.3.299: pending API projection and migration compatibility matrix, then proposal DDL after approval. B02 OPEN.
