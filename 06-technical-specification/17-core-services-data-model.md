@@ -142,6 +142,8 @@ operation_id, tenant_id, состояние, started_at/completed_at и безо
 
 ### Person
 
+Person, User, AccountReference, ExternalIdentityLink и устойчивые слоты Account/affiliation размещаются в глобальной БД Workforce существующего PostgreSQL 18.7 cluster. Employee, Employment и Position остаются в Б3; ссылки на глобальные идентификаторы не являются межбазовыми FK. Неопределённая операция занимает слот до авторитетной сверки. Локальный черновик SQL требует разделения по этим границам.
+
 - person_id — UUID;
 - только атрибуты физического лица, подтверждённые FR/ADR;
 - дополнительные документы/персональные сведения не добавляются без функционального основания.
@@ -183,7 +185,7 @@ Keycloak владеет внешней Account, паролями, OIDC-сесс�
 
 ExternalIdentityLink: identity_link_id, user_id, issuer, subject, account_reference_id (nullable до завершения связывания), linked_at. issuer+subject уникальны; кардинальность User–Account сверх подтверждённых FR/ADR не устанавливается. subject принимается только после проверки OIDC-токена.
 
-FR-009: у одного Person не более одной текущей Account (ACTIVE или BLOCKED). Account reference хранит внешний account identifier, ссылку на Person, состояния ACTIVE/BLOCKED/TERMINATED/REPLACED, системные даты и version (положительная bigint, увеличивается в транзакции подтверждённого изменения с Outbox). В локальном реестре Account reference это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется. Это не устанавливает правило один Person — один User.
+FR-009: у одного Person не более одной текущей Account (ACTIVE или BLOCKED). Account reference хранит внешний account identifier, ссылку на Person, состояния ACTIVE/BLOCKED/TERMINATED/REPLACED, системные даты и version (положительная bigint, увеличивается в транзакции подтверждённого изменения с Outbox). В глобальной service-owned БД Workforce это обеспечивается атомарной проверкой и частичным уникальным ограничением на одну текущую Account (ACTIVE или BLOCKED) для Person. BLOCKED не освобождает возможность создать вторую запись; новая Account допускается после TERMINATED/REPLACED. Прекращённая Account сохраняется. Это не устанавливает правило один Person — один User.
 
 Пароли, password hashes, access/refresh tokens и session data в предметной БД не хранятся.
 
