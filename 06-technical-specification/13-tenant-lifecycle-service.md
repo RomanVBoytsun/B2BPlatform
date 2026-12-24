@@ -323,3 +323,6 @@ Access Management сохраняет PENDING_AUDIT и Outbox, не выдаёт 
 | Z02-RDY-14 | Первый CLIENT без ACTIVE Grant | Нет циклического ожидания и преждевременного доступа |
 
 Проектные решения: версия набора размещений, разделение исторического setup и текущей проверки, служебный контекст подготовки. Блокеры: момент ACTIVE нового CLIENT, контракт текущей готовности, гонки между владельцами оснований, восстановление критических фактов. OpenAPI/DDL/ADR не изменены; тесты и визуальная проверка SVG не выполнены.
+
+## 6.2.4.3.233–239 — B03 activation ordering proposal
+[Decision proposal](z02-b03-tenant-activation.md). First CLIENT only: CREATING + setup READY → Grant ACTIVE → Tenant ACTIVE; protected access requires both lifecycle and authorization gates. Temporary nonusable grant and readiness semantics require agreement; no automatic reopening TERMINATED. B02 serialization and B06 recovery remain dependencies. Tests NOT RUN.
