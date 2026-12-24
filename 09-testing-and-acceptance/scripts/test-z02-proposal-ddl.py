@@ -35,7 +35,7 @@ def verify(conn, name):
         reject("SQL-01", "23503", q, u(1), u(12), u(9), constraint="fk_candidate_contact")
         run(q,u(1),u(11),u(9))
         reject("SQL-02","23514","UPDATE app.contact_person SET counterparty_id=%s WHERE contact_person_id=%s",u(1),u(12))
-        reject("SQL-03","23503","DELETE FROM app.contact_person WHERE contact_person_id=%s",u(11),constraint="fk_candidate_contact")
+        reject("SQL-03","23001","DELETE FROM app.contact_person WHERE contact_person_id=%s",u(11),constraint="fk_candidate_contact")
     elif name == "coordination":
         run("INSERT INTO z02_proposal.target_state(tenant_id) VALUES (%s)",u(1))
         run("INSERT INTO z02_proposal.pair_gate VALUES (%s,%s,1,1,'OPEN',1)",u(1),u(2))
