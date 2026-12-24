@@ -2,7 +2,7 @@
 
 ## Действующая техническая модель
 
-Источник: [EA-01–EA-14](../03-architecture/service-architecture.md#авторитетный-контур-выдачи-clientgrant-ap-01), FR-026, ADR-031/132. Предыдущая модель распределённых holds и обязательного текущего SIGNED заменена. Исторические эксперименты и результаты CI доступны в [истории файла](https://github.com/RomanVBoytsun/B2BPlatform/commits/main/06-technical-specification/z02-b02-grant-activation.md).
+Источник: [EA-01–EA-14](../03-architecture/service-architecture.md#авторитетный-контур-выдачи-clientgrant), FR-026, ADR-031/132. Предыдущая модель распределённых holds и обязательного текущего SIGNED заменена. Исторические эксперименты и результаты CI доступны в [истории файла](https://github.com/RomanVBoytsun/B2BPlatform/commits/main/06-technical-specification/z02-b02-grant-activation.md).
 
 Eligibility Authority — внутренний компонент Access Management. Предметные владельцы сохраняют свои факты; авторитетные изменения бизнес-допуска и активация сериализуются в одной границе Access Management. Асинхронные проекции не дают права.
 
