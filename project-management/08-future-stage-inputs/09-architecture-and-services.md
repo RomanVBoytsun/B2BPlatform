@@ -225,7 +225,7 @@ Service Fulfilment — кандидат предметной границы бу
 
 ## CT-014 — оценка сервисных границ
 
-[DDD-паспорт](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/README.md) · [CT-014](../12-historical-data/industry-contracts-and-bpm/contract-model/07-it-outsourcing-contract.md)
+DDD-паспорт · CT-014
 
 ### Исходная архитектура и кандидаты
 
@@ -446,8 +446,8 @@ Contract Management (управление договорами) ведёт юр�
 #### Канонические спецификации
 
 - Каталог CT-002–015 (выше); CT-001 — отдельная модель присоединения.
-- [CT-014 — ИТ-аутсорсинг](../12-historical-data/industry-contracts-and-bpm/contract-model/07-it-outsourcing-contract.md) и [DDD-паспорт CT-014](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/README.md).
-- [CT-015 — сопровождение продуктов 1С](../12-historical-data/industry-contracts-and-bpm/contract-model/08-onec-support-contract.md).
+- CT-014 — ИТ-аутсорсинг и DDD-паспорт CT-014.
+- CT-015 — сопровождение продуктов 1С.
 - Матрица владения данными.
 
 Паспорт задаёт общие границы, не заменяя нормативные спецификации конкретных типов договоров.
@@ -667,7 +667,7 @@ Service Fulfilment (исполнение обязательств) управл�
 
 #### Канонический профиль
 
-Для CT-014 профильная модель и транзакционные правила уже подробно описаны в [DDD-паспорте CT-014](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/README.md), [контрактах IC-01–10](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/context-contracts.md), [транзакциях TX-01–10](../12-historical-data/industry-contracts-and-bpm/contexts/it-outsourcing/transactions.md) и нормативной [спецификации CT-014](../12-historical-data/industry-contracts-and-bpm/contract-model/07-it-outsourcing-contract.md). Этот паспорт не заменяет их и не расширяет автоматически на другие типы договоров.
+Для CT-014 профильная модель и транзакционные правила уже подробно описаны в DDD-паспорте CT-014, контрактах IC-01–10, транзакциях TX-01–10 и нормативной спецификации CT-014. Этот паспорт не заменяет их и не расширяет автоматически на другие типы договоров.
 
 #### Открытые вопросы
 
