@@ -136,9 +136,9 @@ Tenant Lifecycle Service вызывает provisioning operation соответ�
 
 ## 9. Связанные материалы
 
-- [T-02 — жизненный цикл БД](../project-management/10-architecture-work/10-t02-tenant-database-lifecycle.md)
-- [T-03 — размещение и доступность БД](../project-management/10-architecture-work/11-t03-database-placement-management.md)
-- [T-01 — изоляция данных Б3](../project-management/10-architecture-work/09-t01-storage-isolation-analysis.md)
+- [жизненный цикл БД — архитектура](../03-architecture/data-architecture.md)
+- [размещение и доступность БД — архитектура](../03-architecture/data-architecture.md)
+- [изоляция данных Б3 — архитектура](../03-architecture/security-architecture.md)
 - [ADR-133 — межсервисные контракты](../project-management/06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md)
 - [ADR-136 — роли PostgreSQL](../project-management/06-decision-log/ADR-136-postgresql-roles-for-prototype.md)
 - [06.1 — роли и подготовка БД](01-postgresql-roles-and-database-provisioning.md)
