@@ -83,3 +83,33 @@ flowchart TD
 ```
 
 Next 6.2.4.3.292: specify local cancellation/activation linearization and remote impossibility boundary, including explicit governance options for immediate/exogenous loss. DG-02 OPEN, technical closure 0/9, no runtime tests executed.
+
+## 6.2.4.3.292 — Activation linearization and distributed consistency boundary
+Proposed AM-local protocol: lock a persistent directed pair guard (including first creation via unique key); lock relevant local authority guards in a documented global order; re-read operation, request binding, audit receipt, generation, local permission and cancellation. Commit ACTIVE, immutable terminal operation result and outbox atomically only if every remote predicate has an agreed protection protocol. Otherwise no activation. Cancellation of an authenticated, correctly bound operation may create a durable no-effect tombstone before prepare arrives; never overwrite a committed outcome. Same operation and same request returns original outcome; conflicting binding rejects. Unknown is observer knowledge, not a replacement for durable terminal state. Recovery must reconcile before releasing holds or accepting new generation. No network calls under local database locks.
+
+| Ordering | Required outcome | Existing test |
+|---|---|---|
+| Cancel commits first | No ACTIVE or activation outbox, delayed prepare/ACK cannot resurrect | B02-T03/T06 |
+| Activation commits first under valid protected grounds | Historical committed outcome preserved; later loss handled by applicable FR | B02-T04 |
+| Commit response lost | Read authoritative outcome; no duplicate effect | B02-T07 |
+| Independent pair | No unintended mutation | B02-T08 |
+| Restored stale generation | Reject or block until reconciliation | B02-T10 |
+
+Remote counterexample: histories H1 and H2 have identical observations at AM through local commit; H2 alone has external invalidation after last read and before commit, with notification delayed. Any decision activating H1 also activates H2 under identical observations, violating strict FR-026. Local SERIALIZABLE, retries, snapshots and TTL do not distinguish them. This is conditional on independent external changes and asynchronous communication, not a universal impossibility of distributed coordination.
+
+Options: (A) retain strict FR-026 and block unsupported activation paths; recommended current baseline, availability cost explicit. (B) serialize all relevant controlled changes via owner holds only where effective timing is permitted; does not cover exogenous failure. (C) redesign authoritative activation and invalidation around a shared linearization authority; requires explicit architectural approval and proof that all relevant losses participate, including external/time-driven cases. (D) redefine eligibility at a logical decision point and enforce access-time denial; changes normative semantics and cannot be adopted silently. No option B/C/D approved by this document. No distributed ACID or shared service database introduced.
+
+```mermaid
+sequenceDiagram
+ participant O as Remote owner
+ participant A as Access Management
+ participant P as PostgreSQL AM
+ O-->>A: Valid observation
+ Note over O,A: H2 only: external loss; notification delayed
+ A->>P: Local guard and decision
+ Note over A,P: Identical local observations in H1 and H2
+ P-->>A: Commit would violate FR-026 in H2
+ Note over A: Block unless protection proven
+```
+
+Next 6.2.4.3.293: reconcile explicit participation predicate in 06.15 with FR-026 and prepare owner-specific protection decision register. DG-02 remains OPEN; no normative changes, no new runtime evidence, freeze NOT READY.
