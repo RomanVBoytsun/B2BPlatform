@@ -20,3 +20,37 @@ B02-T01 loss before ACK; T02 loss during acquisition; T03 cancel before activati
 
 ## Customer agreement — 2026-12-24
 Customer stated «все согласовано» following B02. Approach agreed; strict FR-026 and unresolved immediate/external loss remain unchanged. Technical closure OPEN; no tests run.
+
+## 6.2.4.3.290 — Predicate authority and invalidation classification
+Reviewed FR-026 §§08–11/AC-26, 06.13 and 06.15 at main. FR-026 explicitly requires current executor participation; 06.15 §4 numbered activation conditions do not explicitly enumerate it. This is a traceability gap, not permission to omit the check. FR-026 governs. The following decomposition is proposed; owner-specific contracts beyond those read require confirmation.
+
+| Predicate | Authority | Invalidation class |
+|---|---|---|
+| P01 decision and directed pair | Access Management operation; Counterparty card/link and cancellation input | Controlled, cancellation must serialize at AM |
+| P02 at least one SIGNED contract for exact pair | Contract | Controlled status change; any time-driven loss needs separate proof |
+| P03 current executor participation | Participation & Accession | Controlled termination or immediate/time-driven loss; confirm semantics |
+| P04 actor client_access.grant and scope | Access Management plus Workforce affiliation/account; Keycloak external session/identity | Mixed local, remote, immediate/external |
+| P05 confirmed global identities and linked card | Organization and Counterparty | Controlled changes; uncertainty denies |
+| P06 current tenant readiness | Tenant Lifecycle plus underlying placement, Workforce and AM facts | Mixed controlled and exogenous failure |
+| P07 exact durable audit receipt | Independent Audit; AM validates binding | Durable historical receipt, not proof of current eligibility; uncertainty denies |
+| P08 unique pending/active/revoking pair and no cancellation | Access Management | Local transaction and pair guard |
+
+P02 is existential in FR-026; selected witness contract is a proposed conservative implementation, not a new requirement. If witness is lost, do not silently substitute another; reconcile and re-evaluate all predicates with explicit audit-binding policy before any activation. No requirement for a new contract per existing active grant. Contract completion after ACTIVE does not itself revoke the grant.
+
+Controlled mutations may use holds only if normative loss timing permits. Immediate/exogenous loss and inability to establish current authority remain design blockers; known uncertainty denies, but a fail-closed check alone cannot prove absence of an unobserved concurrent loss. No remote calls inside PostgreSQL locks, no cross-owner FK or shared transaction. Local P08 guard cannot serialize P02–P06 by itself.
+
+```mermaid
+flowchart LR
+ C[Contract] --> G[Activation decision]
+ P[Participation] --> G
+ W[Workforce and Keycloak] --> G
+ O[Organization and Counterparty] --> G
+ T[Tenant Lifecycle] --> G
+ A[Independent Audit] --> G
+ G --> L[AM local pair guard]
+ L --> X{All predicates proven?}
+ X -->|No or unknown| N[No activation]
+ X -->|Yes under agreed protocol| Y[Atomic ACTIVE and Outbox]
+```
+
+DG-02 remains OPEN. Next 6.2.4.3.291: reconcile controlled versus immediate loss semantics, particularly participation, actor authority and readiness; inspect owner-specific contracts and define safe disposition of pending activation. No normative change, no new tests, no technical closure.
