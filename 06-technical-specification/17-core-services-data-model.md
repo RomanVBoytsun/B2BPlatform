@@ -142,7 +142,7 @@ operation_id, tenant_id, состояние, started_at/completed_at и безо
 
 ### Person
 
-Person, User, AccountReference, ExternalIdentityLink и устойчивые слоты Account/affiliation размещаются в глобальной БД Workforce существующего PostgreSQL 18.7 cluster. Employee, Employment и Position остаются в Б3; ссылки на глобальные идентификаторы не являются межбазовыми FK. Неопределённая операция занимает слот до авторитетной сверки. Локальный черновик SQL требует разделения по этим границам.
+Person, User, AccountReference, ExternalIdentityLink и устойчивые слоты Account/affiliation размещаются в глобальной БД Workforce существующего PostgreSQL 18.7 cluster. Employee, Employment и Position остаются в Б3; ссылки на глобальные идентификаторы не являются межбазовыми FK. Неопределённая операция занимает слот до авторитетной сверки. Объединённый справочный DDL маркирует GLOBAL и Б3; при развёртывании применяются только соответствующие области. Межбазовый FK Employee → Person исключён. Раздельные миграционные bundles ещё не подготовлены.
 
 - person_id — UUID;
 - только атрибуты физического лица, подтверждённые FR/ADR;
