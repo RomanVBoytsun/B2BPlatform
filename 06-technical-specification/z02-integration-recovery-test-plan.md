@@ -5,7 +5,7 @@ Status: NOT RUN. Supplements 06.19 TEN-Z02-01–08 and 06.34; does not replace A
 ## Fixture and harness
 Synthetic organizations A/B (executors), C (client), D (unrelated); two candidates, separate B3 placements, SIGNED contracts A→C/B→C, authorized and unauthorized actors. Independent Audit and Keycloak test instances. Use actual PostgreSQL transactions and separate connections, controlled clock and transport fault injection; no production data. Record fixture version, commit, schema versions, seed, operation IDs, authoritative outcomes and redacted evidence. Use barriers at durable commits, not sleeps. Test both orderings and duplicate/reordered deliveries. No new normative service.
 
-![Fault injection](../03-architecture/images/z02-integration-recovery.svg)
+![Fault injection](images/z02-integration-recovery.svg)
 
 ## Scenarios
 All rows NOT RUN; blocked means the proposed contract must be agreed before executable acceptance criteria can be finalized.
