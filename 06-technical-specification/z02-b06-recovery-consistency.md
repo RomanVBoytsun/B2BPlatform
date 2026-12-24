@@ -2,7 +2,7 @@
 
 ADR-138/136/127/128/131/132/148; 03 reliability-recovery; B01–B05. No new backup technology or numeric RPO/RTO. The approved global Workforce DB is mandatory in the backup inventory.
 
-![Recovery gates](../03-architecture/images/z02-b06-recovery-consistency.svg)
+![Recovery gates](images/z02-b06-recovery-consistency.svg)
 
 ## Recovery protocol
 1. Tenant Lifecycle coordinates affected B3 placements; each owner closes admission for affected operations and dependent scopes, including workers, retries, token exchanges and external calls. Global identity loss may require platform-wide restriction. Drain or authoritatively reconcile in-flight effects; unknown is not drained. Fence old workers and connections before replacement. Emergency isolation must work even if restored owner is unavailable.
