@@ -14,7 +14,7 @@ Workforce owns eligibility guard keyed by confirmed subject/target affiliation, 
 
 On loss request, Workforce atomically closes admission and records durable intent; protected new operations must deny immediately through authoritative Workforce checks (including existing sessions). Revoke sessions independently; no waiting for role resolution to deny access. Resolve each outstanding hold through Access Management's same target guard as final assignment. If cancellation wins, persist terminal no-effect even before prepare; if commit wins, preserve historical role and deny use. Unknown retains hold and closed admission. Finalize loss and release hold only on durable terminal result. Never reopen old epoch. Multiple loss requests coalesce or serialize; no independent reopen. Do not wait for ACK to impose restriction.
 
-Critical limitation: this orders *finalized* eligibility loss versus role commit, not loss request versus role commit. A role can commit after admission closes but before cancellation wins; it must be unusable, and historical bootstrap may be consumed. If requirements prohibit even historical assignment after loss request or require immediate terminal Employment/Account transition, B is insufficient. Obtain explicit agreement or redesign authority; do not silently delay mandatory termination. External Keycloak block or out-of-band loss cannot be serialized by a Workforce guard alone. B04/B05/B06 dependencies remain.
+Critical limitation: this orders *finalized* eligibility loss versus role commit, not loss request versus role commit. A role can commit after admission closes but before cancellation wins; it must be unusable, and historical bootstrap may be consumed. If requirements prohibit even historical assignment after loss request or require immediate terminal Employment/Account transition, B is insufficient. The customer agreed to the historical-role tradeoff; mandatory termination timing remains unresolved. do not silently delay mandatory termination. External Keycloak block or out-of-band loss cannot be serialized by a Workforce guard alone. B04/B05/B06 dependencies remain.
 
 Invitation acceptance is a separate effect: use distinct hold purpose and authoritative Tenant Lifecycle acceptance outcome; cancellation tombstone at that owner must serialize with acceptance. Do not reuse assignment hold or infer eligibility from consumed link. Expiry and email proof authority remain B07.
 
@@ -24,12 +24,12 @@ Invitation acceptance is a separate effect: use distinct hold purpose and author
 | close before acquire | deny hold |
 | cancel before prepare/commit | terminal no-effect, no role |
 | commit before cancel | preserve historical role; deny protected use after close |
-| close then commit then cancel | same historical effect; explicit policy approval required |
+| close then commit then cancel | same historical effect; customer-agreed tradeoff |
 | timeout/partition | closed admission, retain hold, reconcile original operation |
 | restore stale guard | lockdown per B06 |
 
 ## Verification
-Extend IT-05–09: independent sessions and barriers for each ordering, duplicate commands, lost response, late ACK, direct Keycloak block, concurrent loss, restore. Assert authoritative role/fact/outcome, no new protected access after close, no false no-effect. NOT RUN. No approval, DDL/API changes or claim of closure. Next decision: agree loss linearization semantics and enforcement of fail-closed checks across every protected entry point.
+Extend IT-05–09: independent sessions and barriers for each ordering, duplicate commands, lost response, late ACK, direct Keycloak block, concurrent loss, restore. Assert authoritative role/fact/outcome, no new protected access after close, no false no-effect. NOT RUN. Loss-request versus historical-commit tradeoff is agreed; mandatory termination timing and enforcement across protected entry points remain open.
 
 ## Customer agreement — 2026-12-24
 Customer stated «все согласовано» after presentation of B01 including the close-before-commit race and historical bootstrap consequence. Record agreement with proposed approach and disclosed tradeoff, not evidence of implementation or amendment of ADR-148. Mandatory termination timing, external Keycloak loss, enforcement and B04/B05/B06 dependencies still require technical reconciliation. B01 remains technically OPEN; tests NOT RUN.
