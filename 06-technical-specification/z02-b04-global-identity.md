@@ -2,7 +2,7 @@
 
 FR-009/014, ADR-127/130/148. Existing workforce-identity-link-draft.sql has a partial unique current Account index and unique issuer/subject, but only within one database. It cannot enforce global uniqueness across B3. No new Person–User cardinality.
 
-![Global identity authority](../03-architecture/images/z02-b04-global-identity.svg)
+![Global identity authority](../03-architecture/images/workforce-global-identity.svg)
 
 ## Placement alternatives
 Reject per-tenant uniqueness alone and email-based Keycloak matching. Use the approved authoritative global Workforce identity partition in a dedicated service-owned platform database under ADR-127; not shared business storage, not a new service, not a shared writable Central Owner schema. Person identifiers, User, confirmed links, AccountReference, identity operation and affiliation slot belong here; Employee/Employment/Position and contact details remain in B3. Global references are opaque IDs, no cross-DB FK; existing local Person FK requires redesign or explicitly nonauthoritative reference projection. No invitation secrets or personnel details globally. Identity references are still personal data and require restricted access. No automatic migration or merge.
