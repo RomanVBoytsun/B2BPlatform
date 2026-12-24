@@ -1,0 +1,61 @@
+openapi: 3.1.0
+info:
+  title: Counterparty Z-02 design proposal
+  version: 0.1.0-proposal
+  description: Not approved or deployable. Owner scope and client_access.grant required.
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/counterparties/{counterpartyId}/admin-candidate:
+    put:
+      operationId: setCounterpartyAdminCandidate
+      description: Select or clear a local candidate only. No role or invitation is issued. Reject changes requiring unfinished cancellation until authoritative no-effect or committed outcome is reconciled. Serialize on card and check version. Replay only within authorized scope.
+      parameters:
+        - {name: counterpartyId, in: path, required: true, schema: {type: string, format: uuid}}
+        - {name: If-Match, in: header, required: true, schema: {type: string}}
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [contactPersonId]
+              properties:
+                contactPersonId: {type: [string, 'null'], format: uuid}
+      responses:
+        '200':
+          description: Local selection committed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [counterpartyId, contactPersonId, cardVersion]
+                additionalProperties: false
+                properties:
+                  counterpartyId: {type: string, format: uuid}
+                  contactPersonId: {type: [string, 'null'], format: uuid}
+                  cardVersion: {type: integer, format: int64, minimum: 1}
+        '400': {description: Invalid input}
+        '401': {description: Unauthenticated}
+        '403': {description: Forbidden}
+        '404': {description: Not found in authorized scope}
+        '409': {description: Version conflict, foreign contact, idempotency conflict or cancellation required}
+        '503': {description: Mandatory check unavailable}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  schemas:
+    ContactPersonUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [fullName]
+      description: Proposed replacement item for PATCH only. Existing ID updates same-card contact; omitted ID creates new. Omitted existing contacts are deleted only after guards. Duplicate IDs rejected by application.
+      properties:
+        contactPersonId: {type: string, format: uuid}
+        fullName: {type: string, minLength: 1, pattern: '.*\S.*'}
+        positionTitle: {type: [string, 'null']}
+        phone: {type: [string, 'null']}
+        email: {type: [string, 'null'], format: email}
+        comment: {type: [string, 'null']}
