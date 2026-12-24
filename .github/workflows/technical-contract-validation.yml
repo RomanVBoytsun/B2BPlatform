@@ -380,3 +380,6 @@ jobs:
 
       - name: Verify Z02 synthetic authenticated evidence binding
         run: python3 09-testing-and-acceptance/scripts/z02-recovery-evidence-binding.py -v
+
+      - name: Verify Z02 synthetic cutover model
+        run: python3 09-testing-and-acceptance/scripts/z02-cutover-model.py -v
