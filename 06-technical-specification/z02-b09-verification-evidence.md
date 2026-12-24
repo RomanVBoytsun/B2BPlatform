@@ -66,3 +66,20 @@ sequenceDiagram
  CI->>Admin: Drop database
 ```
 Next: 6.2.4.3.278 — proposal SQL constraint verification and evidence.
+
+## 6.2.4.3.278 — Proposal SQL constraint verification
+[Run 1640 job](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51591700162/job/159458403700) completed successfully including all four proposal DDL/rollback smoke cases. Commit 7663f567725a556102cec645bc282a64921843eb extends the harness with SQL-01–12, positive fixtures and negative savepoints. Expected SQLSTATE: 01/03 23503; 02/08/10/12 23514; 04/05/06/07/09/11 23505. Named constraints checked for FK and uniqueness cases; trigger/check cases use SQLSTATE only. SQL-10 checks stored acceptance timestamp at expiry, not authoritative clock. SQL-09 tests uniqueness only, not valid bootstrap semantics. New CI results pending. No concurrency or cross-service guarantees proven. Technical closure 0/9; freeze NOT READY.
+
+```mermaid
+sequenceDiagram
+ participant T as Test harness
+ participant P as PostgreSQL
+ T->>P: Positive fixture
+ T->>P: SAVEPOINT
+ T->>P: Invalid mutation
+ P-->>T: Expected SQLSTATE
+ T->>P: ROLLBACK TO SAVEPOINT
+ T->>P: RELEASE SAVEPOINT
+ T->>P: Final ROLLBACK
+```
+Next: 6.2.4.3.279 — constraint evidence and concurrency test design.
