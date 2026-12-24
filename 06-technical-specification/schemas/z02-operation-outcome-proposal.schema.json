@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Z02 internal operation outcome — proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "operationId",
+    "ownerService",
+    "operationKind",
+    "state"
+  ],
+  "properties": {
+    "operationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "ownerService": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operationKind": {
+      "enum": [
+        "INITIAL_ASSIGNMENT",
+        "INVITATION_ACCEPTANCE",
+        "GRANT_ACTIVATION",
+        "CANDIDATE_CHANGE"
+      ]
+    },
+    "state": {
+      "enum": [
+        "PENDING",
+        "COMMITTED",
+        "CANCELLED_NO_EFFECT",
+        "REJECTED_NO_EFFECT",
+        "UNKNOWN"
+      ]
+    },
+    "resultId": {
+      "type": "string",
+      "format": "uuid"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "COMMITTED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "resultId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "resultId"
+          ]
+        }
+      }
+    }
+  ]
+}
