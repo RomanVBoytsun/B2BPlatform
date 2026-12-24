@@ -326,7 +326,7 @@ Z02-WFL-01 email collision no auto-link; 02 existing Employee no duplicate; 03 c
 Open questions: authoritative identity matching procedure, global registry placement and concurrency under B3, Keycloak idempotency/reconciliation contract, mandatory Employee surname/given_name/phone and Position/Employment inputs versus local contact DTO, final permit/revocation semantics. Do not fabricate missing personnel data from contact or automatically create Position from free text. No changes to existing OpenAPI/DDL or ADR; tests not executed. SVG not visually verified.
 
 ## 6.2.4.3.240–246 — B04 global identity proposal
-[Decision proposal](z02-b04-global-identity.md). Proposed dedicated global Workforce identity partition and durable Person account slot / User affiliation slot; B3 personnel records stay local. Physical placement is agreed (dedicated DB in existing cluster); canonical Person proof, Keycloak correlation and migration remain open. Local SQL uniqueness is insufficient globally. No new Person–User cardinality. Tests NOT RUN.
+[Decision proposal](z02-b04-global-identity.md). Approved dedicated global Workforce identity partition and durable Person account slot / User affiliation slot; B3 personnel records stay local. Physical placement is agreed (dedicated DB in existing cluster); canonical Person proof, Keycloak correlation and migration remain open. Local SQL uniqueness is insufficient globally. No new Person–User cardinality. Tests NOT RUN.
 
 ## Итоговое правило владения идентичностью
 

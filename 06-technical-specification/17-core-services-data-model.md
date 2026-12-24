@@ -250,3 +250,6 @@ operation_id, client_grant_id, access_version, caller_service_id, operation_kind
 
 
 Access Management: client_grant_revocation_context хранит неизменяемый контекст отзыва и локальную ссылку на ClientGrant. Создание контекста и REVOKING атомарны; pair admission сериализует изменения. Отдельная запись не заменяет историю разрешений или подтверждение их завершения. Independent Audit хранит phase/request_digest; исторические данные требуют отдельной миграционной политики.
+
+
+Для новой выдачи PENDING_AUDIT — проекция activation operation, не фактический период ClientGrant. Локальный FK операции на pair admission и составной FK контекста отзыва на Grant защищают соответствие направленной пары; межсервисные FK не вводятся. Порядок блокировок pair → operation → grant сохраняется.

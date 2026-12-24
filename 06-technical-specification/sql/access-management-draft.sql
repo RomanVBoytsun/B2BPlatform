@@ -195,3 +195,8 @@ CREATE TABLE app.client_grant_revocation_context (
 );
 -- Insert in the same local transaction as REVOKING, under pair admission lock.
 -- Service verifies pair/version against grant; history is immutable.
+
+-- Local pair integrity for revocation context and activation admission.
+ALTER TABLE app.client_grant ADD CONSTRAINT uq_client_grant_id_pair UNIQUE (client_grant_id, executor_organization_id, client_organization_id);
+ALTER TABLE app.client_grant_revocation_context ADD CONSTRAINT fk_revocation_grant_pair FOREIGN KEY (client_grant_id, executor_organization_id, client_organization_id) REFERENCES app.client_grant (client_grant_id, executor_organization_id, client_organization_id) ON DELETE RESTRICT;
+ALTER TABLE app.client_grant_activation_operation ADD CONSTRAINT fk_activation_pair FOREIGN KEY (executor_organization_id, client_organization_id) REFERENCES app.client_grant_pair_admission (executor_organization_id, client_organization_id) ON DELETE RESTRICT;
