@@ -40,4 +40,3 @@
 - [ADR-121. Один тенант на организацию-участника](ADR-121-one-tenant-per-participant.md)
 - [ADR-125. Общие предметные сервисы и отдельная Owner Business DB](ADR-125-shared-business-services-separate-owner-business-db.md)
 - [ADR-126. Совместное размещение независимо работающих микросервисов](ADR-126-co-located-independent-microservices.md)
-- [Сравнение моделей хранения](../10-architecture-work/07-tenant-storage-options-comparison.md)
