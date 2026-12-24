@@ -1,0 +1,57 @@
+name: Architecture diagram rendering
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '03-architecture/**'
+      - '.github/workflows/architecture-diagrams.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - name: Install renderer
+        run: npm install --prefix "$RUNNER_TEMP/diagram-tools" --no-audit --no-fund @mermaid-js/mermaid-cli@11.4.2
+      - name: Extract and render diagrams
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p diagram-preview/sources diagram-preview/rendered
+          python - <<'PY'
+          import pathlib, re, shutil, xml.etree.ElementTree as ET
+          root = pathlib.Path('03-architecture')
+          out = pathlib.Path('diagram-preview')
+          for p in sorted(root.rglob('*.md')):
+              for i, m in enumerate(re.finditer(r'^\s*```mermaid\s*\n(.*?)^\s*```\s*$', p.read_text(), re.M | re.S), 1):
+                  name = str(p.relative_to(root).with_suffix('')).replace('/', '__')
+                  (out / 'sources' / f'{name}-{i:02}.mmd').write_text(m.group(1))
+          for p in sorted(root.rglob('*.mmd')):
+              shutil.copyfile(p, out / 'sources' / p.name)
+          for p in sorted(root.rglob('*.svg')):
+              assert ET.parse(p).getroot().tag == '{http://www.w3.org/2000/svg}svg', p
+              shutil.copyfile(p, out / 'rendered' / p.name)
+          PY
+          printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
+          failed=0
+          for source in diagram-preview/sources/*.mmd; do
+            name="$(basename "$source" .mmd)"
+            if ! "$RUNNER_TEMP/diagram-tools/node_modules/.bin/mmdc" -p "$RUNNER_TEMP/puppeteer.json" -i "$source" -o "diagram-preview/rendered/$name.svg"; then
+              echo "::error file=$source::Mermaid rendering failed"
+              failed=1
+            fi
+          done
+          exit "$failed"
+      - name: Upload diagrams for visual inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: architecture-diagram-preview
+          path: diagram-preview/
+          if-no-files-found: error
