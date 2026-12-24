@@ -50,4 +50,3 @@ ADR-008 устанавливает разделение предметной и�
 - [ADR-069. Ограниченный состав независимого аудита в прототипе](ADR-069-limited-independent-audit-in-prototype.md)
 - [ADR-119. Фиксировать предоставление и отзыв клиентского доступа](ADR-119-record-client-access-changes-in-independent-audit.md)
 - [ADR-128. PostgreSQL Outbox/Inbox и .NET Workers для прототипа](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
-- [Сравнение архитектурных решений](../10-architecture-work/05-architecture-consolidation-and-decisions.md)
