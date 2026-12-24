@@ -2,7 +2,7 @@
 
 ADR-132/148, FR-030, 06.15/22. Existing audit ACK confirms durable receipt, not successful role assignment. Existing SQL proposal has organization PK on bootstrap_fact but does not enforce role organization/type, terminal immutability or restore completeness.
 
-![Audit phases](../03-architecture/images/z02-b05-audit-bootstrap.svg)
+![Audit phases](images/z02-b05-audit-bootstrap.svg)
 
 ## Protocol
 T1 Access Management locks target guard, checks no historical administrator and valid reservation, persists pending operation and audit preparation outbox atomically. Preparation describes intent, never SUCCESS of assignment. Audit authenticates producer and commits Inbox + audit_event atomically; exact duplicate returns same receipt, mismatched producer or canonical payload under same event ID rejects and alerts. Agreed ACK binding: producer, event ID, operation ID, target, phase and canonical payload digest; authenticated response, persisted by source against exact pending event. The AuditReceipt API now exposes the binding fields; bootstrap producer integration remains open. Timestamp alone is insufficient.
