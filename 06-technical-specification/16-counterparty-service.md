@@ -215,3 +215,35 @@ sequenceDiagram
 ```
 
 Схема логическая; не вводит новый API. Связывание не создаёт ClientGrant и не изменяет идентификатор карточки.
+
+## Сверка OpenAPI 6.2.3.6
+
+Семь операций сохранены. FR-062 локально покрывается listLocalCounterparties с search, глобально — searchAccessibleOrganizations. Уточнены повторная авторизация, проверка ссылок у владельцев данных и конфликт связывания. ClientFlag остаётся проекцией, REVOKING применяется при неизменном access_version по aggregateVersion.
+
+Открытый пробел ADR-148: ContactPersonInput и ContactPerson не содержат локального признака кандидата «Администратор на платформе». Требуется совместная сверка DTO, DDL, permission client_access.grant и адресных приглашений по 06.36; обычное редактирование контакта не должно предоставлять это полномочие. На данном шаге новый API и поля не вводятся.
+
+```mermaid
+sequenceDiagram
+    actor U as Пользователь
+    participant C as Counterparty
+    participant A as Access Management
+    participant D as Локальная БД
+    U->>C: listLocalCounterparties(search)
+    C->>A: Проверить актуальное право и scope
+    alt Разрешено
+        C->>D: Поиск только в контуре владельца
+        D-->>C: Разрешённые совпадения
+        C-->>U: Локальные карточки, включая несвязанные
+        U->>C: getLocalCounterparty
+        C->>A: Повторная проверка доступа
+        alt Доступ сохранён
+            C-->>U: Разрешённая карточка
+        else Доступ утрачен
+            C-->>U: Отказ без раскрытия данных
+        end
+    else Право не подтверждено
+        C-->>U: Отказ без раскрытия данных
+    end
+```
+
+Схема логическая, не вводит новые endpoint. CP-01–14 и AC-62 не исполнены.
