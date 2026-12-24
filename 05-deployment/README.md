@@ -83,6 +83,27 @@ sequenceDiagram
 
 Caddy не является API Gateway. Отдельные API Gateway, service mesh и брокер сообщений не используются.
 
+### 3.1. Реестр размещения микросервисов
+
+Каждая строка — самостоятельный контейнер и релизная единица. Публичный API означает только разрешённые пользовательские маршруты через Caddy, а не публикацию порта контейнера или всех методов сервиса.
+
+| Контур | Микросервис | Пользовательские маршруты через Caddy |
+|---|---|---|
+| Platform Control Plane | Organization | Да |
+| Platform Control Plane | Participation & Accession | Да |
+| Platform Control Plane | Tenant Lifecycle | Нет |
+| Platform Control Plane | Workforce & Identity Link | Да |
+| Platform Control Plane | Access Management | Да |
+| Business Plane | Counterparty | Да |
+| Business Plane | Contract | Да |
+| Business Plane | Document Registry | Да |
+| Business Plane | Workflow & Approval | Да |
+| Business Plane | Workspace | Да |
+| Business Plane | Communication | Да |
+| Platform Services | Independent Audit | Нет |
+
+Внутренние методы всех 12 сервисов остаются закрытыми. Состав и границы ответственности определены [сервисной архитектурой](../03-architecture/service-architecture.md).
+
 ## 4. Сетевая модель и границы доступа
 
 Сетевое пространство логически разделяется на следующие сегменты и зоны:
@@ -133,6 +154,42 @@ TCP 80 не открывается; для выпуска сертификато
 | Администратор | Jaeger Query UI | Просмотр трассировок | Только по защищённому административному маршруту |
 | pgBackRest внутри PostgreSQL-контейнера | PGDATA/WAL | Локальный файловый доступ | Разрешено; сетевой маршрут не создаётся |
 | PostgreSQL-контейнер | Отдельный POSIX repository volume | Чтение/запись резервных копий | Разрешено по правам Backup Agent/OS-пользователя |
+
+### 4.2. Проверка маршрутизации и полномочий
+
+```mermaid
+sequenceDiagram
+    participant U as Браузер
+    participant C as Caddy
+    participant S as Публичный API
+    participant A as Access Management
+    participant T as Tenant Lifecycle
+    participant P as PgBouncer
+    participant D as PostgreSQL
+    U->>C: HTTPS с пользовательским токеном
+    alt Закрытый или неопубликованный маршрут
+        C-->>U: Отказ без вызова upstream
+    else Разрешённый маршрут
+        C->>S: HTTPS с проверкой сертификата
+        S->>A: Проверка актуальных полномочий по контракту
+        alt Полномочия отсутствуют
+            S-->>U: Отказ через Caddy
+        else Полномочия подтверждены
+            S->>T: Получение размещения и допуска операции по контракту
+            T-->>S: Разрешённый контекст или отказ
+            opt Допуск получен
+                S->>P: PostgreSQL TLS, роль Runtime сервиса
+                P->>D: PostgreSQL TLS, выбранная БД
+                D-->>P: Результат
+                P-->>S: Результат
+            end
+        end
+    end
+```
+
+Диаграмма показывает типовой защищённый запрос к tenant DB, а не обязательный набор сетевых вызовов для каждого API. Точный жизненный цикл operation permit, включая завершение и сверку неопределённого результата, определяется ADR-131 и архитектурой данных.
+
+Общая Docker-сеть сама по себе не обеспечивает запрет всех ненужных пар. При реализации необходимо проверить фактическую достижимость портов, ограничения маршрутов и авторизацию методов отдельно. Неопубликованные маршруты Caddy, прямой runtime-доступ к PostgreSQL, доступ к чужому сервису БД и запрос без организационных полномочий проверяются отрицательными сценариями T04/T09/T10 и AT-01/AT-17/AT-19.
 
 Указанные сегменты и зоны являются логической моделью. Они не требуют пяти физических сетей, VLAN или сетевых адаптеров. Management / Backup Zone не означает отдельную Docker-сеть. Конкретные Docker-сети, адреса и правила firewall определяются при технической реализации; матрица выше является нормативным перечнем разрешённых и запрещённых направлений.
 
