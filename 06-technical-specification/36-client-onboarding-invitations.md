@@ -36,7 +36,7 @@
 
 PairGate: OPEN/FROZEN/DRAINING/LOCAL_CHANGE; монотонное generation и fence, operationId, expectedCardVersion, version. DurableIntent: REQUESTED/FROZEN/DRAINING/LOCAL_APPLIED/COMPLETED/REVIEW_REQUIRED. Команды BeginChange, ResolveReservation, ConfirmLocalChange, CompleteChange — проектные имена, не утверждённые API. Повтор по operationId с неизменным смыслом; конфликт payload отклоняется. Не переиспользовать поколение после отмены, удаления кандидата или восстановления. Не считать row-local version кандидата fence.
 
-![Протокол отмены](../03-architecture/images/z02-cancellation-fencing.svg)
+![Протокол отмены](images/z02-cancellation-fencing.svg)
 
 ```mermaid
 sequenceDiagram
@@ -85,7 +85,7 @@ Freeze до локального изменения сохраняется пр�
 
 ## 6.2.4.3.156–163 — Persistence & Internal Command Contracts (проект)
 
-![Границы хранения](../03-architecture/images/z02-coordination-persistence.svg)
+![Границы хранения](images/z02-coordination-persistence.svg)
 
 [SQL-проект координации](sql/z02-coordination-proposal.sql) — изолированная схема с ROLLBACK, не миграция. TargetState, PairGate, ChangeIntent, InitialReservation принадлежат Tenant Lifecycle; физическое размещение сверить с ADR-127. Только технические идентификаторы, без email, токенов и кадровых сведений. Counterparty хранит локальный результат изменения; Access Management — авторитетный исход назначения и запрета старой операции; Independent Audit — обязательные факты.
 
@@ -129,7 +129,7 @@ erDiagram
 
 Основание ADR-132 и ADR-148. В Access Management предлагается единая локальная сериализация по целевой организации для всех путей первого назначения и отмены. PREPARED/PENDING_AUDIT не дают прав. Транзакция T1 сохраняет намерение, immutable operationId, привязку к резерву и обязательный Outbox. Audit принимает event_id идемпотентно. T2 сохраняет подтверждение конкретного event_id; ACK не является назначением. T3 под той же блокировкой проверяет ACK, отсутствие запрета, отсутствие исторического назначения и действительность обязательных условий; атомарно фиксирует RoleAssignment, неизменяемый факт первого назначения, результат COMMITTED и Outbox результата. Это предлагаемая точка необратимости. Содержание событий подготовки и результата необходимо согласовать с FR-030: подготовка не должна аудироваться как завершённое назначение.
 
-![Назначение после ACK](../03-architecture/images/z02-assignment-audit.svg)
+![Назначение после ACK](images/z02-assignment-audit.svg)
 
 ```mermaid
 stateDiagram-v2
@@ -172,7 +172,7 @@ stateDiagram-v2
 
 Основание ADR-148, FR-029/030, ADR-132. Адресная ссылка не является ролью, сессией или ClientGrant. Секреты и адрес хранятся только в разрешённом контуре Workforce; Tenant Lifecycle получает технические ID и подтверждённый результат, не секреты и не email. Точное физическое размещение и служебный транспорт согласовать с существующими контрактами.
 
-![Жизненный цикл приглашения](../03-architecture/images/z02-invitation-security.svg)
+![Жизненный цикл приглашения](images/z02-invitation-security.svg)
 
 ### Токен и доставка
 
@@ -225,21 +225,21 @@ ACCEPTED означает потребление ссылки, не назнач
 
 ## 6.2.4.3.179–186 — Workforce Integration
 
-[Проект в спецификации Workforce](14-workforce-identity-link-service.md), [SVG](../03-architecture/images/z02-workforce-integration.svg). Сохранены Person, Employee, Employment, User, AccountReference, ExternalIdentityLink и Keycloak. Не связывать по email автоматически; ACTIVE/BLOCKED занимают единственную текущую Account по FR-009, FR-014 ограничивает действующую системную принадлежность. Не создавать вторую Account при неизвестном результате Keycloak; сверять устойчивую операцию. Подтверждённый результат Workforce не является ролью или безотзывным permit. Открыты глобальная уникальность в Б3, сопоставление идентичности, обязательные кадровые поля, идемпотентность Keycloak и отзыв основания перед назначением. Отмена не уничтожает независимые права. Тесты не выполнены.
+[Проект в спецификации Workforce](14-workforce-identity-link-service.md), [SVG](images/z02-workforce-integration.svg). Сохранены Person, Employee, Employment, User, AccountReference, ExternalIdentityLink и Keycloak. Не связывать по email автоматически; ACTIVE/BLOCKED занимают единственную текущую Account по FR-009, FR-014 ограничивает действующую системную принадлежность. Не создавать вторую Account при неизвестном результате Keycloak; сверять устойчивую операцию. Подтверждённый результат Workforce не является ролью или безотзывным permit. Открыты глобальная уникальность в Б3, сопоставление идентичности, обязательные кадровые поля, идемпотентность Keycloak и отзыв основания перед назначением. Отмена не уничтожает независимые права. Тесты не выполнены.
 
 Прогресс: 8/12 (66,7%) блоков с предварительной детализацией. Остались Tenant Readiness, OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Z-02 открыт; машинные контракты не изменены.
 
 
 ## 6.2.4.3.187–194 — Tenant Readiness & Client Access Activation
 
-[Проект в Tenant Lifecycle](13-tenant-lifecycle-service.md), [SVG](../03-architecture/images/z02-tenant-readiness.svg). Разделены setup READY, Tenant ACTIVE, текущая готовность и Grant ACTIVE. Все обязательные Б3 размещения, Workforce и первоначальное назначение с ACK проверяются до setup READY; FR-026 после отдельного ACK требует повторной проверки всех оснований. Обнаружен риск циклического ожидания первого CLIENT (Tenant ACTIVE / первый Grant ACTIVE); точный порядок требует согласования, PENDING_AUDIT не даёт доступа. Открыты контракт текущей готовности и межсервисная сериализация утраты основания. 14 проектных сценариев, не выполнены.
+[Проект в Tenant Lifecycle](13-tenant-lifecycle-service.md), [SVG](https://github.com/RomanVBoytsun/B2BPlatform/blob/cfc9fa0c108690ed467a83a818a7180da180c7f6/03-architecture/images/z02-tenant-readiness.svg). Разделены setup READY, Tenant ACTIVE, текущая готовность и Grant ACTIVE. Все обязательные Б3 размещения, Workforce и первоначальное назначение с ACK проверяются до setup READY; FR-026 после отдельного ACK требует повторной проверки всех оснований. Обнаружен риск циклического ожидания первого CLIENT (Tenant ACTIVE / первый Grant ACTIVE); точный порядок требует согласования, PENDING_AUDIT не даёт доступа. Открыты контракт текущей готовности и межсервисная сериализация утраты основания. 14 проектных сценариев, не выполнены.
 
 Прогресс: 9/12 (75%) блоков предварительно описаны. Остались OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Z-02 открыт; машинные контракты не изменены.
 
 
 ## 6.2.4.3.195–202 — OpenAPI / DDL Synchronization (проект)
 
-![Синхронизация](../03-architecture/images/z02-contract-synchronization.svg)
+![Синхронизация](images/z02-contract-synchronization.svg)
 
 | Контур | Действующий контракт | Проект / пробел |
 |---|---|---|
@@ -263,44 +263,44 @@ Z02-CTR-01 OpenAPI validation/ref resolution; 02 old/new PATCH compatibility; 03
 
 ## 6.2.4.3.203–210 — Integration, Concurrency & Disaster Recovery Tests
 
-[Проект плана испытаний](z02-integration-recovery-test-plan.md), [SVG](../03-architecture/images/z02-integration-recovery.svg). 24 дополнительных сценария с трассировкой TEN-Z02-01–08, детерминированными барьерами конкурентных транзакций, авторитетными критериями результата и восстановлением по ADR-138. Не заменяют AC-22/26/27/29/30. Все NOT RUN; отдельные критерии заблокированы нерешёнными контрактами. Прежняя валидация базовых DDL/OpenAPI в 06.34 не покрывает новые проекты. CI и стенд не созданы, SVG визуально не проверен.
+[Проект плана испытаний](z02-integration-recovery-test-plan.md), [SVG](images/z02-integration-recovery.svg). 24 дополнительных сценария с трассировкой TEN-Z02-01–08, детерминированными барьерами конкурентных транзакций, авторитетными критериями результата и восстановлением по ADR-138. Не заменяют AC-22/26/27/29/30. Все NOT RUN; отдельные критерии заблокированы нерешёнными контрактами. Прежняя валидация базовых DDL/OpenAPI в 06.34 не покрывает новые проекты. CI и стенд не созданы, SVG визуально не проверен.
 
 Прогресс: 11/12 (91,7%) блоков предварительно описаны; остаётся Final Architecture Audit. Это не показатель прохождения тестов или готовности реализации. Z-02 открыт.
 
 
 ## 6.2.4.3.211–218 — Final Architecture Audit & Design Freeze Assessment
 
-[Итоговый предварительный аудит](z02-final-architecture-audit.md), [SVG](../03-architecture/images/z02-freeze-gates.svg). Сверены положения ADR-148, ADR-131/132, FR-021/026 и индекс 12 проектных блоков. B01–B08 — открытые проектные/контрактные решения, B09 — барьер верификации. ADR-131 регулирует действующий ClientGrant и не является готовым протоколом первоначального назначения. FR-021 допускает подготовку по решению Исполнителя и достоверному факту заключения, но не предоставляет доступ. ACK подтверждает приём события, не окончательный commit роли.
+[Итоговый предварительный аудит](z02-final-architecture-audit.md), [SVG](https://github.com/RomanVBoytsun/B2BPlatform/blob/cfc9fa0c108690ed467a83a818a7180da180c7f6/03-architecture/images/z02-freeze-gates.svg). Сверены положения ADR-148, ADR-131/132, FR-021/026 и индекс 12 проектных блоков. B01–B08 — открытые проектные/контрактные решения, B09 — барьер верификации. ADR-131 регулирует действующий ClientGrant и не является готовым протоколом первоначального назначения. FR-021 допускает подготовку по решению Исполнителя и достоверному факту заключения, но не предоставляет доступ. ACK подтверждает приём события, не окончательный commit роли.
 
 Прогресс: 12/12 (100%) предварительной детализации по рабочей шкале. Design Freeze NOT READY, техническое закрытие Z-02 не заявляется. Следующий проход — разрешение B01–B08 и синхронизация контрактов, затем B09. Полнота переноса всей истории чатов не доказана; тесты и визуальная проверка не выполнены. Раздел 01, принятые ADR и базовые машинные контракты не изменены.
 
 
 ## 6.2.4.3.219–225 — Z02-B01 Eligibility Serialization
 
-[Проект решения B01](z02-b01-eligibility-serialization.md), [SVG](../03-architecture/images/z02-b01-eligibility.svg). Предлагается durable hold у Workforce, немедленное закрытие допуска и cancel-or-resolve у владельца назначения. Критическое ограничение: commit роли может победить после закрытия допуска, но до авторитетной отмены; использование роли запрещено, исторический факт может сохраниться. Требуется согласовать допустимость такой семантики и момент прекращения Employment/Account; внешние изменения Keycloak отдельно. Принятие приглашения — отдельный эффект Tenant Lifecycle. Не считать ADR-131 готовым permit для bootstrap. B01 OPEN, проект подготовлен, тесты NOT RUN. Закрыто 0/9; подготовлен проект решения 1/8 проектных блокеров. ADR и базовые контракты неизменны.
+[Проект решения B01](z02-b01-eligibility-serialization.md), [SVG](images/z02-b01-eligibility.svg). Предлагается durable hold у Workforce, немедленное закрытие допуска и cancel-or-resolve у владельца назначения. Критическое ограничение: commit роли может победить после закрытия допуска, но до авторитетной отмены; использование роли запрещено, исторический факт может сохраниться. Требуется согласовать допустимость такой семантики и момент прекращения Employment/Account; внешние изменения Keycloak отдельно. Принятие приглашения — отдельный эффект Tenant Lifecycle. Не считать ADR-131 готовым permit для bootstrap. B01 OPEN, проект подготовлен, тесты NOT RUN. Закрыто 0/9; подготовлен проект решения 1/8 проектных блокеров. ADR и базовые контракты неизменны.
 
 
 ## 6.2.4.3.226–232 — Z02-B02 ClientGrant Activation Serialization
 
-Согласование B01 Заказчиком 24.12.2026 отражено в [B01](z02-b01-eligibility-serialization.md); техническое закрытие не заявлено. [B02](z02-b02-grant-activation.md), [SVG](../03-architecture/images/z02-b02-grant-activation.svg): после ACK предлагаются долговечные holds обязательных оснований и сериализация отмены/активации у Access Management. FR-026 запрещает ACTIVE при утрате основания; компромисс B01 неприменим. Внешняя или немедленная утрата, срок действия и отказ готовности требуют отдельного решения; до него активация по непроверяемому основанию запрещена. ADR-131 сохраняется для действующего Grant. Тесты NOT RUN, базовые контракты и ADR не изменены. Проекты 2/8 (25%), согласован подход 1/8, технически закрыто 0/9. B02 OPEN.
+Согласование B01 Заказчиком 24.12.2026 отражено в [B01](z02-b01-eligibility-serialization.md); техническое закрытие не заявлено. [B02](z02-b02-grant-activation.md), [SVG](images/z02-b02-grant-activation.svg): после ACK предлагаются долговечные holds обязательных оснований и сериализация отмены/активации у Access Management. FR-026 запрещает ACTIVE при утрате основания; компромисс B01 неприменим. Внешняя или немедленная утрата, срок действия и отказ готовности требуют отдельного решения; до него активация по непроверяемому основанию запрещена. ADR-131 сохраняется для действующего Grant. Тесты NOT RUN, базовые контракты и ADR не изменены. Проекты 2/8 (25%), согласован подход 1/8, технически закрыто 0/9. B02 OPEN.
 
 ## 6.2.4.3.233–239 — Z02-B03 Tenant Activation Ordering
-B02 approach agreement recorded 24.12.2026. [B03 proposal](z02-b03-tenant-activation.md), [SVG](../03-architecture/images/z02-b03-tenant-activation.svg). First CLIENT: CREATING + READY → Grant ACTIVE → Tenant ACTIVE; no protected access before both. Temporary nonusable grant is customer-agreed; abandonment and concurrent loss remain open. B03 OPEN, tests NOT RUN. Proposals 3/8 (37.5%), approaches agreed 2/8 (25%), technical closure 0/9. ADR and normative machine contracts unchanged.
+B02 approach agreement recorded 24.12.2026. [B03 proposal](z02-b03-tenant-activation.md), [SVG](images/z02-b03-tenant-activation.svg). First CLIENT: CREATING + READY → Grant ACTIVE → Tenant ACTIVE; no protected access before both. Temporary nonusable grant is customer-agreed; abandonment and concurrent loss remain open. B03 OPEN, tests NOT RUN. Proposals 3/8 (37.5%), approaches agreed 2/8 (25%), technical closure 0/9. ADR and normative machine contracts unchanged.
 
 ## 6.2.4.3.240–246 — Z02-B04 Global Account Uniqueness
 B03 approach agreed 24.12.2026. [B04 proposal](z02-b04-global-identity.md), [SVG](../03-architecture/images/z02-b04-global-identity.svg). Global Workforce authority and durable slots proposed, B3 personnel data remains local. Dedicated Workforce DB placement is approved; identity proof and Keycloak reconciliation remain open. Proposals 4/8 (50%), agreed approaches 3/8 (37.5%), technical closure 0/9. Tests NOT RUN; normative contracts unchanged.
 
 ## 6.2.4.3.247–253 — Z02-B05 Audit & Bootstrap History
-B04 approach agreed 24.12.2026. [B05 proposal](z02-b05-audit-bootstrap-history.md), [SVG](../03-architecture/images/z02-b05-audit-bootstrap.svg). Separate preparation ACK and final outcome, atomic historical fact, fail-closed backfill/restore. Proposals 5/8 (62.5%), agreed approaches 4/8 (50%), technical closure 0/9. B05 OPEN; tests NOT RUN; normative contracts unchanged.
+B04 approach agreed 24.12.2026. [B05 proposal](z02-b05-audit-bootstrap-history.md), [SVG](images/z02-b05-audit-bootstrap.svg). Separate preparation ACK and final outcome, atomic historical fact, fail-closed backfill/restore. Proposals 5/8 (62.5%), agreed approaches 4/8 (50%), technical closure 0/9. B05 OPEN; tests NOT RUN; normative contracts unchanged.
 
 ## 6.2.4.3.254–260 — Z02-B06 Recovery Consistency
-B05 approach agreed 24.12.2026. [B06 proposal](z02-b06-recovery-consistency.md), [SVG](../03-architecture/images/z02-b06-recovery-consistency.svg). Preserve evidence, isolate restore, reconcile all owners, proposed recovery generation and controlled resume. Irrecoverable ambiguity remains fail-closed. Proposals 6/8 (75%), agreed approaches 5/8 (62.5%), technical closure 0/9. B06 OPEN; tests NOT RUN; normative contracts unchanged.
+B05 approach agreed 24.12.2026. [B06 proposal](z02-b06-recovery-consistency.md), [SVG](images/z02-b06-recovery-consistency.svg). Preserve evidence, isolate restore, reconcile all owners, proposed recovery generation and controlled resume. Irrecoverable ambiguity remains fail-closed. Proposals 6/8 (75%), agreed approaches 5/8 (62.5%), technical closure 0/9. B06 OPEN; tests NOT RUN; normative contracts unchanged.
 
 ## 6.2.4.3.261–267 — Z02-B07 Invitation Lifecycle
-B06 approach agreed 24.12.2026. [B07 proposal](z02-b07-invitation-lifecycle.md), [SVG](../03-architecture/images/z02-b07-invitation-lifecycle.svg). Proposed confirmed transport acceptance clock, local calendar arithmetic with explicit DST policy, Tenant Lifecycle atomic consumption and Workforce restricted proof/delivery. Proof revocation, transport, clock and key policy remain OPEN. Proposals 7/8 (87.5%), agreed approaches 6/8 (75%), technical closure 0/9. Tests NOT RUN; normative contracts unchanged.
+B06 approach agreed 24.12.2026. [B07 proposal](z02-b07-invitation-lifecycle.md), [SVG](images/z02-b07-invitation-lifecycle.svg). Proposed confirmed transport acceptance clock, local calendar arithmetic with explicit DST policy, Tenant Lifecycle atomic consumption and Workforce restricted proof/delivery. Proof revocation, transport, clock and key policy remain OPEN. Proposals 7/8 (87.5%), agreed approaches 6/8 (75%), technical closure 0/9. Tests NOT RUN; normative contracts unchanged.
 
 ## 6.2.4.3.268–274 — Z02-B08 Machine Contracts
-B07 approach agreed 24.12.2026. [B08 inventory and machine-readable slices](z02-b08-machine-contracts.md), [SVG](../03-architecture/images/z02-b08-machine-contracts.svg). Proposals 8/8 (100%), agreed approaches 7/8 (87.5%), technical closure 0/9. B08 OPEN; partial schemas and isolated SQL not validated; baseline contracts unchanged. B09 next; freeze NOT READY.
+B07 approach agreed 24.12.2026. [B08 inventory and machine-readable slices](z02-b08-machine-contracts.md), [SVG](images/z02-b08-machine-contracts.svg). Proposals 8/8 (100%), agreed approaches 7/8 (87.5%), technical closure 0/9. B08 OPEN; partial schemas and isolated SQL not validated; baseline contracts unchanged. B09 next; freeze NOT READY.
 
 ## 6.2.4.3.275 — Z02-B09 Verification Evidence & Design Freeze Readiness
 [Evidence and freeze gate](z02-b09-verification-evidence.md). Baseline CI failure confirmed; proposal YAML 409 description fixed in 6f228a5, retest pending. Baseline/proposal inventory separation proposed; DDL execution skipped. Proposals 8/8, approaches agreed 7/8, technical closure 0/9. Freeze NOT READY. Next: 6.2.4.3.276.
