@@ -17,3 +17,6 @@ PENDING_AUDIT → ACK_RECORDED → ACQUIRING_GROUNDS → ACTIVE (all durable hol
 
 ## Tests (NOT RUN)
 B02-T01 loss before ACK; T02 loss during acquisition; T03 cancel before activation; T04 activation before controlled loss; T05 external/immediate loss (blocked design); T06 duplicate ACK; T07 unknown result; T08 independent pairs; T09 selected SIGNED ends while another remains (no silent substitution; re-evaluate under explicit new basis policy); T10 restore stale hold. AC-26 and IT-14/15 remain mandatory. No normative ADR/API/DDL change. B02 OPEN.
+
+## Customer agreement — 2026-12-24
+Customer stated «все согласовано» following B02. Approach agreed; strict FR-026 and unresolved immediate/external loss remain unchanged. Technical closure OPEN; no tests run.
