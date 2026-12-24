@@ -360,3 +360,15 @@ stateDiagram-v2
  RECONCILING --> CLOSED: uncertainty
 ```
 No production changes. B02 and B06 OPEN. Next verify concurrent CI and define executable recovery gate evidence contract.
+
+## 6.2.4.3.306 — Offline recovery evidence gate
+Verified 8f87572137f49f75a39aa56c93838c0de89e1cd5 technical run 51610448968 job 159521113160: B02-AC-01–04 PASS with observed blocking and atomic final state. FR 51610448989 and Markdown 51610448978 success.
+Added z02-recovery-gate.py and CI self-test step. Version 1 synthetic record requires previous/external/local positive integer generations (external > previous, local = external) and exact eleven check keys: admission_closed, old_writers_fenced, uncertain_commits_reconciled, external_generation_advanced, restore_quarantined, audit_history_reconciled, operation_history_reconciled, outbox_history_reconciled, owners_verified, local_generation_installed, recovery_authorization_recorded. Each requires PASS and 64 lowercase hex digest shape. Seven unittest methods cover complete model, missing checks, unknown/failure, invalid generations, invalid digest, live claim/extra keys and malformed records. No new CI evidence yet.
+```mermaid
+flowchart LR
+ SyntheticRecord --> ShapeGate
+ ShapeGate --> BLOCKED
+ ShapeGate --> MODEL_COMPLETE
+ MODEL_COMPLETE --> AdmissionStillClosed
+```
+Always execution_allowed=false. Digests are shape checks only, not verified evidence, signatures or trusted provenance; no live authority, fencing, authorization or restore execution. Next: compare external fencing alternatives and specify authoritative evidence binding and cutover tests. B02/B06 OPEN.
