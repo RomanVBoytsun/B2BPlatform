@@ -37,6 +37,9 @@ CREATE INDEX ix_audit_event_actor_time
 -- Retention, partitioning and audit read matrix require approval; do not invent a retention period.
 ),
     CHECK ((phase IS NULL) = (request_digest IS NULL)),
+    CONSTRAINT ck_audit_client_access_binding CHECK (
+        category <> 'CLIENT_ACCESS_LIFECYCLE' OR (phase IS NOT NULL AND request_digest IS NOT NULL)
+    ),
     accepted_at timestamptz NOT NULL DEFAULT now()
 );
 CREATE INDEX ix_audit_event_org_time
