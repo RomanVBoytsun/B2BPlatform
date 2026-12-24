@@ -35,5 +35,9 @@
 | [react-router](https://www.npmjs.com/package/react-router?activeTab=versions) | 8.5.5 | Опубликован |
 | [keycloak-js](https://www.npmjs.com/org/keycloak) | 26.2.5 | Опубликован |
 | [vite](https://www.npmjs.com/package/vite?activeTab=versions) | 8.4.4 | Обнаружен более новый выпуск 8.4.5; кандидат на проверку по ADR-139, baseline не изменён |
+| [react-dom](https://www.npmjs.com/package/react-dom?activeTab=versions) | 19.3.1 | Опубликован |
+| [@types/react-dom](https://www.npmjs.com/package/@types/react-dom?activeTab=versions) | 19.3.0 | Опубликован; тег ts7.0 |
+| [@ant-design/icons](https://www.npmjs.com/package/@ant-design/icons) | 6.3.4 | Опубликован |
+| [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react?activeTab=versions) | 6.3.1 | Опубликован; доступен 6.4.0, кандидат на совместную проверку с Vite |
 
-Остальные пакеты и точные диапазоны engines/peerDependencies требуют отдельной сверки. Публикация пакета не подтверждает совместимость полного графа. T12/T26 остаются невыполненными; обновление Vite требует проверки совместимости и изменений выпуска.
+TypeScript 7.0.2 и резервный 6.0.3, точные диапазоны engines/peerDependencies и содержание новых выпусков требуют отдельной сверки. Публикация пакета не подтверждает совместимость полного графа. T12/T26 остаются невыполненными; обновление Vite требует проверки совместимости и изменений выпуска.
