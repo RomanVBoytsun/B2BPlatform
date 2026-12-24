@@ -279,4 +279,4 @@ sequenceDiagram
  Note over A: Final REVOKED only after audit ACK and drain
 ```
 
-Архитектурная модель согласована. Контракты и испытания требуют технической реализации; NOT RUN.
+AP-02: архитектурный проход завершён (AGREED). Контракты и реализация OPEN; испытания NOT RUN.
