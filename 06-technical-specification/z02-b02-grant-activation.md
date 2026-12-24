@@ -346,3 +346,17 @@ flowchart LR
  Role -. denied .-> DirectWrite
 ```
 Local generation is restored with DB and cannot prove recovery fencing; external authority remains required. Fixture boolean is not real authorization, digest is caller-supplied and not recomputed, event and outcome command binding incomplete, owner bypass remains, no production role migration or concurrent atomic protocol tests. Next: CI, concurrent atomic races and external recovery authority design. B02 OPEN.
+
+## 6.2.4.3.305 — Concurrent atomic protocol and B06 recovery authority
+Verified a2dfc7e5ff29c934669e62a6522182dc8b332b0f technical run 51605982213 job 159506069462: WB01–04 and rollback PASS; FR 51605982211 and Markdown 51605982220 success.
+Added test-z02-b02-atomic-concurrency.py and CI step. AC01 commit wins cancellation, AC02 cancellation wins commit, AC03 rollback first then second commits, AC04 concurrent commit replay retains original event. Separate connections, observed blocking, exact terminal state, grant count and outbox event ID. Owner connections test serialization, not role security. New CI unverified.
+Shared B02/B06 proposal: external recovery authority must survive independently of restored DB and provide monotonic generation and exclusive writer admission. Before restore close admission, fence old writers including network partitions, drain or reconcile uncertain commits, advance generation durably, restore in quarantine, reconcile authoritative audit/operation/outbox history, install local generation under closed admission, verify all affected owners, reopen only after explicit recovery authorization. No TTL or absence of ACK proves no effect. Unknown external state keeps gate closed. External generation read alone is insufficient: old writers must be prevented from committing after cutover. No selected implementation or proven fencing mechanism yet.
+```mermaid
+stateDiagram-v2
+ OPEN --> CLOSED: fence admission
+ CLOSED --> QUARANTINE: restore
+ QUARANTINE --> RECONCILING: authoritative evidence
+ RECONCILING --> OPEN: verified exclusive generation
+ RECONCILING --> CLOSED: uncertainty
+```
+No production changes. B02 and B06 OPEN. Next verify concurrent CI and define executable recovery gate evidence contract.
