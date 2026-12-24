@@ -105,3 +105,35 @@ Next 6.2.4.3.287: verify CI and align service implementation prerequisites with 
 
 ## 6.2.4.3.287 — PostgreSQL terminology and implementation prerequisites
 PostgreSQL 18.7 only for relational service data; SQL denotes language. Acceptance Result Validator (ARV) replaces the ambiguous Acceptance Oracle term in new documentation; historical filenames and CI labels retained. [Run 1662](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51594960970/job/159469294075) SUCCESS including offline gate self-tests. Development sequence overlay recorded in ddcc0a44884ed9d1f73bcff9d4f08a3fc732cf45. Stage 8 not authorized by this planning work. Governance dependency: stage 6/7 approval precedes stage 8, while runtime closure needs implemented services. Separate design approval from runtime closure without waiving either; explicit decision required if freeze is a prerequisite to stage 8. Next 6.2.4.3.288: map design-stage exit criteria and runtime-stage evidence obligations against 06.34 and project plan. Technical closure 0/9, freeze NOT READY.
+
+## 6.2.4.3.288 — Design-stage exit criteria and runtime obligations
+Planning overlay based on 06.34 and the approved project-plan README; no change to either normative gate. The project plan still records stage 3 awaiting final approval, stages 4–5 open, 6.1 open and 6.2 preliminary. Local agreement on Z02 does not imply formal stage transition.
+
+| Level | Design-stage evidence required | Runtime obligation | Current evidence |
+|---|---|---|---|
+| L1 | Valid OpenAPI | Repeat on released contract | Static validation previously passed |
+| L2 | Resolved refs and unique operationIds | Repeat on released contract | 106 baseline operationIds verified; proposal scope separately assessed |
+| L3 | Positive/negative schema examples | Actual API request/response conformance | Full coverage not established |
+| L4 | Permission and organization/object scope mapping | Authentication, authorization and isolation tests | Open |
+| L5 | Valid JSON Schema and producer examples | Validate emitted payloads | Static schema checks passed; producer evidence open |
+| L6 | Producer/consumer compatibility specification | Actual version, replay and compatibility tests | Open |
+| L7 | PostgreSQL parse/apply and constraints | Repeat against released migrations | 12 baseline DDL, 4 isolated proposal DDL, 12 constraint and 6 concurrency cases passed at tested revisions |
+| L8 | Migration design and compatibility plan | EF Core bundles, clean install, upgrade/down/reapply | Open; raw DDL is not migration evidence |
+| L9 | Executable acceptance design and expected outcomes | Real API and interservice tests | 0/24 integration PASS |
+| L10 | FR/AC to operation/event/data/test mapping | Bind executed tests and evidence to exact release | Full semantic coverage open |
+
+Stage 6 exit candidate: complete and consistent normative contracts, applicable design checks, resolved design blockers and explicit approval; stage 7: complete test methodology, fixtures, assertions and acceptance criteria. Stage 8: implement and verify runtime prerequisites in approved sequence. Stage 9: execute acceptance and close remaining runtime obligations. These are proposed evidence allocations, not waivers or amendments to 06.34; any mandatory preimplementation runtime check that cannot be met must receive explicit governance resolution. No automatic stage advancement or Design Freeze. All nine Z02 blockers remain OPEN. PostgreSQL only; ARV is test validation terminology.
+
+```mermaid
+flowchart TD
+ A[Stages 3-5 formal approvals] --> B[6.1 UX/UI approval]
+ B --> C[6.2 design evidence]
+ C --> D[7 test methodology]
+ D --> E{Explicit implementation gate}
+ E -->|Not approved| C
+ E -->|Approved| F[8 runtime implementation]
+ F --> G[9 acceptance evidence]
+ G --> H[Technical closure review]
+```
+
+Next 6.2.4.3.289: inspect Z02 design-only gaps and traceability against B01–B09, prioritizing normative contract reconciliation before further synthetic tests.
