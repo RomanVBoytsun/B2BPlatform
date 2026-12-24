@@ -298,3 +298,11 @@ erDiagram
  PAIR_ADMISSION ||--o{ ACTIVATION_OPERATION : owns
 ```
 Proposed local tests: duplicate pending pair, independent pairs, invalid digest/generation, mismatched resolved timestamp, immutable binding, direct terminal insert, terminal update/delete, new pending after no-effect. These are not executed. CI inventory now 70 baseline plus 8 proposals; intermediate DDL-only commit may fail inventory check. No baseline changes. Next: isolated rollback-based runtime harness, then concurrency and atomic grant/outbox design. B02 OPEN.
+
+## 6.2.4.3.301 — Executable constraint harness
+Added 09-testing-and-acceptance/scripts/test-z02-b02-ddl.py and technical CI step. Eight groups B02-SQL-01–08 (ten individual cases), nested savepoints for expected SQLSTATE, positive fixtures, final no-effect assertion and schema rollback check. Tests cover local proposal only; no grant/outbox, active admission, ACK or distributed protection proof. CI execution not yet verified.
+```mermaid
+flowchart LR
+ DDL --> Fixtures --> Savepoints --> Assertions --> Rollback --> CI
+```
+Next: inspect CI and implement concurrent admission/cancellation tests. B02 OPEN.
