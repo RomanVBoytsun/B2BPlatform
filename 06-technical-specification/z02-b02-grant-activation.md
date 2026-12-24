@@ -306,3 +306,22 @@ flowchart LR
  DDL --> Fixtures --> Savepoints --> Assertions --> Rollback --> CI
 ```
 Next: inspect CI and implement concurrent admission/cancellation tests. B02 OPEN.
+
+## 6.2.4.3.302 — CI evidence, concurrency and atomic persistence
+Verified e34a041d2dc4b1bef6c992e0dc02d0348a2ccef8 technical run 51599015252 job 159482844774: static B02 proposal PASS, all ten B02-SQL cases PASS, schema rollback PASS. FR 51599015257 and Markdown 51599015308 success.
+Added test-z02-b02-concurrency.py and CI step: CC-01 competing pending insert commit, CC-02 rollback then second wins, CC-03 NO_EFFECT wins against COMMITTED update, CC-04 reverse. Independent connections, observed pg_blocking_pids, bounded waits, exact final rows. New CI not yet verified. COMMITTED here is operation state only, not a valid grant.
+Next physical slice: pair guard locked first; local live-grant slot unique by directed pair; pending admission and live slot mutually exclusive via one authoritative admission row; same-pair operation/grant binding; COMMITTED operation, grant, admission transfer and one logical outbox event in one transaction. NO_EFFECT releases admission with no grant/outbox. Restrict direct writes; rollback and lost-response tests; do not claim ACK or remote predicate proof. No baseline schema changes.
+```mermaid
+flowchart TD
+ A[Lock pair] --> B[Verify pending and protected predicates]
+ B --> C[Single local transaction]
+ C --> D[Grant]
+ C --> E[Terminal outcome]
+ C --> F[Admission transfer]
+ C --> G[Outbox]
+ D --> H[Commit or rollback all]
+ E --> H
+ F --> H
+ G --> H
+```
+B02 OPEN. Next: implement isolated atomic persistence slice and verify concurrency CI.
