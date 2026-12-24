@@ -46,6 +46,33 @@ with psycopg.connect() as c:
     reject("23505",lambda:resolve(third,True,event))
     verify(third,"PENDING",0)
     print("B02-AT-05 PASS")
+    # Transactional non-owner role, no persistent role or grants.
+    role="b02_fixture_"+u().hex
+    c.execute(f"CREATE ROLE {role} NOLOGIN")
+    c.execute(f"GRANT USAGE ON SCHEMA {S} TO {role}")
+    c.execute(f"GRANT EXECUTE ON FUNCTION {S}.resolve_bound_fixture(uuid,text,bigint,boolean,uuid) TO {role}")
+    fourth,_=fixture()
+    def bound(op,digest,generation,commit=True):
+        return c.execute(f"SELECT {S}.resolve_bound_fixture(%s,%s,%s,%s,%s)",(op,digest,generation,commit,u())).fetchone()[0]
+    c.execute(f"SET LOCAL ROLE {role}")
+    reject("42501",lambda:c.execute(f"UPDATE {S}.activation_operation SET state='COMMITTED'"))
+    reject("42501",lambda:c.execute(f"SELECT {S}.resolve_local_fixture(%s,true,%s)",(fourth,u())))
+    print("B02-WB-01 PASS")
+    reject("23514",lambda:bound(fourth,"b"*64,1))
+    reject("23514",lambda:bound(fourth,"a"*64,2))
+    print("B02-WB-02 PASS")
+    assert bound(fourth,"a"*64,1)=="COMMITTED"
+    assert bound(fourth,"a"*64,1)=="COMMITTED"
+    c.execute("RESET ROLE")
+    verify(fourth,"COMMITTED",1)
+    print("B02-WB-03 PASS")
+    fifth,_=fixture()
+    c.execute(f"UPDATE {S}.local_generation SET generation=2")
+    c.execute(f"SET LOCAL ROLE {role}")
+    reject("23514",lambda:bound(fifth,"a"*64,1))
+    c.execute("RESET ROLE")
+    verify(fifth,"PENDING",0)
+    print("B02-WB-04 PASS")
     c.rollback()
     assert c.execute("SELECT to_regnamespace(%s)",(S,)).fetchone()[0] is None
     print("B02 atomic rollback PASS")
