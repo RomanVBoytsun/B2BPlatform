@@ -1,0 +1,97 @@
+{
+  "openapi": {
+    "baseline": [
+      "access-management-service.v1.yaml",
+      "communication-service.v1.yaml",
+      "contract-service.v1.yaml",
+      "counterparty-service.v1.yaml",
+      "document-registry-service.v1.yaml",
+      "independent-audit-service.v1.yaml",
+      "organization-service.v1.yaml",
+      "participation-accession-service.v1.yaml",
+      "tenant-lifecycle-service.v1.yaml",
+      "workflow-approval-service.v1.yaml",
+      "workforce-identity-link-service.v1.yaml",
+      "workspace-service.v1.yaml"
+    ],
+    "proposal": [
+      "counterparty-z02-proposal.yaml"
+    ]
+  },
+  "schemas": {
+    "baseline": [
+      "access-client-granted-v1.schema.json",
+      "access-client-revoked-v1.schema.json",
+      "access-client-revoking-v1.schema.json",
+      "access-role-assigned-v1.schema.json",
+      "access-role-revoked-v1.schema.json",
+      "accession-agreement-registered-v1.schema.json",
+      "accession-agreement-signed-v1.schema.json",
+      "approval-decision-recorded-v1.schema.json",
+      "approval-route-completed-v1.schema.json",
+      "approval-task-created-v1.schema.json",
+      "chat-message-created-v1.schema.json",
+      "contract-cancelled-v1.schema.json",
+      "contract-completed-v1.schema.json",
+      "contract-created-v1.schema.json",
+      "contract-document-linked-v1.schema.json",
+      "contract-document-unlinked-v1.schema.json",
+      "contract-signed-v1.schema.json",
+      "contract-status-changed-v1.schema.json",
+      "contract-submitted-for-approval-v1.schema.json",
+      "counterparty-created-v1.schema.json",
+      "counterparty-organization-linked-v1.schema.json",
+      "counterparty-updated-v1.schema.json",
+      "document-registered-v1.schema.json",
+      "event-envelope-v1.schema.json",
+      "notification-created-v1.schema.json",
+      "organization-details-changed-v1.schema.json",
+      "organization-identity-match-confirmed-v1.schema.json",
+      "organization-identity-registered-v1.schema.json",
+      "organization-verification-recorded-v1.schema.json",
+      "participation-activated-v1.schema.json",
+      "participation-terminated-v1.schema.json",
+      "tenant-provisioning-started-v1.schema.json",
+      "tenant-ready-v1.schema.json",
+      "tenant-state-changed-v1.schema.json",
+      "tenant-type-changed-v1.schema.json",
+      "workforce-account-state-changed-v1.schema.json",
+      "workforce-employee-changed-v1.schema.json",
+      "workforce-employment-ended-v1.schema.json",
+      "workforce-employment-started-v1.schema.json",
+      "workforce-user-created-v1.schema.json"
+    ],
+    "proposal": [
+      "z02-audit-outcome-proposal.schema.json",
+      "z02-operation-outcome-proposal.schema.json"
+    ]
+  },
+  "sql": {
+    "baseline": [
+      "access-management-draft.sql",
+      "communication-draft.sql",
+      "contract-document-draft.sql",
+      "contract-service-draft.sql",
+      "core-organization-tenant-draft.sql",
+      "counterparty-service-draft.sql",
+      "document-registry-service-draft.sql",
+      "independent-audit-draft.sql",
+      "organization-service-draft.sql",
+      "participation-accession-draft.sql",
+      "shared-infrastructure-v1.0.1.sql",
+      "shared-infrastructure-v1.0.2-upgrade.sql",
+      "shared-infrastructure-v1.0.2.sql",
+      "shared-infrastructure-v1.sql",
+      "tenant-lifecycle-service-draft.sql",
+      "workflow-approval-draft.sql",
+      "workforce-identity-link-draft.sql",
+      "workspace-service-draft.sql"
+    ],
+    "proposal": [
+      "counterparty-z02-candidate-proposal.sql",
+      "z02-coordination-proposal.sql",
+      "z02-initial-assignment-proposal.sql",
+      "z02-invitation-proposal.sql"
+    ]
+  }
+}
