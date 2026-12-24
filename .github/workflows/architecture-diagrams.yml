@@ -6,6 +6,7 @@ on:
     paths:
       - '03-architecture/**'
       - '04-technology-stack/**'
+      - '05-deployment/**'
       - '.github/workflows/architecture-diagrams.yml'
   workflow_dispatch:
 
@@ -27,7 +28,7 @@ jobs:
           mkdir -p diagram-preview/sources diagram-preview/rendered diagram-preview/originals
           python - <<'PY'
           import pathlib, re, shutil, xml.etree.ElementTree as ET
-          roots = [pathlib.Path('03-architecture'), pathlib.Path('04-technology-stack')]
+          roots = [pathlib.Path('03-architecture'), pathlib.Path('04-technology-stack'), pathlib.Path('05-deployment')]
           out = pathlib.Path('diagram-preview')
           for root in roots:
               for p in sorted(root.rglob('*.md')):
