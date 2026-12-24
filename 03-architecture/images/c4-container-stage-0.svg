@@ -21,7 +21,7 @@ text{font-family:Arial,sans-serif;fill:#18344e}.h{font-size:38px;font-weight:700
 <rect x="980" y="215" width="500" height="115" rx="18" fill="#eaf3fc" stroke="#8bb8dc" stroke-width="3"/>
 <text x="1230" y="260" text-anchor="middle" class="group">Reverse Proxy · Caddy</text><text x="1230" y="291" text-anchor="middle" class="small">HTTPS · публичные API и пользовательские OIDC endpoints</text>
 <path d="M730 270H980" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/><text x="855" y="248" text-anchor="middle" class="rel">HTTPS</text>
-<path d="M980 270H235V360H200" fill="none" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/><text x="585" y="250" text-anchor="middle" class="rel">OIDC через Caddy</text>
+<path d="M980 215V195H235V360H200" fill="none" stroke="#426b8e" stroke-width="3" marker-end="url(#arr)"/><text x="585" y="187" text-anchor="middle" class="rel">OIDC через Caddy</text>
 <!-- Group areas -->
 <rect x="280" y="380" width="1810" height="350" rx="22" fill="#f0f6fc" stroke="#c1d9ec" stroke-width="2"/>
 <rect x="280" y="750" width="1810" height="350" rx="22" fill="#f7f9fc" stroke="#d0d9e3" stroke-width="2"/>
