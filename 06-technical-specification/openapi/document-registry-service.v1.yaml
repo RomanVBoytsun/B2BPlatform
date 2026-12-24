@@ -22,7 +22,7 @@ paths:
           schema: { type: string }
       responses:
         '200':
-          description: Карточки в разрешённой области; семантика пагинации ожидает решения S08-Q03
+          description: Карточки в разрешённой области; полная разрешённая коллекция без пагинации
           content:
             application/json:
               schema:
@@ -100,7 +100,7 @@ paths:
     put:
       operationId: reserveContractLegalNumbers
       summary: Атомарно зарезервировать все ключи перед SIGNED
-      description: Только доверенный Contract Service; проверяемый Actor Context владельца с contract.mark_signed и document.register. Реквизиты и окончательная дата из неизменяемого снимка операции Contract, не от браузера. Канонизация как ADR-146. Один набор в БД владельца, повтор того же operationId и тела возвращает прежний результат, изменение тела или конфликт любого ключа даёт 409. Резерв не виден пользователям и конфликтует с обычной регистрацией.
+      description: Только доверенный Contract Service; проверяемый Actor Context владельца с contract.mark_signed и document.register. Реквизиты и окончательная дата из неизменяемого снимка операции Contract, не от браузера. Канонизация как ADR-146. Один набор в БД владельца, повтор того же operationId и тела возвращает прежний результат, изменение тела или конфликт любого ключа даёт 409. Резерв не виден пользователям и конфликтует с обычной регистрацией. ownerOrganizationId обязан совпадать с проверенным организационным контекстом. При ABORTED tombstone поздний reserve отклоняется.
       security:
         - serviceAuth: []
       parameters:
@@ -110,8 +110,8 @@ paths:
           schema: { type: string, format: uuid }
         - $ref: '#/components/parameters/RequestId'
         - $ref: '#/components/parameters/CorrelationId'
-        - $ref: '#/components/parameters/ActorId'
-        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/ActorIdRequired'
+        - $ref: '#/components/parameters/OrganizationIdRequired'
       requestBody:
         required: true
         content:
@@ -128,7 +128,7 @@ paths:
     put:
       operationId: settleContractLegalNumbers
       summary: Завершить или снять резерв по авторитетному исходу Contract
-      description: Только доверенный Contract Service с долговечным COMMITTED или ABORTED; сверить scope, contractId и operationId. COMMITTED переводит весь резерв в окончательные регистрации владельца, ABORTED освобождает ключи и оставляет tombstone даже если резерв ещё не создан. Повтор терминального исхода идемпотентен; противоположный исход запрещён. Не освобождать по TTL или недоступности Contract. Восстановление системное, исход не принимается от пользователя.
+      description: Только доверенный Contract Service с долговечным COMMITTED или ABORTED; сверить scope, contractId и operationId. COMMITTED переводит весь резерв в окончательные регистрации владельца, ABORTED освобождает ключи и оставляет tombstone даже если резерв ещё не создан. Повтор терминального исхода идемпотентен; противоположный исход запрещён. Не освобождать по TTL или недоступности Contract. Восстановление системное, исход не принимается от пользователя. Не требует сохранения пользовательских полномочий после локального COMMITTED или ABORTED. ACK только после устойчивой локальной транзакции; обязательство аудита регистраций сохраняется в Outbox.
       security:
         - serviceAuth: []
       parameters:
@@ -154,7 +154,7 @@ paths:
     post:
       operationId: registerExternalLegalNumber
       summary: Зарегистрировать внешний юридический номер для договорного объекта
-      description: "Трассировка: FR-049 / AC-49. Обычная регистрация только после фиксации подписания; резерв другого договора конфликтует, резерв того же объекта ожидает завершения. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
+      description: "Трассировка: FR-049 / AC-49. Обычная регистрация только после фиксации подписания; резерв другого договора конфликтует, резерв того же объекта ожидает завершения. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. Регистрации сторон независимы; юридический ключ проверяется в области регистрирующей организации. При межорганизационном доступе требуется собственный permit Document Registry до завершения операции. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
       security:
         - bearerAuth: []
         - serviceAuth: []
@@ -213,7 +213,7 @@ paths:
           schema: { type: string, format: uuid }
       responses:
         '200':
-          description: Коллекция внешних юридических номеров, источников и дат текущей стороны; семантика пагинации ожидает решения S08-Q03
+          description: Коллекция внешних юридических номеров, источников и дат текущей стороны; полная разрешённая коллекция без пагинации
           content:
             application/json:
               schema:
@@ -380,8 +380,8 @@ components:
           enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
           description: Target object type; must be confirmed by the owner service reference API.
         registeredObjectId: { type: string, format: uuid }
-        externalNumber: { type: string, minLength: 1, pattern: '.*\\S.*', description: Юридический номер или явное значение б/н }
-        source: { type: string, minLength: 1, pattern: '.*\\S.*' }
+        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: Юридический номер или явное значение б/н }
+        source: { type: string, minLength: 1, pattern: '.*\S.*' }
         externalNumberDate: { type: string, format: date }
     ExternalLegalNumber:
       type: object
