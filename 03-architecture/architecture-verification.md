@@ -6,14 +6,22 @@
 
 Архитектурная проверка устанавливает соответствие FR, принятым ADR и ASR. Проверка документации не заменяет стендовые испытания.
 
-| Область | Проверяемый результат |
-|---|---|
-| ASR-01–03 | Единственность идентичности и тенанта, изоляция Б3 |
-| ASR-04–06 | Актуальные права, отзыв, независимые связи |
-| ASR-07–08 | Конкурентные команды, ревизии, юридические ключи |
-| ASR-09–10 | Повтор доставки, отказ аудита, устойчивый ACK |
-| ASR-11–12 | Защищённые представления, совместимость контрактов |
-| ASR-13–14 | Восстановление и соблюдение объёма прототипа |
+| ASR | Проверяемое свойство | Профильный подраздел |
+|---|---|---|
+| ASR-01 | Глобальная идентичность | [strategic-ddd](strategic-ddd.md) |
+| ASR-02 | Один тенант и переходы | [multitenancy-architecture](multitenancy-architecture.md) |
+| ASR-03 | Изоляция Б3 | [data-architecture](data-architecture.md) |
+| ASR-04 | Актуальные полномочия | [security-architecture](security-architecture.md) |
+| ASR-05 | Person, Employee, User, Account | [tactical-ddd](tactical-ddd.md) |
+| ASR-06 | Направленные клиентские связи | [multitenancy-architecture](multitenancy-architecture.md) |
+| ASR-07 | Целостность договора и документа | [tactical-ddd](tactical-ddd.md) |
+| ASR-08 | Процесс и предметный владелец | [business-process-architecture](business-process-architecture.md) |
+| ASR-09 | Надёжная доставка | [integration-architecture](integration-architecture.md) |
+| ASR-10 | Независимый аудит | [security-architecture](security-architecture.md) |
+| ASR-11 | Защищённые представления и поиск | [frontend-architecture](frontend-architecture.md) |
+| ASR-12 | Совместимость контрактов | [integration-architecture](integration-architecture.md) |
+| ASR-13 | Восстановление и диагностика | [reliability-recovery](reliability-recovery.md) |
+| ASR-14 | Границы прототипа | [logical-architecture](logical-architecture.md) |
 
 ```mermaid
 flowchart LR
