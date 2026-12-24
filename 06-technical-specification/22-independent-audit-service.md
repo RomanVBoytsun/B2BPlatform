@@ -167,3 +167,6 @@ sequenceDiagram
 ```
 
 Логическая схема не определяет новую таблицу или категорию. AUD-01–08 не исполнены.
+
+## 6.2.4.3.247–253 — B05 audit phase proposal
+[Decision proposal](z02-b05-audit-bootstrap-history.md). Preparation receipt is not assignment success; distinct final outcome event, same operation ID. Proposed ACK binds exact producer/event/operation/target/phase/payload digest; mismatched duplicate rejected. Final delivery mandatory asynchronous subject to phase semantics agreement. No audit authority over role state. B08 schema pending, tests NOT RUN.
