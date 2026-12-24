@@ -439,3 +439,19 @@ flowchart LR
  InfrastructureGate --> ExclusiveWriter
 ```
 New CI pending. B02/B06 OPEN. Next full owner evidence matrix, cutover executable model and reconciliation. No production changes.
+
+## 6.2.4.3.313 — Recovery reconciliation and cutover model
+Verified 371a39a99a5a4696f3fcb94dc637f56615494580: technical run 51612579734 job 159528257768 RA-SOD01–02 and seven authenticated evidence self-tests PASS; FR 51612579729 and Markdown 51612579746 success. 63 local PostgreSQL checks +29 self-tests =92 confirmed.
+Added z02-cutover-model.py with nine required synthetic assertions: source fenced, target quarantined, current generation, audit, operations, identity, tenant, invitation and outbox reconciliation. Owner labels are preliminary; event transport is not sole authority for producer outbox, invitation reconciliation also requires Workforce proof and Counterparty facts. Complete exact manifest, bound session/generation/target, independent authorizer label and digest; MODEL_RECONCILED and MODEL_AUTHORIZED only. No OPEN path; enable always closes. Eight self-tests: complete, missing each, extra, unknown each, wrong context, wrong approver, wrong digest, no reopen. CI wired, pending. No authentication integration with previous HMAC model; records and actor labels synthetic, no durable state or actual reconciliation.
+Reconciliation policy: COMMITTED requires authoritative durable business fact and corresponding outbox identity; NO_EFFECT requires authoritative terminal outcome; unknown/missing/conflicting evidence quarantines operation, never infer from absent restored rows. Preserve historical audit and operation IDs, no reissue until resolved. For each owner compare recovery generation, source/target identity, restored checkpoint, durable outcome and evidence digest; owner-specific high-water marks not yet implemented.
+```mermaid
+flowchart TD
+ A[Quarantined target] --> B[Exact owner evidence manifest]
+ B --> C{Complete and consistent?}
+ C -->|No| D[Closed]
+ C -->|Yes| E[MODEL_RECONCILED]
+ E --> F[Independent model approval]
+ F --> G[MODEL_AUTHORIZED]
+ G --> D
+```
+Next B01/B02 distributed predicate protection: separate controlled loss from exogenous loss; no strict activation for unprotected predicates. B02/B06 OPEN; 0/24 live integration, 0/10 live DR, 0/9 blockers closed.
