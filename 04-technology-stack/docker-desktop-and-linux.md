@@ -38,7 +38,7 @@ Docker Desktop используется только на Windows-рабочих
 | [Docker Desktop](https://docs.docker.com/desktop/release-notes/) | 4.103.0 | Подтверждён, включает Engine 29.10.2 |
 | [Docker Engine](https://docs.docker.com/engine/release-notes/29/) | 29.10.2 | Подтверждён, содержит исправления безопасности |
 | [Compose](https://github.com/docker/compose/releases/tag/v5.8.1) | 5.8.1 | Подтверждён |
-| Buildx | 0.39.1 | Требует отдельной сверки |
+| [Buildx](https://github.com/docker/packaging/releases) | 0.39.1 | Публикация подтверждена; фактическая установка проверяется T13 |
 
 Baseline не изменён. Наличие выпусков не подтверждает установку на Ubuntu 26.04, совместимость WSL или выполнение T13. Проверяются фактические версии CLI, Engine, Compose и Buildx на обеих средах, доступ Testcontainers к API, сборка и запуск общего Compose-проекта. Условие Educational Use остаётся обязательным.
 
