@@ -325,3 +325,14 @@ flowchart TD
  G --> H
 ```
 B02 OPEN. Next: implement isolated atomic persistence slice and verify concurrency CI.
+
+## 6.2.4.3.303 — Atomic persistence fixture
+Verified 5bb5f2af7982ef82a37f451dd6a966b07d2176e0 technical run 51599387032 job 159484091405: B02-CC-01–04 PASS with blocking observed and final rows verified. FR 51599387024 and Markdown 51599386989 success.
+Added isolated sql/z02-b02-atomic-proposal.sql, inventory classification, test-z02-b02-atomic.py and CI step. Fixture locks pair then operation, creates grant_fact and grant_outbox then COMMITTED in one transaction, or NO_EFFECT without facts. Admission trigger rejects new operation when fixture grant exists. AT01 commit, AT02 replay, AT03 occupied pair, AT04 cancellation and new admission, AT05 duplicate event causes rollback of partial grant insertion; outer schema rollback. Not yet executed. Inventory 70 baseline +9 proposals.
+```mermaid
+flowchart LR
+ PairLock --> OperationLock --> Resolve
+ Resolve --> GrantFact --> Outbox --> Committed
+ Resolve --> NoEffect
+```
+Fixture only: grant_fact is not actual ClientGrant; outbox has no event payload; direct writes bypass protocol; no revocation, actual ACK, generation authority or remote predicate protection. Replay checks terminal state only, not request digest. No claim of lost-response transport testing. Next verify CI, harden write boundary and test concurrent atomic protocol. B02 OPEN.
