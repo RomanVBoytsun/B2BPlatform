@@ -1,0 +1,48 @@
+# 6.2.4.3.282 — Distributed invariant traceability and executable acceptance design
+
+Status: DESIGN / NOT RUN. Existing Z02-IT identifiers remain authoritative. Local evidence: run 51592637630, SQL 12/12 and CC 6/6; not distributed proof.
+
+| Package | Existing integration scenarios | Requirement / decision anchors (not exhaustive) |
+|---|---|---|
+| DI-01 | IT-01,05,06,07,09,17,23 | FR-022, ADR-148, ADR-132 |
+| DI-02 | IT-14,09 | FR-026, ADR-131, ADR-132 |
+| DI-03 | IT-08,13,15 | FR-021, FR-026, ADR-148 |
+| DI-04 | IT-10,12,24 | FR-009, FR-014, ADR-148 |
+| DI-05 | IT-06,08,16,18 | FR-030, ADR-132, ADR-148 |
+| DI-06 | IT-04,12,18,19,20,21,22 | ADR-138, ADR-148 |
+| DI-07 | IT-02,03,04,11,16,20,23 | FR-029, FR-030, ADR-148 |
+| DI-08 | IT-01–24, B08-T01–15 | existing B08 traceability and 06.34 |
+
+IT means Z02-IT. Overlap intentional; no duplicate execution credit. Preserve original TEN-Z02 mapping and AC-22/26/27/29/30. Anchors derived from 06.36; exact per-assertion FR/ADR clauses and machine contract fields must be reviewed before implementation.
+
+## Adapter contract (design, not implemented)
+- reset synthetic fixture; declare service builds, DB schema versions, clock and transport controls.
+- invoke authorized command with stable operation ID and payload digest.
+- arm durable barrier, await bounded observation, release or inject response loss; never use sleep as ordering evidence.
+- read authoritative owner state and audit/outbox facts; distinguish projections.
+- collect expected/actual, run URL, commit, redacted artifact digest and reviewer.
+- missing adapter or unresolved oracle = BLOCKED; absent execution = NOT RUN; never PASS from mock alone.
+
+## First implementation slice: IT-05/06/07
+Fence-before-prepare: durable CANCELLED_NO_EFFECT, delayed prepare cannot assign. Cancel-after-ACK before final commit: cancellation wins, no role/fact/commit outcome. Reverse order: commit wins, cancellation reports COMMITTED, historical role/fact preserved, unrelated pair unchanged. ACK alone is not role commit. Unknown outcome holds reservation. Observe authoritative Access Management transaction and Tenant Lifecycle outcome; no common distributed ACID.
+
+```mermaid
+sequenceDiagram
+ participant T as Test controller
+ participant L as Tenant Lifecycle
+ participant A as Access Management
+ participant U as Independent Audit
+ T->>A: Arm pre-final-commit barrier
+ L->>A: Prepare stable operation
+ A->>U: Audit preparation
+ U-->>A: Bound ACK
+ A-->>T: Durable ACK observed
+ T->>L: Request cancellation
+ L->>A: Cancel or resolve
+ A-->>L: CANCELLED_NO_EFFECT if cancel wins
+ T->>A: Release barrier
+ T->>A: Read role, fact and outcome
+ T->>L: Read reservation and unrelated pair
+```
+
+Reverse ordering must be tested separately. Actual API bindings, deployed service availability and executable oracle are not verified. Existing BLOCKED annotations in the integration plan require explicit reassessment, not automatic removal on design approval. No normative contract changes. Technical closure 0/9; freeze NOT READY.
