@@ -389,3 +389,15 @@ flowchart TD
  H[Old writer and source DB] -. fenced .-> G
 ```
 DR acceptance: DR01 restore older generation; DR02 old writer with existing connection; DR03 partitioned source; DR04 authority unavailable; DR05 concurrent recovery sessions; DR06 lost generation allocation response; DR07 unknown old commit; DR08 restore authority from stale backup; DR09 wrong target identity; DR10 crash between authorization and writer enable. Require actual independent hosts and infrastructure evidence for live PASS. No implementation or deployment change, no approved topology assumed. B02/B06 OPEN.
+
+## 6.2.4.3.308 — Generation allocation fixture
+Verified de63a38ebbe582067235dd289269d832fec6011b: technical run 51611082236 job 159523216704 seven recovery gate self-tests PASS; FR 51611082301 and Markdown 51611082341 success.
+Added isolated sql/z02-recovery-authority-proposal.sql and inventory (70 baseline +10 proposals), test-z02-recovery-authority.py and CI step. Authority singleton row lock serializes allocation; session ID binds expected generation and target; replay returns original generation even after abort (historical result, not admission); CAS rejects stale expected generation; partial unique index limits quarantined sessions to one. RA01 allocation, RA02 replay, RA03 conflicting binding, RA04 stale CAS, RA05 second session rejected without generation advance, RA06 abort and next allocation with historical replay. Rollback check. New CI not yet verified.
+```mermaid
+flowchart LR
+ Request --> AuthorityLock --> ExistingSession
+ ExistingSession -->|same binding| HistoricalGeneration
+ ExistingSession -->|new| CAS --> QuarantinedSession
+ CAS -->|mismatch| Reject
+```
+No OPEN state, independent host deployment, actual fencing, protected abort API, immutable history or restricted write boundary. Tests sequential; concurrency and lost response transport not tested. Next concurrent allocation, guarded abort and evidence binding. B02/B06 OPEN; 45 local checks and 22 model self-tests confirmed on prior revision; 0/9 blockers closed.
