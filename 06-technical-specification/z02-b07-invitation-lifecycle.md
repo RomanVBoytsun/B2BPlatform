@@ -15,3 +15,6 @@ Workforce issues authenticated, scoped, short-lived verification evidence; Tenan
 
 ## Tests NOT RUN
 B07-T01 spring DST; T02 autumn DST; T03 nonexistent local time; T04 ambiguous time; T05 setting/zone change; T06 exact expiry and lock wait; T07 unknown send; T08 duplicate send; T09 GET scanner; T10 wrong proof binding; T11 concurrent acceptance; T12 lost response; T13 reissue race; T14 final refusal; T15 existing administrator; T16 restored consumed link; T17 secret leakage; T18 proof revocation race. Trace Z02-SEC-01–12 and IT-03/04/08/11/16/20. OPEN: actual transport contract, proof revocation, key lifecycle, clock tolerance, schema and verification. No normative changes.
+
+## Customer agreement — 2026-12-24
+Customer stated «все согласовано» after B07. Ownership, calendar/DST, delivery and consumption approach agreed. Transport, proof revocation, keys, clock and enforcement remain OPEN.
