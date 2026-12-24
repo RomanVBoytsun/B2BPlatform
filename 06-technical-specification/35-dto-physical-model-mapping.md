@@ -85,6 +85,7 @@
 | `joining_registration_key` | text NOT NULL |
 | `joining_organization_id` | uuid NULL |
 | `internal_number` | text |
+| `conclusion_date` | date |
 | `signed_at` | timestamptz |
 | `effective_date` | date NOT NULL |
 | `termination_date` | date |
@@ -126,8 +127,7 @@
 | `terminated_at` | timestamptz |
 | `decommissioned_at` | timestamptz |
 | `version` | bigint NOT NULL DEFAULT 1 CHECK (version > 0) |
-| `AND` | activated_at <= terminated_at) |
-| `AND` | activated_at <= terminated_at AND terminated_at <= decommissioned_at) |
+
 
 **`tenant_database_placement`**
 
@@ -142,7 +142,7 @@
 | `last_operation_id` | uuid NOT NULL |
 | `created_at` | timestamptz NOT NULL DEFAULT now() |
 | `updated_at` | timestamptz NOT NULL DEFAULT now() |
-| `REFERENCES` | app.tenant(tenant_id, organization_id) ON DELETE RESTRICT |
+
 
 **`provisioning_operation`**
 
@@ -792,7 +792,7 @@ A-04: creationMode → contract.creation_mode (неизменяемо); proposed
 
 | Пакет | Проверяемая область | Статус |
 |---|---|---|
-| 1 | Organization, Participation, Tenant: идентификаторы, версии, nullable и даты | Ожидает |
+| 1 | Organization, Participation, Tenant: идентификаторы, версии, nullable и даты | Первичная сверка HTTP/DDL; открытые вопросы и события |
 | 2 | Workforce, Access: членство, Account, permit, версии | Ожидает |
 | 3 | Counterparty: контакты и ADR-148 | Ожидает |
 | 4 | Contract, Registry: ADR-145–147, reserve и settlement | Ожидает |
@@ -801,3 +801,13 @@ A-04: creationMode → contract.creation_mode (неизменяемо); proposed
 | 7 | Общий envelope, межсервисные идентификаторы и итоговая трассировка | Ожидает |
 
 Критерии: required и nullable проверяются независимо; ограничения формата, enum, диапазона, уникальности и scope сопоставляются с FR/ADR, DTO и активным SQL. Поля запросов, ответов, событий и физические колонки не обязаны совпадать один к одному. Строки REFERENCES и AND в старых таблицах ниже по смыслу являются продолжениями SQL-ограничений, а не колонками; требуется исправить их представление при сверке соответствующего сервиса. Проверка CI не заменяет выполнение DDL и тестов.
+
+### 6.2.4.1 — первичная сверка HTTP DTO / DDL
+
+| Сервис | Подтверждено | Открытый дефект или вопрос |
+|---|---|---|
+| Organization | UUID, тип субъекта, RU, уникальность country + subject + registration key | DTO не ограничивает registrationKey 20 и inn 12 символами; REJECT в результате отсутствует в DDL; version отсутствует в DTO; проверить FR и контракт конкурентности |
+| Participation | agreementId → accession_agreement_id; conclusionDate → conclusion_date; внешние номера принадлежат Registry; tenantId внешний | Исправлен шаблон internalNumber Update; version optional; effectiveFrom nullable в DTO при NOT NULL периода; проверить представление отсутствующего периода; version integer против bigint других агрегатов |
+| Tenant | Совпадают enum tenant/setup/placement/operation; уникальность организации и пары org/service | Placement не содержит placementId; databaseName optional; проверить технический контракт каталога, ограничения длины serviceId/databaseName и OWNER_PLATFORM basis |
+
+Ограничения Tenant: составной FK (tenant_id, organization_id) на tenant; хронология activated_at <= terminated_at <= decommissioned_at при соответствующих состояниях. Это не колонки. Не изменены enum и обязательность полей без проверки сценариев. JSON Schema событий и runtime SQL ещё не проверены.
