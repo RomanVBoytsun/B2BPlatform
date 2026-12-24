@@ -372,3 +372,20 @@ flowchart LR
  MODEL_COMPLETE --> AdmissionStillClosed
 ```
 Always execution_allowed=false. Digests are shape checks only, not verified evidence, signatures or trusted provenance; no live authority, fencing, authorization or restore execution. Next: compare external fencing alternatives and specify authoritative evidence binding and cutover tests. B02/B06 OPEN.
+
+## 6.2.4.3.307 — External recovery authority technology decision proposal
+For b4a54454dbfc582b2dafff89310faca9cc01b377 FR run 51610913336 and Markdown 51610913316 succeeded; technical run 51610913315 was in progress, job 159522653874 logs unavailable (404). No recovery gate PASS claimed.
+Alternatives: A local generation in restored DB — reject, rollback can resurrect authority. B independent PostgreSQL control-plane instance plus verified infrastructure isolation — preferred candidate for planned cold recovery, no automatic failover. C consensus KV plus resource-side fencing — candidate for future HA, additional operational dependencies; lease alone insufficient. D manual offline recovery without independent durable generation — insufficient for replay protection.
+Propose B only as architecture candidate: separate PostgreSQL instance/host, credentials, storage, backup and recovery lifecycle; not a schema in the restored cluster. Monotonic generation and recovery session recorded transactionally; no reset/reuse after authority loss. Independent infrastructure operator must prove old DB and all old writers cannot commit (power/storage fencing or equivalent verified isolation, including alternate routes and existing sessions). Docker Compose stop, Caddy routing, PgBouncer disconnect and password rotation alone are not proof. If infrastructure cannot prove isolation, remain closed. No automatic failover, no new distributed datastore selected. Authority loss requires separate controlled recovery, never infer generation from restored application DB.
+Cutover: close admission and quarantine destination; fence source and old writers; capture durable evidence and reconcile unknown outcomes; allocate new generation by compare-and-set in independent authority; restore with no application writer credentials; reconcile Audit/Outbox/operation history; install generation; verify affected owners; explicitly authorize exclusive target; enable only target writer access. No remote check inside local commit substitutes for fencing. Authority availability loss blocks new admission; existing admitted transactions require explicit drain/fence policy.
+```mermaid
+flowchart TD
+ A[Independent PostgreSQL authority] --> B[Recovery session and generation]
+ C[Infrastructure fencing evidence] --> D{Cutover gate}
+ B --> D
+ E[Audit and operation reconciliation] --> D
+ D -->|Verified| F[Exclusive target writer]
+ D -->|Unknown| G[Closed]
+ H[Old writer and source DB] -. fenced .-> G
+```
+DR acceptance: DR01 restore older generation; DR02 old writer with existing connection; DR03 partitioned source; DR04 authority unavailable; DR05 concurrent recovery sessions; DR06 lost generation allocation response; DR07 unknown old commit; DR08 restore authority from stale backup; DR09 wrong target identity; DR10 crash between authorization and writer enable. Require actual independent hosts and infrastructure evidence for live PASS. No implementation or deployment change, no approved topology assumed. B02/B06 OPEN.
