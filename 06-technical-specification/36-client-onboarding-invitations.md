@@ -235,3 +235,27 @@ ACCEPTED означает потребление ссылки, не назнач
 [Проект в Tenant Lifecycle](13-tenant-lifecycle-service.md), [SVG](../03-architecture/images/z02-tenant-readiness.svg). Разделены setup READY, Tenant ACTIVE, текущая готовность и Grant ACTIVE. Все обязательные Б3 размещения, Workforce и первоначальное назначение с ACK проверяются до setup READY; FR-026 после отдельного ACK требует повторной проверки всех оснований. Обнаружен риск циклического ожидания первого CLIENT (Tenant ACTIVE / первый Grant ACTIVE); точный порядок требует согласования, PENDING_AUDIT не даёт доступа. Открыты контракт текущей готовности и межсервисная сериализация утраты основания. 14 проектных сценариев, не выполнены.
 
 Прогресс: 9/12 (75%) блоков предварительно описаны. Остались OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Z-02 открыт; машинные контракты не изменены.
+
+
+## 6.2.4.3.195–202 — OpenAPI / DDL Synchronization (проект)
+
+![Синхронизация](../03-architecture/images/z02-contract-synchronization.svg)
+
+| Контур | Действующий контракт | Проект / пробел |
+|---|---|---|
+| Counterparty | updateLocalCounterparty, ContactPersonInput без ID | [OpenAPI proposal](openapi/counterparty-z02-proposal.yaml), [candidate SQL](sql/counterparty-z02-candidate-proposal.sql); PATCH schema пока не подключена, миграция клиентов открыта |
+| Tenant Lifecycle | createOrGetTenant, markTenantReady | [coordination SQL](sql/z02-coordination-proposal.sql); внутренние команды и текущая готовность не синхронизированы |
+| Workforce | createOrLinkAccount, getAccountOperation, getAccountState | Подготовка кандидата, адресное приглашение, проверка email и глобальная уникальность требуют контракта |
+| Access Management | assignUserRole, grantClientAccess, acquireOperationPermit | [assignment SQL](sql/z02-initial-assignment-proposal.sql); специальная команда bootstrap/cancel и межсервисные основания открыты |
+| Independent Audit | ADR-132 / FR-030 | Схемы подготовки, результата и отмены требуют сверки; не публиковать секреты |
+| Events | существующий каталог | Не вводить новые нормативные события до согласования payload, владельца, версии и подписчиков |
+
+OpenAPI proposal содержит отдельный PUT выбора кандидата и неподключённый компонент ContactPersonUpdateInput. Это не полная замена базового API; статус 409 при необходимости отмены, 503 при недоступности проверки. Формат ETag, совместимость старых клиентов, чтение выбора и стандартные error DTO требуют согласования. Не выдавать роль или приглашение через PUT.
+
+SQL proposal Access Management моделирует локальный guard, операцию с терминальным запретом до prepare, уникальность незавершённого/завершённого назначения и исторический факт с локальным FK RoleAssignment. Не доказывает соответствие организации/типа роли, неизменяемость факта, идентичность ACK, полноту истории, права, outbox или удалённые условия; требует транзакционного протокола, backfill и DR. Существующий PENDING_AUDIT RoleAssignment необходимо согласовать с отдельной операцией, не создавать две независимые точки назначения. Не исполнять как миграцию.
+
+### Проверки для следующего прохода
+
+Z02-CTR-01 OpenAPI validation/ref resolution; 02 old/new PATCH compatibility; 03 same-card FK and duplicate IDs; 04 cancellation before prepare; 05 concurrent assignment; 06 ACK binding; 07 terminal fact immutability; 08 role/organization consistency; 09 no secrets in events; 10 migration/backfill and DR. Не выполнены.
+
+Прогресс: 10/12 (83,3%) блоков имеют предварительную детализацию, включая частичную синхронизацию машинных контрактов. Полная синхронизация не достигнута. Остаются Integration/Recovery Tests и Final Architecture Audit. Базовые OpenAPI, DDL, ADR не изменены. Проекты не валидированы и не исполнены; SVG визуально не проверен. Z-02 открыт.
