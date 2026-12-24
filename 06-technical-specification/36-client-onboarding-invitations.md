@@ -301,3 +301,6 @@ B06 approach agreed 24.12.2026. [B07 proposal](z02-b07-invitation-lifecycle.md),
 
 ## 6.2.4.3.268–274 — Z02-B08 Machine Contracts
 B07 approach agreed 24.12.2026. [B08 inventory and machine-readable slices](z02-b08-machine-contracts.md), [SVG](../03-architecture/images/z02-b08-machine-contracts.svg). Proposals 8/8 (100%), agreed approaches 7/8 (87.5%), technical closure 0/9. B08 OPEN; partial schemas and isolated SQL not validated; baseline contracts unchanged. B09 next; freeze NOT READY.
+
+## 6.2.4.3.275 — Z02-B09 Verification Evidence & Design Freeze Readiness
+[Evidence and freeze gate](z02-b09-verification-evidence.md). Baseline CI failure confirmed; proposal YAML 409 description fixed in 6f228a5, retest pending. Baseline/proposal inventory separation proposed; DDL execution skipped. Proposals 8/8, approaches agreed 7/8, technical closure 0/9. Freeze NOT READY. Next: 6.2.4.3.276.
