@@ -117,7 +117,7 @@ SCRAM-ограничения и формат `auth_file` описаны в [оф
 - [ADR-135 — PgBouncer](../project-management/06-decision-log/ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)
 - [ADR-136 — роли PostgreSQL](../project-management/06-decision-log/ADR-136-postgresql-roles-for-prototype.md)
 - [ADR-127 — модель Б3](../project-management/06-decision-log/ADR-127-database-per-organization-and-microservice.md)
-- [T-03 — каталог размещений](../project-management/10-architecture-work/11-t03-database-placement-management.md)
+- [каталог размещений — архитектура](../03-architecture/data-architecture.md)
 - [06.1 — роли и provisioning](01-postgresql-roles-and-database-provisioning.md)
 - [PgBouncer configuration](https://www.pgbouncer.org/config)
 - [Npgsql connection string parameters](https://www.npgsql.org/doc/connection-string-parameters.html)
