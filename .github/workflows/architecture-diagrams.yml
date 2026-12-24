@@ -23,7 +23,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p diagram-preview/sources diagram-preview/rendered
+          mkdir -p diagram-preview/sources diagram-preview/rendered diagram-preview/originals
           python - <<'PY'
           import pathlib, re, shutil, xml.etree.ElementTree as ET
           root = pathlib.Path('03-architecture')
@@ -36,14 +36,14 @@ jobs:
               shutil.copyfile(p, out / 'sources' / p.name)
           for p in sorted(root.rglob('*.svg')):
               assert ET.parse(p).getroot().tag == '{http://www.w3.org/2000/svg}svg', p
-              shutil.copyfile(p, out / 'rendered' / p.name)
+              shutil.copyfile(p, out / 'originals' / p.name)
           PY
           printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
           failed=0
           for source in diagram-preview/sources/*.mmd; do
             name="$(basename "$source" .mmd)"
             if ! "$RUNNER_TEMP/diagram-tools/node_modules/.bin/mmdc" -p "$RUNNER_TEMP/puppeteer.json" -i "$source" -o "diagram-preview/rendered/$name.svg"; then
-              echo "::error file=$source::Mermaid rendering failed"
+              echo "::error file=$source::Mermaid rendering failed: $name"
               failed=1
             fi
           done
