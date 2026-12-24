@@ -49,3 +49,5 @@ Owner labels are proposed responsibility areas, not assigned personnel. B01–B0
 
 ## Freeze criteria
 Resolve B01–B08, approve decisions, synchronize normative artifacts and validate proposals, execute mandatory tests and retain evidence before declaring verified readiness. Design freeze criteria here are proposed, not a change to project governance. Existing baseline validation is not Z-02 evidence. 12/12 means preliminary documentation only. Full chat-to-Git completeness cannot be established from available history; inline diagrams are not necessarily separately archived. No runtime tests, full link validation or visual review performed. Section 01 and accepted ADRs unchanged.
+
+**Актуализация AP-01:** для B02 действует согласованная модель EA-01–EA-14 и актуальная редакция z02-b02-grant-activation.md. Исторические предложения о текущем SIGNED и распределённых holds заменены. Архитектурное согласование не означает техническое закрытие B02/B06; прежние результаты испытаний относятся к своим ревизиям.
