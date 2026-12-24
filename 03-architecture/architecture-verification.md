@@ -191,3 +191,23 @@ flowchart LR
 | RC-10 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Изоляция соседних областей |
 
 Покрытие указателем: 40/40. Полнота технических сценариев и фактическое прохождение не подтверждены. AP-07 — архитектурный проход завершён (AGREED); техническая верификация OPEN.
+
+## Итоговая трассировка RA-07
+
+Групповая архитектурная трассировка 60 FR этапа 0 (без FR-011/036). Не является построчной проверкой всех критериев приёмки или подтверждением реализации.
+
+| FR | Механизм | Нормативный подраздел |
+|---|---|---|
+| 001–004 | Единственная глобальная идентичность, ручное сопоставление, собственные реквизиты | strategic-ddd.md |
+| 005–010, 012–017 | Workforce, отдельные Person/Employee/Account, роли, EA/ET, Keycloak | strategic-ddd.md; security-architecture.md |
+| 018–025 | Participation, PA/PT, Setup Readiness, один тенант, целевой и действующий тип | service-architecture.md; multitenancy-architecture.md |
+| 026–028 | EA/ED, направленный Grant, permit, новый период, SIGNED/COMPLETED | service-architecture.md; security-architecture.md |
+| 029–031 | ET, срок приглашения, независимый ACK, фиксированные справочники владельцев | security-architecture.md; strategic-ddd.md |
+| 032–034 | Локальный Counterparty, подтверждённая связь, глобальные реквизиты без редактируемой копии | strategic-ddd.md; tactical-ddd.md |
+| 035, 037–042, 050–051 | WF-01–12, единый цикл на ревизию, изоляция маршрутов, предметный владелец | business-process-architecture.md |
+| 043–049 | Contract, Document Registry, ревизии, юридические ключи и резервирование | tactical-ddd.md; service-architecture.md |
+| 052–055 | Workspace, авторизация до выдачи и подсчёта, задача как представление шага | frontend-architecture.md; security-architecture.md |
+| 056–061 | Членство и поколение связи, персональная доставка, повтор и аудит | service-architecture.md; frontend-architecture.md |
+| 062 | Авторизация до поиска и подсчёта, повторная проверка при открытии | frontend-architecture.md; security-architecture.md |
+
+RA-07.1–07.3 устранены на уровне документации. Групповая трассировка охватывает 60/60 FR; полнота каждого критерия и техническая реализуемость не доказаны. Проверки конкурентного решения WF, восстановления RC и авторитетного допуска EA/ED остаются обязательными. Реализация OPEN; испытания NOT RUN.
