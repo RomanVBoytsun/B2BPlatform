@@ -46,3 +46,23 @@ Use explicit classified inventory, reject unclassified files; retain baseline co
 | B09 | All required L1–L10 evidence per 06.34 and explicit freeze approval |
 
 Each evidence record must bind test ID, FR/ADR reference, exact commit, environment/tool versions, run URL, expected/actual outcome, artifact digest where applicable and reviewer. PASS requires observed assertions; FAIL, SKIPPED, NOT RUN and stale evidence cannot satisfy a required gate. No secrets in evidence. B01–B08 remain technically OPEN. Next: 6.2.4.3.276 — classified CI inventory and remediation. No integration, concurrency or recovery tests executed in this pass.
+
+## 6.2.4.3.277 — CI evidence and isolated proposal execution
+Superseding status: D01–D05 verified closed for 09344d02580adc9e49b5c7b88d0393b94a8dfcb4 by [job 159457815973](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51591527781/job/159457815973). Logs confirm 70 baseline and 7 proposal static validations, 106 unique operationIds, PostgreSQL 18.7 and all 12 service DDL executions, 52 domain + 48 infrastructure table presence checks, A-02/A-03/A-04 regressions. This is not Z02 behavioral verification. Approaches 8/8 agreed; blockers closed 0/9.
+
+New smoke harness 8bcf222 and CI wiring 49d9165 execute four proposals in disposable databases, preserving dependencies for candidate and assignment, probing one table per proposal before and after rollback. Results pending. No production migration. Constraint negatives, concurrency, state transitions, recovery and full traceability remain open.
+
+```mermaid
+sequenceDiagram
+ participant CI
+ participant Admin as PostgreSQL admin
+ participant DB as Disposable DB
+ CI->>Admin: Create isolated database
+ CI->>DB: Load declared baseline dependencies
+ CI->>DB: Execute proposal BEGIN and DDL
+ CI->>DB: Assert expected table exists
+ CI->>DB: ROLLBACK
+ CI->>DB: Assert table absent
+ CI->>Admin: Drop database
+```
+Next: 6.2.4.3.278 — proposal SQL constraint verification and evidence.
