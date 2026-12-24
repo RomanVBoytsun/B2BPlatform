@@ -81,3 +81,45 @@ Freeze до локального изменения сохраняется пр�
 | Недоступность аудита | Нет преждевременного завершения |
 
 Проект не меняет ADR-148, не вводит восстановление администратора этапа 0. Открыты атомарность fence/назначения/ACK, физическое хранение технических записей, совместимость DTO и восстановление монотонности. OpenAPI/DDL не изменены, испытания и визуальная проверка SVG не выполнялись.
+
+
+## 6.2.4.3.156–163 — Persistence & Internal Command Contracts (проект)
+
+![Границы хранения](../03-architecture/images/z02-coordination-persistence.svg)
+
+[SQL-проект координации](sql/z02-coordination-proposal.sql) — изолированная схема с ROLLBACK, не миграция. TargetState, PairGate, ChangeIntent, InitialReservation принадлежат Tenant Lifecycle; физическое размещение сверить с ADR-127. Только технические идентификаторы, без email, токенов и кадровых сведений. Counterparty хранит локальный результат изменения; Access Management — авторитетный исход назначения и запрета старой операции; Independent Audit — обязательные факты.
+
+```mermaid
+erDiagram
+ TARGET_STATE ||--o{ PAIR_GATE : coordinates
+ PAIR_GATE ||--o{ CHANGE_INTENT : tracks
+ PAIR_GATE ||--o{ INITIAL_RESERVATION : originates
+ TARGET_STATE ||--o{ INITIAL_RESERVATION : serializes
+```
+
+### Транзакции и ограничения
+
+Блокировать TargetState затем PairGate; в одной транзакции проверить OPEN, generation, отсутствие завершённого bootstrap и действующего резерва, выделить номер принятия и сохранить резерв с устойчивым operationId. Номер уникален в пределах целевого tenant (область уникальности требует сверки с ADR-148). Частичный уникальный индекс удерживает RESERVED/DISPATCHED/UNKNOWN/COMMITTED. Освобождение только при подтверждённом отсутствии эффекта; COMMITTED не удаляется обычной процедурой. SQL не обеспечивает сам по себе допустимость переходов, монотонность, полноту истории, Outbox и ACK. bootstrap_completed — проекция, не источник полномочий.
+
+### Внутренние команды (логические, не утверждённый OpenAPI)
+
+| Команда | Владелец | Обязательные параметры | Результат |
+|---|---|---|---|
+| BeginChange | Tenant Lifecycle | operationId, tenantId, ownerOrgId, expectedGeneration, expectedCardVersion | FROZEN / CONFLICT |
+| ReserveInitialAdmin | Tenant Lifecycle | operationId, invitationId, tenantId, ownerOrgId, generation, fence | RESERVED / NOT_ELIGIBLE / CONFLICT |
+| ResolveOrFenceAssignment | Access Management | reservationOperationId, tenantId, fence, changeOperationId | CANCELLED_NO_EFFECT / COMMITTED / PENDING / UNKNOWN |
+| ApplyCandidateChange | Counterparty | changeOperationId, ownerOrgId, cardId, expectedCardVersion, permit | APPLIED / CONFLICT |
+| ConfirmLocalChange | Tenant Lifecycle | changeOperationId, generation, fence, localResultId | COMPLETED / PENDING |
+| GetOperationResult | соответствующий владелец | operationId, scope | сохранённый результат / UNKNOWN |
+
+Все команды требуют аутентификации сервиса, разрешённого scope, проверки связности идентификаторов, устойчивого operationId и хеша канонического запроса. Повтор с другим смыслом отклоняется. Не раскрывать чужие данные. Permit — проект авторитетного разрешения, не bearer-доступ; защита от устаревшего permit и его отзыв требуют согласования. Внешние вызовы вне локальных транзакций.
+
+### Access Management и ACK
+
+Предлагается сериализовать назначение и запрет по tenant и reservationOperationId в авторитетной БД Access Management. CANCELLED_NO_EFFECT требует долговечной записи запрета даже если команда назначения ещё не получена. PENDING/UNKNOWN не освобождают резерв. ACK сам по себе не доказывает commit роли. Точный порядок подготовки, ACK и необратимого назначения, а также повторная проверка основания и Account/Employment остаются блокерами; не вводить общий межсервисный ACID или обход ADR-132.
+
+### Проверки
+
+Конкурентный резерв двух пар; повтор номера/operationId; повтор с изменённым payload; fence до доставки назначения; потеря ответа после commit; устаревший permit; восстановление старого состояния; недоступность аудита. Проверять отсутствие второго эффекта и утечки scope. Не считать уникальный индекс доказательством распределённой корректности.
+
+Статус: SQL и команды — проекты, не исполнены; OpenAPI, действующие DDL и ADR не изменены. SVG и Mermaid не проверены визуально. Z-02 открыт.
