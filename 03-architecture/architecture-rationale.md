@@ -25,3 +25,33 @@
 ## Последствия выбора Б3
 
 ADR-127 исключает общую хозяйственную БД с RLS и одну общую БД организации для всех сервисов как базовые варианты. Б3 ограничивает область хранения и позволяет восстановить отдельную пару, но не гарантирует изоляцию при ошибочной маршрутизации или компрометации общей инфраструктуры. RLS не заменяет Б3. Цена решения — рост числа БД, подключений, миграций и операций восстановления. Физическая топология прототипа определена ADR-142; логическая гранулярность не означает отдельный сервер на каждую пару.
+
+## Применимость архитектурных ADR
+
+| ADR | Нормативный подраздел | Граница решения |
+|---|---|---|
+| ADR-121 | [multitenancy-architecture](multitenancy-architecture.md) | Один тенант на участника, включая Клиента |
+| ADR-122 | [multitenancy-architecture](multitenancy-architecture.md) | Типы и независимые основания |
+| ADR-123 | [business-process-architecture](business-process-architecture.md) | Workflow и Approval — один сервис |
+| ADR-124 | [service-architecture](service-architecture.md) | Chat и Notification — один сервис |
+| ADR-125 | [data-architecture](data-architecture.md) | Хозяйственный контур Владельца без отдельного сервиса |
+| ADR-126 | [logical-architecture](logical-architecture.md) | Независимые сервисы при совместном размещении |
+| ADR-127 | [data-architecture](data-architecture.md) | Б3 и остаточный риск runtime |
+| ADR-128 | [integration-architecture](integration-architecture.md) | Локальный Outbox/Inbox |
+| ADR-129 | [security-architecture](security-architecture.md) | Отдельный аудит, без WORM и гарантии защиты от DBA |
+| ADR-130 | [strategic-ddd](strategic-ddd.md) | Раздельные идентичности; кардинальность текущей Account уточнена FR-009 |
+| ADR-131 | [security-architecture](security-architecture.md) | Версия и permit, завершение отзыва |
+| ADR-132 | [security-architecture](security-architecture.md) | Закрытый перечень критических ACK |
+| ADR-133 | [integration-architecture](integration-architecture.md) | HTTPS/JSON, OpenAPI 3.1, JSON Schema |
+| ADR-134 | [architecture-evolution](architecture-evolution.md) | Единый релиз после обязательных миграций |
+| ADR-135 | [data-architecture](data-architecture.md) | Пулер не авторизует и не выбирает организацию |
+| ADR-136 | [data-architecture](data-architecture.md) | Раздельные роли хранения |
+| ADR-137 | [architecture-evolution](architecture-evolution.md) | Миграции отдельно от runtime |
+| ADR-138 | [reliability-recovery](reliability-recovery.md) | Выборочное восстановление через временный кластер |
+| ADR-144 | [integration-architecture](integration-architecture.md) | Единый DDL-шаблон, отдельные экземпляры таблиц в каждой БД |
+| ADR-145 | [tactical-ddd](tactical-ddd.md) | Ручной внутренний номер; владелец уточнён FR-044/048 |
+| ADR-146 | [data-architecture](data-architecture.md) | Юридическая уникальность в области владельца |
+| ADR-147 | [business-process-architecture](business-process-architecture.md) | Внешнее подписание ранее заключённого договора |
+| ADR-148 | [multitenancy-architecture](multitenancy-architecture.md) | Первоначальный администратор и приглашения |
+
+ADR-139–143 относятся к технологическому стеку и развёртыванию (разделы 04–05); архитектура не переопределяет их физические параметры. Ранние ADR-024/025/078/079 применяются с уточнением ADR-121: Клиент имеет собственный тенант. ADR-039/040 не вводят временную приостановку в этап 0. При расхождении ранней формулировки с согласованным FR учитывается актуальное уточнение, а не историческая альтернатива.
