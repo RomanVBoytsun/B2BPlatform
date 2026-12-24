@@ -10,6 +10,7 @@ paths:
     get:
       operationId: listAvailableChats
       summary: Получить доступные текущему пользователю диалоги
+      description: Полная коллекция без пагинации. Актуальное членство и основание проверяются до выдачи сведений; при применимости ADR-131 собственный permit удерживается до завершения передачи ответа.
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
@@ -28,6 +29,7 @@ paths:
     post:
       operationId: createChat
       summary: Создать диалог при наличии допустимого основания
+      description: INTERNAL только внутри организации. INTERORGANIZATIONAL только Пользователь и Клиент с действующим ClientGrant либо Владелец и Пользователь с действующим участием. W188 исключён. Каждая сторона управляет только собственными участниками; переданные идентификаторы не доказывают полномочия. При применимости ADR-131 требуется permit.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -43,6 +45,7 @@ paths:
                 participantUserIds:
                   type: array
                   minItems: 1
+                  uniqueItems: true
                   items: { type: string, format: uuid }
                 basisReference:
                   type: [object, 'null']
@@ -71,6 +74,7 @@ paths:
     get:
       operationId: getChat
       summary: Получить диалог после повторной проверки доступа
+      description: Проверить текущее членство и основание, включая поколение ClientGrant. Повторная выдача доступа не восстанавливает прежнее членство. При применимости ADR-131 требуется permit.
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
@@ -90,7 +94,7 @@ paths:
     get:
       operationId: listChatMessages
       summary: Получить доступную текстовую историю
-      description: "Cursor-based выдача в стабильном хронологическом порядке по createdAt, messageId; cursor продолжает выборку после последнего элемента предыдущей страницы. Размер страницы не настраивается клиентом. Доступ к диалогу повторно проверяется на каждом запросе."
+      description: "Cursor-based выдача в стабильном хронологическом порядке по createdAt, messageId; cursor продолжает выборку после последнего элемента предыдущей страницы. Размер страницы не настраивается клиентом. Доступ к диалогу повторно проверяется на каждом запросе, включая интервал членства и поколение ClientGrant. Cursor не является основанием доступа и привязан к разрешённому диалогу. При применимости ADR-131 собственный permit удерживается до окончания передачи ответа."
       parameters:
         - name: cursor
           in: query
@@ -116,6 +120,7 @@ paths:
     post:
       operationId: sendChatMessage
       summary: Отправить текстовое сообщение
+      description: Только актуальный участник активного диалога при действующем основании. При применимости ADR-131 permit до записи; сообщение и локальные обязательства доставки фиксируются атомарно. Повтор того же ключа не создаёт второе сообщение.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -144,7 +149,10 @@ paths:
     get:
       operationId: listMyNotifications
       summary: Получить персональные уведомления
+      description: Только текущий адресат и разрешённый организационный контекст. Полная коллекция без пагинации. Проверить актуальные права и поколение до раскрытия содержания, ссылок, факта наличия и счётчиков. При применимости ADR-131 требуется permit.
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '200':
           description: Уведомления текущего пользователя
           content:
@@ -165,9 +173,11 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: markNotificationRead
-      description: "Повторная отметка того же уведомления тем же адресатом не меняет первоначальную дату прочтения и не создаёт событие повторно; Idempotency-Key отдельно не требуется."
+      description: "Повторная отметка того же уведомления тем же адресатом не меняет первоначальную дату прочтения и не создаёт событие повторно; Idempotency-Key отдельно не требуется. Только текущий адресат после проверки актуального доступа; read_at допустим только после доставки."
       summary: Отметить персональное уведомление прочитанным
       responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '200':
           description: Состояние обновлено
           content:
