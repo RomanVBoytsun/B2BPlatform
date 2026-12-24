@@ -1,0 +1,40 @@
+-- Isolated extension applied after z02-b02-activation-proposal.sql.
+-- Synthetic local persistence only; NOT an authorization API.
+CREATE TABLE z02_b02_proposal.grant_fact (
+ operation_id uuid PRIMARY KEY REFERENCES z02_b02_proposal.activation_operation,
+ grant_id uuid NOT NULL UNIQUE,
+ executor_id uuid NOT NULL, client_id uuid NOT NULL,
+ UNIQUE(executor_id,client_id),
+ FOREIGN KEY(executor_id,client_id) REFERENCES z02_b02_proposal.pair_admission
+);
+CREATE TABLE z02_b02_proposal.grant_outbox (
+ operation_id uuid PRIMARY KEY REFERENCES z02_b02_proposal.grant_fact,
+ event_id uuid NOT NULL UNIQUE
+);
+CREATE FUNCTION z02_b02_proposal.admit_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ PERFORM 1 FROM z02_b02_proposal.pair_admission WHERE executor_id=NEW.executor_id AND client_id=NEW.client_id FOR UPDATE;
+ IF EXISTS(SELECT 1 FROM z02_b02_proposal.grant_fact WHERE executor_id=NEW.executor_id AND client_id=NEW.client_id) THEN
+  RAISE EXCEPTION 'live grant slot occupied' USING ERRCODE='23514';
+ END IF;
+ RETURN NEW;
+END;
+$$;
+CREATE TRIGGER admit_guard BEFORE INSERT ON z02_b02_proposal.activation_operation FOR EACH ROW EXECUTE FUNCTION z02_b02_proposal.admit_guard();
+CREATE FUNCTION z02_b02_proposal.resolve_local_fixture(p_op uuid,p_commit boolean,p_event uuid) RETURNS text LANGUAGE plpgsql AS $$
+DECLARE o z02_b02_proposal.activation_operation%ROWTYPE;
+BEGIN
+ SELECT * INTO STRICT o FROM z02_b02_proposal.activation_operation WHERE operation_id=p_op;
+ PERFORM 1 FROM z02_b02_proposal.pair_admission WHERE executor_id=o.executor_id AND client_id=o.client_id FOR UPDATE;
+ SELECT * INTO STRICT o FROM z02_b02_proposal.activation_operation WHERE operation_id=p_op FOR UPDATE;
+ IF o.state <> 'PENDING' THEN RETURN o.state; END IF;
+ IF p_commit IS NULL THEN RAISE EXCEPTION 'missing outcome'; END IF;
+ IF p_commit THEN
+  INSERT INTO z02_b02_proposal.grant_fact VALUES(o.operation_id,o.reserved_grant_id,o.executor_id,o.client_id);
+  INSERT INTO z02_b02_proposal.grant_outbox VALUES(o.operation_id,p_event);
+ END IF;
+ UPDATE z02_b02_proposal.activation_operation SET state=CASE WHEN p_commit THEN 'COMMITTED' ELSE 'NO_EFFECT' END,resolved_at=clock_timestamp() WHERE operation_id=p_op;
+ RETURN CASE WHEN p_commit THEN 'COMMITTED' ELSE 'NO_EFFECT' END;
+END;
+$$;
+-- No revocation, real ACK, generation authority, payload, permission hardening or direct-write protection.
