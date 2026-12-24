@@ -41,7 +41,7 @@ flowchart LR
 | Participation & Accession Service | Договор присоединения, участие, координация подключения | Состояние участия и результат присоединения |
 | Tenant Lifecycle Service | Подготовка, активация, тип и состояние тенанта, каталог размещений | Готовность тенанта и доверенные сведения о размещении |
 | Workforce & Identity Link Service | Person, Employee, Employment, User, связь с внешней Account | Подтверждённый субъект и основания организационной принадлежности |
-| Access Management Service | RoleAssignment, ClientGrant, версия доступа и operation permit | Решение о полномочиях и допуске операции |
+| Access Management Service | RoleAssignment, ClientGrant, Eligibility Authority, версия доступа и operation permit | Решение о полномочиях и допуске операции |
 
 ### Business Plane — 6 сервисов
 
@@ -165,3 +165,7 @@ sequenceDiagram
 ```
 
 Схема логическая: не устанавливает обязательный сетевой вызов каталога для каждого запроса или новый API. Для критических операций учитываются обязательные подтверждения ADR-132; точный протокол permit определяется разделом 06.
+
+## Авторитетная область бизнес-допуска (RA-04)
+
+Access Management использует выделенную Authority DB в существующем кластере для авторитетных состояний допуска, ограничений, ClientGrant и permit. См. [ED-01–ED-08](data-architecture.md). Модель Б3 хозяйственных данных сохраняется.
