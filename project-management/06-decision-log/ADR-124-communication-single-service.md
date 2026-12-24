@@ -41,4 +41,3 @@
 - [ADR-004. Клиентский и гостевой доступ](ADR-004-client-guest-access.md)
 - [ADR-008. Аудит и журналирование](ADR-008-audit-and-logging.md)
 - [ADR-117. Перенос корреспонденции и почтового клиента на этап 2](ADR-117-postpone-correspondence-and-mail-client.md)
-- [Гибридная микросервисная архитектура](../10-architecture-work/06-hybrid-microservices-proposal.md)
