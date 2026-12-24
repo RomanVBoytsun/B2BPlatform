@@ -212,3 +212,29 @@ sequenceDiagram
  A->>I: New audit obligation O2
 ```
 CI for 5cf52da96760fddeda9035c44d15fd9dfd621cc4: Markdown 51597380593, FR 51597380633, technical 51597380662 all completed success (run-level evidence only). No new runtime tests. Next 6.2.4.3.297: reconcile actual grant API, DDL and audit binding; identify exact missing machine-contract fields. B02 OPEN.
+
+## 6.2.4.3.297 — Contract witness machine contract reconciliation
+Inspected baseline OpenAPI access-management-service.v1.yaml, contract-service.v1.yaml, independent-audit-service.v1.yaml; SQL access-management-draft.sql, independent-audit-draft.sql; access-client-granted-v1.schema.json. Initial guessed API filename returned 404; resolved using contract-inventory.json.
+| ID | Existing evidence | Candidate gap / action |
+|---|---|---|
+| MC01 | ClientGrantCreate.contractBasisReference.contractId and contractType=TRANSPORT_ORGANIZATION; app.client_grant.contract_basis_id NOT NULL | Preserve selected witness; prove immutability and request binding |
+| MC02 | ClientGrant DTO lacks basis reference; DDL has grant ID and version | Internal activation operation identity and evidence mapping; do not expose unnecessary public fields |
+| MC03 | Grant states PENDING_AUDIT, ACTIVE, REVOKING, REVOKED; unique current pair index | No terminal no-effect state in this table; design separate operation outcome or explicit state migration; never use REVOKED to represent never-active |
+| MC04 | Contract API operation inventory includes getContractRegistrationReference (SIGNED/COMPLETED legal identity, requires permit where applicable) | Not an activation protection API; avoid circular permit dependency; propose narrowly scoped owner protocol |
+| MC05 | AuditEventSubmission includes eventId, operationId, objectId, category, actorReference, organizationId, result; AuditReceipt eventId/accepted/acceptedAt | Persist exact expected submission binding and receipt; assess whether existing authenticated response plus durable outbox/inbox suffices before expanding API |
+| MC06 | app.audit_event unique event_id, producer_service_id, operation_id and accepted_at | Explicit phase/witness digest absent as dedicated fields; inspect canonical content/idempotency implementation before claiming proof |
+| MC07 | access.client-granted.v1 payload closed, ACTIVE only, pair/grant/version/grantedAt | Keep projection event minimal; no audit receipt or witness proof inferred; no v1 expansion |
+| MC08 | app.client_grant audit_acknowledged_at and granted_at default now() | Timestamp alone is not receipt proof; clarify pending decision vs effective activation timestamp semantics |
+All eight are analysis items, not verified implementation defects beyond observed schema limitations. No new endpoint, enum, DDL or event version approved. Candidate internal operation record binds operation, pair, grant, selected witness, owner revision, calendar revision, generation, expected audit event and terminal outcome. No cross-service FK. Durable no-effect must atomically release pair admission and prevent delayed activation; unknown remains blocked. Existing v1 consumer compatibility retained.
+```mermaid
+flowchart TD
+ A[ClientGrantCreate selected witness] --> B[Proposed immutable activation operation]
+ B --> C[Expected audit submission and receipt]
+ B --> D[Contract protection evidence]
+ C --> E{Authoritative terminal outcome}
+ D --> E
+ E -->|Committed| F[ACTIVE and v1 outbox]
+ E -->|No effect| G[Release pair admission and tombstone]
+ E -->|Unknown| H[Block and reconcile]
+```
+Next 6.2.4.3.298: compare terminal no-effect representation alternatives and migration compatibility. B02 OPEN; no new tests or machine contract edits.
