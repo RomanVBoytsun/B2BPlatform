@@ -106,7 +106,7 @@ CREATE INDEX ix_client_grant_executor
 CREATE TABLE app.operation_permit (
     operation_id uuid PRIMARY KEY,
     client_grant_id uuid NOT NULL REFERENCES app.client_grant(client_grant_id) ON DELETE RESTRICT,
-    access_version bigint NOT NULL,
+    access_version bigint NOT NULL CHECK (access_version > 0),
     caller_service_id text NOT NULL,
     operation_kind text NOT NULL,
     state text NOT NULL CHECK (state IN ('ACQUIRED', 'RELEASED')),
