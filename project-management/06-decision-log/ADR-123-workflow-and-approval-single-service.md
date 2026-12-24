@@ -40,4 +40,3 @@
 - [Журнал решений](README.md)
 - [ADR-017. Координация сквозных операций владельцами предметных бизнес-процессов](ADR-017-business-process-orchestration.md)
 - [ADR-107. Согласование карточки договора без файловых редакций](ADR-107-approve-contract-card-without-file-versions.md)
-- [Гибридная микросервисная архитектура](../10-architecture-work/06-hybrid-microservices-proposal.md)
