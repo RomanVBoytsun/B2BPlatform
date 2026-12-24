@@ -2,7 +2,7 @@
 
 Status: design freeze NOT READY. ADR-148 accepted; technical proposals not approved. Scope: repository documents and project artifacts, not full historical chat or runtime verification.
 
-![Freeze gates](../03-architecture/images/z02-freeze-gates.svg)
+![Freeze gates](https://github.com/RomanVBoytsun/B2BPlatform/blob/cfc9fa0c108690ed467a83a818a7180da180c7f6/03-architecture/images/z02-freeze-gates.svg)
 
 ## Traceability and disposition
 | ADR-148 clause | Technical location | Assessment |
