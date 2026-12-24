@@ -63,7 +63,32 @@ jobs:
           failures = []
           operation_ids = []
 
-          openapi_files = sorted(openapi_dir.glob("*.yaml"))
+          inventory = json.loads((root / "06-technical-specification" / "contract-inventory.json").read_text(encoding="utf-8"))
+          def classified(directory, pattern):
+              groups = inventory[directory.name]
+              baseline, proposal = groups["baseline"], groups["proposal"]
+              actual = {p.name for p in directory.glob(pattern)}
+              declared = baseline + proposal
+              if len(declared) != len(set(declared)) or actual != set(declared):
+                  raise ValueError(f"{directory}: inventory mismatch; missing={set(declared)-actual}, unclassified={actual-set(declared)}")
+              return [directory / n for n in baseline], [directory / n for n in proposal]
+
+          openapi_files, proposal_apis = classified(openapi_dir, "*.yaml")
+          schema_files, proposal_schemas = classified(schema_dir, "*.schema.json")
+          sql_files, proposal_sql = classified(sql_dir, "*.sql")
+          for path in proposal_apis + proposal_schemas + proposal_sql:
+              try:
+                  raw = path.read_text(encoding="utf-8")
+                  if path in proposal_apis:
+                      validate(yaml.safe_load(raw))
+                  elif path in proposal_schemas:
+                      Draft202012Validator.check_schema(json.loads(raw))
+                  else:
+                      parse_sql(raw)
+                  print(f"PASS proposal static: {path}")
+              except Exception as exc:
+                  failures.append(f"Proposal {path}: {type(exc).__name__}: {exc}")
+
           for path in openapi_files:
               try:
                   spec = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -81,7 +106,6 @@ jobs:
               except Exception as exc:
                   failures.append(f"{path}: {type(exc).__name__}: {exc}")
 
-          schema_files = sorted(schema_dir.glob("*.schema.json"))
           for path in schema_files:
               try:
                   schema = json.loads(path.read_text(encoding="utf-8"))
@@ -125,7 +149,6 @@ jobs:
           if len(event_types) != 41 or len(internal_event_types) != 3 or len(event_types) - len(internal_event_types) != 38:
               failures.append(f"Expected 41 event types (38 interservice, 3 internal), found {len(event_types)}")
 
-          sql_files = sorted(sql_dir.glob("*.sql"))
           for path in sql_files:
               try:
                   parse_sql(path.read_text(encoding="utf-8"))
