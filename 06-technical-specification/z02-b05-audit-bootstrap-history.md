@@ -17,5 +17,6 @@ Independent Audit final outcome can lag source commit; preparation ACK alone can
 ## Verification NOT RUN
 B05-T01 exact duplicate ACK; T02 same ID different payload/producer; T03 ACK before role; T04 cancel then late ACK; T05 crash after commit before final delivery; T06 concurrent initial assignment; T07 revoked historical admin; T08 wrong organization/role reference; T09 backfill legacy evidence; T10 conflicting history; T11 restore missing fact; T12 ordinary role bypass. IT-06–08/18, AC-30. B05 OPEN pending phase schema, migration/backfill, enforcement and B06 evidence. No normative ADR/API/DDL changes.
 
-## Customer agreement — 2026-12-24
-Customer stated «все согласовано» after B05 including preparation ACK and asynchronous mandatory final outcome. Approach agreed; schema, backfill, enforcement and recovery evidence remain OPEN. No normative amendment.
+## Open technical issues
+
+Schema, backfill, enforcement and recovery verification remain open.
