@@ -29,38 +29,6 @@ k6 используется только как отдельный инстру�
 
 ## Сверка публикаций (24.12.2026)
 
-| Компонент | Baseline | Результат |
-|---|---|---|
-| [xunit.v3](https://www.nuget.org/packages/xunit.v3/4.0.4) | 4.0.4 | Опубликован; .NET 8+, включает xunit.v3.mtp-v2 |
-| [Testcontainers](https://www.nuget.org/packages/Testcontainers/4.17.0) | 4.17.0 | Опубликован; .NET 8+ / .NET Standard 2.0 |
-| [k6](https://github.com/grafana/k6/releases/tag/v2.4.0) | 2.4.0 | Опубликован |
-| Microsoft.NET.Test.Sdk / xunit.runner.visualstudio | 18.13.0 / 4.0.2 | Отдельная сверка предстоит |
-| Microsoft.Playwright | 1.66.0 | Отдельная сверка предстоит |
-| Testcontainers.PostgreSql / Keycloak | 4.17.0 | Отдельная сверка модулей предстоит |
-
-TS-09 (открыто): наличие транзитивного MTP v2 в xunit.v3 4.0.4 не означает его запуск. Проверить явный выбор VSTest, отсутствие параллельного запуска MTP, обнаружение и однократное выполнение тестов в локальной среде и CI. Baseline не изменён. Наличие пакетов не является результатом испытаний.
-
-```mermaid
-sequenceDiagram
-    participant C as CI / разработчик
-    participant V as VSTest
-    participant T as Testcontainers
-    participant S as PostgreSQL / Keycloak
-    C->>V: Запуск тестов закреплённой сборки
-    V->>T: Подготовить тестовые контейнеры
-    T->>S: Запуск и readiness checks
-    S-->>T: Готовность
-    T-->>V: Параметры подключения
-    V->>S: Интеграционные сценарии
-    S-->>V: Результаты
-    V->>T: Очистка ресурсов при завершении
-    V-->>C: Протокол тестов
-```
-
-Схема описывает план, включая обязательную очистку при ошибке и отмене, а не выполненный тест.
-
-## Сверка публикаций (24.12.2026)
-
 | Пакет | Baseline | Результат |
 |---|---|---|
 | [xunit.v3](https://feed.nuget.org/packages/xunit.v3/) | 4.0.4 | Подтверждён; зависит от xunit.v3.mtp-v2 |
@@ -99,6 +67,35 @@ sequenceDiagram
     C->>T: Очистка ресурсов
     T->>D: Удаление тестовых контейнеров
     C->>C: Отчёт и код выхода
-````
+```
 
 Очистка обязательна также при исключении и отмене. Диаграмма описывает план, не результат испытания.
+
+## Проверка наблюдаемости и состава поставки
+
+| Компонент | Согласованная версия | Источник для сверки публикации | Проверка |
+|---|---|---|---|
+| OpenTelemetry Hosting / OTLP | 1.22.0 | [NuGet](https://www.nuget.org/packages/OpenTelemetry.Extensions.Hosting/) | T15/T21/T28 |
+| OpenTelemetry ASP.NET Core / Http | 1.21.0 | [NuGet](https://www.nuget.org/packages/OpenTelemetry.Instrumentation.AspNetCore/) | T15/T21 |
+| Jaeger | 2.23.0 | [Releases](https://github.com/jaegertracing/jaeger/releases) | T15/T16/T28 |
+| Trivy | 0.77.0 | [Releases](https://github.com/aquasecurity/trivy/releases) | T20/T26/T29/T30 |
+| SPDX JSON | Формат SBOM | [SPDX](https://spdx.dev/) | T20/T29 |
+
+Публикации точных версий и совместимость требуют подтверждения по источникам и фактическим артефактам; ссылки являются целями сверки, не доказательством. Baseline не изменён.
+
+```mermaid
+sequenceDiagram
+    participant A as API / Worker
+    participant O as OpenTelemetry SDK
+    participant J as Jaeger
+    participant L as stdout / stderr
+    participant I as Independent Audit
+    A->>O: Диагностический span без секретов
+    O->>J: OTLP через TLS с проверкой CA и имени
+    A->>L: Структурированный журнал без секретов
+    A->>I: Прикладное аудиторское событие по ADR-132
+    Note over O,J: Только трассировки
+    Note over A,I: Аудит независим от диагностики
+```
+
+Проверить отказ при недоверенном сертификате, отсутствие чувствительных данных в сигналах и независимость прикладного аудита от доступности Jaeger. Метрики снимаются k6 и локальными средствами, отдельный backend не добавляется.
