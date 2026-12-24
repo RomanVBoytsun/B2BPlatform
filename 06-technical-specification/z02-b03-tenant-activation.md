@@ -5,7 +5,7 @@ FR-021/022/026 and 06.13 distinguish setup READY, lifecycle ACTIVE and authoriza
 ![Ordering](../03-architecture/images/z02-b03-tenant-activation.svg)
 
 ## Protocol
-1. Confirm identity, decision and SIGNED; create or get stable tenant. Provision required B3 placements; restricted service-only setup context, no business authorization.
+1. Confirm identity, decision and verified concluded contract (SIGNED or COMPLETED); create or get stable tenant. Provision required B3 placements; restricted service-only setup context, no business authorization.
 2. Complete first administrator assignment with ACK; verify active Account/Employment and all mandatory placements. Mark setup READY without requiring incoming grant.
 3. Access Management performs FR-026 pending audit and final B02 checks including current readiness; no requirement for lifecycle ACTIVE on this narrowly scoped first CLIENT path.
 4. Commit Grant ACTIVE and outbox. Tenant Lifecycle reconciles authoritative grant result and current readiness, then sets Tenant ACTIVE with local version guard. Lost event/response resumes original operation; no duplicate grant or tenant.
