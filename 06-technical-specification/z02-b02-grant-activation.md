@@ -183,3 +183,32 @@ flowchart TD
  G -->|Yes| D
 ```
 Next 6.2.4.3.296: owner contract and calendar configuration reconciliation, decide deadline protection feasibility and witness replacement. No DDL/API/event changes or runtime tests. B02 OPEN.
+
+## 6.2.4.3.296 — Calendar configuration authority and witness replacement
+Rechecked FR-046 and 06.15 §4.1: selected contract specifically must remain SIGNED after ACK; another SIGNED contract is not a substitute within the same operation. Candidate policy: cancel or reconcile original operation to durable no-effect, then explicit new decision with new operation ID and independent audit obligation. Unknown outcome blocks replacement. Existing committed grant is not duplicated or revoked solely by contract completion. The inspected z02-audit-outcome-proposal schema concerns bootstrap final audit, not ClientGrant; do not reuse it as grant receipt evidence.
+FR-046 requires platform business zone independent of user/browser. Proposed configuration authority: platform configuration owner (specific service assignment not yet verified/approved), Contract Service consumes authoritative revision and computes calendar eligibility. Bind zone ID, rules version, configuration revision and resolved boundary to evidence. Unknown or changed revision blocks pending activation until reconciled; no silent reinterpretation or extension of existing legal dates. Effective-time policy for configuration changes and skipped dates remains open. No new service or database proposed. Deadline protection remains unproven.
+| Situation | Proposed outcome |
+|---|---|
+| Selected D1 valid, D2 valid | Continue D1 only if all protection proven |
+| D1 lost, D2 valid | Cancel/reconcile D1; explicit new operation selecting D2 |
+| D1 outcome unknown | Block new operation |
+| D1 committed | Preserve historical grant; no duplicate |
+| Late ACK for D1 | Cannot authorize D2 |
+| Calendar revision changed | Block pending operation until authoritative reconciliation |
+```mermaid
+sequenceDiagram
+ participant A as Access Management
+ participant C as Contract
+ participant I as Independent Audit
+ A->>C: Verify selected D1
+ A->>I: Audit operation O1
+ C-->>A: D1 lost; D2 available
+ A->>A: Cancel or reconcile O1
+ Note over A: Unknown blocks replacement
+ I-->>A: Late ACK O1
+ A->>A: Never apply O1 ACK to D2
+ Note over A: Only after durable no-effect and new explicit decision
+ A->>C: Verify D2 for O2
+ A->>I: New audit obligation O2
+```
+CI for 5cf52da96760fddeda9035c44d15fd9dfd621cc4: Markdown 51597380593, FR 51597380633, technical 51597380662 all completed success (run-level evidence only). No new runtime tests. Next 6.2.4.3.297: reconcile actual grant API, DDL and audit binding; identify exact missing machine-contract fields. B02 OPEN.
