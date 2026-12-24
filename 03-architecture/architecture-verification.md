@@ -142,3 +142,52 @@ flowchart LR
 | [FR-060](../02-functional-requirements/stage-0/03-requirements/FR-060.md) | Просмотр и обработка персональных уведомлений | [service-architecture](service-architecture.md) |
 | [FR-061](../02-functional-requirements/stage-0/03-requirements/FR-061.md) | Повторная доставка уведомления после ошибки | [service-architecture](service-architecture.md) |
 | [FR-062](../02-functional-requirements/stage-0/03-requirements/FR-062.md) | Поиск организаций и контрагентов по идентификационным сведениям | [frontend-architecture](frontend-architecture.md) |
+
+## AP-07 — трассировка согласованных инвариантов
+
+Согласовано 24.12.2026. Ниже архитектурные цели проверки, а не техническая методика или свидетельства. Все 40 инвариантов AGREED; испытания новой модели NOT RUN. Ссылки AT обозначают связанную область, не утверждают, что действующий AT полностью покрывает цель. Для каждой цели требуется подтверждение покрытия в разделе 06/07; при отсутствии сценария — дополнение там. EA-14 проверяется ревью границы этапа, не стендовым тестом будущей функции.
+
+| Инвариант | Основание | ASR | Архитектурный механизм (владелец описания) | Связанная проверка | Цель проверки |
+|---|---|---|---|---|---|
+| EA-01 | FR-026, ADR-031/132 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Гонка ACTIVE и ограничения |
+| EA-02 | FR-026, ADR-031/132 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Ограничение при недоступном аудите |
+| EA-03 | FR-026, ADR-031/132 | ASR-10 | [service-architecture.md](service-architecture.md) | AT-07 | Нет расширения без ACK |
+| EA-04 | FR-026, ADR-031/132 | ASR-10 | [service-architecture.md](service-architecture.md) | AT-07 | Поздний ACK после ограничения |
+| EA-05 | FR-026, ADR-031/132 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Недоступный authority |
+| EA-06 | FR-026, ADR-031/132 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Устаревшая проекция |
+| EA-07 | FR-026, ADR-031/132 | ASR-13 | [service-architecture.md](service-architecture.md) | AT-10 | Восстановление отозванного права |
+| EA-08 | FR-026, ADR-031/132 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Независимость трёх жизненных циклов |
+| EA-09 | FR-010/016/026 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Блокировка Account и состояние IdP |
+| EA-10 | FR-022/023/026 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Раздельные состояния готовности |
+| EA-11 | FR-022/023/026 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Временный технический отказ |
+| EA-12 | FR-018/014 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Отсутствие календарного прекращения участия |
+| EA-13 | FR-016/029 | ASR-04 | [service-architecture.md](service-architecture.md) | AT-13/19 | Истечение сессии и приглашения без отзыва Grant |
+| EA-14 | FR-018; граница этапа 0 | ASR-04 | [service-architecture.md](service-architecture.md) | Ревью будущего этапа | Контроль проекта будущего срочного основания |
+| PT-01 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Закрытие периода до TERMINATED |
+| PT-02 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Гонка закрытия и permit |
+| PT-03 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Недоступный аудит и ещё ACTIVE Grant |
+| PT-04 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Drain и ACK |
+| PT-05 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Сохранение входящих связей |
+| PT-06 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Новый период не открывает старый |
+| PT-07 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Отмена PENDING при другом ACTIVE |
+| PT-08 | FR-019, ADR-131/132 | ASR-04/06 | [service-architecture.md](service-architecture.md) | AT-02/19 | Повтор, неизвестный исход, restore |
+| ET-01 | FR-016 | ASR-04 | [security-architecture.md](security-architecture.md) | AT-13 | Авторитет Keycloak |
+| ET-02 | FR-016 | ASR-04 | [security-architecture.md](security-architecture.md) | AT-13 | Недействительная или неизвестная сессия |
+| ET-03 | FR-014/015 | ASR-04 | [security-architecture.md](security-architecture.md) | AT-13 | Прекращение Employment независимо от роли |
+| ET-04 | FR-014/015 | ASR-04 | [security-architecture.md](security-architecture.md) | AT-13 | Незавершённое назначение не задерживает прекращение |
+| ET-05 | FR-014/015 | ASR-04 | [security-architecture.md](security-architecture.md) | AT-13 | Исторический commit без допуска |
+| ET-06 | FR-029, ADR-148 | ASR-04 | [security-architecture.md](security-architecture.md) | Пробел AT: приглашение | Принятие на границе срока |
+| ET-07 | FR-029, ADR-148 | ASR-04 | [security-architecture.md](security-architecture.md) | Пробел AT: приглашение | Своевременное принятие и поздний ACK |
+| ET-08 | FR-029, ADR-148 | ASR-04 | [security-architecture.md](security-architecture.md) | Пробел AT: приглашение | Устаревший кэш или событие |
+| RC-01 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Владение authority |
+| RC-02 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Изоляция управляющей БД |
+| RC-03 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Откат поколения |
+| RC-04 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Старый writer до замены |
+| RC-05 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Полный барьер и разрешение |
+| RC-06 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Восстановление закрытых прав и использованной ссылки |
+| RC-07 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Неполная история при новом поколении |
+| RC-08 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Полная потеря authority |
+| RC-09 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Неустранимая неопределённость |
+| RC-10 | ADR-138, ADR-131/132 | ASR-13 | [reliability-recovery.md](reliability-recovery.md) | AT-09/10/21 | Изоляция соседних областей |
+
+Покрытие указателем: 40/40. Полнота технических сценариев и фактическое прохождение не подтверждены. AP-07 — архитектурный проход завершён (AGREED); техническая верификация OPEN.
