@@ -292,3 +292,5 @@ sequenceDiagram
 
 ## 6.2.4.3.247–253 — B05 bootstrap history proposal
 [Decision proposal](z02-b05-audit-bootstrap-history.md). T1 pending + preparation outbox; T2 verified ACK; T3 role + immutable BootstrapFact + terminal outcome + final outbox atomically. All admin paths must respect history, including legacy/Owner setup. Restore ambiguity blocks bootstrap. Phase semantics, backfill and B06 remain open; tests NOT RUN.
+
+**Ограничение активации FR-026:** ACK аудита не является доказательством актуальности остальных условий. При отсутствии доказуемой защиты всех условий до фиксации ACTIVE переход запрещён. Неизвестный исход сохраняет резерв до авторитетной сверки; поздний ACK не возобновляет отменённую операцию. Завершение уже действующего договора не отзывает ранее выданный Grant. Это проектное ограничение, не доказательство полноты реализации FR-026.
