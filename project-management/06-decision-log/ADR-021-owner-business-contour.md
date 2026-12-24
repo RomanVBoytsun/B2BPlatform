@@ -28,5 +28,5 @@
 
 - [Журнал решений](README.md)
 - [Участники и бизнес-модель](../../01-task-statement/03-participants-and-business-model.md)
-- [Архитектурная модель и организация сервисов](../../03-architecture/prototype-baseline.md)
+- [Архитектурная модель и организация сервисов](../../03-architecture/logical-architecture.md)
 - [Требования к данным и хранилищам](../../06-technical-specification/20-business-services-data-model.md)
