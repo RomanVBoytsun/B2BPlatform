@@ -102,7 +102,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Отозвать назначение роли
-      description: "Переход в REVOKING немедленно прекращает права, обеспечиваемые только этим назначением; REVOKED фиксируется после обязательного подтверждения аудита. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Переход в REVOKING немедленно прекращает права, обеспечиваемые только этим назначением, с сохранением прав других ACTIVE назначений; REVOKED фиксируется после обязательного подтверждения аудита. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [Roles]
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
@@ -155,7 +155,7 @@ paths:
           schema: { type: string, format: uuid }
       responses:
         '200':
-          description: Объединение разрешений действующих назначений
+          description: Объединение разрешений только ACTIVE назначений при актуальном основании членства; object-level scope проверяется отдельно
           content:
             application/json:
               schema:
@@ -290,7 +290,7 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Начать отзыв клиентского доступа
-      description: "Атомарно переводит Grant в REVOKING и увеличивает access_version; новые permit, включая permit для чтения истории, запрещаются. REVOKED возможен после завершения/сверки всех permit и обязательного Audit acknowledgement. После REVOKED Клиенту недоступны текущие и исторические хозяйственные сведения этой пары; история данных сохраняется без отдельного основания чтения (FR-027, ADR-036). Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Атомарно переводит Grant в REVOKING без увеличения access_version; новые permit, включая permit для чтения истории, запрещаются. REVOKED и увеличение access_version фиксируются атомарно только после завершения/сверки всех permit и отдельного обязательного Audit acknowledgement отзыва. После REVOKED Клиенту недоступны текущие и исторические хозяйственные сведения этой пары; история данных сохраняется без отдельного основания чтения (FR-027, ADR-036). Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
       tags: [ClientAccess]
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
@@ -325,7 +325,7 @@ paths:
       security:
         - serviceAuth: []
       summary: Получить permit для защищённой операции
-      description: "Только аутентифицированный сервис-исполнитель. Выдача возможна только при Active и актуальной access_version. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор с тем же operationId и теми же параметрами возвращает уже зафиксированный результат без второго permit; несовпадение параметров даёт 409. Владелец вызывающей операции определяется из проверенной service identity, callerServiceId в теле сверяется с ней. Idempotency-Key отдельно не требуется."
+      description: "Только аутентифицированный сервис-исполнитель. Выдача возможна только при ACTIVE и совпадении expectedAccessVersion с текущей access_version. Проверка и запись permit сериализуются с началом отзыва. До выдачи permit защищённые данные не читаются и не изменяются. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор с тем же operationId и теми же параметрами возвращает уже зафиксированный результат без второго permit; несовпадение параметров даёт 409. Повтор не разрешает новую операцию после REVOKING и не возобновляет RELEASED permit. Владелец вызывающей операции определяется из проверенной service identity, callerServiceId в теле сверяется с ней. Idempotency-Key отдельно не требуется."
       tags: [OperationPermit]
       requestBody:
         required: true
@@ -354,7 +354,7 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: releaseOperationPermit
-      description: "При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Только доверенный сервис-владелец операции. Повтор release того же operationId не повторяет эффект; Idempotency-Key отдельно не требуется."
+      description: "При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Только доверенный сервис-владелец операции. Release после подтверждённого завершения или безопасной отмены, включая окончание потоковой передачи. Утрата пользовательских прав не блокирует техническое завершение ранее допущенной операции. Повтор release того же operationId не повторяет эффект; Idempotency-Key отдельно не требуется."
       parameters:
         - $ref: '#/components/parameters/XRequestId'
         - $ref: '#/components/parameters/XCorrelationId'
@@ -657,11 +657,12 @@ components:
     OperationPermitRequest:
       type: object
       additionalProperties: false
-      required: [operationId, callerServiceId, operationKind]
+      required: [operationId, callerServiceId, operationKind, expectedAccessVersion]
       properties:
         operationId: { type: string, format: uuid }
         callerServiceId: { type: string }
         operationKind: { type: string }
+        expectedAccessVersion: { type: integer, minimum: 1, description: Ожидаемое поколение доступа по ADR-131 }
     OperationPermit:
       type: object
       additionalProperties: false
