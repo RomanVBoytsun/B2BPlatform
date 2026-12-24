@@ -1,4 +1,4 @@
-# Z02-B01 — Eligibility serialization (decision proposal, OPEN)
+# Z02-B01 — Eligibility serialization (approach agreed, technical closure OPEN)
 
 ADR-148 requires eligible affiliation, email confirmation and audit before initial assignment; loss of grounds must deny protected operations. ADR-131 applies to existing ClientGrant, not initial assignment. No distributed ACID or new service.
 
@@ -30,3 +30,6 @@ Invitation acceptance is a separate effect: use distinct hold purpose and author
 
 ## Verification
 Extend IT-05–09: independent sessions and barriers for each ordering, duplicate commands, lost response, late ACK, direct Keycloak block, concurrent loss, restore. Assert authoritative role/fact/outcome, no new protected access after close, no false no-effect. NOT RUN. No approval, DDL/API changes or claim of closure. Next decision: agree loss linearization semantics and enforcement of fail-closed checks across every protected entry point.
+
+## Customer agreement — 2026-12-24
+Customer stated «все согласовано» after presentation of B01 including the close-before-commit race and historical bootstrap consequence. Record agreement with proposed approach and disclosed tradeoff, not evidence of implementation or amendment of ADR-148. Mandatory termination timing, external Keycloak loss, enforcement and B04/B05/B06 dependencies still require technical reconciliation. B01 remains technically OPEN; tests NOT RUN.
