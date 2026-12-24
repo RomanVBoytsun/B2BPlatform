@@ -83,3 +83,31 @@ sequenceDiagram
  T->>P: Final ROLLBACK
 ```
 Next: 6.2.4.3.279 — constraint evidence and concurrency test design.
+
+## 6.2.4.3.279 — Constraint evidence and concurrency test design
+[Run 1642](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51591936382/job/159459181655): baseline/static PASS, SQL-01 PASS, SQL-02 FAIL, SQL-03–12 NOT RUN. B09-D06 fixture attempted unchanged card identity; corrected in 20f6c49, retest required. No DDL change.
+
+| Case | Session A | Session B | Expected |
+|---|---|---|---|
+| CC-01 | Insert live reservation, hold | Insert competing reservation for same tenant, distinct acceptance number | Wait then 23505 one_live_reservation after A commits |
+| CC-02 | Same as CC-01, rollback | Same competing insert | Wait then success, exactly one live row |
+| CC-03 | Insert open change intent, hold | Competing intent for same pair | Wait then 23505 one_open_intent |
+| CC-04 | Insert pending assignment, hold | Competing pending assignment for same organization | Wait then 23505 one_live_initial_operation |
+| CC-05 | Insert accepted invitation, hold | Different invitation with same acceptance operation | Wait then 23505 invitation_acceptance_operation_id_key |
+| CC-06 | Lock target_state FOR UPDATE | Lock same target_state | Observe blocking, release after A commits |
+
+Fixtures must be committed before sessions start; proposal DDL may be committed only in disposable databases after verifying terminal ROLLBACK marker and substituting COMMIT in memory. Use independent connections, observer pg_blocking_pids, bounded deadlines, statement_timeout, exact constraint names, final row counts, cleanup on failure. No sleep-only ordering. These are proposed tests, NOT RUN; CC-06 proves lock behavior only, not application lock order or FR-026. No cross-service behavior verified.
+
+```mermaid
+sequenceDiagram
+ participant A as Session A
+ participant B as Session B
+ participant O as Observer
+ A->>A: BEGIN and insert
+ B->>B: BEGIN and competing insert
+ O->>O: Assert A blocks B
+ A->>A: COMMIT
+ B-->>O: Expected 23505
+ O->>O: Assert one live row
+```
+Next: 6.2.4.3.280 — implement concurrency harness and verify corrected constraint run. Freeze NOT READY; blockers 0/9.
