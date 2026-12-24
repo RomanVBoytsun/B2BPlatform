@@ -58,3 +58,7 @@
 - [ADR-128. PostgreSQL Outbox/Inbox для прототипа](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
 - [ADR-129. Независимый аудит для прототипа](ADR-129-independent-audit-postgresql-database-for-prototype.md)
 - [06.4 — техническая модель operation permit и отзыва](../../06-technical-specification/04-operation-permit-and-access-revocation.md)
+
+## Уточнение AP-02 — 24.12.2026 (согласовано)
+
+Пункт 9 относится к отзыву отдельной пары. При прекращении ACTIVE Participation применяется дополнительное авторитетное ограничение всех исходящих Grant данного периода (FR-019, PT-01–PT-08). Eligibility Authority закрывает допуск до TERMINATED либо атомарно с ним; регистрация каждого нового permit сериализуется с закрытием периода. Это не требует предварительного перехода всех Grant в Revoking и не ожидает ACK. Ранее допущенные операции завершаются по пунктам 4–8; входящие связи сохраняются. Новый период не открывает старые Grant; прекращение PENDING не затрагивает другой ACTIVE период. Неизвестность и восстановление не открывают закрытый допуск. Остальные положения ADR сохраняются.
