@@ -320,3 +320,6 @@ jobs:
 
       - name: Verify Z02 acceptance oracle self-tests (model only)
         run: python3 09-testing-and-acceptance/scripts/z02-acceptance-harness.py -v
+
+      - name: Verify Z02 local barrier and evidence controls (model only)
+        run: python3 09-testing-and-acceptance/scripts/z02-evidence-controls.py -v
