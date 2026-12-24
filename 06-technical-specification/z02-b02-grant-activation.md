@@ -54,3 +54,32 @@ flowchart LR
 ```
 
 DG-02 remains OPEN. Next 6.2.4.3.291: reconcile controlled versus immediate loss semantics, particularly participation, actor authority and readiness; inspect owner-specific contracts and define safe disposition of pending activation. No normative change, no new tests, no technical closure.
+
+## 6.2.4.3.291 — Controlled vs immediate loss semantics
+Reviewed FR-009/014/019/020/023/025/027 §08 against FR-026. Existing operation drain is not permission to activate a pending grant. FR-019 prohibits new operations immediately; FR-014 ends affiliation independently of roles. FR-023 preserves independent tenant grounds. FR-027 contract completion alone does not revoke an already active grant.
+
+| Loss | Required disposition | Design status |
+|---|---|---|
+| P02 selected SIGNED witness completion | No pending activation on lost witness; evaluate other SIGNED contracts only under explicit binding policy | Controlled hold candidate, not approved timing |
+| P03 participation termination | No new grant; existing applicable outgoing grants follow FR-019/027; incoming independent grants preserved | Immediate admission denial; owner/AM serialization unresolved |
+| P04 employment termination | No activation using lost affiliation even if roles remain | Immediate loss; remote serialization unresolved |
+| P04 account block or role revocation | No activation on lost authority; no replacement account | Local role guard candidate; remote account/Keycloak semantics unresolved |
+| P06 readiness loss | No pending activation on invalid or unknown readiness; do not automatically terminate tenant | Controlled maintenance vs external failure unresolved |
+| P01 pair cancellation | No new effect after cancellation wins; unrelated pair untouched | Local AM cancellation guard candidate |
+
+Proposed safety rule: a controlled hold may delay only a mutation whose effective timing is explicitly permitted; never delay mandatory immediate denial to complete a new grant. For a pending activation, unknown outcome requires durable reconciliation; no timeout-based success, no automatic replay activation on late ACK. Local AM cancellation and activation must compete on same guard, with terminal outcome and outbox atomically persisted. This is a proposal, not proof of remote ordering. An unobserved external loss between final read and commit remains an unresolved impossibility under the current assumptions; fail-closed on known uncertainty does not solve it. No normative enum or contract changes.
+
+```mermaid
+flowchart TD
+ A[Loss request or observation] --> B{Controlled timing explicitly allowed?}
+ B -->|Yes| C[Owner hold and cancel-or-resolve]
+ B -->|No or unknown| D[Immediate admission denial at authority]
+ D --> E[Pending activation blocked on known loss]
+ C --> F[AM local outcome reconciliation]
+ E --> F
+ F --> G{Remote ordering proven?}
+ G -->|No| H[Design blocker remains open]
+ G -->|Yes| I[Review activation protocol]
+```
+
+Next 6.2.4.3.292: specify local cancellation/activation linearization and remote impossibility boundary, including explicit governance options for immediate/exogenous loss. DG-02 OPEN, technical closure 0/9, no runtime tests executed.
