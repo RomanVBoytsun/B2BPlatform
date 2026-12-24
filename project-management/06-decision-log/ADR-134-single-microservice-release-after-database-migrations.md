@@ -39,7 +39,5 @@
 
 ## Связанные материалы
 
-- [T-05. Миграции структуры БД](../10-architecture-work/13-t05-database-schema-migrations.md)
 - [ADR-126. Совместное размещение независимо работающих микросервисов](ADR-126-co-located-independent-microservices.md)
 - [ADR-127. Отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
-- [T-04. Резервирование и восстановление БД](../10-architecture-work/12-t04-database-backup-and-restore.md)
