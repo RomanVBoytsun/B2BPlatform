@@ -151,6 +151,7 @@ CREATE TABLE app.client_grant_activation_operation (
     contract_basis_id uuid NOT NULL,
     request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
     expected_audit_event_id uuid NOT NULL UNIQUE,
+    actor_user_id uuid NOT NULL,
     recovery_generation bigint NOT NULL CHECK (recovery_generation > 0),
     outcome text NOT NULL CHECK (outcome IN ('PENDING','COMMITTED','NO_EFFECT')),
     created_at timestamptz NOT NULL DEFAULT now(),
