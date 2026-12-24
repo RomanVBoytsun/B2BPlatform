@@ -42,7 +42,6 @@ T-04 устанавливает ежедневное резервировани�
 
 ## Связанные материалы
 
-- [T-04. Резервирование и восстановление БД](../10-architecture-work/12-t04-database-backup-and-restore.md)
 - [ADR-136. Разделение ролей PostgreSQL](ADR-136-postgresql-roles-for-prototype.md)
 - [06.6 — техническая модель pgBackRest](../../06-technical-specification/06-pgbackrest-backup-and-restore.md)
 - [ADR-127. Отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
