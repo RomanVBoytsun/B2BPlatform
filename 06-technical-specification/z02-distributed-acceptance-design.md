@@ -61,3 +61,17 @@ flowchart TD
  F --> H[No integration credit]
 ```
 Next 6.2.4.3.284: inspect CI, implement durable barrier and evidence envelope, bind real adapters only where available. Freeze NOT READY; blockers 0/9.
+
+## 6.2.4.3.284 — Local barrier and evidence envelope
+[Run 1653](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51593481707/job/159464312558) SUCCESS, all four oracle self-tests confirmed by logs. Local controls c23f62e, CI 9394174: single-use threading.Event barrier, arrival-before-release, bounded waits, canonicalized Python JSON SHA-256 synthetic envelope, five self-tests. No durable or remote barrier, no signatures, no trusted provenance, no integration PASS. Digest detects changes relative to a trusted digest only; envelope accepts partial boolean checks and must not be treated as a complete oracle result. New CI pending.
+
+```mermaid
+sequenceDiagram
+ participant W as Local worker
+ participant C as Controller
+ W->>W: Set arrival event
+ C->>C: Await arrival with timeout
+ C->>W: Release event
+ W->>W: Resume checkpoint
+```
+Next 6.2.4.3.285: inspect CI, bind complete oracle checks to evidence, inspect actual service adapter availability. Technical closure 0/9; freeze NOT READY.
