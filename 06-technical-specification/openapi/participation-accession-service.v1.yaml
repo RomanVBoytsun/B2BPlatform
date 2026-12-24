@@ -40,8 +40,8 @@ paths:
   /api/v1/accession-agreements/{agreementId}:
     patch:
       operationId: updateAccessionAgreement
-      summary: Указать или исправить внутренний номер до подписания
-      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context с accession.internal_number.update может изменить internalNumber. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
+      summary: Указать или исправить внутренний номер и юридическую дату до подписания
+      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context с accession.internal_number.update может изменить internalNumber и conclusionDate до signedAt. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до подписания. После signedAt изменение запрещено.
       x-required-permissions: [accession.internal_number.update]
       parameters:
         - $ref: '#/components/parameters/AgreementId'
@@ -68,6 +68,7 @@ paths:
     get:
       operationId: getAccessionAgreement
       summary: Получить карточку договора присоединения
+      description: Актуальная авторизация и scope при каждом чтении; недоступный объект не раскрывается. Внешние номера только текущей стороны, локальный ID контрагента только владельцу.
       tags: [Accession]
       responses:
         '200':
@@ -176,15 +177,18 @@ paths:
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Прекратить договор присоединения и связанный период участия
-      description: "Событие прекращения инициирует отзыв ClientGrant, предоставленных организацией как Исполнителем, через Access Management. Полученные клиентские доступы сохраняются. Tenant Lifecycle самостоятельно оценивает оставшиеся основания тенанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Только уполномоченный сотрудник Владельца с accession.manage. Прекращение ACTIVE немедленно закрывает функции Пользователя и новые операции по исходящим ClientGrant через Access Management; асинхронное событие не является единственным барьером доступа. Ранее разрешённые операции безопасно завершаются. Окончательный результат требует завершения отзывов и ACK по ADR-131/132. Прекращение PENDING исключает позднюю активацию и не отзывает доступы другого действующего периода. Полученные клиентские доступы сохраняются. Tenant Lifecycle самостоятельно оценивает оставшиеся основания тенанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      x-required-permissions: [accession.manage]
       tags: [Accession]
       responses:
         '200':
-          description: Прекращение зафиксировано
+          description: Прекращение полностью завершено после обязательных подтверждений
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/AccessionAgreement'
+        '202':
+          description: Ограничения действуют, завершение отзывов или ACK ещё ожидается; повтор с тем же ключом не создаёт новый отзыв
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -193,10 +197,13 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/organizations/{organizationId}/participation:
     get:
       operationId: getOrganizationParticipation
       summary: Получить состояние участия организации
+      description: Только разрешённая область текущего пользователя; исторический период не предоставляет доступ. Повторная проверка прав при каждом чтении.
       tags: [Participation]
       parameters:
         - name: organizationId
@@ -297,6 +304,7 @@ components:
         internalNumber:
           type: [string, 'null']
           minLength: 1
+          pattern: '.*\S.*'
           description: Необязателен до подписания; изменяется только Владельцем платформы.
     AccessionAgreementUpdate:
       type: object
