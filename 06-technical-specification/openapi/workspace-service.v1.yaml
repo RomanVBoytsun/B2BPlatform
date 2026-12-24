@@ -10,6 +10,7 @@ paths:
     get:
       operationId: getPersonalDashboard
       summary: Получить персональную стартовую панель
+      description: Текущий пользователь и организационный контекст определяются сервером. Задачи фильтруются по актуальным назначениям и полномочиям до выдачи сведений и счётчиков. Доступные функции и уведомления Communication могут загружаться UI отдельно; Workspace не владеет уведомлениями. При невозможности обязательной проверки защищённые сведения не выдаются.
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
@@ -23,6 +24,7 @@ paths:
     get:
       operationId: listMyTasks
       summary: Получить полный список задач текущего пользователя без пагинации в прототипе
+      description: Только собственные актуальные назначения в текущей организации. Фильтр state применяется в разрешённой области. Устаревшая проекция не является основанием доступа. При отсутствии доступных задач возвращается пустой items. При применимости ADR-131 требуется собственный permit до завершения передачи ответа.
       parameters:
         - name: state
           in: query
@@ -52,7 +54,7 @@ paths:
     get:
       operationId: getTaskContext
       summary: Получить доступный контекст задачи
-      description: Не раскрывает внутренние шаги другой стороны; исходный объект повторно проверяет доступ.
+      description: Не раскрывает внутренние шаги другой стороны. Workspace проверяет текущее назначение и права до выдачи контекста, включая сохранённую ссылку. При переходе Contract и Workflow повторно проверяют собственный доступ. Связь определяется contractId, не внутренним номером. Просмотр не завершает задачу. При применимости ADR-131 требуется собственный permit.
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
@@ -89,7 +91,7 @@ components:
         contractId: { type: string, format: uuid }
         state: { type: string }
         title: { type: [string, 'null'] }
-        dueAt: { type: [string, 'null'], format: date-time }
+        dueAt: { type: [string, 'null'], format: date-time, description: На этапе 0 не используется для сроков или эскалаций }
         sourceStepId: { type: string, format: uuid }
     ApiError:
       type: object
