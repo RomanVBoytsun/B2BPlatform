@@ -26,7 +26,16 @@ with psycopg.connect() as c:
     reject("23505",lambda:allocate(u(),2,t))
     assert c.execute(f"SELECT generation FROM {S}.authority").fetchone()[0]==2
     print("RA-05 PASS")
-    c.execute(f"UPDATE {S}.recovery_session SET state='ABORTED' WHERE session_id=%s",(a,))
+    def abort(session,g,target):
+        return c.execute(f"SELECT {S}.abort_fixture(%s,%s,%s)",(session,g,target)).fetchone()[0]
+    reject("23514",lambda:abort(a,2,u()))
+    reject("23514",lambda:abort(a,1,t))
+    assert abort(a,2,t)=="ABORTED"
+    assert abort(a,2,t)=="ABORTED"
+    print("RA-07 PASS")
+    reject("23514",lambda:c.execute(f"DELETE FROM {S}.recovery_session WHERE session_id=%s",(a,)))
+    reject("23514",lambda:c.execute(f"UPDATE {S}.recovery_session SET state='QUARANTINED' WHERE session_id=%s",(a,)))
+    print("RA-08 PASS")
     b=u()
     assert allocate(b,2,t)==3
     assert allocate(a,1,t)==2
