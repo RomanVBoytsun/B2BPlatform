@@ -43,6 +43,25 @@
 
 A-04: Document Registry — reserveContractLegalNumbers (PUT internal legal-number-reservations/{operationId}), settleContractLegalNumbers (PUT internal legal-number-reservations/{operationId}/settlement); service-only. Contract creation endpoints return DRAFT; markContractSigned orchestrates reserve/settle.
 
+## Машинный реестр для CI
+
+| Сервис | operationId |
+|---|---|
+| organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch; searchAccessibleOrganizations |
+| participation-accession | registerAccessionAgreement; updateAccessionAgreement; getAccessionAgreement; markAccessionAgreementSigned; getAccessionRegistrationReference; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
+| tenant-lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
+| workforce-identity-link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; getAccountOperation; resolveUserByExternalIdentity; getAccountState; initiateAccountRecovery |
+| access-management | listFixedRoles; listUserRoleAssignments; assignUserRole; revokeRoleAssignment; listRolePermissions; getEffectivePermissions; evaluatePermission; getRoleAssignment; grantClientAccess; getClientGrant; beginClientGrantRevocation; acquireOperationPermit; releaseOperationPermit; getGrantByPair; getGrantHistory; getRevocationOperation; listActivePermits; reconcileOperationPermit |
+| counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterparty; listCounterpartyContracts; listCounterpartyDocuments; linkCounterpartyToOrganization |
+| contract | listContracts; createTransportContract; registerConcludedContract; getContract; updateContractDraft; getContractRegistrationReference; submitContractForApproval; applyApprovalResult; markContractSigned; completeContract; cancelContract; getContractHistory; registerDocumentForContract; linkDocumentToContract; listContractDocuments; unlinkDocumentFromContract |
+| document-registry | listDocumentCards; createDocumentCard; getDocumentCard; reserveContractLegalNumbers; settleContractLegalNumbers; registerExternalLegalNumber; listExternalLegalNumbers; verifyDocumentCardReference |
+| workflow-approval | startApprovalProcess; getApprovalProcess; getMyApprovalRoute; configureApprovalRouteParticipants; submitApprovalDecision |
+| workspace | getPersonalDashboard; listMyTasks; getTaskContext |
+| communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
+| independent-audit | acceptAuditEvent; queryAuditEvents |
+
+**Инвентаризировано: 106 операций.**
+
 ## 6.2.3 — фактическая инвентаризация OpenAPI
 
 Снимок main: 12 файлов, 106 объявлений operationId, 106 различных идентификаторов. Подсчёт по строкам operationId со скалярным идентификатором; одноимённые свойства DTO исключены, не заменяет семантическую валидацию YAML.
