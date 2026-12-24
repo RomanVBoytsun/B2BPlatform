@@ -170,3 +170,8 @@ sequenceDiagram
 
 ## 6.2.4.3.247–253 — B05 audit phase proposal
 [Decision proposal](z02-b05-audit-bootstrap-history.md). Preparation receipt is not assignment success; distinct final outcome event, same operation ID. Proposed ACK binds exact producer/event/operation/target/phase/payload digest; mismatched duplicate rejected. Final delivery mandatory asynchronous subject to phase semantics agreement. No audit authority over role state. B08 schema pending, tests NOT RUN.
+
+
+### Привязка событий жизненного цикла клиентского доступа
+
+Для новых CLIENT_ACCESS_LIFECYCLE обязательны phase и requestDigest согласно OpenAPI и DDL. Владелец операции Access Management определяет канонический состав отдельно для выдачи и отзыва (06.15). Independent Audit сохраняет исходный digest и фазу; идентичность producerServiceId выводится из аутентифицированного сервиса. ACK возвращает eventId, operationId, producerServiceId, objectId, phase и requestDigest из устойчивой записи. ACK означает запись аудита, не бизнес-коммит. Повтор eventId с изменённым содержимым отклоняется. Исторические записи без привязки не используются как доказательство новой операции и не дополняются вымышленными полями.

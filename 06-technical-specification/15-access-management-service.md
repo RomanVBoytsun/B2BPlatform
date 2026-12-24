@@ -299,3 +299,8 @@ sequenceDiagram
 
 
 Устойчивый контекст новой выдачи хранится в client_grant_activation_operation, включая actor_user_id, reserved_grant_id, contract_basis_id, expected_audit_event_id, request_digest и recovery_generation. При миграции существующие PENDING_AUDIT не считаются автоматически NO_EFFECT. Все писатели используют общий pair admission; отсутствие доказуемой защиты FR-026 запрещает COMMITTED. Публичный enum ClientGrant не расширяется.
+
+
+### Привязка аудита отзыва ClientGrant
+
+Для новой операции отзыва канонический запрос RFC 8785 содержит operationId, grantId, executorOrganizationId, clientOrganizationId, actorReference, accessVersion и recoveryGeneration. UUID — строчные стандартные строки; версии — десятичные строки без ведущих нулей; actorReference — неизменяемая строка проверенного контекста инициатора (включая системного инициатора). accessVersion фиксируется до начала отзыва. SHA-256 вычисляется по UTF-8 канонического JSON и сохраняется до отправки аудита. Повтор использует сохранённый контекст; изменение версии не переписывает digest. PREPARATION и FINAL_OUTCOME имеют разные eventId и один digest. Отсутствие точного ACK не отменяет REVOKING и не открывает допуск. Исторический отзыв без контекста требует сверки, не синтетического digest.

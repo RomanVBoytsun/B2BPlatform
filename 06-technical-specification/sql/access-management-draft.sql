@@ -176,3 +176,20 @@ CREATE TABLE app.client_grant_pair_admission (
 -- of committed effect; retain terminal operation history and reject late ACK.
 -- These structures alone do not enforce cross-table transitions or remote predicate protection.
 -- Existing PENDING_AUDIT rows require explicit migration/reconciliation before cutover.
+
+-- Immutable audit context for a new revocation; no cross-service FK.
+CREATE TABLE app.client_grant_revocation_context (
+    operation_id uuid PRIMARY KEY,
+    client_grant_id uuid NOT NULL UNIQUE REFERENCES app.client_grant(client_grant_id),
+    executor_organization_id uuid NOT NULL,
+    client_organization_id uuid NOT NULL,
+    actor_reference text NOT NULL CHECK (length(btrim(actor_reference)) > 0),
+    access_version bigint NOT NULL CHECK (access_version > 0),
+    recovery_generation bigint NOT NULL CHECK (recovery_generation > 0),
+    request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
+    expected_audit_event_id uuid NOT NULL UNIQUE,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    CHECK (executor_organization_id <> client_organization_id)
+);
+-- Insert in the same local transaction as REVOKING, under pair admission lock.
+-- Service verifies pair/version against grant; history is immutable.
