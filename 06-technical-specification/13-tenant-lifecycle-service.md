@@ -286,10 +286,13 @@ flowchart TD
  R --> G[Grant PENDING_AUDIT]
  G --> Q{ACK and current FR-026 conditions}
  Q -->|confirmed| X[Grant ACTIVE]
+ X --> Y{Current readiness and incoming grant confirmed}
+ Y -->|yes| Z[Tenant ACTIVE]
+ Y -->|unknown or lost| D
  Q -->|lost or unknown| D[Access closed]
 ```
 
-Схема логическая, не задаёт параллельность вызовов: кадровые операции требуют подготовленного собственного размещения. Первоначальные служебные операции выполняются ограниченным внутренним контекстом до готовности, не требуют бизнес-доступа и не дают его. Для нового CLIENT необходимо устранить возможный цикл: FR-026 требует готовности, ACTIVE Tenant требует основания, а первое активное входящее предоставление ещё отсутствует. FR-021 разрешает создание по решению Исполнителя и SIGNED. Предлагается использовать это подтверждённое основание для подготовки и отдельно определить момент перехода Tenant ACTIVE; не считать PENDING_AUDIT действующим ClientGrant и не разрешать хозяйственные операции до ACTIVE Grant. Точная согласованная семантика перехода ACTIVE и порядок относительно Grant остаются блокером, не утверждаются этим проектом.
+Схема логическая, не задаёт параллельность вызовов: кадровые операции требуют подготовленного собственного размещения. Первоначальные служебные операции выполняются ограниченным внутренним контекстом до готовности, не требуют бизнес-доступа и не дают его. Для нового CLIENT необходимо устранить возможный цикл: FR-026 требует готовности, ACTIVE Tenant требует основания, а первое активное входящее предоставление ещё отсутствует. FR-021 разрешает создание по решению Исполнителя и SIGNED. Предлагается использовать это подтверждённое основание для подготовки и отдельно определить момент перехода Tenant ACTIVE; не считать PENDING_AUDIT действующим ClientGrant и не разрешать хозяйственные операции до ACTIVE Grant. Согласованный порядок первого CLIENT: CREATING + READY → Grant ACTIVE → Tenant ACTIVE. До обоих ACTIVE защищённые операции запрещены. Гонки отзыва и актуальной готовности остаются техническим блокером.
 
 ### Сверка SQL и provisioning
 
@@ -322,7 +325,7 @@ Access Management сохраняет PENDING_AUDIT и Outbox, не выдаёт 
 | Z02-RDY-13 | TERMINATED Tenant | Нет автоматического возобновления |
 | Z02-RDY-14 | Первый CLIENT без ACTIVE Grant | Нет циклического ожидания и преждевременного доступа |
 
-Проектные решения: версия набора размещений, разделение исторического setup и текущей проверки, служебный контекст подготовки. Блокеры: момент ACTIVE нового CLIENT, контракт текущей готовности, гонки между владельцами оснований, восстановление критических фактов. OpenAPI/DDL/ADR не изменены; тесты и визуальная проверка SVG не выполнены.
+Проектные решения: версия набора размещений, разделение исторического setup и текущей проверки, служебный контекст подготовки. Блокеры: контракт текущей готовности, гонки между владельцами оснований, восстановление критических фактов. OpenAPI/DDL/ADR не изменены; тесты и визуальная проверка SVG не выполнены.
 
 ## 6.2.4.3.233–239 — B03 activation ordering proposal
-[Decision proposal](z02-b03-tenant-activation.md). First CLIENT only: CREATING + setup READY → Grant ACTIVE → Tenant ACTIVE; protected access requires both lifecycle and authorization gates. Temporary nonusable grant and readiness semantics require agreement; no automatic reopening TERMINATED. B02 serialization and B06 recovery remain dependencies. Tests NOT RUN.
+[Decision proposal](z02-b03-tenant-activation.md). First CLIENT only: CREATING + setup READY → Grant ACTIVE → Tenant ACTIVE; protected access requires both lifecycle and authorization gates. Temporary nonusable grant is customer-agreed; current readiness enforcement remains open; no automatic reopening TERMINATED. B02 serialization and B06 recovery remain dependencies. Tests NOT RUN.
