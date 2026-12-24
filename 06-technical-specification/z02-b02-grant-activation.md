@@ -290,3 +290,11 @@ flowchart TD
  N --> O[Separate operation status candidate]
 ```
 CI for 25ab8209cfe41cecd08245a2be53adda8a8d9b0d: technical 51598302587, Markdown 51598302537, FR 51598302693 completed success at run level. No machine contract edits or new runtime tests. Next 6.2.4.3.300: isolated proposal PostgreSQL DDL and local constraint harness, keeping API semantic decisions explicit. B02 OPEN.
+
+## 6.2.4.3.300 — Isolated PostgreSQL proposal DDL
+Added sql/z02-b02-activation-proposal.sql and classified it in contract-inventory.json. Candidate schema z02_b02_proposal, not production migration. Pair primary key, same-pair FK, unique reserved grant and audit event IDs, positive generation, digest shape, pending/resolved consistency, partial unique pending index, trigger preventing terminal updates, binding changes, direct terminal insert and row deletion. No active grant admission or atomic grant/outbox protocol yet; privileged TRUNCATE and restore require separate controls. Trigger does not validate ACK or remote predicates.
+```mermaid
+erDiagram
+ PAIR_ADMISSION ||--o{ ACTIVATION_OPERATION : owns
+```
+Proposed local tests: duplicate pending pair, independent pairs, invalid digest/generation, mismatched resolved timestamp, immutable binding, direct terminal insert, terminal update/delete, new pending after no-effect. These are not executed. CI inventory now 70 baseline plus 8 proposals; intermediate DDL-only commit may fail inventory check. No baseline changes. Next: isolated rollback-based runtime harness, then concurrency and atomic grant/outbox design. B02 OPEN.
