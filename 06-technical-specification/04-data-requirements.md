@@ -10,7 +10,7 @@
 - Independent Audit DB и Keycloak DB отделены от предметных БД.
 - Браузер и клиентские API не выбирают БД, схему, tenant storage или connection string.
 
-Основание: [архитектурная основа](../03-architecture/prototype-baseline.md), ADR-127 и связанные ADR.
+Основание: [архитектурная основа](../03-architecture/data-architecture.md), ADR-127 и связанные ADR.
 
 ## Логические группы данных
 
