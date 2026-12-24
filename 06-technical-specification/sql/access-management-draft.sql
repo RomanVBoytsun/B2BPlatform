@@ -140,3 +140,38 @@ CREATE INDEX ix_operation_permit_reconciliation
 -- Exact permission seeds and RolePermission mappings require explicit Customer approval before implementation.
 -- A REVOKED ClientGrant is historical and is never reactivated; re-grant creates a new row/ID.
 -- Permit is not released by TTL alone; reconciliation requires confirmed operation outcome from the owning service.
+
+-- Durable activation decision, separate from revocation and permit history.
+-- Pending Grant projection and terminal no-effect reconciliation are service-owned.
+CREATE TABLE app.client_grant_activation_operation (
+    operation_id uuid PRIMARY KEY,
+    reserved_grant_id uuid NOT NULL UNIQUE,
+    executor_organization_id uuid NOT NULL,
+    client_organization_id uuid NOT NULL,
+    contract_basis_id uuid NOT NULL,
+    request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
+    expected_audit_event_id uuid NOT NULL UNIQUE,
+    recovery_generation bigint NOT NULL CHECK (recovery_generation > 0),
+    outcome text NOT NULL CHECK (outcome IN ('PENDING','COMMITTED','NO_EFFECT')),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    resolved_at timestamptz,
+    CHECK (executor_organization_id <> client_organization_id),
+    CHECK ((outcome = 'PENDING' AND resolved_at IS NULL)
+        OR (outcome IN ('COMMITTED','NO_EFFECT') AND resolved_at IS NOT NULL))
+);
+CREATE UNIQUE INDEX uq_client_grant_activation_pending_pair
+    ON app.client_grant_activation_operation (executor_organization_id, client_organization_id)
+    WHERE outcome = 'PENDING';
+-- All grant and activation writers must serialize on the same directed pair.
+CREATE TABLE app.client_grant_pair_admission (
+    executor_organization_id uuid NOT NULL,
+    client_organization_id uuid NOT NULL,
+    PRIMARY KEY (executor_organization_id, client_organization_id),
+    CHECK (executor_organization_id <> client_organization_id)
+);
+-- Lock pair first, then operation, then grant. No remote calls while holding locks.
+-- COMMITTED requires exact audit receipt and protected FR-026 predicates, with
+-- grant fact and outbox in the same transaction. NO_EFFECT requires proven absence
+-- of committed effect; retain terminal operation history and reject late ACK.
+-- These structures alone do not enforce cross-table transitions or remote predicate protection.
+-- Existing PENDING_AUDIT rows require explicit migration/reconciliation before cutover.
