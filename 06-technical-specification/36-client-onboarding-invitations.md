@@ -228,3 +228,10 @@ ACCEPTED означает потребление ссылки, не назнач
 [Проект в спецификации Workforce](14-workforce-identity-link-service.md), [SVG](../03-architecture/images/z02-workforce-integration.svg). Сохранены Person, Employee, Employment, User, AccountReference, ExternalIdentityLink и Keycloak. Не связывать по email автоматически; ACTIVE/BLOCKED занимают единственную текущую Account по FR-009, FR-014 ограничивает действующую системную принадлежность. Не создавать вторую Account при неизвестном результате Keycloak; сверять устойчивую операцию. Подтверждённый результат Workforce не является ролью или безотзывным permit. Открыты глобальная уникальность в Б3, сопоставление идентичности, обязательные кадровые поля, идемпотентность Keycloak и отзыв основания перед назначением. Отмена не уничтожает независимые права. Тесты не выполнены.
 
 Прогресс: 8/12 (66,7%) блоков с предварительной детализацией. Остались Tenant Readiness, OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Z-02 открыт; машинные контракты не изменены.
+
+
+## 6.2.4.3.187–194 — Tenant Readiness & Client Access Activation
+
+[Проект в Tenant Lifecycle](13-tenant-lifecycle-service.md), [SVG](../03-architecture/images/z02-tenant-readiness.svg). Разделены setup READY, Tenant ACTIVE, текущая готовность и Grant ACTIVE. Все обязательные Б3 размещения, Workforce и первоначальное назначение с ACK проверяются до setup READY; FR-026 после отдельного ACK требует повторной проверки всех оснований. Обнаружен риск циклического ожидания первого CLIENT (Tenant ACTIVE / первый Grant ACTIVE); точный порядок требует согласования, PENDING_AUDIT не даёт доступа. Открыты контракт текущей готовности и межсервисная сериализация утраты основания. 14 проектных сценариев, не выполнены.
+
+Прогресс: 9/12 (75%) блоков предварительно описаны. Остались OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Z-02 открыт; машинные контракты не изменены.
