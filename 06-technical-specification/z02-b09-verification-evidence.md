@@ -127,3 +127,32 @@ flowchart TD
  G --> H[Cleanup]
 ```
 Next: 6.2.4.3.281 — constraint and concurrency execution evidence. Freeze NOT READY; technical closure 0/9.
+
+## 6.2.4.3.281 — Constraint and concurrency execution evidence
+[Run 1648 / job 159461519390](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51592637630/job/159461519390), commit 4e2371e423e2a3cba3930c617c46cd2761dbbc42, completed SUCCESS on 2026-12-24. Logs confirm SQL-01–12 PASS (23503,23514,23001,23505,23505,23505,23505,23514,23505,23514,23505,23514 respectively), four positive fixtures and DDL rollback checks, CC-01–06 PASS with observed blocking and final state assertions. D07 closed; defects D01–07 closed for tested revisions. Static and baseline steps successful. Local evidence is not distributed verification. Technical blockers closed 0/9; freeze NOT READY.
+
+### Proposed next evidence matrix (not executed)
+| ID | Distributed invariant | Required evidence |
+|---|---|---|
+| DI-01 | Eligibility and fencing | Stale generation/fence rejected, no mutation |
+| DI-02 | FR-026 coordination | Freeze/drain and concurrent change traces |
+| DI-03 | Activation | No activation before required durable facts |
+| DI-04 | Identity | Mismatch/reconciliation negative cases |
+| DI-05 | Audit ACK | Wrong, duplicate and delayed ACK handling |
+| DI-06 | Recovery | Crash/replay and unknown outcome reconciliation |
+| DI-07 | Invitation | Expiry, proof, replay and atomic reservation |
+| DI-08 | Contract traceability | FR/ADR/OpenAPI/DDL/Event Schema mapping and semantic checks |
+
+These are work-package identifiers, not replacements for existing acceptance scenarios. Map to existing FR/ADR/test IDs before implementation. No production contracts modified.
+
+```mermaid
+flowchart TD
+ A[Static 77/77] --> D[Local evidence]
+ B[SQL 12/12] --> D
+ C[Concurrency 6/6] --> D
+ D --> E[Distributed verification pending]
+ E --> F[Traceability and recovery evidence]
+ F --> G[Blocker closure review]
+ G --> H[Design Freeze gate]
+```
+Next: 6.2.4.3.282 — distributed invariant traceability and executable acceptance test design.
