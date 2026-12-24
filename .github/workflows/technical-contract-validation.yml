@@ -308,3 +308,12 @@ jobs:
           PGUSER: postgres
           PGPASSWORD: postgres
         run: python3 09-testing-and-acceptance/scripts/test-z02-proposal-ddl.py
+
+      - name: Verify Z02 local concurrency and blocking
+        if: ${{ success() }}
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: python3 09-testing-and-acceptance/scripts/test-z02-concurrency.py
