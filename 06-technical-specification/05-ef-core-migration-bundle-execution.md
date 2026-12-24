@@ -101,7 +101,7 @@ Pooling=false;Options=-c role=svc_<code>_owner
 
 ## 9. Связанные материалы
 
-- [T-05 — миграции структуры БД](../project-management/10-architecture-work/13-t05-database-schema-migrations.md)
+- [миграции структуры БД — архитектура](../03-architecture/architecture-evolution.md)
 - [ADR-134 — единый релиз микросервиса](../project-management/06-decision-log/ADR-134-single-microservice-release-after-database-migrations.md)
 - [ADR-137 — EF Core migration bundle](../project-management/06-decision-log/ADR-137-ef-core-migration-bundles-for-prototype.md)
 - [06.1 — роли и подготовка БД](01-postgresql-roles-and-database-provisioning.md)
