@@ -1,14 +1,18 @@
--- Workforce & Identity Link Service database. Draft only; not a migration bundle.
+-- Workforce & Identity Link Service: combined reference DDL, not a deployment bundle.
+-- GLOBAL section belongs to the dedicated Workforce DB; B3 section is applied per organization.
+-- Do not deploy the combined file as a single tenant database.
 -- No password, password hash, OIDC token or session data is stored here.
 CREATE SCHEMA IF NOT EXISTS app;
 CREATE SCHEMA IF NOT EXISTS infra;
 
+-- GLOBAL: canonical identity
 CREATE TABLE app.person (
     person_id uuid PRIMARY KEY,
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- B3: personnel; no cross-database foreign keys
 CREATE TABLE app.employee (
     employee_id uuid PRIMARY KEY,
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
@@ -18,7 +22,7 @@ CREATE TABLE app.employee (
     patronymic text,
     email text NOT NULL,
     phone text NOT NULL,
-    person_id uuid REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    person_id uuid, -- opaque reference to global Workforce Person
     created_at timestamptz NOT NULL DEFAULT now(),
     updated_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_employee_surname_not_empty CHECK (length(trim(surname)) > 0),
@@ -70,6 +74,7 @@ CREATE INDEX ix_employment_employee_period
 CREATE INDEX ix_employment_org_position
     ON app.employment (organization_id, position_id);
 
+-- GLOBAL: platform identity and account
 CREATE TABLE app.platform_user (
     user_id uuid PRIMARY KEY,
     created_at timestamptz NOT NULL DEFAULT now(),
@@ -130,3 +135,23 @@ CREATE INDEX ix_external_identity_link_user
 -- RoleAssignment and permissions belong to Access Management and are not stored here.
 -- No uniqueness constraint is imposed on Person-User or concurrent Employment periods.
 -- Cross-service organization references are identifiers only; no cross-database FKs.
+
+-- GLOBAL: durable admission slots. These are reservations, not authorization.
+CREATE TABLE app.account_operation_slot (
+    person_id uuid PRIMARY KEY REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    operation_id uuid NOT NULL UNIQUE,
+    request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
+    created_at timestamptz NOT NULL DEFAULT now()
+);
+CREATE TABLE app.affiliation_slot (
+    user_id uuid PRIMARY KEY REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
+    organization_id uuid NOT NULL,
+    employee_id uuid NOT NULL,
+    employment_id uuid NOT NULL,
+    operation_id uuid NOT NULL UNIQUE,
+    affiliation_state text NOT NULL CHECK (affiliation_state IN ('PENDING','ACTIVE','CLOSING')),
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0)
+);
+-- Slot acquisition and release must be serialized by the owning service.
+-- Unknown external outcomes retain reservations. No TTL release.
+-- Terminal operation history, external correlation and migration are not implemented by these tables.
