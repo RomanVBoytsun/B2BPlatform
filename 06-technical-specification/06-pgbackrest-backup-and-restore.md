@@ -136,7 +136,7 @@ PostgreSQL PITR восстанавливает кластер целиком. Д
 
 ## 10. Связанные материалы
 
-- [T-04 — резервирование и восстановление](../project-management/10-architecture-work/12-t04-database-backup-and-restore.md)
+- [резервирование и восстановление — архитектура](../03-architecture/reliability-recovery.md)
 - [ADR-138 — pgBackRest](../project-management/06-decision-log/ADR-138-pgbackrest-backup-and-restore-for-prototype.md)
 - [ADR-136 — роли PostgreSQL](../project-management/06-decision-log/ADR-136-postgresql-roles-for-prototype.md)
 - [06.1 — PostgreSQL роли и provisioning](01-postgresql-roles-and-database-provisioning.md)
