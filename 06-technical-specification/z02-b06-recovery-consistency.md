@@ -29,8 +29,9 @@ If source commit and final outbox were lost before independent delivery, prepara
 ## Tests NOT RUN
 B06-T01 restore before bootstrap commit with surviving final audit; T02 lost final evidence; T03 stale fence; T04 consumed invite restored; T05 revoked grant restored; T06 stale permit/in-flight effect; T07 Keycloak account survives Workforce rollback; T08 duplicate outbox/inbox across restored boundary; T09 single B3 neighbor isolation; T10 multi-DB common point; T11 missing pre-export; T12 stale worker after cutover; T13 control-plane loss; T14 audit unavailable; T15 partial resume with unresolved dependency. Trace IT-18–22, ADR-138, NFR-OPS-01. No actual restore or tests. B06 OPEN pending generation authority, enforcement, evidence retention and executable recovery runbook.
 
-## Customer agreement — 2026-12-24
-Customer stated «все согласовано» after B06. Recovery generation and indefinite fail-closed ambiguity approach agreed; authority placement, enforcement and evidence remain OPEN.
+## Open technical issues
+
+Authority placement, enforcement and recovery verification remain open.
 
 
 Глобальная БД Workforce включена в обязательный инвентарь. При выборочном восстановлении источник поколения может находиться в сохранившейся области существующего кластера вне заменяемого набора, только при доказанном fencing. При полной потере authority автоматическое открытие запрещено. Постоянный второй кластер не согласован.
