@@ -47,4 +47,27 @@ TypeScript 7.0.2 и резервный 6.0.3, точные диапазоны en
 - [plugin-react 6.4.0](https://github.com/vitejs/vite-plugin-react/releases): экспериментальное SSR-преобразование React Compiler и расширение диапазона oxc-transform-react. Для согласованного SPA обязательная необходимость не установлена.
 - [Официальный шаблон Vite React/TypeScript](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/package.json) на дату сверки содержит Vite ^8.4.5, plugin-react ^6.3.1, React/React DOM ^19.3.1 и TypeScript ~7.1.2. Обновление Vite не требует автоматически обновлять плагин. TypeScript 7.1.2 — дополнительный кандидат, не изменение baseline.
 - Проверять кандидатов раздельно относительно baseline, затем выбранную комбинацию по T12/T26. Не включать экспериментальный SSR или React Compiler без отдельной необходимости.
-- Точные публикации TypeScript 7.0.2/6.0.3 и метаданные engines/peerDependencies пока не подтверждены первичным реестром; статус остаётся открытым.
+- Выпуски TypeScript 7.0.2, 6.0.3 и 7.1.2 подтверждены [официальным журналом Microsoft](https://github.com/microsoft/TypeScript/releases). Метаданные npm engines/peerDependencies и фактическая установка остаются непроверенными.
+
+## Последовательность проверки совместимости
+
+```mermaid
+sequenceDiagram
+    participant D as Разработчик / CI
+    participant N as npm registry
+    participant B as Build container
+    participant T as T12 / T26
+    D->>N: Получить метаданные закреплённых версий
+    N-->>D: engines, peerDependencies, integrity
+    D->>B: Передать manifest и lock-файл кандидата
+    B->>B: npm ci --strict-peer-deps
+    B->>B: tsc --noEmit и production build
+    B-->>T: Результаты сборки и проверок
+    alt Все проверки успешны
+        T-->>D: Кандидат к согласованию по ADR-139
+    else Ошибка совместимости
+        T-->>D: Сохранить baseline и зарегистрировать дефект
+    end
+```
+
+Схема описывает план проверки, а не выполненное испытание. Для TypeScript 7 отдельно проверяются нативные бинарные зависимости на целевых архитектурах и инструменты, использующие API компилятора. Fallback допускается только по ранее согласованному условию T12.
