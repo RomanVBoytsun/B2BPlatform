@@ -38,4 +38,3 @@ ADR-010 уже установил раздельные сущности физи
 - [ADR-010. Разделение Person, Employee, Employment, User и Account](ADR-010-person-employee-user-account.md)
 - [ADR-121. Один тенант на организацию-участника](ADR-121-one-tenant-per-participant.md)
 - [ADR-122. Типы тенантов и переходы](ADR-122-tenant-types-and-transitions.md)
-- [Гибридная микросервисная архитектура](../10-architecture-work/06-hybrid-microservices-proposal.md)
