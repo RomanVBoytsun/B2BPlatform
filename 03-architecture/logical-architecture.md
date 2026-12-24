@@ -39,7 +39,7 @@ flowchart LR
 |---|---|---|
 | Organization Service | Глобальная Organization, регистрация, подтверждение и сопоставление идентичности | Подтверждённый идентификатор и разрешённые глобальные сведения |
 | Participation & Accession Service | Договор присоединения, участие, координация подключения | Состояние участия и результат присоединения |
-| Tenant Lifecycle Service | Подготовка, активация, тип и состояние тенанта, каталог размещений | Готовность тенанта и доверенные сведения о размещении |
+| Tenant Lifecycle Service | Подготовка, активация, тип и состояние тенанта, каталог размещений, Recovery Authority | Готовность тенанта и доверенные сведения о размещении |
 | Workforce & Identity Link Service | Person, Employee, Employment, User, связь с внешней Account | Подтверждённый субъект и основания организационной принадлежности |
 | Access Management Service | RoleAssignment, ClientGrant, Eligibility Authority, версия доступа и operation permit | Решение о полномочиях и допуске операции |
 
@@ -169,3 +169,5 @@ sequenceDiagram
 ## Авторитетная область бизнес-допуска (RA-04)
 
 Access Management использует выделенную Authority DB в существующем кластере для авторитетных состояний допуска, ограничений, ClientGrant и permit. См. [ED-01–ED-08](data-architecture.md). Модель Б3 хозяйственных данных сохраняется.
+
+Recovery Authority использует выделенную Recovery Control DB вне заменяемых Б3; см. [архитектуру восстановления](reliability-recovery.md). Обе авторитетные БД размещаются в существующем кластере.
