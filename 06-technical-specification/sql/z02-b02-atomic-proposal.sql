@@ -38,3 +38,28 @@ BEGIN
 END;
 $$;
 -- No revocation, real ACK, generation authority, payload, permission hardening or direct-write protection.
+
+-- Local generation fixture; not an external recovery authority.
+CREATE TABLE z02_b02_proposal.local_generation (
+ singleton boolean PRIMARY KEY CHECK(singleton),
+ generation bigint NOT NULL CHECK(generation > 0)
+);
+INSERT INTO z02_b02_proposal.local_generation VALUES(true,1);
+CREATE FUNCTION z02_b02_proposal.resolve_bound_fixture(p_op uuid,p_digest text,p_generation bigint,p_commit boolean,p_event uuid)
+RETURNS text LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog,pg_temp AS $$
+DECLARE o z02_b02_proposal.activation_operation%ROWTYPE;
+DECLARE g bigint;
+BEGIN
+ SELECT generation INTO STRICT g FROM z02_b02_proposal.local_generation WHERE singleton FOR SHARE;
+ SELECT * INTO STRICT o FROM z02_b02_proposal.activation_operation WHERE operation_id=p_op;
+ PERFORM 1 FROM z02_b02_proposal.pair_admission WHERE executor_id=o.executor_id AND client_id=o.client_id FOR UPDATE;
+ SELECT * INTO STRICT o FROM z02_b02_proposal.activation_operation WHERE operation_id=p_op FOR UPDATE;
+ IF p_digest IS DISTINCT FROM o.request_digest OR p_generation IS DISTINCT FROM o.recovery_generation OR p_generation IS DISTINCT FROM g THEN
+  RAISE EXCEPTION 'binding or generation mismatch' USING ERRCODE='23514';
+ END IF;
+ RETURN z02_b02_proposal.resolve_local_fixture(p_op,p_commit,p_event);
+END;
+$$;
+REVOKE ALL ON FUNCTION z02_b02_proposal.resolve_local_fixture(uuid,boolean,uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION z02_b02_proposal.resolve_bound_fixture(uuid,text,bigint,boolean,uuid) FROM PUBLIC;
+-- Explicit grants to a non-owner test role are made only by the test harness.
