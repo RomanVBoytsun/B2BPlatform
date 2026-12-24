@@ -221,3 +221,10 @@ ACCEPTED означает потребление ссылки, не назнач
 ### Прогресс Z-02
 
 7/12 блоков предварительно описаны (58,3%); Invitation Security добавлен. Остаются Workforce Integration, Tenant Readiness, OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Это счётчик проектных блоков, не готовность реализации. Z-02 открыт.
+
+
+## 6.2.4.3.179–186 — Workforce Integration
+
+[Проект в спецификации Workforce](14-workforce-identity-link-service.md), [SVG](../03-architecture/images/z02-workforce-integration.svg). Сохранены Person, Employee, Employment, User, AccountReference, ExternalIdentityLink и Keycloak. Не связывать по email автоматически; ACTIVE/BLOCKED занимают единственную текущую Account по FR-009, FR-014 ограничивает действующую системную принадлежность. Не создавать вторую Account при неизвестном результате Keycloak; сверять устойчивую операцию. Подтверждённый результат Workforce не является ролью или безотзывным permit. Открыты глобальная уникальность в Б3, сопоставление идентичности, обязательные кадровые поля, идемпотентность Keycloak и отзыв основания перед назначением. Отмена не уничтожает независимые права. Тесты не выполнены.
+
+Прогресс: 8/12 (66,7%) блоков с предварительной детализацией. Остались Tenant Readiness, OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Z-02 открыт; машинные контракты не изменены.
