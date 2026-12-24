@@ -426,3 +426,28 @@ Communication:
 - [Методика тестирования](../07-testing-methodology/README.md)
 - [Тестирование и приёмка](../09-testing-and-acceptance/README.md)
 
+
+## 11. Z02 — prerequisites for distributed acceptance (6.2.4.3.287)
+PostgreSQL 18.7 remains the database; SQL is its query language, not Microsoft SQL Server. Acceptance Result Validator (ARV) is the Python test-result checker formerly called Acceptance Oracle, not Oracle Database. Historical filenames and CI evidence retain their names for traceability.
+
+| Work package | Existing sequence | Required result | Owner (existing allocation) |
+|---|---|---|---|
+| Foundation | R0–R2 | .NET/ASP.NET Core, EF Core/Npgsql, separate PostgreSQL databases, Keycloak, migration and Outbox/Inbox | D1–D4 |
+| Identity and eligibility | R3–R6 | Organization, Workforce, Tenant Lifecycle and Participation authoritative contracts | D1/D2 |
+| Audit prerequisite | Before R7 critical writes | Independent Audit durable ACK and replay contract | D2 |
+| Initial assignment | R5/R7 | Reservation, cancellation prohibition, role/bootstrap/outbox atomicity | D1/D2 |
+| Counterparty and invitation | R8, applicable Z02 contracts | Candidate and invitation authority; confirm ownership against approved contracts | D3 with D1/D2 |
+| Acceptance | R11, incremental checks earlier | Isolated fixtures, durable barriers, authoritative observations, IT-05–07 first | D4 with service owners |
+
+```mermaid
+flowchart TD
+ A[R0-R2 foundation] --> B[R3-R6 identity and eligibility]
+ A --> C[Independent Audit]
+ B --> D[R5/R7 initial assignment]
+ C --> D
+ D --> E[R8 counterparty and invitation integration]
+ D --> F[IT-05 to IT-07]
+ E --> G[Remaining Z02 acceptance]
+ F --> G
+```
+This is a planning overlay, not authorization to start stage 8 or change the approved service order. Stage 6/7 approval and per-service gate remain mandatory. Runtime evidence required for technical closure must be collected during authorized implementation; distinguish design approval from runtime closure. If runtime closure is required before stage 8, explicit governance resolution is necessary; no automatic waiver. No new database or runtime technology introduced.
