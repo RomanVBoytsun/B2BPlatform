@@ -113,3 +113,28 @@ sequenceDiagram
 ```
 
 Next 6.2.4.3.293: reconcile explicit participation predicate in 06.15 with FR-026 and prepare owner-specific protection decision register. DG-02 remains OPEN; no normative changes, no new runtime evidence, freeze NOT READY.
+
+## 6.2.4.3.293 — Predicate protection register
+FR-026 §08 and AC-26 rechecked against 06.15 §4. Proposed exact correction to item 1: require current executor participation confirmed by Participation & Accession, in addition to actor permission client_access.grant and organization scope. Item 7 must explicitly recheck participation after ACK and prohibit ACTIVE on loss or unavailable verification. Attempted update of 06.15 failed; subsequent read confirmed original text unchanged. DG-02.1 remains OPEN.
+
+| Predicate | Candidate protection | Unresolved |
+|---|---|---|
+| P01 | AM pair guard and bound cancellation | Counterparty link mutation ordering |
+| P02 | Contract durable hold | Effective timing and witness replacement |
+| P03 | Participation authority | Immediate termination ordering |
+| P04 | AM local authority guard | Workforce and Keycloak external loss |
+| P05 | Owner-specific holds | Identity/link correction ordering |
+| P06 | Readiness owner holds | Exogenous placement failure |
+| P07 | Exact durable receipt binding | B05/B06 receipt and restore proof |
+| P08 | AM unique pair and terminal tombstone | Physical DDL and concurrency proof |
+
+No predicate is certified end-to-end. Strict FR-026 retained; unsupported paths blocked. No normative changes or new tests.
+
+```mermaid
+flowchart TD
+ A[P01-P08] --> B[Owner protection proof]
+ B --> C{All proven?}
+ C -->|No| D[Block ACTIVE]
+ C -->|Yes| E[Local atomic activation]
+```
+Next: retry 06.15 correction and resolve owner-specific mutation timing, starting with Contract. 
