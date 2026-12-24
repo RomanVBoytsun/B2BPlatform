@@ -148,6 +148,9 @@ components:
     AuditEvent:
       type: object
       additionalProperties: false
+      dependentRequired:
+        phase: [requestDigest]
+        requestDigest: [phase]
       required: [auditEventId, eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, operationId, correlationId, result]
       properties:
         phase: { type: string, enum: [PREPARATION, FINAL_OUTCOME] }

@@ -86,7 +86,8 @@ CREATE TABLE app.user_person_link (
     user_person_link_id uuid PRIMARY KEY,
     user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
     person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
-    linked_at timestamptz NOT NULL DEFAULT now()
+    linked_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (user_id, person_id)
 );
 CREATE INDEX ix_user_person_link_user ON app.user_person_link (user_id);
 CREATE INDEX ix_user_person_link_person ON app.user_person_link (person_id);

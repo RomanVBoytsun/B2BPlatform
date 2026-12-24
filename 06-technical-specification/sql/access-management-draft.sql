@@ -107,8 +107,8 @@ CREATE TABLE app.operation_permit (
     operation_id uuid PRIMARY KEY,
     client_grant_id uuid NOT NULL REFERENCES app.client_grant(client_grant_id) ON DELETE RESTRICT,
     access_version bigint NOT NULL CHECK (access_version > 0),
-    caller_service_id text NOT NULL,
-    operation_kind text NOT NULL,
+    caller_service_id text NOT NULL CHECK (length(btrim(caller_service_id)) > 0),
+    operation_kind text NOT NULL CHECK (length(btrim(operation_kind)) > 0),
     state text NOT NULL CHECK (state IN ('ACQUIRED', 'RELEASED')),
     acquired_at timestamptz NOT NULL DEFAULT now(),
     released_at timestamptz,
@@ -117,7 +117,8 @@ CREATE TABLE app.operation_permit (
     reconciled_at timestamptz,
     reconciliation_evidence_id text,
     CONSTRAINT ck_operation_permit_release
-        CHECK ((state = 'ACQUIRED' AND released_at IS NULL) OR
+        CHECK (released_at IS NULL OR released_at >= acquired_at),
+    CHECK ((state = 'ACQUIRED' AND released_at IS NULL) OR
                (state = 'RELEASED' AND released_at IS NOT NULL)),
     CONSTRAINT ck_operation_permit_reconciliation
         CHECK (
@@ -157,6 +158,7 @@ CREATE TABLE app.client_grant_activation_operation (
     created_at timestamptz NOT NULL DEFAULT now(),
     resolved_at timestamptz,
     CHECK (executor_organization_id <> client_organization_id),
+    CHECK (resolved_at IS NULL OR resolved_at >= created_at),
     CHECK ((outcome = 'PENDING' AND resolved_at IS NULL)
         OR (outcome IN ('COMMITTED','NO_EFFECT') AND resolved_at IS NOT NULL))
 );
