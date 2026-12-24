@@ -2,7 +2,7 @@
 
 FR-021/022/026 and 06.13 distinguish setup READY, lifecycle ACTIVE and authorization. Approved first CLIENT ordering: CREATING + READY → first ClientGrant ACTIVE → Tenant ACTIVE. FR-026 readiness gate accepts CREATING + READY only for first CLIENT with current verified readiness and valid creation basis; never TERMINATED or DECOMMISSIONED. No new enum. Existing ACTIVE tenant uses normal FR-026 path. The ordering is customer-agreed; implementation verification remains open.
 
-![Ordering](../03-architecture/images/z02-b03-tenant-activation.svg)
+![Ordering](images/z02-b03-tenant-activation.svg)
 
 ## Protocol
 1. Confirm identity, decision and verified concluded contract (SIGNED or COMPLETED); create or get stable tenant. Provision required B3 placements; restricted service-only setup context, no business authorization.
