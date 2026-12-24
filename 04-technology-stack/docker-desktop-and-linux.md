@@ -29,3 +29,36 @@ Docker Desktop используется только на Windows-рабочих
 ## Перенос
 
 Контейнеры и образы на Linux пересоздаются из Dockerfile и Compose. Данные PostgreSQL переносятся через pgBackRest backup/restore по [ADR-138](../project-management/06-decision-log/ADR-138-pgbackrest-backup-and-restore-for-prototype.md). Копирование работающего PGDATA, внутреннего хранилища Docker Desktop или виртуального диска WSL 2 не используется.
+
+## Сверка выпусков (24.12.2026)
+
+| Компонент | Baseline | Результат |
+|---|---|---|
+| [Ubuntu Server](https://documentation.ubuntu.com/release-notes/26.04/) | 26.04 LTS | Подтверждён; доступен 26.04.1, стандартная поддержка до весны 2031 |
+| [Docker Desktop](https://docs.docker.com/desktop/release-notes/) | 4.103.0 | Подтверждён, включает Engine 29.10.2 |
+| [Docker Engine](https://docs.docker.com/engine/release-notes/29/) | 29.10.2 | Подтверждён, содержит исправления безопасности |
+| [Compose](https://github.com/docker/compose/releases/tag/v5.8.1) | 5.8.1 | Подтверждён |
+| Buildx | 0.39.1 | Требует отдельной сверки |
+
+Baseline не изменён. Наличие выпусков не подтверждает установку на Ubuntu 26.04, совместимость WSL или выполнение T13. Проверяются фактические версии CLI, Engine, Compose и Buildx на обеих средах, доступ Testcontainers к API, сборка и запуск общего Compose-проекта. Условие Educational Use остаётся обязательным.
+
+## Последовательность переноса на Linux
+
+```mermaid
+sequenceDiagram
+    participant D as Разработчик / WSL 2
+    participant G as Git
+    participant L as Linux / Docker Engine
+    participant P as PostgreSQL / pgBackRest
+    D->>G: Dockerfile, Compose и исходники
+    L->>G: Получить закреплённую ревизию
+    L->>L: Проверить версии, конфигурацию и собрать образы
+    opt Перенос существующих данных
+        L->>P: Восстановление по ADR-138
+        P-->>L: Результат восстановления и проверки
+    end
+    L->>L: Запуск и проверка готовности сервисов
+    L-->>D: Протокол проверки T13
+```
+
+Схема является планом проверки, а не протоколом выполненного развёртывания. Секреты передаются вне Git.
