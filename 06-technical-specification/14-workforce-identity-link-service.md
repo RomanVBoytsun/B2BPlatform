@@ -269,3 +269,58 @@ sequenceDiagram
 ```
 
 Логическая схема: проверка JWT может выполняться локально по доверенным ключам, не требуется сетевой вызов Keycloak для каждого запроса. Permit завершается по ADR-131. Исполнение тестов не подтверждено.
+
+
+## 6.2.4.3.179–186 — Z-02 Workforce Integration (проект)
+
+Основание ADR-148, FR-005–010/012–017, ADR-010/130, [06.36](36-client-onboarding-invitations.md). Локальный ContactPerson не является Person/Employee/User. Email подтверждает владение адресом, не юридическую личность или фактическое трудоустройство; последнее проверяют стороны вне платформы. Не связывать автоматически по совпадению email, имени или должности. Не вводить новый реестр идентичности.
+
+![Границы Workforce](../03-architecture/images/z02-workforce-integration.svg)
+
+### Ветви обработки
+
+| Состояние | Действие |
+|---|---|
+| Подтверждённый новый Person | Создать Person, Employee, Employment, User и Account в порядке действующих контрактов |
+| Подтверждённый существующий Person | Переиспользовать подтверждённую идентичность; проверить текущую Account и принадлежность |
+| Employee без User | Создать User на подтверждённом основании, не дублировать Employee |
+| ACTIVE Account | Переиспользовать только после подтверждения связи и допустимости |
+| BLOCKED Account | Не создавать вторую и не разблокировать через приглашение |
+| TERMINATED/REPLACED | Новая Account допустима по FR-009 при подтверждённых основаниях, не реактивировать старую; не обходить запрет восстановления администратора |
+| Другая действующая системная принадлежность | Отказ по FR-014, не прекращать её автоматически |
+| Неоднозначная идентичность | Не связывать и не назначать до подтверждения |
+| Исторический ADMINISTRATOR целевой организации | Не выполнять повторный bootstrap |
+
+Сверка DDL: app.account_reference уже имеет частичный уникальный индекс uq_account_reference_one_current_per_person для ACTIVE/BLOCKED; app.external_identity_link — уникальный issuer/subject; Employee и Position связаны с Employment составными FK по organization_id. app.user_person_link не вводит уникальность Person–User. Нет основания добавлять такую уникальность. DDL не доказывает глобальную уникальность при раздельных БД Б3: необходимо подтвердить авторитетное размещение реестра Person/Account и сериализацию до вызова Keycloak. Также не обеспечено ограничение FR-014 одной действующей системной принадлежности одной только локальной таблицей Employment. Не вводить межсервисные FK или общую бизнес-БД.
+
+### Проект последовательности
+
+```mermaid
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant W as Workforce
+ participant K as Keycloak
+ participant A as Access Management
+ T->>W: Prepare candidate (operationId, reservationId)
+ W->>W: Confirm identity and affiliation
+ W->>W: Persist account operation and uniqueness guard
+ W->>K: Create or link account
+ K-->>W: Confirm external identity
+ W->>W: Commit confirmed links and result
+ W-->>T: Workforce result (technical IDs)
+ T->>A: Initial assignment with reservation
+ A->>W: Verify current grounds
+ A->>A: ACK and finalization protocol
+```
+
+Keycloak calls outside PostgreSQL transaction. Unknown result: retain operation and uniqueness guard, reconcile by trusted external identifier; do not create another account based on timeout or email search. Passwords, OIDC tokens, sessions remain in Keycloak. No protected business access before TenantReady and applicable FR-026. A successful IdP login is not permission. If invitation is cancelled after account creation, do not automatically delete Person, terminate Account or Employment or revoke independent rights; reconcile the specific onboarding effect and keep access denied where grounds absent.
+
+### Proposed internal result
+
+PrepareInitialCandidate/GetCandidatePreparationResult: operationId, reservationId, targetOrganizationId, invitationId; result references personId, employeeId, employmentId, userId, accountReferenceId, relevant versions and outcome READY/PENDING/NOT_ELIGIBLE/UNKNOWN. Only authorized service callers; no PII or credentials in coordination records. These names are not existing operationIds. READY is a snapshot, not an irrevocable permit. Final check of active Employment, Account and affiliation remains subject to the cross-service race blocker in 06.36; fail closed on uncertainty.
+
+### Verification (not executed)
+
+Z02-WFL-01 email collision no auto-link; 02 existing Employee no duplicate; 03 concurrent Account creation one current; 04 BLOCKED no replacement; 05 terminated account not revived; 06 another active affiliation denied; 07 Keycloak timeout reconciled; 08 issuer/subject substitution denied; 09 employment ended before assignment no activation on unconfirmed grounds; 10 cancelled onboarding preserves independent rights; 11 historical admin no bootstrap; 12 successful login before readiness no business access.
+
+Open questions: authoritative identity matching procedure, global registry placement and concurrency under B3, Keycloak idempotency/reconciliation contract, mandatory Employee surname/given_name/phone and Position/Employment inputs versus local contact DTO, final permit/revocation semantics. Do not fabricate missing personnel data from contact or automatically create Position from free text. No changes to existing OpenAPI/DDL or ADR; tests not executed. SVG not visually verified.
