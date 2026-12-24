@@ -16,3 +16,6 @@ Grant ACTIVE before Tenant ACTIVE creates a temporary nonusable grant. Requires 
 
 ## Tests NOT RUN
 B03-T01 first CLIENT no incoming grant reaches READY; T02 no business access in CREATING+READY; T03 grant ACTIVE then lost event, reconcile; T04 grant revoked before tenant activation; T05 concurrent two executors; T06 missing placement; T07 blocked admin; T08 TERMINATED no reopen; T09 existing USER independent participation; T10 restore stale readiness. Trace AC-21/22/26 and IT-13/15. No ADR or normative machine contract changes.
+
+## Customer agreement — 2026-12-24
+Customer stated «все согласовано» after B03 including temporary nonusable ACTIVE grant. Approach agreed; abandonment, concurrent loss and technical verification remain OPEN. No normative contract amendment.
