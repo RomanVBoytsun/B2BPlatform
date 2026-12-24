@@ -33,3 +33,7 @@ Extend IT-05–09: independent sessions and barriers for each ordering, duplicat
 
 ## Customer agreement — 2026-12-24
 Customer stated «все согласовано» after presentation of B01 including the close-before-commit race and historical bootstrap consequence. Record agreement with proposed approach and disclosed tradeoff, not evidence of implementation or amendment of ADR-148. Mandatory termination timing, external Keycloak loss, enforcement and B04/B05/B06 dependencies still require technical reconciliation. B01 remains technically OPEN; tests NOT RUN.
+
+## Уточнение AP-03 (24.12.2026)
+
+ET-01–ET-08 определяют целевую архитектуру: закрытие организационного допуска предшествует прекращению Employment либо атомарно с ним; незавершённое назначение не задерживает обязательное прекращение. Исторический commit роли допустим в ранее согласованных границах, но не возвращает допуск. Независимое состояние Keycloak проверяется при новом защищённом пользовательском допуске; неизвестность запрещает допуск. Мгновенное обнаружение не гарантируется. Прежние открытые вопросы реализации остаются техническими задачами, испытания NOT RUN.
