@@ -171,6 +171,7 @@ paths:
       - $ref: '#/components/parameters/EmployeeId'
     post:
       operationId: startEmployment
+      description: "Новый период не восстанавливает прежнее системное членство или роли автоматически."
       summary: Начать новый период трудовой принадлежности
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -203,6 +204,7 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: terminateEmployment
+      description: "Прекращение конкретного Employment немедленно исключает доступ на этом основании, независимо от задержки событий. История сохраняется; автоматическая замена последнего администратора запрещена."
       summary: Завершить конкретный период Employment
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -251,6 +253,7 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
     post:
       operationId: createUser
+      description: "FR-014: только подтверждённая активная трудовая принадлежность и разрешённый организационный scope; не более одного текущего системного членства. Создание User не назначает роли автоматически."
       summary: Создать внутреннего пользователя на подтверждённом основании
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -302,7 +305,7 @@ paths:
     post:
       operationId: createOrLinkAccount
       summary: Создать или связать внешнюю Account через Keycloak
-      description: Workforce проверяет ограничение FR-009 — не более одной действующей Account на Person. Пароли и секреты передаются только в Keycloak flow и не сохраняются в Workforce.
+      description: Workforce проверяет ограничение FR-009 — не более одной текущей Account на Person (ACTIVE или BLOCKED); TERMINATED и REPLACED сохраняются в истории. Конкурентные команды не создают вторую текущую Account. Пароли и секреты передаются только в Keycloak flow и не сохраняются в Workforce.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
@@ -335,6 +338,7 @@ paths:
         schema: { type: string, format: uuid }
     put:
       operationId: changeAccountState
+      description: "FR-009/010/016: ACTIVE и BLOCKED учитываются как текущая Account; TERMINATED и REPLACED исторические. Прекращённая Account не восстанавливается. При ограничении доступа старые сессии не дают права на новые операции; сверка результата Keycloak по operationId."
       summary: Изменить состояние внешней учётной записи через Keycloak
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -369,6 +373,7 @@ paths:
         schema: { type: string, format: uuid }
     get:
       operationId: getAccountOperation
+      description: "Только разрешённый scope исходной операции; неизвестный результат сверяется, а не инициирует повторное создание Account."
       summary: Получить состояние асинхронной операции синхронизации с Keycloak
       responses:
         '200':
@@ -389,7 +394,7 @@ paths:
       security:
         - serviceAuth: []
       summary: Разрешить проверенный issuer/subject в внутреннего User
-      description: "Доступно только доверенному backend после проверки OIDC-токена. Клиент не может передавать произвольный subject как доказательство личности. Операция разрешения идентичности только читает данные; Idempotency-Key не требуется. Actor Context формируется после разрешения User, а не принимается как доказательство идентичности."
+      description: "Доступно только доверенному backend после проверки OIDC-токена. Клиент не может передавать произвольный subject как доказательство личности. Операция разрешения идентичности только читает данные; Idempotency-Key не требуется. Actor Context формируется после разрешения User, а не принимается как доказательство идентичности. Для допуска к защищённой операции отдельно проверяются текущая Account, активное Employment, системное членство и полномочия; недоступность обязательной проверки не разрешает доступ."
       requestBody:
         required: true
         content:
@@ -418,6 +423,7 @@ paths:
         schema: { type: string, format: uuid }
     get:
       operationId: getAccountState
+      description: "Состояние ссылки не заменяет проверку актуальной трудовой принадлежности, системного членства и полномочий."
       summary: Получить синхронизированное состояние внешней Account
       responses:
         '200':
