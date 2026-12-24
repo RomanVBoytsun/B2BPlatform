@@ -16,11 +16,11 @@ text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:34px;font-weight:700
 <rect x="55" y="125" width="1490" height="170" rx="20" fill="#eef4fb" stroke="#9bb8d4" stroke-width="2"/>
 <text x="85" y="163" class="g">Среда разработки и целевой Linux</text>
 <rect x="85" y="185" width="650" height="85" rx="12" fill="#fff" stroke="#8aa5bd" stroke-width="1.5"/>
-<text x="110" y="216" class="n">Рабочие станции разработчиков</text>
+<text x="110" y="216" class="n">Рабочие станции</text>
 <text x="110" y="241" class="d">Windows 11 → Ubuntu WSL 2 → VS Code / Remote WSL</text>
 <text x="110" y="261" class="s">Docker Engine в WSL 2 — бесплатный основной путь</text>
-<rect x="455" y="225" width="250" height="35" rx="8" fill="#fff7e6" stroke="#d6a73a"/>
-<text x="580" y="248" text-anchor="middle" class="s">Docker Desktop — только при T36</text>
+<rect x="475" y="193" width="250" height="30" rx="8" fill="#fff7e6" stroke="#d6a73a"/>
+<text x="600" y="213" text-anchor="middle" class="s">Docker Desktop — только при T36</text>
 <rect x="835" y="185" width="680" height="85" rx="12" fill="#fff" stroke="#8aa5bd" stroke-width="1.5"/>
 <text x="860" y="216" class="n">Целевая серверная среда</text>
 <text x="860" y="241" class="d">Ubuntu Server 26.04 LTS · Docker Engine 29.10.2</text>
@@ -46,7 +46,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:34px;font-weight:700
 <rect x="55" y="515" width="1490" height="190" rx="20" fill="#ecfdf5" stroke="#65c79a" stroke-width="2"/>
 <text x="85" y="553" class="g">Backend и межсервисная интеграция</text>
 <rect x="85" y="580" width="520" height="95" rx="12" fill="#fff" stroke="#83c9a6"/>
-<text x="345" y="615" text-anchor="middle" class="n">12 логических микросервисов</text>
+<text x="345" y="615" text-anchor="middle" class="n">11 сервисов + Independent Audit</text>
 <text x="345" y="642" text-anchor="middle" class="d">.NET 11.0.1 · ASP.NET Core · EF Core</text>
 <text x="345" y="663" text-anchor="middle" class="s">HTTPS / JSON · OpenAPI 3.1</text>
 <rect x="700" y="580" width="330" height="95" rx="12" fill="#fff" stroke="#83c9a6"/>
@@ -74,7 +74,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:34px;font-weight:700
 <rect x="900" y="800" width="300" height="125" rx="12" fill="#fff" stroke="#5ca99d"/>
 <text x="1050" y="835" text-anchor="middle" class="n">PostgreSQL 18.7</text>
 <text x="1050" y="862" text-anchor="middle" class="d">Отдельные БД по модели Б3</text>
-<text x="1050" y="886" text-anchor="middle" class="s">БД сервисов · Audit DB · Keycloak DB</text>
+<text x="1050" y="886" text-anchor="middle" class="s">БД сервисов · Audit · Keycloak</text>
 <rect x="1285" y="800" width="220" height="125" rx="12" fill="#fff7e6" stroke="#d6a73a"/>
 <text x="1395" y="835" text-anchor="middle" class="n">pgBackRest 2.60.1</text>
 <text x="1395" y="862" text-anchor="middle" class="d">Внутри PG container</text>
@@ -83,7 +83,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:34px;font-weight:700
 <path d="M1200 862H1285" class="dash"/>
 <text x="465" y="844" class="s">TLS</text><text x="855" y="844" class="s">TLS</text>
 <rect x="1285" y="935" width="220" height="26" rx="7" fill="#fff" stroke="#d6a73a"/>
-<text x="1395" y="953" text-anchor="middle" class="s">Отдельный POSIX repository volume</text>
+<text x="1395" y="953" text-anchor="middle" class="s">Отдельный POSIX-том</text>
 <path d="M1395 925V935" class="dash"/>
 <text x="85" y="950" class="s">Keycloak подключается напрямую по TLS к собственной Keycloak DB; не через PgBouncer.</text>
 
