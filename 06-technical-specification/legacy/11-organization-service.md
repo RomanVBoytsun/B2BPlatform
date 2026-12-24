@@ -2,7 +2,7 @@
 
 - **Назначение:** глобальная идентичность организаций, регистрационные сведения, идентификация и сопоставление.
 - **FR:** FR-001–FR-004, FR-062 (в части глобального поиска).
-- **Архитектура:** [baseline](../../03-architecture/prototype-baseline.md); [домены](../../03-architecture/domains.md).
+- **Архитектура:** [baseline](https://github.com/RomanVBoytsun/B2BPlatform/blob/d793e2e647e470db1d56b8eb3da2677b7066a032/03-architecture/prototype-baseline.md); [домены](https://github.com/RomanVBoytsun/B2BPlatform/blob/d793e2e647e470db1d56b8eb3da2677b7066a032/03-architecture/domains.md).
 - **Статус:** начальная спецификация; не готова к реализации без детализации модели данных и API.
 
 ## Границы ответственности
