@@ -327,3 +327,7 @@ Open questions: authoritative identity matching procedure, global registry place
 
 ## 6.2.4.3.240–246 — B04 global identity proposal
 [Decision proposal](z02-b04-global-identity.md). Proposed dedicated global Workforce identity partition and durable Person account slot / User affiliation slot; B3 personnel records stay local. Physical placement, canonical Person proof, Keycloak correlation and migration remain open. Local SQL uniqueness is insufficient globally. No new Person–User cardinality. Tests NOT RUN.
+
+## Итоговое правило владения идентичностью
+
+Уникальность FR-009 и FR-014 обеспечивается глобальной областью Workforce, не отдельными кадровыми Б3. До внешнего вызова резервируется устойчивый слот Person для Account либо User для affiliation. ACTIVE/BLOCKED и неопределённая операция исключают конкурирующее создание. Внешний результат связывается только по подтверждённой идентичности issuer/subject и доказуемой корреляции операции; email не является ключом личности. При неизвестном результате слот сохраняется до авторитетной сверки, повторное создание запрещено. Локальный DDL остаётся черновиком и не доказывает глобальную уникальность. Физическое размещение, точная корреляция Keycloak и миграция требуют утверждения; не объявлять контракт реализованным.
