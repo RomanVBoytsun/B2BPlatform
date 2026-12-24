@@ -31,8 +31,9 @@ Invitation acceptance is a separate effect: use distinct hold purpose and author
 ## Verification
 Extend IT-05–09: independent sessions and barriers for each ordering, duplicate commands, lost response, late ACK, direct Keycloak block, concurrent loss, restore. Assert authoritative role/fact/outcome, no new protected access after close, no false no-effect. NOT RUN. Loss-request versus historical-commit tradeoff is agreed; mandatory termination timing and enforcement across protected entry points remain open.
 
-## Customer agreement — 2026-12-24
-Customer stated «все согласовано» after presentation of B01 including the close-before-commit race and historical bootstrap consequence. Record agreement with proposed approach and disclosed tradeoff, not evidence of implementation or amendment of ADR-148. Mandatory termination timing, external Keycloak loss, enforcement and B04/B05/B06 dependencies still require technical reconciliation. B01 remains technically OPEN; tests NOT RUN.
+## Open technical issues
+
+Mandatory termination timing, external Keycloak loss, enforcement and B04/B05/B06 dependencies remain open. Tests NOT RUN.
 
 ## Уточнение AP-03 (24.12.2026)
 
