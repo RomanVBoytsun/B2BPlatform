@@ -137,3 +137,34 @@ flowchart TD
 ```
 
 Next 6.2.4.3.289: inspect Z02 design-only gaps and traceability against B01–B09, prioritizing normative contract reconciliation before further synthetic tests.
+
+## 6.2.4.3.289 — Design-only gap analysis
+Reviewed B01–B08 proposal documents, 06.36 and B09 evidence. Agreement on approaches does not resolve explicitly open design questions. Prioritize B02 because strict FR-026 cannot be satisfied by a last remote read or by B01's historical-effect compromise.
+
+| Gap | Source | Design deliverable before contract promotion | Runtime evidence remains |
+|---|---|---|---|
+| DG-01 | B01 | Loss linearization and external Keycloak restriction policy | IT-05–09 |
+| DG-02 | B02 | Predicate ownership, controlled vs immediate/exogenous loss, safe activation decision | B02-T01–10, AC-26, IT-14/15 |
+| DG-03 | B03 | First CLIENT readiness and revoke/activate ordering, abandonment policy | B03-T01–10 |
+| DG-04 | B04 | Global Workforce placement, canonical identity proof, Keycloak correlation and migration | B04-T01–12 |
+| DG-05 | B05 | Exact ACK receipt schema, role/org/type consistency, immutable historical fact and backfill | B05-T01–12 |
+| DG-06 | B06 | Recovery generation authority outside restored set and admission policy | B06-T01–15 |
+| DG-07 | B07 | Transport acceptance contract, proof revocation, clock and key policy | B07-T01–18 |
+| DG-08 | B08 | Owner-specific API/event/DDL field mapping and compatibility/migration design | B08-T01–15 |
+| DG-09 | B09 | Evidence coverage and explicit freeze decision | L1–L10 |
+
+All DG entries OPEN; identifiers are planning labels, not new FR or acceptance tests. Historical NOT RUN statements in proposal documents refer to their original scope; subsequent local PostgreSQL tests do not prove distributed invariants. No normative contract promotion. No service implementation authorization.
+
+```mermaid
+flowchart TD
+ A[B02 strict FR-026] --> B[Predicate ownership and loss classification]
+ B --> C{Can invalidation be serialized?}
+ C -->|Controlled and agreed| D[Owner hold and cancel-or-resolve design]
+ C -->|Immediate or external| E[Unresolved: block activation path]
+ D --> F[Contract reconciliation]
+ E --> G[Explicit design decision]
+ G --> B
+ F --> H[Runtime evidence required]
+```
+
+Next 6.2.4.3.290: B02 predicate authority and invalidation classification; verify actual FR-026 wording and owner contracts before proposing any normative change. Technical closure 0/9; freeze NOT READY.
