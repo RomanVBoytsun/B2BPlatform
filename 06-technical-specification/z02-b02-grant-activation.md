@@ -455,3 +455,7 @@ flowchart TD
  G --> D
 ```
 Next B01/B02 distributed predicate protection: separate controlled loss from exogenous loss; no strict activation for unprotected predicates. B02/B06 OPEN; 0/24 live integration, 0/10 live DR, 0/9 blockers closed.
+
+
+## Граница действующего проекта активации
+Новая выдача использует отдельную activation operation и общий directed pair guard. PENDING_AUDIT — проекция зарезервированного Grant ID; NO_EFFECT сохраняет историю операции без Grant. Неизвестный исход сохраняет резерв. Для COMMITTED необходима доказуемая защита всех FR-026 условий до точки commit; повторное чтение, ACK или TTL не заменяют её. При конечном сроке договора неизвестность календарной границы или невозможность доказать commit до утраты основания блокирует активацию. Завершение договора после действительной активации само по себе не отзывает Grant. Не вводится новое основание выдачи или ослабление FR-026.
