@@ -67,8 +67,14 @@ sequenceDiagram
 | [Microsoft.NET.Test.Sdk](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk) | 18.13.0 | Подтверждён |
 | [Testcontainers](https://www.nuget.org/packages/Testcontainers/) | 4.17.0 | Подтверждён |
 | [k6](https://github.com/grafana/k6/releases) | 2.4.0 | Подтверждён |
+| [xunit.runner.visualstudio](https://www.nuget.org/packages/xunit.runner.visualstudio/4.0.2) | 4.0.2 | Подтверждён |
+| [Testcontainers.PostgreSql](https://www.nuget.org/packages/Testcontainers.PostgreSql/4.17.0) | 4.17.0 | Подтверждён |
+| [Testcontainers.Keycloak](https://www.nuget.org/packages/Testcontainers.Keycloak/4.17.0) | 4.17.0 | Подтверждён |
+| [Microsoft.Playwright](https://www.nuget.org/packages/Microsoft.Playwright/) | 1.66.0 | Найден новый выпуск 1.66.1; точная публикация baseline требует отдельной сверки |
+| [Microsoft.AspNetCore.OpenApi](https://www.nuget.org/packages/Microsoft.AspNetCore.OpenApi/11.0.1) | 11.0.1 | Подтверждён, net11.0 |
+| [JsonSchema.Net](https://www.nuget.org/packages/JsonSchema.Net/9.7.3) | 9.7.3 | Подтверждён, Draft 2020-12 |
 
-Отдельно проверяются xunit.runner.visualstudio 4.0.2, Testcontainers.PostgreSql и Testcontainers.Keycloak 4.17.0, Microsoft.Playwright 1.66.0 и пакеты валидации контрактов. Baseline не изменён.
+TS-10: проверить изменения Playwright 1.66.1 и совместимость браузеров в T18/T21; пакет и браузеры обновлять согласованно. Baseline не изменён. T14/T22 проверяют фактический OpenAPI 3.1 и отклонение невалидных событий до бизнес-эффекта.
 
 ### TS-09 — выбор test host
 
