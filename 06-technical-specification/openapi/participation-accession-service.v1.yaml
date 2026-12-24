@@ -311,7 +311,7 @@ components:
       additionalProperties: false
       minProperties: 1
       properties:
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*', description: Только владелец; допускается до подписания }
+        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Только владелец; допускается до подписания }
         conclusionDate: { type: [string, 'null'], format: date, description: Фактическая юридическая дата; только Владелец до фиксации signedAt }
     AccessionAgreement:
       type: object
