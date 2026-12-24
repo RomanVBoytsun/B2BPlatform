@@ -8,7 +8,7 @@
 
 | Сервис | Операции, необходимые по функциональному объёму | FR |
 |---|---|---|
-| Organization | Register identity; get organization; update legal name/address; search by registration key; list match candidates; confirm match; record verification result | FR-001–004, FR-062 |
+| Organization | Register identity; get organization; update legal name/address; search accessible organizations by name or registration details; list match candidates by registration key; confirm match; record verification result | FR-001–004, FR-062 |
 | Participation & Accession | Register accession agreement with optional internalNumber; updateAccessionAgreement uses Idempotency-Key + If-Match and is owner-only before signing; markAccessionAgreementSigned requires the number and Idempotency-Key + If-Match; get agreement; provide minimal registration reference (getAccessionRegistrationReference) for external legal number validation; confirm effective date/status; activate participation; terminate participation | FR-018–020, FR-048 |
 | Tenant Lifecycle | Create-or-get tenant; get tenant; set initial administrator/readiness; change tenant type; change lifecycle state; get placement; request provisioning | FR-021–025 |
 | Workforce & Identity Link | Create/list/get/update employee; search/filter employees; create/rename positions; start/end employment; list/get/create User; create/link external Account through Keycloak; change/get Account state; get Keycloak synchronization operation; resolve validated issuer/subject; initiate Keycloak recovery | FR-005–010, FR-012, FR-014, FR-017 |
@@ -45,11 +45,11 @@ A-04: Document Registry — reserveContractLegalNumbers (PUT internal legal-numb
 
 ## 6.2.3 — фактическая инвентаризация OpenAPI
 
-Снимок main: 12 файлов, 105 объявлений operationId, 105 различных идентификаторов. Подсчёт по строкам operationId со скалярным идентификатором; одноимённые свойства DTO исключены, не заменяет семантическую валидацию YAML.
+Снимок main: 12 файлов, 106 объявлений operationId, 106 различных идентификаторов. Подсчёт по строкам operationId со скалярным идентификатором; одноимённые свойства DTO исключены, не заменяет семантическую валидацию YAML.
 
 | Сервис | OpenAPI | Количество | operationId |
 |---|---|---:|---|
-| organization | [3.1.0](openapi/organization-service.v1.yaml) | 6 | `registerOrganizationIdentity`, `getOrganization`, `updateOrganizationLegalDetails`, `findOrganizationMatchCandidates`, `recordOrganizationIdentityVerification`, `decideOrganizationIdentityMatch` |
+| organization | [3.1.0](openapi/organization-service.v1.yaml) | 7 | `registerOrganizationIdentity`, `getOrganization`, `updateOrganizationLegalDetails`, `findOrganizationMatchCandidates`, `recordOrganizationIdentityVerification`, `decideOrganizationIdentityMatch`, `searchAccessibleOrganizations` |
 | participation-accession | [3.1.0](openapi/participation-accession-service.v1.yaml) | 8 | `registerAccessionAgreement`, `updateAccessionAgreement`, `getAccessionAgreement`, `markAccessionAgreementSigned`, `getAccessionRegistrationReference`, `activateParticipation`, `terminateAccessionAgreement`, `getOrganizationParticipation` |
 | tenant-lifecycle | [3.1.0](openapi/tenant-lifecycle-service.v1.yaml) | 7 | `createOrGetTenant`, `getTenant`, `initializeTenant`, `markTenantReady`, `changeTenantType`, `terminateTenant`, `getTenantPlacements` |
 | workforce-identity-link | [3.1.0](openapi/workforce-identity-link-service.v1.yaml) | 18 | `listEmployees`, `createEmployee`, `getEmployee`, `updateEmployee`, `listPositions`, `createPosition`, `updatePosition`, `startEmployment`, `terminateEmployment`, `listUsers`, `createUser`, `getUser`, `createOrLinkAccount`, `changeAccountState`, `getAccountOperation`, `resolveUserByExternalIdentity`, `getAccountState`, `initiateAccountRecovery` |
@@ -71,3 +71,5 @@ A-04: Document Registry — reserveContractLegalNumbers (PUT internal legal-numb
 - ADR-131–133: проверить service-only операции, scope, ошибки, заголовки, идемпотентность, конкурентность и отказные сценарии.
 
 Этот снимок фиксирует наличие объявлений, а не полноту FR или исполнение API. Машинные контракты на данном шаге не изменены.
+
+6.2.3.1: Organization — добавлен проект searchAccessibleOrganizations (FR-062); административное сопоставление остаётся отдельной операцией FR-003. Требуются проверка разрешений, DTO mapping, AC-62 и синхронизация остальных таблиц трассировки. Counterparty проверяется отдельно.
