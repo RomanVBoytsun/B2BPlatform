@@ -163,11 +163,6 @@ stateDiagram-v2
 | Потеря ответа T3 | Сверка operationId |
 | Восстановление старой БД | Lockdown до сверки |
 
-### Прогресс Z-02
-
-Рабочая шкала, не оценка трудозатрат: 12 блоков. Предварительно описаны 6: Contact Identity, AdminCandidate, Cancellation/Fencing, Durable Intent Persistence, Internal Commands, Atomic Assignment/Audit ACK. Остаются Invitation Security, Workforce Integration, Tenant Readiness, OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. 6/12 = 50% по числу блоков с проектной детализацией; ни один показатель не подтверждает готовность реализации. ADR и машинные контракты не изменены, тесты не выполнены. Открыты межсервисные условия, аудит-схемы, физическая модель Access Management и DR.
-
-
 ## 6.2.4.3.171–178 — Invitation Security Architecture (проект)
 
 Основание ADR-148, FR-029/030, ADR-132. Адресная ссылка не является ролью, сессией или ClientGrant. Секреты и адрес хранятся только в разрешённом контуре Workforce; Tenant Lifecycle получает технические ID и подтверждённый результат, не секреты и не email. Точное физическое размещение и служебный транспорт согласовать с существующими контрактами.
@@ -217,11 +212,6 @@ ACCEPTED означает потребление ссылки, не назнач
 | Z02-SEC-12 | Заблокированный администратор | Нет нового назначения |
 
 Проектные решения: HMAC, отдельная проверка email, ограниченный контекст, модель состояний и календарная трактовка. Не утверждены точные параметры rate limit, сроки хранения, DST, транспорт, ключевой контур, авторитетный протокол подтверждения/отзыва. Аудит фиксирует факты ADR-148 без секретов; не смешивать открытие и принятие. OpenAPI/DDL не изменены, тесты не выполнены, SVG/Mermaid визуально не проверены.
-
-### Прогресс Z-02
-
-7/12 блоков предварительно описаны (58,3%); Invitation Security добавлен. Остаются Workforce Integration, Tenant Readiness, OpenAPI/DDL Synchronization, Integration/Recovery Tests, Final Architecture Audit. Это счётчик проектных блоков, не готовность реализации. Z-02 открыт.
-
 
 ## 6.2.4.3.179–186 — Workforce Integration
 
