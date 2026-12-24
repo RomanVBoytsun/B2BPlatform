@@ -17,17 +17,17 @@ text{font-family:Arial,sans-serif;fill:#18344e}.h{font-size:38px;font-weight:700
 <!-- people cards -->
 <g><rect x="60" y="335" width="350" height="260" rx="22" fill="#edf5fc" stroke="#8bb8dc" stroke-width="3"/>
 <circle cx="115" cy="395" r="25" fill="#28577f"/><path d="M78 452Q80 420 115 420Q150 420 152 452Z" fill="#28577f"/>
-<text x="175" y="390" class="pt">Пользователь платформы</text><text x="175" y="422" class="pt">— Владелец</text>
+<text x="175" y="390" class="pt">Представитель</text><text x="175" y="422" class="pt">— Владелец</text>
 <rect x="175" y="442" width="105" height="30" rx="15" fill="#fff" stroke="#28577f" stroke-width="2"/><text x="227" y="463" text-anchor="middle" class="tag">Person</text>
 <text x="90" y="520" class="body">Действует от имени</text><text x="90" y="550" class="body">организации-Владельца.</text></g>
 <g><rect x="450" y="335" width="350" height="260" rx="22" fill="#edf5fc" stroke="#8bb8dc" stroke-width="3"/>
 <circle cx="505" cy="395" r="25" fill="#28577f"/><path d="M468 452Q470 420 505 420Q540 420 542 452Z" fill="#28577f"/>
-<text x="565" y="390" class="pt">Пользователь платформы</text><text x="565" y="422" class="pt">— Пользователь</text>
+<text x="565" y="390" class="pt">Представитель</text><text x="565" y="422" class="pt">— Пользователь</text>
 <rect x="565" y="442" width="105" height="30" rx="15" fill="#fff" stroke="#28577f" stroke-width="2"/><text x="617" y="463" text-anchor="middle" class="tag">Person</text>
 <text x="480" y="520" class="body">Действует от имени</text><text x="480" y="550" class="body">организации-Пользователя.</text></g>
 <g><rect x="840" y="335" width="350" height="260" rx="22" fill="#edf5fc" stroke="#8bb8dc" stroke-width="3"/>
 <circle cx="895" cy="395" r="25" fill="#28577f"/><path d="M858 452Q860 420 895 420Q930 420 932 452Z" fill="#28577f"/>
-<text x="955" y="390" class="pt">Пользователь платформы</text><text x="955" y="422" class="pt">— Клиент</text>
+<text x="955" y="390" class="pt">Представитель</text><text x="955" y="422" class="pt">— Клиент</text>
 <rect x="955" y="442" width="105" height="30" rx="15" fill="#fff" stroke="#28577f" stroke-width="2"/><text x="1007" y="463" text-anchor="middle" class="tag">Person</text>
 <text x="870" y="520" class="body">Действует от имени</text><text x="870" y="550" class="body">организации-Клиента.</text></g>
 <!-- system -->
