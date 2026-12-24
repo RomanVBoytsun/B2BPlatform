@@ -14,7 +14,7 @@
 
 <p align="center"><img src="images/per-organization-per-microservice-storage.svg" alt="Изоляция хранения по модели Б3" width="1200" /></p>
 
-Подробная проработка изоляции данных и границ доступа приведена в [T-01 — анализ изоляции хранилищ по модели Б3](../project-management/10-architecture-work/09-t01-storage-isolation-analysis.md).
+Правила контроля доступа изложены в [архитектуре безопасности](security-architecture.md), технические проверки — в [06.8](../06-technical-specification/08-technical-verification-sequence.md).
 
 ## Логические классы данных
 
