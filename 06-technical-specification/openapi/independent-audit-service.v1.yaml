@@ -19,10 +19,10 @@ paths:
         content:
           application/json:
             schema: { $ref: '#/components/schemas/AuditEventSubmission' }
-      description: Идемпотентность определяется исключительно eventId из тела AuditEventSubmission. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется. correlationId в теле обязателен и должен в точности совпадать с X-Correlation-Id; при отсутствии или несовпадении возвращается 400 без записи AuditEvent/Inbox.
+      description: Идемпотентность определяется исключительно eventId из тела AuditEventSubmission. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется. Producer определяется по проверенной service identity, проверяются разрешённость категории и scope. Повтор не допускает подмену producer; секреты и содержимое предметных объектов запрещены. correlationId в теле обязателен и должен в точности совпадать с X-Correlation-Id; при отсутствии или несовпадении возвращается 400 без записи AuditEvent/Inbox.
       responses:
         '200':
-          description: Событие устойчиво записано или ранее записано с тем же eventId и содержимым; ответ возвращается только после commit AuditEvent и Inbox
+          description: Событие устойчиво записано или ранее записано с тем же eventId и содержимым от того же доверенного producer; ответ возвращается только после commit AuditEvent и Inbox. ACK не подтверждает окончательный предметный переход
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AuditReceipt' }
@@ -30,12 +30,13 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
   /api/v1/audit-events:
     get:
       operationId: queryAuditEvents
       summary: Поиск аудиторских событий с отдельным разрешением
       x-required-permissions: [audit.read]
-      description: "Требует audit.read в доверенном платформенном control plane Владельца. Обычные пользователи организаций и их организационные роли не получают доступ к queryAuditEvents. Сервер ограничивает результат явно разрешёнными категориями и объектами; query-параметр organizationId является только фильтром внутри разрешённого scope и не расширяет доступ."
+      description: "Требует audit.read в доверенном платформенном control plane Владельца. Обычные пользователи организаций и их организационные роли не получают доступ к queryAuditEvents. Сервер ограничивает результат явно разрешёнными категориями и объектами; query-параметр organizationId является только фильтром внутри разрешённого scope и не расширяет доступ. Полная разрешённая коллекция без пагинации. Факт чтения фиксируется независимо по ADR-129 до выдачи результата; при невозможности обязательной проверки или фиксации результат не выдаётся."
       security:
         - bearerAuth: []
       parameters:
@@ -69,6 +70,7 @@ paths:
                     items: { $ref: '#/components/schemas/AuditEvent' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 components:
   securitySchemes:
     serviceBearer:
@@ -164,6 +166,12 @@ components:
           schema: { $ref: '#/components/schemas/ApiError' }
     Conflict:
       description: Конфликт идемпотентности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+
+    Unavailable:
+      description: Обязательная проверка или устойчивая запись недоступна; ACK или результат чтения не выдаётся.
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ApiError' }
