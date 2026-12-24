@@ -41,6 +41,36 @@ with psycopg.connect() as c:
     assert allocate(a,1,t)==2
     assert c.execute(f"SELECT generation FROM {S}.authority").fetchone()[0]==3
     print("RA-06 PASS")
+    reject("23514",lambda:c.execute(f"UPDATE {S}.authority SET generation=1"))
+    reject("23514",lambda:c.execute(f"UPDATE {S}.authority SET generation=4"))
+    reject("23514",lambda:c.execute(f"DELETE FROM {S}.authority"))
+    print("RA-WB-01 PASS")
+    role="ra_fixture_"+u().hex
+    c.execute(f"CREATE ROLE {role} NOLOGIN")
+    c.execute(f"GRANT USAGE ON SCHEMA {S} TO {role}")
+    for sig in ("allocate_fixture(uuid,bigint,uuid)","abort_fixture(uuid,bigint,uuid)","bind_evidence_fixture(uuid,bigint,uuid,text)"):
+        c.execute(f"GRANT EXECUTE ON FUNCTION {S}.{sig} TO {role}")
+    def bind(session,g,target,digest):
+        return c.execute(f"SELECT {S}.bind_evidence_fixture(%s,%s,%s,%s)",(session,g,target,digest)).fetchone()[0]
+    c.execute(f"SET LOCAL ROLE {role}")
+    reject("42501",lambda:c.execute(f"UPDATE {S}.authority SET generation=4"))
+    reject("42501",lambda:c.execute(f"DELETE FROM {S}.recovery_session"))
+    reject("42501",lambda:c.execute(f"INSERT INTO {S}.synthetic_evidence VALUES (%s,3,%s,%s)",(b,t,"a"*64)))
+    print("RA-WB-02 PASS")
+    assert bind(b,3,t,"a"*64)=="MODEL_BOUND"
+    assert bind(b,3,t,"a"*64)=="MODEL_BOUND"
+    reject("23514",lambda:bind(b,3,t,"b"*64))
+    print("RA-WB-03 PASS")
+    reject("23514",lambda:bind(b,2,t,"a"*64))
+    reject("23514",lambda:bind(b,3,u(),"a"*64))
+    reject("23514",lambda:bind(a,2,t,"a"*64))
+    print("RA-WB-04 PASS")
+    assert abort(b,3,t)=="ABORTED"
+    reject("23514",lambda:bind(b,3,t,"a"*64))
+    assert allocate(u(),3,t)==4
+    c.execute("RESET ROLE")
+    assert c.execute(f"SELECT count(*) FROM {S}.synthetic_evidence").fetchone()[0]==1
+    print("RA-WB-05 PASS")
     c.rollback()
     assert c.execute("SELECT to_regnamespace(%s)",(S,)).fetchone()[0] is None
     print("RA rollback PASS")
