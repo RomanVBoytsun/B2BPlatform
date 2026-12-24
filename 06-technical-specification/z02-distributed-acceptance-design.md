@@ -46,3 +46,18 @@ sequenceDiagram
 ```
 
 Reverse ordering must be tested separately. Actual API bindings, deployed service availability and executable oracle are not verified. Existing BLOCKED annotations in the integration plan require explicit reassessment, not automatic removal on design approval. No normative contract changes. Technical closure 0/9; freeze NOT READY.
+
+## 6.2.4.3.283 — Executable oracle skeleton
+Implemented in 1e08f3d6a41fc094e507fb922dc21278e1ff5b86; CI wiring 4a7f2128829cbb27e2901bafae1114e8eed1845b. Seven checks: outcome, prohibition for cancellation, role count, bootstrap count, committed outbox count, unrelated pair unchanged, replay role count. Four unittest methods cover positive cancellation/commit, seven negative mutations and missing adapter. Synthetic observations only; MODEL_PASS is not integration PASS. No service adapters, barrier execution, evidence digest or authoritative read implemented yet. CI result pending. IT-05–07 remain NOT RUN at integration level; adapter availability BLOCKED.
+
+```mermaid
+flowchart TD
+ A[Scenario ID] --> B{Observation available?}
+ B -->|No| C[BLOCKED]
+ B -->|Synthetic| D[Seven oracle checks]
+ D --> E{All true?}
+ E -->|Yes| F[MODEL_PASS]
+ E -->|No| G[MODEL_FAIL]
+ F --> H[No integration credit]
+```
+Next 6.2.4.3.284: inspect CI, implement durable barrier and evidence envelope, bind real adapters only where available. Freeze NOT READY; blockers 0/9.
