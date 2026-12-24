@@ -793,7 +793,7 @@ A-04: creationMode → contract.creation_mode (неизменяемо); proposed
 | Пакет | Проверяемая область | Статус |
 |---|---|---|
 | 1 | Organization, Participation, Tenant: идентификаторы, версии, nullable и даты | Первичная сверка HTTP/DDL; открытые вопросы и события |
-| 2 | Workforce, Access: членство, Account, permit, версии | Ожидает |
+| 2 | Workforce, Access: членство, Account, permit, версии | Первичная сверка HTTP/DDL; открытые вопросы и события |
 | 3 | Counterparty: контакты и ADR-148 | Ожидает |
 | 4 | Contract, Registry: ADR-145–147, reserve и settlement | Ожидает |
 | 5 | Workflow, Workspace: ревизии, назначения, проекции | Ожидает |
@@ -811,3 +811,33 @@ A-04: creationMode → contract.creation_mode (неизменяемо); proposed
 | Tenant | Совпадают enum tenant/setup/placement/operation; уникальность организации и пары org/service | Placement не содержит placementId; databaseName optional; проверить технический контракт каталога, ограничения длины serviceId/databaseName и OWNER_PLATFORM basis |
 
 Ограничения Tenant: составной FK (tenant_id, organization_id) на tenant; хронология activated_at <= terminated_at <= decommissioned_at при соответствующих состояниях. Это не колонки. Не изменены enum и обязательность полей без проверки сценариев. JSON Schema событий и runtime SQL ещё не проверены.
+
+### 6.2.4.2 — Workforce и Access Management
+
+| Область | Подтверждено | Открытый вопрос |
+|---|---|---|
+| Employee / Employment | UUID, nullable personId, даты, составные FK в пределах организации | version отсутствует в DTO при If-Match; employmentState вычисляемый; проверить отсутствие отдельной модели системного членства FR-014 |
+| AccountReference | Четыре состояния; partial UNIQUE person_id для ACTIVE/BLOCKED; issuer + subject уникальны | externalAccountId optional в ответе при NOT NULL в DDL: проверить намеренное сокрытие; AccountOperation не имеет отдельной таблицы в данном draft, проверить устойчивую сверку Keycloak |
+| RoleAssignment | Enum, bigint version, уникальность текущего назначения org/user/role | organizationId не представлен в DTO; проверить контекст ответа; отмена PENDING_AUDIT без поздней активации требует проверки переходов |
+| ClientGrant | Направленная пара, partial UNIQUE, accessVersion и version положительные | revocationAuditAcknowledgedAt отсутствует в DTO; проверить монотонность поколения при новом grant и отмену PENDING_AUDIT; не менять enum изолированно |
+| OperationPermit | UUID operationId, локальный FK grant, состояния и reconciliationState совпадают | Добавлен CHECK access_version > 0; проверить связь evidence с подтверждённым исходом, запрет release при неизвестном результате, проверку callerServiceId по токену |
+
+Системное членство, Employment, Account и RoleAssignment не взаимозаменяемы. Отсутствие отдельной таблицы не доказывает отсутствие реализации, но требует явного mapping FR-014. Версия permit относится к поколению конкретного grant, а не к версии строки. Проверить атомарную сериализацию acquire/revoke и отсутствие TTL по ADR-131. JSON Schema событий, миграции и конкурентные тесты не исполнены.
+
+```mermaid
+sequenceDiagram
+    participant S as Предметный сервис
+    participant A as Access Management
+    participant D as Access DB
+    S->>A: acquire с operationId и expectedAccessVersion
+    A->>D: Сериализовать с отзывом и проверить ACTIVE
+    alt Поколение совпадает
+        A->>D: Записать ACQUIRED
+        A-->>S: Permit после commit
+        S->>S: Выполнить операцию до известного результата
+        S->>A: release после завершения
+        A->>D: Зафиксировать RELEASED
+    else Отзыв или устаревшая версия
+        A-->>S: Отказ без permit
+    end
+```
