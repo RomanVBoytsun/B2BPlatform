@@ -361,3 +361,11 @@ jobs:
 
       - name: Verify Z02 offline recovery evidence gate (model only)
         run: python3 09-testing-and-acceptance/scripts/z02-recovery-gate.py -v
+
+      - name: Verify Z02 recovery authority allocation fixture
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: python3 09-testing-and-acceptance/scripts/test-z02-recovery-authority.py
