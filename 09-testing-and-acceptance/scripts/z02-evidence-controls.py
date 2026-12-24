@@ -1,5 +1,17 @@
 """Local test controls only; no service integration credit."""
 import hashlib
+import importlib.util
+from pathlib import Path
+import sys
+
+spec = importlib.util.spec_from_file_location("z02_oracle", Path(__file__).with_name("z02-acceptance-harness.py"))
+oracle = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = oracle
+spec.loader.exec_module(oracle)
+
+def model_checks(case):
+    return oracle.verify(case, oracle.Observation("UNKNOWN", False, 0, 0, 0, False, 0))
+
 import json
 import threading
 import unittest
@@ -42,7 +54,9 @@ def envelope(case, commit, run, checks):
         raise ValueError("Run reference required")
     if not isinstance(checks,dict) or not checks or any(type(v) is not bool for v in checks.values()):
         raise ValueError("Boolean checks required")
-    payload={"version":1,"case":case,"commit":commit,"run":run,"source":"SYNTHETIC","status":"MODEL_PASS" if all(checks.values()) else "MODEL_FAIL","checks":dict(checks)}
+    if set(checks) != set(model_checks(case)):
+        raise ValueError("Incomplete or unknown assertion set")
+    payload={"version":2,"case":case,"commit":commit,"run":run,"source":"SYNTHETIC","status":"MODEL_PASS" if all(checks.values()) else "MODEL_FAIL","checks":dict(checks)}
     return {"payload":payload,"sha256":digest(payload)}
 
 class ControlsTests(unittest.TestCase):
@@ -79,12 +93,22 @@ class ControlsTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             b.checkpoint(0)
     def test_digest(self):
-        e=envelope("Z02-IT-05","a"*40,"synthetic-run",{"a":True,"b":False})
+        e=envelope("Z02-IT-05","a"*40,"synthetic-run",model_checks("Z02-IT-05"))
         self.assertEqual(e["payload"]["status"],"MODEL_FAIL")
         self.assertEqual(e["sha256"],digest(e["payload"]))
         self.assertEqual(digest({"a":1,"b":2}),digest({"b":2,"a":1}))
-        e["payload"]["checks"]["b"]=True
+        e["payload"]["checks"]["outcome"]=True
         self.assertNotEqual(e["sha256"],digest(e["payload"]))
+    def test_complete(self):
+        for case in ("Z02-IT-05", "Z02-IT-06", "Z02-IT-07"):
+            checks = dict.fromkeys(model_checks(case), True)
+            self.assertEqual(envelope(case,"a"*40,"synthetic-run",checks)["payload"]["status"],"MODEL_PASS")
+            for key in checks:
+                with self.subTest(case=case,key=key):
+                    with self.assertRaises(ValueError):
+                        envelope(case,"a"*40,"synthetic-run",{k:v for k,v in checks.items() if k!=key})
+            with self.assertRaises(ValueError):
+                envelope(case,"a"*40,"synthetic-run",dict(checks,unknown=True))
     def test_invalid(self):
         for checks in ({}, {"a":1}):
             with self.assertRaises(ValueError):
