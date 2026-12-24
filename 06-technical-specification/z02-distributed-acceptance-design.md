@@ -89,3 +89,16 @@ flowchart TD
  F --> G[Model evidence only]
 ```
 Next 6.2.4.3.286: verify CI, define adapter readiness manifest and explicit blocked execution gate. No normative contract changes; technical closure 0/9; freeze NOT READY.
+
+## 6.2.4.3.286 — Adapter readiness manifest and offline gate
+[Run 1658](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51594245814/job/159466858007) SUCCESS including envelope v2 self-test step. Manifest 4b28264 records seven adapters, each with null build/binding/verification references (21 missing). Gate 2b63475 validates exact inventory and reference types; always BLOCKED even with complete references because live verification is not implemented. Five self-tests wired in affbb79; CI pending. References are opaque, not verified credentials or proof. No service calls or execution authorization. No normative contract changes.
+
+```mermaid
+flowchart TD
+ A[Readiness manifest] --> B{Valid exact inventory?}
+ B -->|No| C[Reject]
+ B -->|Yes| D{Missing references?}
+ D -->|Yes| E[BLOCKED: missing references]
+ D -->|No| F[BLOCKED: live verification unavailable]
+```
+Next 6.2.4.3.287: verify CI and align service implementation prerequisites with development sequence; avoid additional synthetic credit. Technical closure 0/9; freeze NOT READY.
