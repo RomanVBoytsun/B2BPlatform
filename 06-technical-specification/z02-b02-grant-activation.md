@@ -423,3 +423,19 @@ flowchart LR
  MODEL_BOUND --> AdmissionClosed
 ```
 No OPEN state or real authorization. Digest is not recomputed or verified, no signatures, no distinct allocation/abort/evidence roles yet, no privileged owner/TRUNCATE protection, no independent deployed authority or infrastructure fencing. New CI unverified. Next separate duties and authenticated evidence design, cutover state machine without live admission, then infrastructure verification. B02/B06 OPEN.
+
+## 6.2.4.3.311–312 — Separation of duties and authenticated evidence model
+Verified 40e2f6c2b05fb9b3608f56373e49848c41f9ccf4 technical run 51612285503 job 159527268902: RA-WB01–05 and rollback PASS; FR 51612285532 and Markdown 51612285461 success. 61 PostgreSQL checks +22 self-tests =83 confirmed.
+RA-SOD01 tests all six cross-role denied calls, RA-SOD02 positive evidence/abort/allocation with distinct NOLOGIN roles. Existing combined test role remains for earlier tests; no production role provisioning.
+Added z02-recovery-evidence-binding.py: synthetic HMAC-SHA256 model binds version, session, generation, target, check, issuer, artifact digest and source. Three example owner mappings (infrastructure, audit, access management), seven self-tests for valid, tamper, wrong key, context replay, wrong issuer, live claim, missing fields. CI wired. Test keys public and synthetic, no production cryptography decision, no artifact content verification, no freshness/revocation or integration with SQL evidence function.
+Proposed cutover states CLOSED -> QUARANTINED -> RECONCILED -> AUTHORIZED -> OPEN, with explicit independent authorization and verified exclusive writer enable; uncertainty returns CLOSED. This is conceptual, not implemented. Authorization must bind complete evidence manifest, generation, target and recovery session; separate infrastructure fencing and owner attestations, trusted issuer registry and key lifecycle required. Never authorize based on model evidence.
+```mermaid
+flowchart LR
+ Allocator --> QuarantinedSession
+ EvidenceOwners --> EvidenceVerifier
+ QuarantinedSession --> EvidenceVerifier
+ EvidenceVerifier --> IndependentAuthorizer
+ IndependentAuthorizer --> InfrastructureGate
+ InfrastructureGate --> ExclusiveWriter
+```
+New CI pending. B02/B06 OPEN. Next full owner evidence matrix, cutover executable model and reconciliation. No production changes.
