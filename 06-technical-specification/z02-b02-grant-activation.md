@@ -401,3 +401,14 @@ flowchart LR
  CAS -->|mismatch| Reject
 ```
 No OPEN state, independent host deployment, actual fencing, protected abort API, immutable history or restricted write boundary. Tests sequential; concurrency and lost response transport not tested. Next concurrent allocation, guarded abort and evidence binding. B02/B06 OPEN; 45 local checks and 22 model self-tests confirmed on prior revision; 0/9 blockers closed.
+
+## 6.2.4.3.309 — Recovery session protection
+Prior 63b5ff17 technical run 51611823011 in progress at check; FR 51611823002 and Markdown 51611822953 success. RA01–06 not yet confirmed.
+Added session trigger retaining history and immutable bindings, QUARANTINED to ABORTED only; abort_fixture locks authority then session, validates target and allocated generation, idempotent abort; PUBLIC execution revoked. RA07 bound abort/replay, RA08 delete/reopen rejection. Added independent-connection RA-CC01 conflicting allocation, CC02 same-session replay, CC03 first rollback, observed blocking and final generation/session checks; CI wired.
+```mermaid
+stateDiagram-v2
+ [*] --> QUARANTINED
+ QUARANTINED --> ABORTED: bound abort
+ ABORTED --> ABORTED: replay
+```
+No OPEN state. Owner-only fixture, direct authority updates and privileged bypass remain possible; no external deployment or fencing proof. New CI pending. Next confirm runs, restrict authority writes and bind recovery evidence. B02/B06 OPEN.
