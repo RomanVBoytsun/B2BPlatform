@@ -289,3 +289,6 @@ sequenceDiagram
 ```
 
 При неизвестном исходе вместо release выполняется reconciliation с доказательством завершения или безопасной отмены. TTL не закрывает permit. Схема логическая; тесты не исполнены.
+
+## 6.2.4.3.247–253 — B05 bootstrap history proposal
+[Decision proposal](z02-b05-audit-bootstrap-history.md). T1 pending + preparation outbox; T2 verified ACK; T3 role + immutable BootstrapFact + terminal outcome + final outbox atomically. All admin paths must respect history, including legacy/Owner setup. Restore ambiguity blocks bootstrap. Phase semantics, backfill and B06 remain open; tests NOT RUN.
