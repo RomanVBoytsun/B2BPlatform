@@ -2,7 +2,7 @@
 
 ADR-148 requires eligible affiliation, email confirmation and audit before initial assignment; loss of grounds must deny protected operations. ADR-131 applies to existing ClientGrant, not initial assignment. No distributed ACID or new service.
 
-![Ordering](../03-architecture/images/z02-b01-eligibility.svg)
+![Ordering](images/z02-b01-eligibility.svg)
 
 ## Alternatives
 A: repeat remote reads/version checks — reject: loss can commit between read and assignment.
