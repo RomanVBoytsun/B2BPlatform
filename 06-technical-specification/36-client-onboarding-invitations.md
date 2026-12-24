@@ -259,3 +259,10 @@ SQL proposal Access Management моделирует локальный guard, о
 Z02-CTR-01 OpenAPI validation/ref resolution; 02 old/new PATCH compatibility; 03 same-card FK and duplicate IDs; 04 cancellation before prepare; 05 concurrent assignment; 06 ACK binding; 07 terminal fact immutability; 08 role/organization consistency; 09 no secrets in events; 10 migration/backfill and DR. Не выполнены.
 
 Прогресс: 10/12 (83,3%) блоков имеют предварительную детализацию, включая частичную синхронизацию машинных контрактов. Полная синхронизация не достигнута. Остаются Integration/Recovery Tests и Final Architecture Audit. Базовые OpenAPI, DDL, ADR не изменены. Проекты не валидированы и не исполнены; SVG визуально не проверен. Z-02 открыт.
+
+
+## 6.2.4.3.203–210 — Integration, Concurrency & Disaster Recovery Tests
+
+[Проект плана испытаний](z02-integration-recovery-test-plan.md), [SVG](../03-architecture/images/z02-integration-recovery.svg). 24 дополнительных сценария с трассировкой TEN-Z02-01–08, детерминированными барьерами конкурентных транзакций, авторитетными критериями результата и восстановлением по ADR-138. Не заменяют AC-22/26/27/29/30. Все NOT RUN; отдельные критерии заблокированы нерешёнными контрактами. Прежняя валидация базовых DDL/OpenAPI в 06.34 не покрывает новые проекты. CI и стенд не созданы, SVG визуально не проверен.
+
+Прогресс: 11/12 (91,7%) блоков предварительно описаны; остаётся Final Architecture Audit. Это не показатель прохождения тестов или готовности реализации. Z-02 открыт.
