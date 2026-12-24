@@ -56,4 +56,4 @@
 ## Связанные материалы
 
 - [ADR-127. Отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
-- [Архитектурная основа прототипа](../../03-architecture/prototype-baseline.md)
+- [Архитектурная основа прототипа](../../03-architecture/data-architecture.md)
