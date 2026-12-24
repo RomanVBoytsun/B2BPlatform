@@ -41,3 +41,10 @@
 | [@vitejs/plugin-react](https://www.npmjs.com/package/@vitejs/plugin-react?activeTab=versions) | 6.3.1 | Опубликован; доступен 6.4.0, кандидат на совместную проверку с Vite |
 
 TypeScript 7.0.2 и резервный 6.0.3, точные диапазоны engines/peerDependencies и содержание новых выпусков требуют отдельной сверки. Публикация пакета не подтверждает совместимость полного графа. T12/T26 остаются невыполненными; обновление Vite требует проверки совместимости и изменений выпуска.
+
+## Анализ кандидатов на обновление
+
+- [plugin-react 6.4.0](https://github.com/vitejs/vite-plugin-react/releases): экспериментальное SSR-преобразование React Compiler и расширение диапазона oxc-transform-react. Для согласованного SPA обязательная необходимость не установлена.
+- [Официальный шаблон Vite React/TypeScript](https://github.com/vitejs/vite/blob/main/packages/create-vite/template-react-ts/package.json) на дату сверки содержит Vite ^8.4.5, plugin-react ^6.3.1, React/React DOM ^19.3.1 и TypeScript ~7.1.2. Обновление Vite не требует автоматически обновлять плагин. TypeScript 7.1.2 — дополнительный кандидат, не изменение baseline.
+- Проверять кандидатов раздельно относительно baseline, затем выбранную комбинацию по T12/T26. Не включать экспериментальный SSR или React Compiler без отдельной необходимости.
+- Точные публикации TypeScript 7.0.2/6.0.3 и метаданные engines/peerDependencies пока не подтверждены первичным реестром; статус остаётся открытым.
