@@ -71,6 +71,30 @@ with psycopg.connect() as c:
     c.execute("RESET ROLE")
     assert c.execute(f"SELECT count(*) FROM {S}.synthetic_evidence").fetchone()[0]==1
     print("RA-WB-05 PASS")
+    roles={k:"ra_"+k+"_"+u().hex for k in ("allocate","abort","evidence")}
+    signatures={"allocate":"allocate_fixture(uuid,bigint,uuid)","abort":"abort_fixture(uuid,bigint,uuid)","evidence":"bind_evidence_fixture(uuid,bigint,uuid,text)"}
+    for k,rr in roles.items():
+        c.execute(f"CREATE ROLE {rr} NOLOGIN")
+        c.execute(f"GRANT USAGE ON SCHEMA {S} TO {rr}")
+        c.execute(f"GRANT EXECUTE ON FUNCTION {S}.{signatures[k]} TO {rr}")
+    current=c.execute(f"SELECT session_id FROM {S}.recovery_session WHERE state='QUARANTINED'").fetchone()[0]
+    calls={"allocate":lambda:allocate(u(),4,t),"abort":lambda:abort(current,4,t),"evidence":lambda:bind(current,4,t,"c"*64)}
+    for k,rr in roles.items():
+        c.execute(f"SET LOCAL ROLE {rr}")
+        for other,fn in calls.items():
+            if other!=k: reject("42501",fn)
+        c.execute("RESET ROLE")
+    print("RA-SOD-01 PASS")
+    c.execute(f"SET LOCAL ROLE {roles['evidence']}")
+    assert bind(current,4,t,"c"*64)=="MODEL_BOUND"
+    c.execute("RESET ROLE")
+    c.execute(f"SET LOCAL ROLE {roles['abort']}")
+    assert abort(current,4,t)=="ABORTED"
+    c.execute("RESET ROLE")
+    c.execute(f"SET LOCAL ROLE {roles['allocate']}")
+    assert allocate(u(),4,t)==5
+    c.execute("RESET ROLE")
+    print("RA-SOD-02 PASS")
     c.rollback()
     assert c.execute("SELECT to_regnamespace(%s)",(S,)).fetchone()[0] is None
     print("RA rollback PASS")
