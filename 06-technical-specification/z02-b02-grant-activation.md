@@ -412,3 +412,14 @@ stateDiagram-v2
  ABORTED --> ABORTED: replay
 ```
 No OPEN state. Owner-only fixture, direct authority updates and privileged bypass remain possible; no external deployment or fencing proof. New CI pending. Next confirm runs, restrict authority writes and bind recovery evidence. B02/B06 OPEN.
+
+## 6.2.4.3.310 — Authority write boundary and synthetic evidence binding
+Verified c91a3bc0c73334bd6dcde69a481f3b35537e6d01 technical run 51612027849 job 159526400604: RA01–08, RA-CC01–03 and rollback PASS. FR 51612027840 and Markdown 51612027923 success. 56 local PostgreSQL checks plus 22 model self-tests = 78 confirmed on that revision.
+Added authority update/delete guard (increment exactly one with matching quarantined session), SECURITY DEFINER allocation/abort with fixed search_path, synthetic_evidence table and bound fixture function. Evidence binding requires current generation, matching session/target, QUARANTINED state and digest shape; exact replay returns MODEL_BOUND, conflicting digest rejects. All three functions revoked from PUBLIC; test role explicitly granted only schema usage and function execution. WB01 authority rollback/jump/delete denied; WB02 direct table writes denied; WB03 digest replay/conflict; WB04 wrong generation/target/old session; WB05 abort blocks evidence and next generation allocates. Existing CI runs new cases.
+```mermaid
+flowchart LR
+ RestrictedRole --> BoundFunction --> AuthorityLock --> SessionLock --> SyntheticEvidence
+ SyntheticEvidence --> MODEL_BOUND
+ MODEL_BOUND --> AdmissionClosed
+```
+No OPEN state or real authorization. Digest is not recomputed or verified, no signatures, no distinct allocation/abort/evidence roles yet, no privileged owner/TRUNCATE protection, no independent deployed authority or infrastructure fencing. New CI unverified. Next separate duties and authenticated evidence design, cutover state machine without live admission, then infrastructure verification. B02/B06 OPEN.
