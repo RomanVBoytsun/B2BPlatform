@@ -25,3 +25,23 @@ flowchart LR
 
 Для каждого испытания фиксируются версия, предусловия, воздействие, ожидаемый и фактический результат, свидетельство и статус. AT-01–AT-21 остаются обязательными критериями будущей стендовой проверки; их прохождение не заявляется. Методика и протоколы относятся к разделам 07 и 09. CI Markdown/FR/контрактов подтверждает только соответствующие автоматизированные проверки.
 
+
+## Трассировка обязательных проверок AT
+
+Единый подробный перечень всех 21 проверок и ожидаемых результатов ведётся в [06.8 — Техническая проверка, раздел 6](../06-technical-specification/08-technical-verification-sequence.md#6-архитектурные-проверки-at-01at-21). Здесь приведён архитектурный указатель, без дублирования технических условий.
+
+| Проверки | Область | Архитектурный подраздел |
+|---|---|---|
+| AT-01, AT-03 | Изоляция и независимость отношений | [multitenancy-architecture](multitenancy-architecture.md) |
+| AT-02, AT-19 | Конкурентный отзыв и допуск | [security-architecture](security-architecture.md) |
+| AT-04–06 | Атомарность и доставка | [integration-architecture](integration-architecture.md) |
+| AT-07–08 | Подтверждение и независимость аудита | [security-architecture](security-architecture.md) |
+| AT-09–10, AT-21 | Восстановление | [reliability-recovery](reliability-recovery.md) |
+| AT-11 | Независимость сервисных релизов | [service-architecture](service-architecture.md) |
+| AT-12 | Совместимость контрактов | [integration-architecture](integration-architecture.md) |
+| AT-13 | Идентичность и полномочия | [security-architecture](security-architecture.md) |
+| AT-14 | Внешняя договорная граница | [business-process-architecture](business-process-architecture.md) |
+| AT-15, AT-20 | Миграции и единый релиз | [architecture-evolution](architecture-evolution.md) |
+| AT-16–18 | Подготовка, роли и маршрутизация Б3 | [data-architecture](data-architecture.md) |
+
+Все 21 проверки обязательны; фактическое прохождение не подтверждено.
