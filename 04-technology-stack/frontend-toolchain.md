@@ -24,3 +24,16 @@
 - Основной компилятор — TypeScript 7.0.2. TypeScript 6.0.3 является условным fallback и используется только при воспроизводимой несовместимости основного компилятора, подтверждённой T12; автоматическое переключение не допускается.
 - Для React / React DOM 19.3.1 используются закреплённые `@types/react@19.3.4` и `@types/react-dom@19.3.0`. Версии согласованы с опубликованными пакетами типов и проверяются совместно через `npm ci --strict-peer-deps`, `npx tsc --noEmit` и production build.
 - Все версии фиксируются в `package.json` и `package-lock.json`; диапазоны и lock-файл проверяются T12/T26. До появления frontend manifest это утверждённая версия baseline, а не результат выполненной сборки.
+
+## Сверка публикаций npm (24.12.2026)
+
+| Пакет | Baseline | Результат |
+|---|---|---|
+| [react](https://www.npmjs.com/package/react) | 19.3.1 | Опубликован |
+| [@types/react](https://www.npmjs.com/package/@types/react?activeTab=versions) | 19.3.4 | Опубликован; имеется тег ts7.0 |
+| [antd](https://www.npmjs.com/package/antd) | 6.7.4 | Опубликован |
+| [react-router](https://www.npmjs.com/package/react-router?activeTab=versions) | 8.5.5 | Опубликован |
+| [keycloak-js](https://www.npmjs.com/org/keycloak) | 26.2.5 | Опубликован |
+| [vite](https://www.npmjs.com/package/vite?activeTab=versions) | 8.4.4 | Обнаружен более новый выпуск 8.4.5; кандидат на проверку по ADR-139, baseline не изменён |
+
+Остальные пакеты и точные диапазоны engines/peerDependencies требуют отдельной сверки. Публикация пакета не подтверждает совместимость полного графа. T12/T26 остаются невыполненными; обновление Vite требует проверки совместимости и изменений выпуска.
