@@ -224,7 +224,7 @@ DDL для всех 12 сервисов представлен отдельны�
 
 ## Итоговая консолидация этапа 6 (проход 2)
 
-Комплект 6.1: [каталог экранов](11-ui-screen-and-state-catalog.md), [формы](30-ui-form-and-state-specification.md), [навигация](32-horizontal-navigation-specification.md), [карта покрытия](33-ui-screen-map-and-demo-coverage.md), [HTML](ui-prototypes/index.html). HTML остаётся демонстрационным; UI-A01–06 частично устранены, предметный поиск FR-062 представлен локально. Не считать табличные проекции полноценными интерактивными формами. Остаток: предметное согласование HTML, включая FR-014 и FR-029.
+Комплект 6.1: [каталог экранов](11-ui-screen-and-state-catalog.md), [формы](30-ui-form-and-state-specification.md), [навигация](32-horizontal-navigation-specification.md), [карта покрытия](33-ui-screen-map-and-demo-coverage.md), [HTML](ui-prototypes/index.html). HTML остаётся демонстрационным; UI-A01–06 частично устранены, предметный поиск FR-062 представлен локально. Не считать табличные проекции полноценными интерактивными формами. Формы FR-014 и FR-029 перенесены в профильные модули; документарное согласование получено, визуальная и браузерная проверка открыты.
 
 Комплект 6.2: 12 сервисных спецификаций, 12 baseline OpenAPI, 40 baseline JSON Schema, 18 baseline SQL по [инвентарю](contract-inventory.json). Последняя подтверждённая машинная инвентаризация — 106 уникальных operationId; исторические упоминания 105 требуют сверки матриц. Предложения Z02 не становятся нормативными контрактами автоматически.
 
@@ -233,9 +233,9 @@ DDL для всех 12 сервисов представлен отдельны�
 | [B01](z02-b01-eligibility-serialization.md) | Закрытие допуска, durable hold и cancel-or-resolve; внешняя потеря eligibility остаётся ограничением |
 | [B02](z02-b02-grant-activation.md) | Строгий FR-026, отдельная операция и атомарный результат; незащищённые распределённые условия блокируют активацию |
 | [B03](z02-b03-tenant-activation.md) | READY отдельно от ACTIVE; доступ только после обоих необходимых состояний |
-| [B04](z02-b04-global-identity.md) | Глобальная уникальность Workforce; canonical identity и Keycloak reconciliation требуют решения |
+| [B04](z02-b04-global-identity.md) | Глобальная service-owned БД Workforce в существующем кластере согласована; canonical identity и Keycloak reconciliation требуют решения |
 | [B05](z02-b05-audit-bootstrap-history.md) | Точное связывание ACK и неизменяемый bootstrap факт; backfill не выводится из ACK |
-| [B06](z02-b06-recovery-consistency.md) | Независимое поколение и fencing; противоречие с однокластерным deployment не закрыто |
+| [B06](z02-b06-recovery-consistency.md) | Поколение вне заменяемого набора; выборочный restore условно допустим, при полной потере authority допуск закрыт. Физический fencing не доказан |
 | [B07](z02-b07-invitation-lifecycle.md) | Однократное потребление, календарный срок, привязка доказательства; отзыв proof требует решения |
 | [B08](z02-b08-machine-contracts.md) | Согласование API/DDL/events и миграций; предложения отдельно от baseline |
 | [B09](z02-b09-verification-evidence.md) | Существующие требования к подтверждению сохраняются; новые тестовые механизмы вне текущего объёма |
