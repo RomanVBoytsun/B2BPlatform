@@ -127,5 +127,5 @@ Access Management Service фиксирует конечное состояние
 - [ADR-132 — подтверждение независимого аудита](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md)
 - [ADR-128 — Outbox/Inbox](../project-management/06-decision-log/ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
 - [ADR-133 — межсервисные контракты](../project-management/06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md)
-- [T-01 — изоляция Б3 и связь permit с доступом к данным](../project-management/10-architecture-work/09-t01-storage-isolation-analysis.md)
+- [изоляция Б3 и связь permit с доступом к данным — архитектура](../03-architecture/security-architecture.md)
 - [06.3 — provisioning и каталог размещений](03-tenant-database-provisioning-and-catalog.md)
