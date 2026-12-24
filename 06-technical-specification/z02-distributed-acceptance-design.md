@@ -75,3 +75,17 @@ sequenceDiagram
  W->>W: Resume checkpoint
 ```
 Next 6.2.4.3.285: inspect CI, bind complete oracle checks to evidence, inspect actual service adapter availability. Technical closure 0/9; freeze NOT READY.
+
+## 6.2.4.3.285 — Evidence completeness and adapter readiness
+[Run 1656](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51593913846/job/159465743555) SUCCESS; five controls self-tests confirmed. Commit 63560a0 introduces envelope v2 with exact assertion keys derived from oracle, strict boolean values, missing/unknown key rejection; tests cover all three scenarios. New CI pending. Caller-supplied booleans remain synthetic, not authoritative. Repository inspection: 08-development contains README and implementation-sequence only; 05-deployment contains README and diagrams only. No executable service or deployment manifest found in those directories; external environments not verified. Real adapters BLOCKED pending service builds, endpoint bindings, durable barrier hooks, isolated fixture and authoritative read access.
+
+```mermaid
+flowchart TD
+ A[Oracle keys] --> C{Exact set and boolean values?}
+ B[Synthetic checks] --> C
+ C -->|No| D[Reject]
+ C -->|Yes| E[Envelope v2]
+ E --> F[SHA-256]
+ F --> G[Model evidence only]
+```
+Next 6.2.4.3.286: verify CI, define adapter readiness manifest and explicit blocked execution gate. No normative contract changes; technical closure 0/9; freeze NOT READY.
