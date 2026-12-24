@@ -1,5 +1,7 @@
 # Contract Service
 
+[← К техническому заданию](README.md)
+
 - **Назначение:** ведение карточки договора организации перевозок, договорных сторон, условий, сроков, состояния и истории конкретного экземпляра договора.
 - **FR:** FR-043–046; связанные FR-045, FR-047–049; W132–W152.
 - **Владелец данных:** Contract Service.
@@ -51,7 +53,7 @@ Contract хранит связь с существующей учётной ка
 
 ### 2.4. Жизненный цикл — FR-046
 
-registerConcludedContract и createTransportContract — две идемпотентные команды создания DRAFT с contract.create, scope владельца, собственной глобальной карточкой Исполнителя и локальной карточкой Заказчика (глобальный ID необязателен). Сценарий создания (creation_mode) назначается сервером неизменяемо: NEW (новый договор) либо CONCLUDED (ранее заключённый вне платформы). Обе команды создают только DRAFT. Единая команда markContractSigned с contract.mark_signed и scope владельца допускает DRAFT → SIGNED только для CONCLUDED, APPROVED → SIGNED только для NEW. При наличии предварительно указанных внешних номеров обязательны атомарная проверка и резервирование всех юридических ключей в авторитетной БД Document Registry до SIGNED; при конфликте или недоступности до подтверждения резервирования исходное состояние сохраняется. Отсутствие номера допустимо, явное «б/н» входит в ключ. При создании нет signed_at, снимков, Workflow или ClientGrant; ContractCreated отражает DRAFT. Дата и номер могут отсутствовать.
+registerConcludedContract и createTransportContract — две идемпотентные команды создания DRAFT с contract.create, scope владельца, собственной глобальной карточкой Исполнителя и локальной карточкой Заказчика (глобальный ID необязателен). Сценарий создания (creation_mode) назначается сервером неизменяемо: NEW (новый договор) либо CONCLUDED (ранее заключённый вне платформы). Обе команды создают только DRAFT. Единая команда markContractSigned с contract.mark_signed и scope владельца допускает DRAFT → SIGNED только для CONCLUDED, APPROVED → SIGNED только для NEW. Создание DRAFT не требует contract.mark_signed. При наличии предварительно указанных внешних номеров обязательны атомарная проверка и резервирование всех юридических ключей в авторитетной БД Document Registry до SIGNED; при конфликте или недоступности до подтверждения резервирования исходное состояние сохраняется. Отсутствие внешнего юридического номера допустимо, явное «б/н» входит в ключ. Внутренний номер обязателен при SIGNED в обоих сценариях. При создании нет signed_at, снимков, Workflow или ClientGrant; ContractCreated отражает DRAFT. Дата и номер могут отсутствовать.
 
 Переходы:
 - DRAFT → ON_APPROVAL — только NEW;
@@ -76,7 +78,7 @@ registerConcludedContract и createTransportContract — две идемпоте
 
 Детальный состав Contract и связанных сущностей — [06.20](20-business-services-data-model.md#contract-service).
 
-Внутренний номер по FR-048 принадлежит одной организации-владельцу договора. owner_organization_id определяется сервером как Исполнитель из Actor Context и после создания неизменяем. Номер может отсутствовать при создании; только владелец может вводить/изменять его в DRAFT, ON_APPROVAL или APPROVED. При markContractSigned требуется актуальный If-Match/contract_version, номер и фактическая conclusion_date (сохранённая или переданная в команде как conclusionDate). После подтверждения резерва (если указан список) Contract в одной транзакции сначала создаёт ContractPartySnapshot, затем фиксирует окончательную conclusion_date, signed_at/status=SIGNED и Outbox; после SIGNED изменение запрещено сервисом и DDL-триггером `trg_contract_signed_number_immutability`. В рамках Б3 каждая организационная БД Contract содержит значение номера владельца договора. Document Registry не выдаёт, не хранит и не изменяет внутренние номера. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает зарегистрированные номера как собственные поля записи; хранит только предварительный список proposed_external_numbers до SIGNED. Автоматическая генерация, шаблоны и нумераторы не входят в этап 0 (ADR-145).
+Внутренний номер по FR-048 принадлежит одной организации-владельцу договора. owner_organization_id определяется сервером как Исполнитель из Actor Context и после создания неизменяем. Номер может отсутствовать при создании; только владелец может вводить/изменять его в DRAFT, ON_APPROVAL или APPROVED. При markContractSigned требуется актуальный If-Match/contract_version, номер и фактическая conclusion_date (сохранённая или переданная в команде как conclusionDate). После подтверждения резерва (если указан список) Contract в одной транзакции сначала создаёт ContractPartySnapshot, затем фиксирует окончательную conclusion_date, signed_at/status=SIGNED и Outbox; после SIGNED изменение запрещено сервисом и DDL-триггером `trg_contract_signed_number_immutability`. В рамках Б3 каждая организационная БД Contract содержит значение номера владельца договора. Document Registry не выдаёт, не хранит и не изменяет внутренние номера. Внешний юридический номер (номер договора по FR-044/FR-049), его источник и дата принадлежат Document Registry; Contract Service получает их для представления карточки, но не хранит авторитетную копию и не принимает зарегистрированные номера как собственные поля записи; хранит только предварительный список proposed_external_numbers до SIGNED. Внутренний номер не уникален и не используется как идентификатор договора. Автоматическая генерация, шаблоны и нумераторы не входят в этап 0 (ADR-145/146).
 
 ### ContractParty
 
@@ -200,7 +202,7 @@ Contract — producer:
 | 11. Ошибки, retry, частичный отказ и сверка | Настоящий документ; [06.07](07-api-contract-design.md); [06.24](24-remaining-service-test-cases.md); [06.34](34-api-event-data-verification-plan.md) |
 | 12. Аудит и наблюдаемость | [06.22](22-independent-audit-service.md); [ADR-132](../project-management/06-decision-log/ADR-132-audit-acknowledgement-policy-for-prototype.md); [06.16](16-nfr-verification-matrix.md) |
 | 13. NFR | [06.16](16-nfr-verification-matrix.md); параметры, не установленные для прототипа, явно отмечены там |
-| 14. Тесты | CON-01–CON-32 в [06.19](19-core-service-test-cases.md) и [06.24](24-remaining-service-test-cases.md); [06.34](34-api-event-data-verification-plan.md) |
+| 14. Тесты | CON-01–CON-36 (минимум по каталогу операций настоящей спецификации) в [06.19](19-core-service-test-cases.md) и [06.24](24-remaining-service-test-cases.md); [06.34](34-api-event-data-verification-plan.md) |
 | 15. Трассировка FR/AC → API/event → data → test | [06.31](31-fr-technical-traceability-matrix.md); [06.34](34-api-event-data-verification-plan.md) |
 | 16. Открытые вопросы и блокирующий статус | [Реестр открытых вопросов](../project-management/04-open-questions/README.md); [статус проекта](../project-management/01-project-status/README.md); настоящий документ |
 
@@ -228,3 +230,44 @@ Create и register-concluded принимают customerCounterpartyId, а не 
 ## A-05. Registration reference хозяйственного договора
 
 getContractRegistrationReference подтверждает объект для регистрации и чтения внешнего юридического номера только в состояниях SIGNED и COMPLETED при заполненных signed_at и conclusion_date. DRAFT, ON_APPROVAL, APPROVED и CANCELLED возвращают 409. COMPLETED остаётся допустимым историческим состоянием и не удаляет договорную идентичность. Вызов не изменяет статус и не влияет на ClientGrant. Проверки service identity, Actor Context, пользователя, полномочия, стороны и scope выполняются независимо от состояния; межорганизационный доступ требует действующего ClientGrant и Operation Permit по ADR-131.
+
+## Сверка 6.2 — документарный проход
+
+Уточнено различие внутреннего и внешнего номера, отсутствие уникальности внутреннего номера и независимость полномочий создания и фиксации подписания по ADR-145–147. ACK независимого аудита обязателен для итогов согласования по ADR-132; ACK settlement от Document Registry является другим подтверждением и не заменяет аудит. Сверить машинные контракты, физические ограничения и полный каталог CON/WF/DOC-тестов отдельно.
+
+```mermaid
+sequenceDiagram
+    actor U as Исполнитель
+    participant C as Contract
+    participant D as Document Registry
+    U->>C: markContractSigned с If-Match и Idempotency-Key
+    C->>C: Проверить режим, статус, права, номер и дату
+    C->>C: Сохранить PREPARING и неизменяемый payload
+    opt Есть предварительные внешние номера
+        C->>D: Reserve всех юридических ключей
+        alt Резерв подтверждён
+            D-->>C: RESERVED
+            C->>C: Зафиксировать RESERVED
+        else Конфликт или неизвестный исход
+            D-->>C: Нет подтверждённого резерва
+            Note over C: Не устанавливать SIGNED, сверить исход
+        end
+    end
+    alt Резерв подтверждён или список пуст, условия актуальны
+        C->>C: Локальный commit SIGNED, snapshots, history, Outbox, COMMITTED
+        C-->>U: Подтверждённый результат
+    else Подтверждённый отказ операции
+        C->>C: Durable ABORTED без SIGNED
+    else Исход неизвестен
+        C-->>U: Не подтверждать SIGNED, продолжить сверку
+    end
+    opt Терминальный исход и непустой список
+        loop До ACK settlement
+            C->>D: COMMITTED или ABORTED
+            D->>D: Публикация регистраций или снятие резерва
+            D-->>C: ACK settlement
+        end
+    end
+```
+
+Схема иллюстрирует A-04, не вводит новые API или статусы договора. При неизвестном исходе не освобождать резерв по TTL и не формировать противоположный терминальный исход без сверки. SIGNED не создаёт ClientGrant.
