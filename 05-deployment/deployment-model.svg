@@ -12,7 +12,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 </defs>
 <rect width="1600" height="1160" fill="#f8fafc"/>
 <text x="55" y="58" class="title">B2BPlatform — модель развёртывания</text>
-<text x="55" y="88" class="sub">Прототип · один Ubuntu Server 26.04 LTS · 12 прикладных микросервисов · 5 инфраструктурных контейнеров</text>
+<text x="55" y="88" class="sub">Прототип · один Ubuntu Server 26.04 LTS · 12 микросервисов · 5 инфраструктурных контейнеров</text>
 <rect x="50" y="120" width="1500" height="135" rx="18" fill="#f1f5f9" stroke="#b6c3d1" stroke-width="2"/>
 <text x="75" y="153" class="zone">Внешний доступ / Edge Network</text>
 <rect x="80" y="174" width="260" height="58" rx="10" class="box"/>
@@ -27,18 +27,18 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <rect x="50" y="280" width="1500" height="350" rx="18" fill="#eef6ff" stroke="#8fb5dc" stroke-width="2"/>
 <text x="75" y="314" class="zone">Application Network</text>
 <rect x="90" y="350" width="580" height="210" rx="14" class="public"/>
-<text x="380" y="385" text-anchor="middle" class="node">12 микросервисов — один набор, каждый в отдельном контейнере</text>
+<text x="380" y="385" text-anchor="middle" class="node">12 микросервисов · отдельные контейнеры</text>
 <rect x="125" y="412" width="510" height="72" rx="10" fill="#fff" stroke="#6b9bd1" stroke-width="1.5"/>
 <text x="380" y="441" text-anchor="middle" class="node">10 публичных API</text><text x="380" y="464" text-anchor="middle" class="detail">Маршрутизируются через Caddy по HTTPS</text>
 <rect x="125" y="495" width="510" height="48" rx="10" class="internal"/>
-<text x="380" y="525" text-anchor="middle" class="node">2 внутренних API: Tenant Lifecycle + Independent Audit</text>
+<text x="380" y="525" text-anchor="middle" class="node">2 внутренних API: Tenant Lifecycle и Audit</text>
 <path d="M770 240V285H380V350" class="line"/><text x="560" y="273" text-anchor="middle" class="label">HTTPS к 10 публичным API</text>
 <rect x="760" y="350" width="310" height="105" rx="12" class="data"/>
 <text x="915" y="384" text-anchor="middle" class="node">Keycloak 26.8.3</text><text x="915" y="409" text-anchor="middle" class="detail">Пользовательские OIDC через Caddy</text><text x="915" y="432" text-anchor="middle" class="detail">Admin Console — закрыта от Интернета</text>
 <path d="M770 240V330H915V350" class="line"/><text x="1000" y="321" text-anchor="middle" class="label">OIDC HTTPS</text>
 <rect x="1140" y="350" width="330" height="105" rx="12" class="audit"/>
-<text x="1305" y="384" text-anchor="middle" class="node">Jaeger 2.23.0</text><text x="1305" y="409" text-anchor="middle" class="detail">OTLP · распределённые трассировки</text><text x="1305" y="432" text-anchor="middle" class="detail">Query UI — только администраторам</text>
-<path d="M670 470H1140" class="trace"/><text x="905" y="457" text-anchor="middle" class="label">OTLP · внутренний маршрут</text>
+<text x="1305" y="384" text-anchor="middle" class="node">Jaeger 2.23.0</text><text x="1305" y="409" text-anchor="middle" class="detail">OTLP HTTPS · трассы в памяти</text><text x="1305" y="432" text-anchor="middle" class="detail">Query UI — только администраторам</text>
+<path d="M670 470H1105V420H1140" class="trace"/><text x="905" y="457" text-anchor="middle" class="label">OTLP HTTPS · внутренний маршрут</text>
 <text x="1150" y="496" class="small">Не является Independent Audit</text>
 <text x="1150" y="516" class="small">Не блокирует бизнес-операции</text>
 <rect x="760" y="500" width="310" height="72" rx="12" class="box"/>
@@ -52,13 +52,13 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <rect x="550" y="730" width="300" height="125" rx="12" class="data"/>
 <text x="700" y="766" text-anchor="middle" class="node">PgBouncer 1.26.2</text><text x="700" y="793" text-anchor="middle" class="detail">Session pooling</text><text x="700" y="818" text-anchor="middle" class="detail">TLS inbound / outbound</text>
 <rect x="1010" y="730" width="440" height="125" rx="12" class="infra"/>
-<text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL 18.7 · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">БД сервисов по модели Б3 · Central Owner DB</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB</text>
+<text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL 18.7 · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">Б3 · Central Owner DB · Owner Business</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB</text>
 <path d="M420 792H550" class="dbline"/><text x="485" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M850 792H1010" class="dbline"/><text x="930" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M915 455V650H1230V730" class="dbline"/><text x="1080" y="642" text-anchor="middle" class="label">Keycloak → собственная БД · прямой TLS</text>
 
 <rect x="90" y="875" width="700" height="38" rx="8" fill="#fff7ed" stroke="#d39a50"/>
-<text x="440" y="900" text-anchor="middle" class="detail">Provisioner / Migrator → PostgreSQL: отдельный ограниченный маршрут и отдельные роли</text>
+<text x="440" y="900" text-anchor="middle" class="detail">Provisioner / Migrator → PostgreSQL: прямой TLS, отдельные роли</text>
 <path d="M790 894H1230V855" class="admin"/>
 
 <rect x="1010" y="875" width="440" height="38" rx="8" fill="#fff" stroke="#d39a50"/>
@@ -71,7 +71,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <rect x="590" y="1010" width="390" height="70" rx="10" class="box"/>
 <text x="785" y="1038" text-anchor="middle" class="node">Migration / Provisioning jobs</text><text x="785" y="1060" text-anchor="middle" class="detail">Одноразовые процессы · не Runtime</text>
 <rect x="1060" y="1010" width="430" height="70" rx="10" class="infra"/>
-<text x="1275" y="1038" text-anchor="middle" class="node">Отдельный POSIX repository volume</text><text x="1275" y="1060" text-anchor="middle" class="detail">Full backup + WAL · PITR · отдельно от PGDATA</text>
+<text x="1275" y="1038" text-anchor="middle" class="node">Отдельный POSIX repository volume</text><text x="1275" y="1060" text-anchor="middle" class="detail">7 full backup + WAL · отдельно от PGDATA</text>
 <path d="M1230 913V940H1275V1010" class="admin"/>
 <text x="55" y="1138" class="small">Схема логическая: не задаёт количество Docker-сетей, конкретные адреса, порты контейнеров или firewall rules. Внешние порты: 443 Caddy и 22 SSH по allowlist.</text>
 </svg>
