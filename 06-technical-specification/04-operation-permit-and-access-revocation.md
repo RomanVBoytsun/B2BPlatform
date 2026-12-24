@@ -129,3 +129,6 @@ Access Management Service фиксирует конечное состояние
 - [ADR-133 — межсервисные контракты](../project-management/06-decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md)
 - [изоляция Б3 и связь permit с доступом к данным — архитектура](../03-architecture/security-architecture.md)
 - [06.3 — provisioning и каталог размещений](03-tenant-database-provisioning-and-catalog.md)
+## AP-02 — ограничение периода Participation
+
+PT-01–PT-08: при регистрации нового permit Access Management авторитетно проверяет период Participation Исполнителя и состояние Grant. Закрытие периода и регистрация permit имеют единую границу сериализации. До подтверждения устойчивого закрытия нельзя фиксировать TERMINATED; неизвестность требует сверки. Отдельные Grant отзываются после закрытия допуска, с drain и ACK. Проверки: конкурентное закрытие/permit, Grant ещё ACTIVE после закрытия, недоступный аудит, входящая связь, PENDING другого периода, повторное присоединение, поздние события и восстановление. Реализация и испытания OPEN.
