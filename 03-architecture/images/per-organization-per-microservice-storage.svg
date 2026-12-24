@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1050" viewBox="0 0 1600 1050" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1250" viewBox="0 0 1600 1250" role="img" aria-labelledby="title desc">
 <title id="title">Хранилища B2BPlatform по модели Б3</title>
 <desc id="desc">Each tenant organization has a separate database for each microservice. Internal modules of a microservice share that service database. Owner business data is separate from central administrative data. Audit and Keycloak stores are independent.</desc>
 <defs><style>text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:30px;font-weight:700}.sub{font-size:18px;fill:#526174}.group{font-size:22px;font-weight:700}.name{font-size:18px;font-weight:700}.desc{font-size:14px;fill:#526174}.tag{font-size:15px;font-weight:700}</style></defs>
-<rect width="1600" height="1050" fill="#f8fafc"/>
+<rect width="1600" height="1250" fill="#f8fafc"/>
 <text x="55" y="58" class="h">B2BPlatform — модель хранения Б3</text>
 <text x="55" y="90" class="sub">Отдельная БД для каждой пары «организация × микросервис»</text>
 <rect x="55" y="125" width="1490" height="430" rx="20" fill="#eff6ff" stroke="#7aa7e8" stroke-width="2"/>
@@ -18,4 +18,4 @@
 <text x="90" y="956" class="desc">• Внутренние модули одного сервиса могут совместно использовать его БД.</text>
 <text x="820" y="930" class="desc">• БД могут находиться в одном PostgreSQL cluster/instance, если права разделены.</text>
 <text x="820" y="956" class="desc">• Число экземпляров, кластеров, RPO/RTO и retention определяются отдельно.</text>
-</svg>
+<rect x="55" y="1060" width="1490" height="160" rx="20" fill="#eff6ff" stroke="#7aa7e8"/><text x="85" y="1095" class="group">Авторитетные области вне хозяйственных Б3 — существующий кластер</text><rect x="85" y="1115" width="450" height="75" rx="10" fill="#fff" stroke="#2563eb"/><text x="310" y="1145" text-anchor="middle" class="name">Workforce Global DB</text><text x="310" y="1170" text-anchor="middle" class="desc">Глобальная идентичность</text><rect x="565" y="1115" width="450" height="75" rx="10" fill="#fff" stroke="#2563eb"/><text x="790" y="1145" text-anchor="middle" class="name">Access Management Authority DB</text><text x="790" y="1170" text-anchor="middle" class="desc">Допуск, Grant, permit</text><rect x="1045" y="1115" width="450" height="75" rx="10" fill="#fff" stroke="#2563eb"/><text x="1270" y="1145" text-anchor="middle" class="name">Recovery Control DB</text><text x="1270" y="1170" text-anchor="middle" class="desc">Поколение и барьер</text></svg>
