@@ -89,6 +89,7 @@
     ],
     "proposal": [
       "counterparty-z02-candidate-proposal.sql",
+      "z02-b02-activation-proposal.sql",
       "z02-coordination-proposal.sql",
       "z02-initial-assignment-proposal.sql",
       "z02-invitation-proposal.sql"
