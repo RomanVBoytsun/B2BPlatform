@@ -259,3 +259,33 @@ sequenceDiagram
 ```
 
 Порядок ACK и release может различаться. Схема не вводит распределённую транзакцию и не разрешает автоматическое закрытие permit по TTL. Независимые пары не затрагиваются.
+
+## Сверка OpenAPI 6.2.3.5
+
+18 операций сохранены. В OpenAPI исправлено увеличение access_version только при окончательном REVOKED и добавлен обязательный expectedAccessVersion в OperationPermitRequest согласно 06.04/ADR-131. Повтор acquire не возобновляет RELEASED permit. Технический release ранее допущенной операции не зависит от сохранения пользовательских прав, но требует проверенной идентичности сервиса-владельца. ACK первоначальной выдачи не заменяет ACK отзыва. Проверить DTO, DDL, события, ACM/OP-тесты и все вызывающие сервисы на совместимость нового обязательного поля. Отдельно проверить машинное представление первоначального назначения администратора ADR-148; новый endpoint не вводится.
+
+```mermaid
+sequenceDiagram
+    participant S as Предметный сервис
+    participant A as Access Management
+    participant E as Исполнитель
+    participant I as Independent Audit
+    S->>A: acquire(operationId, expectedAccessVersion=v)
+    A->>A: ACTIVE и версия v, атомарная запись permit
+    A-->>S: Permit
+    E->>A: beginClientGrantRevocation
+    A->>A: REVOKING, версия v
+    par Новая операция
+        S->>A: acquire с новым operationId
+        A-->>S: Отказ
+    and Ранее допущенная операция
+        S->>S: Завершение операции и передачи ответа
+        S->>A: release исходного operationId
+    and Аудит отзыва
+        A->>I: Доставка обязательного факта
+        I-->>A: Устойчивый ACK
+    end
+    A->>A: При нуле permit и ACK, REVOKED и v+1
+```
+
+При неизвестном исходе вместо release выполняется reconciliation с доказательством завершения или безопасной отмены. TTL не закрывает permit. Схема логическая; тесты не исполнены.
