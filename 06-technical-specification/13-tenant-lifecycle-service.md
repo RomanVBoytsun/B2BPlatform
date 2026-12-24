@@ -256,7 +256,7 @@ sequenceDiagram
 
 Основания FR-021–026, ADR-148/127/131/132/138, [06.36](36-client-onboarding-invitations.md), [06.15 Access Management](15-access-management-service.md). Не менять владельцев или состав сервисов.
 
-![Барьеры готовности](../03-architecture/images/z02-tenant-readiness.svg)
+![Барьеры готовности](https://github.com/RomanVBoytsun/B2BPlatform/blob/cfc9fa0c108690ed467a83a818a7180da180c7f6/03-architecture/images/z02-tenant-readiness.svg)
 
 ### Независимые барьеры
 
