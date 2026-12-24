@@ -42,7 +42,6 @@
 
 ## Связанные материалы
 
-- [T-05. Миграции структуры БД](../10-architecture-work/13-t05-database-schema-migrations.md)
 - [ADR-134. Единый релиз микросервиса при миграции его БД](ADR-134-single-microservice-release-after-database-migrations.md)
 - [ADR-136. Разделение ролей PostgreSQL](ADR-136-postgresql-roles-for-prototype.md)
 - [ADR-135. PgBouncer как пулер подключений PostgreSQL](ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)
