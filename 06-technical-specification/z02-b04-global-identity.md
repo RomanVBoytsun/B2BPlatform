@@ -18,3 +18,6 @@ Canonical Person proof/duplicate resolution process, physical placement approval
 
 ## Verification NOT RUN
 B04-T01 concurrent same Person across tenants; T02 BLOCKED; T03 terminal history/new grounds; T04 ambiguous identity; T05 lost create response; T06 late external creation; T07 duplicate issuer/subject; T08 concurrent User affiliation; T09 termination and stale session; T10 external block; T11 global outage; T12 stale restore. AC-09/14 and WFL-05–09. No normative ADR/DDL/OpenAPI change.
+
+## Customer agreement — 2026-12-24
+Customer stated «все согласовано» following B04, including proposed dedicated global Workforce partition and slots. Approach agreed; canonical identity proof, Keycloak reconciliation, migration and technical evidence remain OPEN. No normative amendment.
