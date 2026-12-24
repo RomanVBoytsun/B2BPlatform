@@ -73,7 +73,7 @@
 - PostgreSQL-роли разделены: Cluster Admin, Provisioner, Service Owner (NOLOGIN), Service Migrator, Service Runtime и Backup Agent.
 - Runtime-роли не выполняют DDL. Миграции запускаются отдельным Migration Bundle и ролью Service Migrator.
 - PgBouncer работает в режиме session pooling. Для подключений через него Npgsql pooling отключён (Pooling=false).
-- Keycloak использует PostgreSQL 18.x. Адаптер keycloak-js имеет собственную версию и не обязан совпадать с версией сервера.
+- Keycloak использует PostgreSQL 18.7 в собственной логической БД согласованного кластера. Адаптер keycloak-js имеет собственную версию и не обязан совпадать с версией сервера.
 - Асинхронная доставка реализуется PostgreSQL Outbox/Inbox и .NET Workers. RabbitMQ и Temporal в прототип не входят.
 - Caddy является внешним Reverse Proxy. Отдельный YARP API Gateway не используется.
 - Jaeger принимает только трассировки по OTLP; структурированные журналы выводятся в stdout/stderr и собираются средствами среды, показатели нагрузки снимаются k6 и доступными локальными средствами PostgreSQL/контейнеров. Отдельный backend метрик и отдельная система централизованных журналов в прототип не вводятся. Jaeger не заменяет Independent Audit Service.
