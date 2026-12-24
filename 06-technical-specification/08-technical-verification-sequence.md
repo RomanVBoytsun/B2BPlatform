@@ -61,7 +61,7 @@
 ## 5. Связанные материалы
 
 - [Архитектурная основа прототипа](../03-architecture/prototype-baseline.md)
-- [Реестр архитектурных задач T-00](../project-management/10-architecture-work/T-00-architecture-preparation-register.md)
+- [Верификация архитектуры и трассировка AT](../03-architecture/architecture-verification.md)
 - [Технические материалы прототипа](README.md)
 
 ## 6. Архитектурные проверки AT-01–AT-21
