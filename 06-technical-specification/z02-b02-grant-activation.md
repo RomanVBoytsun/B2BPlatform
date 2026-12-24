@@ -153,3 +153,33 @@ flowchart TD
  E --> G[Apply change only if timing permitted]
 ```
 Next: specify calendar boundary and scheduled-expiry decision options, inspect Contract owner contracts. B02 OPEN; no runtime tests.
+
+## 6.2.4.3.295 — Temporal eligibility and scheduled completion
+Inspected actual sql/contract-service-draft.sql: app.contract has valid_from DATE NOT NULL, valid_to DATE nullable, actual_termination_date DATE nullable, signed_at TIMESTAMPTZ, contract_version INTEGER and status ON_APPROVAL (not IN_APPROVAL). Signed terms valid_from/valid_to immutable; version increments on update. No expiry instant or zone binding in this table. customer_organization_id is captured at creation; current identity resolved through Counterparty. Do not use captured ID as current authority.
+Proposed boundary E = first instant of next local calendar date after valid_to in platform business zone, with explicit policy for skipped/ambiguous midnight and skipped dates, pinned zone rules and configuration revision. NULL valid_to means no scheduled boundary. Do not add 24 hours to an instant. Do not infer valid_from as an additional FR-026 predicate. Conservative P02 check: SIGNED and no known effective expiry, authoritative pair match; unknown zone/rules/time denies. This is proposed reconciliation, not a normative change.
+PostgreSQL now()/transaction_timestamp() is fixed at transaction start; statement_timestamp() fixed at statement start; clock_timestamp() samples actual wall clock but cannot guarantee commit before E. Even a bounded clock error alone is insufficient: require proven bound on remaining time through durable commit, or a different explicitly approved linearization protocol. No such bound established; finite witness activation crossing an unprotected deadline remains blocked. Holds cannot extend E. Early completion/backdating remains separate.
+| Case | Expected design result |
+|---|---|
+| Before E, SIGNED | Candidate only, protection still required |
+| At/after E, stale SIGNED | Deny new activation |
+| NULL valid_to | No scheduled deadline; other loss modes remain |
+| DST gap/overlap or skipped date | Explicit deterministic policy required; unknown denies |
+| Zone configuration changed | No silent reinterpretation; policy/version reconciliation required |
+| Clock rollback or uncertain synchronization | Block until trustworthy time established |
+| Transaction stalls across E | No claim of safety from precommit clock check |
+| Scheduler replay | Idempotent completion; existing Grant not revoked solely by expiry |
+These are design vectors, not executed tests or new normative AC IDs.
+```mermaid
+flowchart TD
+ A[Contract row and current pair] --> B{SIGNED?}
+ B -->|No| N[Block]
+ B -->|Yes| C{Finite valid_to?}
+ C -->|No| D[Other protection checks]
+ C -->|Yes| E[Resolve calendar boundary]
+ E --> F{Time and rules known?}
+ F -->|No| N
+ F -->|Yes| G{Before boundary and commit protection proven?}
+ G -->|No| N
+ G -->|Yes| D
+```
+Next 6.2.4.3.296: owner contract and calendar configuration reconciliation, decide deadline protection feasibility and witness replacement. No DDL/API/event changes or runtime tests. B02 OPEN.
