@@ -2,7 +2,7 @@
 
 ADR-148, FR-029, 06.36 sections 171–178, B01/B04/B06. No new mail subsystem or settings catalog.
 
-![Lifecycle](../03-architecture/images/z02-b07-invitation-lifecycle.svg)
+![Lifecycle](images/z02-b07-invitation-lifecycle.svg)
 
 ## Clock and delivery
 Use the agreed sent_at as first confirmed transport acceptance of the exact immutable message, not preparation or inbox arrival. Transport must supply trustworthy acceptance instant and stable message correlation; unknown stays nonaccepting until reconciled. If unavailable, revoke old generation through fence before new issue; no blind second live link. Snapshot configured positive calendar-day duration and IANA business zone at preparation; default 3. Compute local sent datetime plus N calendar days; nonexistent target local time shift forward by DST gap, ambiguous target choose earlier instant. Persist sent_at, zone, duration, resolved expires_at UTC and timezone rules version; never recompute on retry or setting change. Example America/New_York 2026-03-07 12:00 to March 10 12:00 = 71h; Oct 31 12:00 to Nov 3 12:00 = 73h. Examples only, not platform zone selection. At authoritative acceptance check now < expires_at using trusted server clock after acquiring locks; define this check as admission linearization point for successful local transaction, not client timestamp or transaction start. Clock uncertainty fails closed; exact clock tolerance remains open.
