@@ -286,3 +286,6 @@ Z02-CTR-01 OpenAPI validation/ref resolution; 02 old/new PATCH compatibility; 03
 
 ## 6.2.4.3.233–239 — Z02-B03 Tenant Activation Ordering
 B02 approach agreement recorded 24.12.2026. [B03 proposal](z02-b03-tenant-activation.md), [SVG](../03-architecture/images/z02-b03-tenant-activation.svg). First CLIENT: CREATING + READY → Grant ACTIVE → Tenant ACTIVE; no protected access before both. Requires approval of temporary nonusable grant, abandonment and concurrent loss semantics. B03 OPEN, tests NOT RUN. Proposals 3/8 (37.5%), approaches agreed 2/8 (25%), technical closure 0/9. ADR and normative machine contracts unchanged.
+
+## 6.2.4.3.240–246 — Z02-B04 Global Account Uniqueness
+B03 approach agreed 24.12.2026. [B04 proposal](z02-b04-global-identity.md), [SVG](../03-architecture/images/z02-b04-global-identity.svg). Global Workforce authority and durable slots proposed, B3 personnel data remains local. Placement, identity proof and Keycloak reconciliation require approval/evidence. Proposals 4/8 (50%), agreed approaches 3/8 (37.5%), technical closure 0/9. Tests NOT RUN; normative contracts unchanged.
