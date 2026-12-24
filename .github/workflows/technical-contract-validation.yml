@@ -323,3 +323,6 @@ jobs:
 
       - name: Verify Z02 local barrier and evidence controls (model only)
         run: python3 09-testing-and-acceptance/scripts/z02-evidence-controls.py -v
+
+      - name: Verify Z02 offline integration readiness gate
+        run: python3 09-testing-and-acceptance/scripts/z02-readiness-gate.py -v
