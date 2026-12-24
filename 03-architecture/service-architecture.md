@@ -280,3 +280,36 @@ sequenceDiagram
 ```
 
 AP-02: архитектурный проход завершён (AGREED). Контракты и реализация OPEN; испытания NOT RUN.
+
+## Активация Participation (RA-03)
+
+Согласовано 24.12.2026. FR-020, ADR-132; применяется Eligibility Authority.
+
+- PA-01: Participation владеет предметным состоянием участия.
+- PA-02: до обязательного ACK функции Пользователя закрыты.
+- PA-03: открытие допуска и управляемые ограничения сериализуются.
+- PA-04: прекращение договора исключает последующее открытие допуска по этому договору.
+- PA-05: поздний ACK не восстанавливает прекращённое основание.
+- PA-06: неизвестность обязательного условия запрещает открытие допуска.
+- PA-07: повторная активация не создаёт дополнительного периода участия.
+
+```mermaid
+sequenceDiagram
+ participant P as Participation
+ participant A as Independent Audit
+ participant E as Eligibility Authority
+ P->>A: Request audit confirmation
+ A-->>P: ACK
+ par Activation
+ P->>E: Authoritative admission decision
+ and Termination
+ P->>E: Close eligibility
+ end
+ alt Restriction first
+ E-->>P: Denied
+ else Activation eligible
+ E-->>P: Activation decision
+ end
+```
+
+Решение о допустимости активации не является само по себе разрешением пользовательских операций. Согласованность предметного ACTIVE, типа тенанта и авторитетного открытия допуска требует уточнения до закрытия RA-03. Реализация OPEN; испытания NOT RUN.
