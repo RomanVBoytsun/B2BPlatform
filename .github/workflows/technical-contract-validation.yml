@@ -300,3 +300,11 @@ jobs:
 
           print(f"Executed shared infrastructure v1.0.2 and {len(service_ddls)} service DDL drafts.")
           PY
+
+      - name: Execute isolated Z02 proposal DDL and verify rollback
+        env:
+          PGHOST: localhost
+          PGPORT: 5432
+          PGUSER: postgres
+          PGPASSWORD: postgres
+        run: python3 09-testing-and-acceptance/scripts/test-z02-proposal-ddl.py
