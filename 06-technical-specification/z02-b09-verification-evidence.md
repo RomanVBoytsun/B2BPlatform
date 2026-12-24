@@ -111,3 +111,19 @@ sequenceDiagram
  O->>O: Assert one live row
 ```
 Next: 6.2.4.3.280 — implement concurrency harness and verify corrected constraint run. Freeze NOT READY; blockers 0/9.
+
+## 6.2.4.3.280 — Concurrency harness implementation and constraint retest
+[Run 1644](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51592094979/job/159459707997): SQL-01/02 PASS; D06 closed. SQL-03 deletion rejected by RestrictViolation, expected SQLSTATE corrected from 23503 to 23001 in 910dc79; D07 retest required. SQL-04–12 not run. Baseline/static PASS.
+Concurrency harness 8bcf648 and workflow 4e2371e implement CC-01–06 with three independent sessions, observed blocker PID, bounded polling and statement timeout, exact unique constraint diagnostics, final row identity and disposable database cleanup. CC-06 checks row locking only. Workflow runs concurrency after successful preceding steps; results pending. No normative DDL changes or cross-service proof.
+
+```mermaid
+flowchart TD
+ A[Committed disposable fixtures] --> B[Session A holds mutation]
+ B --> C[Session B competing operation]
+ C --> D{Observer sees A blocking B?}
+ D -->|No or timeout| F[FAIL]
+ D -->|Yes| E[Commit or rollback A]
+ E --> G[Assert B result and final row identity]
+ G --> H[Cleanup]
+```
+Next: 6.2.4.3.281 — constraint and concurrency execution evidence. Freeze NOT READY; technical closure 0/9.
