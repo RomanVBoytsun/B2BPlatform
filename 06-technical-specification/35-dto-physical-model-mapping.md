@@ -1,14 +1,16 @@
 # 06.35. Матрица соответствия DTO и физической модели PostgreSQL
 
+[← К техническому заданию](README.md)
+
 - **Статус:** нормативная cross-reference к активным сервисным DDL drafts раздела 06.
 - **Назначение:** связать DTO/API-контракты с таблицами и физическими колонками, не дублируя OpenAPI и SQL.
 - **Граница:** документ описывает проектируемую физическую модель. Он не утверждает, что EF Core migrations или код уже реализованы.
 
 ## 1. Правила трассировки
 
-1. HTTP request/response DTO и их поля определяются соответствующими OpenAPI 3.1 schema; список всех 105 операций приведён в [06.31](31-fr-technical-traceability-matrix.md).
+1. HTTP request/response DTO и их поля определяются соответствующими OpenAPI 3.1 schema; список операций приведён в [06.31](31-fr-technical-traceability-matrix.md).
 2. Физическая колонка, SQL-тип, NULL/NOT NULL, DEFAULT, PK/FK/UNIQUE/CHECK и индексы определяются только активным DDL соответствующего сервиса из каталога ниже.
-3. Поле DTO, отсутствующее в DDL, является вычисляемым, проекционным, серверным или принадлежащим другому сервису. Оно не добавляется в таблицу без изменения владельца/контракта и согласованного ADR.
+3. Поле DTO, отсутствующее в DDL, требует явной классификации: вычисляемое, проекционное, серверное, принадлежащее другому сервису либо дефект покрытия. Оно не добавляется в таблицу без изменения владельца/контракта и согласованного ADR.
 4. Имена JSON camelCase отображаются в SQL snake_case по точному преобразованию, если таблица/сервис не указывает специальное отображение. JSON payload и snapshot поля могут храниться в JSONB и не раскладываются на колонки без прямого требования.
 5. Межсервисные идентификаторы хранятся как значения/ссылки без межбазовых FK. Каждый сервис изменяет только собственные таблицы.
 6. При расхождении OpenAPI и DDL это дефект документации: исправляются оба артефакта в одном изменении; нельзя самостоятельно добавлять колонку в реализации.
@@ -783,3 +785,19 @@ A-03: conclusionDate → contract.conclusion_date (DATE nullable до подпи
 **A-04.** Сценарий создания (creation_mode) назначается сервером неизменяемо: NEW (новый договор) либо CONCLUDED (ранее заключённый вне платформы). Обе команды создают только DRAFT. Единая команда markContractSigned с contract.mark_signed и scope владельца допускает DRAFT → SIGNED только для CONCLUDED, APPROVED → SIGNED только для NEW. При наличии предварительно указанных внешних номеров обязательны атомарная проверка и резервирование всех юридических ключей в авторитетной БД Document Registry до SIGNED; при конфликте или недоступности до подтверждения резервирования исходное состояние сохраняется. Отсутствие номера допустимо, явное «б/н» входит в ключ. Предварительный список proposedExternalNumbers (proposed_external_numbers JSONB: externalNumber, source, externalNumberDate) изменяется владельцем с contract.update + document.register до SIGNED; при создании contract.create + document.register. После согласования изменение предварительных номеров/даты/внутреннего номера не сбрасывает решения. Фиксация выполняется владельцем с contract.mark_signed (и document.register при наличии списка). Авторитетный резерв принадлежит Document Registry; Contract хранит долговечную операцию фиксации; прямого межбазового доступа нет.
 
 A-04: creationMode → contract.creation_mode (неизменяемо); proposedExternalNumbers → contract.proposed_external_numbers; operationId → contract_signing_operation.operation_id / legal_number_reservation.operation_id, contractVersion → contract_version, conclusionDate → conclusion_date; Registry request payload → request_payload; outcome → state; резервные ключи → external_legal_number.reservation_id. Полный перечень в 06.17/06.18. API reserveContractLegalNumbers и settleContractLegalNumbers только serviceAuth.
+
+## Сверка 6.2.4 — порядок и исходный реестр
+
+Инвентаризация: 12 сервисных OpenAPI, 106 HTTP-операций (поля DTO operationId не учитываются), 40 файлов JSON Schema событий, включая общий envelope. JSON Schema событий не заменяют HTTP DTO. Активность SQL определяется каталогом DDL, а не наличием файла в Git.
+
+| Пакет | Проверяемая область | Статус |
+|---|---|---|
+| 1 | Organization, Participation, Tenant: идентификаторы, версии, nullable и даты | Ожидает |
+| 2 | Workforce, Access: членство, Account, permit, версии | Ожидает |
+| 3 | Counterparty: контакты и ADR-148 | Ожидает |
+| 4 | Contract, Registry: ADR-145–147, reserve и settlement | Ожидает |
+| 5 | Workflow, Workspace: ревизии, назначения, проекции | Ожидает |
+| 6 | Communication, Audit: основания, доставка, категории | Ожидает |
+| 7 | Общий envelope, межсервисные идентификаторы и итоговая трассировка | Ожидает |
+
+Критерии: required и nullable проверяются независимо; ограничения формата, enum, диапазона, уникальности и scope сопоставляются с FR/ADR, DTO и активным SQL. Поля запросов, ответов, событий и физические колонки не обязаны совпадать один к одному. Строки REFERENCES и AND в старых таблицах ниже по смыслу являются продолжениями SQL-ограничений, а не колонками; требуется исправить их представление при сверке соответствующего сервиса. Проверка CI не заменяет выполнение DDL и тестов.
