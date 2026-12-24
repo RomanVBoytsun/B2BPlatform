@@ -31,4 +31,3 @@
 - [ADR-021. Отдельный хозяйственный контур Владельца](ADR-021-owner-business-contour.md)
 - [ADR-123. Единый Workflow & Approval Service](ADR-123-workflow-and-approval-single-service.md)
 - [ADR-124. Единый Communication Service](ADR-124-communication-single-service.md)
-- [Гибридная микросервисная архитектура](../10-architecture-work/06-hybrid-microservices-proposal.md)
