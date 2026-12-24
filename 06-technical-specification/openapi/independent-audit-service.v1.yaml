@@ -105,6 +105,16 @@ components:
       type: object
       additionalProperties: false
       required: [eventId, category, actorReference, organizationId, objectType, objectId, occurredAt, operationId, correlationId, result]
+      dependentRequired:
+        phase: [requestDigest]
+        requestDigest: [phase]
+      allOf:
+        - if:
+            properties:
+              category: { const: CLIENT_ACCESS_LIFECYCLE }
+            required: [category]
+          then:
+            required: [phase, requestDigest]
       properties:
         phase: { type: string, enum: [PREPARATION, FINAL_OUTCOME] }
         requestDigest: { type: string, pattern: '^[0-9a-f]{64}$', description: SHA-256 digest of the immutable operation request as defined by the owning service }
@@ -122,6 +132,9 @@ components:
       description: Подтверждение устойчивой записи конкретного события, не подтверждение предметного commit. Получатель сверяет eventId с ожидаемым событием и сохранённым контекстом операции; поздний ACK не возобновляет терминальную операцию.
       type: object
       required: [eventId, accepted, acceptedAt]
+      dependentRequired:
+        phase: [requestDigest, operationId, producerServiceId, objectId]
+        requestDigest: [phase]
       properties:
         phase: { type: string, enum: [PREPARATION, FINAL_OUTCOME] }
         requestDigest: { type: string, pattern: '^[0-9a-f]{64}$', description: SHA-256 digest of the immutable operation request as defined by the owning service }
