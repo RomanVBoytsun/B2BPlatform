@@ -90,7 +90,7 @@ Participation & Accession координирует подтверждение в
 
 ### Прекращение участия
 
-1. Participation & Accession фиксирует прекращение ACTIVE периода и публикует `participation.terminated.v1` с `previousState=ACTIVE`.
+1. Participation & Accession сначала обеспечивает устойчивое закрытие допуска периода по PA-09/PT-01, затем фиксирует прекращение ACTIVE периода и публикует `participation.terminated.v1` с `previousState=ACTIVE`.
 2. Новые исходящие выдачи и новые permit от имени организации, утратившей роль Пользователя, запрещаются сразу после фиксации прекращения.
 3. Access Management отзывает все ClientGrant, предоставленные этой организацией как Исполнителем. Каждый такой Grant проходит протокол отзыва из [архитектуры безопасности](security-architecture.md).
 4. ClientGrant, полученные этой организацией как Клиентом от других Исполнителей, сохраняются. Отзыв исходящих связей не затрагивает независимые отношения других организаций.
@@ -312,4 +312,36 @@ sequenceDiagram
  end
 ```
 
-Решение о допустимости активации не является само по себе разрешением пользовательских операций. Согласованность предметного ACTIVE, типа тенанта и авторитетного открытия допуска требует уточнения до закрытия RA-03. Реализация OPEN; испытания NOT RUN.
+
+Согласовано 24.12.2026: открытие последним, закрытие первым.
+- PA-08: расширение допуска выполняется последним, после подтверждения обязательных предметных состояний.
+- PA-09: ограничение выполняется до прекращения основания либо атомарно с ним.
+- PA-10: промежуточная несогласованность не предоставляет новых прав.
+- PA-11: частичный сбой не затрагивает независимые полученные клиентские доступы.
+- PA-12: повтор завершает недостающие переходы без создания нового периода.
+Предметный ACTIVE и подготовленный тип Пользователь без открытого авторитетного допуска не означают завершённую активацию. Открытие сериализуется с ограничениями и проверяет актуальное поколение периода; поздний ответ не открывает прекращённое основание. Неизвестный исход требует сверки.
+
+```mermaid
+sequenceDiagram
+ participant P as Participation
+ participant A as Independent Audit
+ participant T as Tenant Lifecycle
+ participant E as Eligibility Authority
+ Note over P,E: User admission closed
+ P->>A: Request audit confirmation
+ A-->>P: ACK
+ P->>T: Prepare User type
+ T-->>P: Ready
+ P->>P: Persist ACTIVE
+ P->>E: Open admission if all grounds valid
+ alt Valid grounds and generation
+ E-->>P: Admission open
+ else Restricted or unknown
+ E-->>P: Admission closed
+ end
+ P->>E: Close admission before termination
+ E-->>P: Durable restriction
+ P->>P: Persist TERMINATED
+```
+RA-03: архитектурный проход завершён (AGREED). Реализация OPEN; испытания NOT RUN.
+
