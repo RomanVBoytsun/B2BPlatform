@@ -329,3 +329,6 @@ Access Management сохраняет PENDING_AUDIT и Outbox, не выдаёт 
 
 ## 6.2.4.3.233–239 — B03 activation ordering proposal
 [Decision proposal](z02-b03-tenant-activation.md). First CLIENT only: CREATING + setup READY → Grant ACTIVE → Tenant ACTIVE; protected access requires both lifecycle and authorization gates. Temporary nonusable grant is customer-agreed; current readiness enforcement remains open; no automatic reopening TERMINATED. B02 serialization and B06 recovery remain dependencies. Tests NOT RUN.
+
+
+При первом CLIENT переход Tenant ACTIVE допускается только после авторитетного подтверждения действующего входящего Grant и текущей готовности. При неизвестном результате сохраняется CREATING; повтор сверяет прежний tenant_id. Исторический READY не заменяет актуальные проверки. Сериализация конкурентного отзыва остаётся открытой.

@@ -128,7 +128,7 @@ paths:
       responses:
         '503': { $ref: '#/components/responses/Unavailable' }
         '200':
-          description: Тенант переведён в ACTIVE после подтверждения setup_state READY и наличия основания
+          description: Тенант переведён в ACTIVE после проверки текущей готовности и авторитетного основания; для первого CLIENT требуется ACTIVE входящий Grant. Исторический READY сам по себе недостаточен.
           content:
             application/json:
               schema:

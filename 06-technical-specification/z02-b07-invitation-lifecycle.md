@@ -18,3 +18,6 @@ B07-T01 spring DST; T02 autumn DST; T03 nonexistent local time; T04 ambiguous ti
 
 ## Customer agreement — 2026-12-24
 Customer stated «все согласовано» after B07. Ownership, calendar/DST, delivery and consumption approach agreed. Transport, proof revocation, keys, clock and enforcement remain OPEN.
+
+
+Transport acceptance evidence must bind invitation ID, generation and immutable message correlation to the first confirmed acceptance instant. Conflicting confirmations or missing authoritative time leave issuance closed; retry must not extend expiry. A PREPARED invitation has no confirmed sent_at or expires_at. The isolated SQL sketch enforces that local invariant but is not a production migration.
