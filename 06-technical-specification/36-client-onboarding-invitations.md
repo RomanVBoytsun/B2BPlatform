@@ -1,5 +1,7 @@
 # 06.36. Первоначальное подключение Клиента и приглашения (Z-02)
 
+[← К техническому заданию](README.md)
+
 Источник: [ADR-148](../project-management/06-decision-log/ADR-148-initial-client-administrator-and-invitations.md), [FR-022](../02-functional-requirements/stage-0/03-requirements/FR-022.md), [FR-026](../02-functional-requirements/stage-0/03-requirements/FR-026.md), FR-027/029/030/034.
 
 ## Границы и распределение ответственности
