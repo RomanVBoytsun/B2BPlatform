@@ -304,3 +304,19 @@ B07 approach agreed 24.12.2026. [B08 inventory and machine-readable slices](z02-
 
 ## 6.2.4.3.275 — Z02-B09 Verification Evidence & Design Freeze Readiness
 [Evidence and freeze gate](z02-b09-verification-evidence.md). Baseline CI failure confirmed; proposal YAML 409 description fixed in 6f228a5, retest pending. Baseline/proposal inventory separation proposed; DDL execution skipped. Proposals 8/8, approaches agreed 7/8, technical closure 0/9. Freeze NOT READY. Next: 6.2.4.3.276.
+
+## 6.2.4.3.276 — Z02-B09 CI Contract Inventory Separation & Remediation
+B08 approach and B09 verification model agreed by customer 24.12.2026. [Explicit inventory](contract-inventory.json): 70 baseline and 7 proposal files. Commits 48037da and 09344d0 classify and separately statically validate proposals while retaining baseline checks. Prior run 51591262527 failed; new CI result not yet confirmed. Proposal SQL execution and semantic tests remain open. Scope matches existing top-level globs; .psql bundle outside scope. Approaches 8/8 (100%), technical closure 0/9. Freeze NOT READY.
+
+```mermaid
+flowchart TD
+ A[Explicit inventory] --> B[70 baseline files]
+ A --> C[7 proposal files]
+ A --> X[Unclassified or missing: FAIL]
+ B --> D[Strict baseline validation]
+ C --> E[Proposal static validation]
+ D --> F[Required CI gate]
+ E --> F
+ F --> G[Baseline PostgreSQL execution]
+```
+Next: 6.2.4.3.277 — CI evidence and isolated proposal SQL execution.
