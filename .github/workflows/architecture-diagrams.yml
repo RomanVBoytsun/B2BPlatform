@@ -31,25 +31,7 @@ jobs:
           out = pathlib.Path('diagram-preview')
           for root in roots:
               for p in sorted(root.rglob('*.md')):
-                  for i, m in enumerate(re.finditer(r'^\s*```mermaid\s*\n(.*?)^\s*```\s*
-          printf '%s\n' '{"args":["--no-sandbox","--disable-setuid-sandbox"]}' > "$RUNNER_TEMP/puppeteer.json"
-          failed=0
-          for source in diagram-preview/sources/*.mmd; do
-            name="$(basename "$source" .mmd)"
-            if ! "$RUNNER_TEMP/diagram-tools/node_modules/.bin/mmdc" -p "$RUNNER_TEMP/puppeteer.json" -i "$source" -o "diagram-preview/rendered/$name.svg"; then
-              echo "::error file=$source::Mermaid rendering failed: $name"
-              failed=1
-            fi
-          done
-          exit "$failed"
-      - name: Upload diagrams for visual inspection
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: architecture-diagram-preview
-          path: diagram-preview/
-          if-no-files-found: error
-, p.read_text(), re.M | re.S), 1):
+                  for i, m in enumerate(re.finditer(r'^\s*```mermaid\s*\n(.*?)^\s*```\s*$', p.read_text(), re.M | re.S), 1):
                       name = str(p.with_suffix('')).replace('/', '__')
                       (out / 'sources' / f'{name}-{i:02}.mmd').write_text(m.group(1))
               for p in sorted(root.rglob('*.mmd')):
