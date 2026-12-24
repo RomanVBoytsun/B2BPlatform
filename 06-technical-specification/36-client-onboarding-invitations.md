@@ -292,3 +292,6 @@ B03 approach agreed 24.12.2026. [B04 proposal](z02-b04-global-identity.md), [SVG
 
 ## 6.2.4.3.247–253 — Z02-B05 Audit & Bootstrap History
 B04 approach agreed 24.12.2026. [B05 proposal](z02-b05-audit-bootstrap-history.md), [SVG](../03-architecture/images/z02-b05-audit-bootstrap.svg). Separate preparation ACK and final outcome, atomic historical fact, fail-closed backfill/restore. Proposals 5/8 (62.5%), agreed approaches 4/8 (50%), technical closure 0/9. B05 OPEN; tests NOT RUN; normative contracts unchanged.
+
+## 6.2.4.3.254–260 — Z02-B06 Recovery Consistency
+B05 approach agreed 24.12.2026. [B06 proposal](z02-b06-recovery-consistency.md), [SVG](../03-architecture/images/z02-b06-recovery-consistency.svg). Preserve evidence, isolate restore, reconcile all owners, proposed recovery generation and controlled resume. Irrecoverable ambiguity remains fail-closed. Proposals 6/8 (75%), agreed approaches 5/8 (62.5%), technical closure 0/9. B06 OPEN; tests NOT RUN; normative contracts unchanged.
