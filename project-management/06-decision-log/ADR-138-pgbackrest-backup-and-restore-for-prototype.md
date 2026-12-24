@@ -48,3 +48,6 @@ T-04 устанавливает ежедневное резервировани�
 - [PostgreSQL 18: Continuous Archiving and PITR](https://www.postgresql.org/docs/18/continuous-archiving.html)
 - [pgBackRest: User Guide](https://pgbackrest.org/user-guide.html)
 - [pgBackRest: Releases](https://pgbackrest.org/release.html)
+## Уточнение AP-04 — 24.12.2026 (согласовано)
+
+Recovery Authority — компонент Tenant Lifecycle с выделенной Recovery Control DB в существующем кластере, вне заменяемого набора Б3. БД включается в инвентарь резервирования; восстановленная копия не доказывает актуальность поколения. RC-01–RC-10 и полный барьер восстановления обязательны. При полной потере authority автоматическое открытие запрещено; при неустранимой неопределённости область остаётся закрытой. Второй рабочий кластер и новые гарантии RPO/RTO не вводятся. Реализация fencing и испытания OPEN.
