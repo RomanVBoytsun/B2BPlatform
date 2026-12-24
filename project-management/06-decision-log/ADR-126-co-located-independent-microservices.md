@@ -32,4 +32,3 @@
 - [ADR-123. Workflow & Approval](ADR-123-workflow-and-approval-single-service.md)
 - [ADR-124. Communication](ADR-124-communication-single-service.md)
 - [ADR-125. Общие бизнес-сервисы и Owner Business DB](ADR-125-shared-business-services-separate-owner-business-db.md)
-- [Предложение гибридной микросервисной архитектуры](../10-architecture-work/06-hybrid-microservices-proposal.md)
