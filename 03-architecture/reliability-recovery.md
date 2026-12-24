@@ -96,3 +96,7 @@ sequenceDiagram
 ```
 
 AP-04: архитектурный проход завершён (AGREED). Fencing, durable evidence, enforcement и runbook OPEN; испытания NOT RUN.
+
+## Восстановление Access Management Authority DB (RA-04)
+
+Выборочное восстановление хозяйственных Б3 не откатывает Authority DB. Восстановление самой Authority DB требует полного барьера RC-01–RC-10, сверки EA/PT/ET/PA и ED-01–ED-08. Неизвестность запрещает новый зависимый допуск. БД включается в инвентарь резервирования.
