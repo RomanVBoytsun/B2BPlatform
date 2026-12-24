@@ -58,3 +58,41 @@ sequenceDiagram
 ```
 
 Схема описывает план, включая обязательную очистку при ошибке и отмене, а не выполненный тест.
+
+## Сверка публикаций (24.12.2026)
+
+| Пакет | Baseline | Результат |
+|---|---|---|
+| [xunit.v3](https://feed.nuget.org/packages/xunit.v3/) | 4.0.4 | Подтверждён; зависит от xunit.v3.mtp-v2 |
+| [Microsoft.NET.Test.Sdk](https://www.nuget.org/packages/Microsoft.NET.Test.Sdk) | 18.13.0 | Подтверждён |
+| [Testcontainers](https://www.nuget.org/packages/Testcontainers/) | 4.17.0 | Подтверждён |
+| [k6](https://github.com/grafana/k6/releases) | 2.4.0 | Подтверждён |
+
+Отдельно проверяются xunit.runner.visualstudio 4.0.2, Testcontainers.PostgreSql и Testcontainers.Keycloak 4.17.0, Microsoft.Playwright 1.66.0 и пакеты валидации контрактов. Baseline не изменён.
+
+### TS-09 — выбор test host
+
+Пакет xunit.v3 4.0.4 устанавливает xunit.v3.mtp-v2. Наличие зависимости не доказывает конфликт с VSTest. Проверить фактическую конфигурацию SDK и runner, обнаружение и однократное выполнение тестов, корректный код выхода и отчёт CI. Не включать MTP как второй test host без отдельного решения. Статус открыт до воспроизводимой проверки.
+
+### Последовательность интеграционного теста
+
+```mermaid
+sequenceDiagram
+    participant C as CI / VSTest
+    participant T as Testcontainers
+    participant D as Docker Engine
+    participant S as PostgreSQL / Keycloak
+    C->>T: Инициализация тестовой среды
+    T->>D: Запуск закреплённых образов
+    D->>S: Создание контейнеров
+    T->>S: Readiness checks
+    S-->>T: Готовность
+    T-->>C: Параметры подключения
+    C->>S: Выполнение тестовых сценариев
+    S-->>C: Результаты
+    C->>T: Очистка ресурсов
+    T->>D: Удаление тестовых контейнеров
+    C->>C: Отчёт и код выхода
+````
+
+Очистка обязательна также при исключении и отмене. Диаграмма описывает план, не результат испытания.
