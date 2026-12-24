@@ -102,3 +102,6 @@ flowchart TD
  D -->|No| F[BLOCKED: live verification unavailable]
 ```
 Next 6.2.4.3.287: verify CI and align service implementation prerequisites with development sequence; avoid additional synthetic credit. Technical closure 0/9; freeze NOT READY.
+
+## 6.2.4.3.287 — PostgreSQL terminology and implementation prerequisites
+PostgreSQL 18.7 only for relational service data; SQL denotes language. Acceptance Result Validator (ARV) replaces the ambiguous Acceptance Oracle term in new documentation; historical filenames and CI labels retained. [Run 1662](https://github.com/RomanVBoytsun/B2BPlatform/actions/runs/51594960970/job/159469294075) SUCCESS including offline gate self-tests. Development sequence overlay recorded in ddcc0a44884ed9d1f73bcff9d4f08a3fc732cf45. Stage 8 not authorized by this planning work. Governance dependency: stage 6/7 approval precedes stage 8, while runtime closure needs implemented services. Separate design approval from runtime closure without waiving either; explicit decision required if freeze is a prerequisite to stage 8. Next 6.2.4.3.288: map design-stage exit criteria and runtime-stage evidence obligations against 06.34 and project plan. Technical closure 0/9, freeze NOT READY.
