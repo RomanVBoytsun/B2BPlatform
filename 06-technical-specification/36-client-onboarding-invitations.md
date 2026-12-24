@@ -295,3 +295,6 @@ B04 approach agreed 24.12.2026. [B05 proposal](z02-b05-audit-bootstrap-history.m
 
 ## 6.2.4.3.254–260 — Z02-B06 Recovery Consistency
 B05 approach agreed 24.12.2026. [B06 proposal](z02-b06-recovery-consistency.md), [SVG](../03-architecture/images/z02-b06-recovery-consistency.svg). Preserve evidence, isolate restore, reconcile all owners, proposed recovery generation and controlled resume. Irrecoverable ambiguity remains fail-closed. Proposals 6/8 (75%), agreed approaches 5/8 (62.5%), technical closure 0/9. B06 OPEN; tests NOT RUN; normative contracts unchanged.
+
+## 6.2.4.3.261–267 — Z02-B07 Invitation Lifecycle
+B06 approach agreed 24.12.2026. [B07 proposal](z02-b07-invitation-lifecycle.md), [SVG](../03-architecture/images/z02-b07-invitation-lifecycle.svg). Proposed confirmed transport acceptance clock, local calendar arithmetic with explicit DST policy, Tenant Lifecycle atomic consumption and Workforce restricted proof/delivery. Proof revocation, transport, clock and key policy remain OPEN. Proposals 7/8 (87.5%), agreed approaches 6/8 (75%), technical closure 0/9. Tests NOT RUN; normative contracts unchanged.
