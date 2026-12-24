@@ -1,4 +1,4 @@
-# Z02-B06 — Recovery consistency (proposal, OPEN)
+# Z02-B06 — Recovery consistency (architecture AGREED, implementation OPEN)
 
 ADR-138/136/127/128/131/132/148; 03 reliability-recovery; B01–B05. No new backup technology or numeric RPO/RTO. The approved global Workforce DB is mandatory in the backup inventory.
 
@@ -37,3 +37,41 @@ Customer stated «все согласовано» after B06. Recovery generation
 
 
 Единый барьер восстановления: (1) допуск закрыт; (2) старые writers доказуемо исключены; (3) неопределённые commit сверены; (4) внешнее относительно заменяемого набора поколение устойчиво увеличено; (5) восстановленная область изолирована; (6) аудит сверён; (7) история операций сверена; (8) Outbox/Inbox и эффекты сверены; (9) все затронутые владельцы подтвердили готовность; (10) локальное поколение установлено при закрытом допуске. Затем отдельное явное разрешение связывается с инцидентом, областью, поколением и неизменяемым манифестом доказательств. Только после разрешения допускается эксклюзивное включение новых writers. Любое неизвестное условие оставляет область закрытой. Контрольные модели с неполным набором проверок не являются разрешением.
+
+## AP-04 — согласованная архитектура Recovery Authority
+
+Согласовано 24.12.2026: вариант A. Recovery Authority — внутренний компонент Tenant Lifecycle, выделенная Recovery Control DB существующего PostgreSQL-кластера, вне заменяемого набора Б3. Второй рабочий кластер не вводится.
+
+- RC-01: Tenant Lifecycle владеет Recovery Authority.
+- RC-02: управляющая БД находится вне заменяемого набора Б3.
+- RC-03: поколение нельзя получать из откатываемой копии.
+- RC-04: старые writers доказуемо исключаются до замены БД.
+- RC-05: новые writers допускаются только после полного десятиусловного барьера и явного разрешения.
+- RC-06: восстановление не возвращает отозванные Grant, полномочия, закрытые Participation и использованные приглашения; сверяются EA/PT/ET и авторитетные факты.
+- RC-07: поколение не доказывает полноту истории операций.
+- RC-08: при полной потере authority автоматическое возобновление запрещено.
+- RC-09: неустранимая неопределённость оставляет затронутую область закрытой.
+- RC-10: независимые области продолжают работу только при доказанной изоляции.
+
+При полной потере authority допустимы изолированное восстановление и диагностика; возобновление только при доказательстве актуальности полномочий, исключения старых writers и полноты необходимых фактов. Восстановленная копия сама по себе не доказательство. При невозможности доказательства допуск остаётся закрытым без ограничения по времени. Recovery Control DB включается в инвентарь резервирования, но её копия не является актуальным authority.
+
+```mermaid
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant A as Recovery Authority
+ participant O as Owners
+ T->>A: Close affected admission
+ A->>O: Fence old writers
+ O-->>A: Evidence of exclusion
+ T->>O: Isolated restore and reconcile
+ O-->>A: Owner evidence
+ A->>A: Verify all ten gates and new generation
+ alt Complete evidence and explicit approval
+ A-->>T: Incident-scoped resume authorization
+ T->>O: Enable exclusive new writers
+ else Unknown or incomplete
+ A->>A: Keep admission closed
+ end
+```
+
+AP-04: архитектурная модель AGREED. Fencing, durable evidence, enforcement и runbook OPEN; испытания NOT RUN.
