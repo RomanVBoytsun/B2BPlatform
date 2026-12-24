@@ -30,3 +30,11 @@
 - Синхронные контракты: HTTPS/JSON с OpenAPI 3.1.
 - События: JSON с JSON Schema Draft 2020-12 через PostgreSQL Outbox/Inbox.
 - Для генератора ASP.NET Core явно задаётся OpenAPI 3.1; значение по умолчанию не используется.
+
+## Проверка пакетов (24.12.2026)
+
+- [EF Core 11.0.1](https://www.nuget.org/packages/Microsoft.EntityFrameworkCore/11.0.1) опубликован, целевая платформа .NET 11. Все пакеты Microsoft.EntityFrameworkCore.* закрепляются на одной версии.
+- [Npgsql EF Core 11.0.0](https://www.nuget.org/packages/Npgsql.EntityFrameworkCore.PostgreSQL/11.0.0) опубликован, целевая платформа .NET 11.
+- [Npgsql 11.0.0](https://www.nuget.org/packages/Npgsql/11.0.0) опубликован; целевая платформа .NET 10 допускает использование на .NET 11.
+
+Наличие пакетов и совместимость целевых платформ подтверждены по NuGet. Полный граф зависимостей, restore, сборка, миграции и работа с PostgreSQL/PgBouncer остаются предметом технической верификации. Версии baseline не изменены.
