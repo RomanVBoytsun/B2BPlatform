@@ -133,3 +133,6 @@ PostgreSQL 18.7 — единственная реляционная СУБД п�
 - [Расхождения и кандидаты на обновление](discrepancies.md)
 - [Программа технической верификации T01–T38](verification.md)
 - [ADR-139 — согласование технологического стека](../project-management/06-decision-log/ADR-139-technology-stack-approval.md)
+
+
+Для Workforce отдельные EF Core migration bundles глобальной и кадровой областей используют тот же PostgreSQL 18.7, Npgsql и PgBouncer. Дополнительный технологический продукт не вводится.

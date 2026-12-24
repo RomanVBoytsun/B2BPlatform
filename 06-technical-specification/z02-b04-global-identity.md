@@ -21,3 +21,6 @@ B04-T01 concurrent same Person across tenants; T02 BLOCKED; T03 terminal history
 
 ## Customer agreement — 2026-12-24
 Customer stated «все согласовано» following B04, including proposed dedicated global Workforce partition and slots. Approach agreed; canonical identity proof, Keycloak reconciliation, migration and technical evidence remain OPEN. No normative amendment.
+
+
+Физическое размещение окончательно согласовано: выделенная service-owned БД Workforce в существующем кластере. Условие approval в исходном предложении выполнено; остальные технические вопросы сохраняются.

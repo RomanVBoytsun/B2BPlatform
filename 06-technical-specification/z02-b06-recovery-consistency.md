@@ -31,3 +31,6 @@ B06-T01 restore before bootstrap commit with surviving final audit; T02 lost fin
 
 ## Customer agreement — 2026-12-24
 Customer stated «все согласовано» after B06. Recovery generation and indefinite fail-closed ambiguity approach agreed; authority placement, enforcement and evidence remain OPEN.
+
+
+Глобальная БД Workforce включена в обязательный инвентарь. При выборочном восстановлении источник поколения может находиться в сохранившейся области существующего кластера вне заменяемого набора, только при доказанном fencing. При полной потере authority автоматическое открытие запрещено. Постоянный второй кластер не согласован.
