@@ -124,34 +124,9 @@ flowchart LR
 - [FR-021](../02-functional-requirements/stage-0/03-requirements/FR-021.md), [FR-022](../02-functional-requirements/stage-0/03-requirements/FR-022.md), [FR-023](../02-functional-requirements/stage-0/03-requirements/FR-023.md), [FR-024](../02-functional-requirements/stage-0/03-requirements/FR-024.md), [FR-025](../02-functional-requirements/stage-0/03-requirements/FR-025.md).
 - [ADR-122](../project-management/06-decision-log/ADR-122-tenant-types-and-transitions.md), [ADR-127](../project-management/06-decision-log/ADR-127-database-per-organization-and-microservice.md).
 
-## 9. Последовательность отзыва клиентского доступа
+## 9. Отзыв клиентского доступа
 
-```mermaid
-sequenceDiagram
- actor I as Исполнитель
- participant A as Access Management
- participant S as Предметные сервисы
- participant U as Independent Audit
- I->>A: Инициировать отзыв направленной связи
- A->>A: Сериализовать отзыв и закрыть новые допуски
- S->>A: Запрос нового permit
- A-->>S: Отказ по отзываемой связи
- opt Есть ранее допущенные операции
- S->>S: Безопасно завершить допущенные операции
- S->>A: Освободить permit
- end
- A->>U: Обязательное аудиторское событие
- alt Устойчивый ACK и нет активных permit
- U-->>A: Подтверждение
- A->>A: Зафиксировать Revoked
- A-->>I: Отзыв завершён
- else Подтверждение отсутствует
- A->>A: Сохранить Revoking и ограничения
- A-->>I: Отзыв не завершён
- end
-```
-
-Логическая последовательность по FR-027 и ADR-131/132. Независимые связи не затрагиваются; проверка оставшихся оснований использования тенанта выполняется по FR-023. Схема не задаёт синхронный транспорт аудита.
+Протокол и последовательность отзыва описаны в [архитектуре безопасности](security-architecture.md). Независимые связи сохраняются; оставшиеся основания использования тенанта проверяются по FR-023.
 
 ## 10. Последовательность подготовки тенанта и активации участия
 
