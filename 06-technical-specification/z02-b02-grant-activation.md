@@ -265,3 +265,28 @@ stateDiagram-v2
  COMMITTED --> [*]
 ```
 CI for 2b849454e43d572ae745d0208a522ddb77692884: FR 51598053583, Markdown 51598053494, technical 51598053695 completed success at run level. No new runtime tests or machine contract edits. Next 6.2.4.3.299: pending API projection and migration compatibility matrix, then proposal DDL after approval. B02 OPEN.
+
+## 6.2.4.3.299 — Pending API projection and migration compatibility
+Verified actual access-management-service.v1.yaml operationIds and response contracts. Proposed compatibility matrix (not implemented):
+| Operation | PENDING | NO_EFFECT | COMMITTED |
+|---|---|---|---|
+| grantClientAccess | 202 ClientGrant projection, reserved ID | same-key replay per 06.07, never restart; terminal reporting policy unresolved | same-key replay per 06.07, no duplicate |
+| getClientGrant | 200 PENDING_AUDIT projection | candidate 404 in authorized scope; explicit terminal status channel needed | 200 actual grant |
+| getGrantByPair | 200 pending projection | 404 only if no other current grant/operation and authoritative read | current actual grant, not historical revoked |
+| getGrantHistory | exclude pending attempt | exclude no-effect attempt | actual access periods only |
+| beginClientGrantRevocation | reject pending (candidate 409) | no revocation; candidate 404 | existing revocation rules |
+| acquireOperationPermit | deny | deny | existing ACTIVE and scope checks |
+| getRevocationOperation | no revocation record | no revocation record | existing procedure semantics |
+Do not equate unauthorized, unavailable, or unknown with absence. Existing getClientGrant lacks explicit 503 response; candidate additive response reconciliation required. 404 after accepted pending request is wire-compatible but semantically ambiguous; do not claim full compatibility. Prefer separate authorized operation-status resource with durable terminal result, explicit version/contract approval before introduction. Preserve idempotency response semantics per 06.07; never rewrite stored historical response without agreed policy. Pending DTO grantedAt requiredness/meaning must be reconciled; never fabricate activation time. Counterparty read-only projection must not derive effective access from pending, 403, 503 or ambiguous result. History endpoint does not authorize business data.
+Migration gates: inventory all pending IDs and idempotency references; prove authoritative outcome and mapping, quarantine unresolved; fence old writers; verify reserved ID continuity, same-pair exclusivity, authorized read parity, no permit from pending, no-effect history exclusion, outbox parity; rollback only after compatible mapping and fencing, no deletion of terminal facts. Candidate acceptance vectors AP01–AP08: pending 202/GET identity, pending pair read, cancellation terminal lookup, replay same key, conflicting key payload, history exclusion, permit denial, unavailable vs absence. Not executed.
+```mermaid
+flowchart TD
+ A[Authorized read] --> B{Authoritative state known?}
+ B -->|No| U[Unavailable / reconcile]
+ B -->|Yes| C{Current operation or grant}
+ C -->|Pending| P[PENDING_AUDIT projection]
+ C -->|Committed current grant| G[Actual ClientGrant]
+ C -->|No current record| N[404 in authorized scope]
+ N --> O[Separate operation status candidate]
+```
+CI for 25ab8209cfe41cecd08245a2be53adda8a8d9b0d: technical 51598302587, Markdown 51598302537, FR 51598302693 completed success at run level. No machine contract edits or new runtime tests. Next 6.2.4.3.300: isolated proposal PostgreSQL DDL and local constraint harness, keeping API semantic decisions explicit. B02 OPEN.
