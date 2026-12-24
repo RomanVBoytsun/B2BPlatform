@@ -336,3 +336,13 @@ flowchart LR
  Resolve --> NoEffect
 ```
 Fixture only: grant_fact is not actual ClientGrant; outbox has no event payload; direct writes bypass protocol; no revocation, actual ACK, generation authority or remote predicate protection. Replay checks terminal state only, not request digest. No claim of lost-response transport testing. Next verify CI, harden write boundary and test concurrent atomic protocol. B02 OPEN.
+
+## 6.2.4.3.304 — Write boundary and local generation
+Verified eb635acc32f2105caf9ed5717a6cb03fdb48e025 technical run 51599642143 job 159484963799: static atomic proposal, AT01–05 and rollback PASS. FR 51599642128 and Markdown 51599642153 success.
+Extended atomic proposal with local generation singleton, bound SECURITY DEFINER fixture (fixed search_path, qualified objects), revoked PUBLIC execution of both functions. Non-owner transactional test role receives only schema usage and bound function execution. WB01 direct update and raw function denied; WB02 wrong digest/generation rejected; WB03 bound commit/replay; WB04 stale generation after increment leaves pending/no facts. Existing CI step executes updated tests; new results unverified.
+```mermaid
+flowchart LR
+ Role --> BoundFunction --> GenerationLock --> PairLock --> OperationLock --> Fixture
+ Role -. denied .-> DirectWrite
+```
+Local generation is restored with DB and cannot prove recovery fencing; external authority remains required. Fixture boolean is not real authorization, digest is caller-supplied and not recomputed, event and outcome command binding incomplete, owner bypass remains, no production role migration or concurrent atomic protocol tests. Next: CI, concurrent atomic races and external recovery authority design. B02 OPEN.
