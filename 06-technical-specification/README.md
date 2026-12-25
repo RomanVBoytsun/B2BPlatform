@@ -17,7 +17,6 @@
 
 ## Прежние данные
 
-- [06.01. Общесистемные требования](legacy/06.01-system-requirements.md) (прежние данные)
 - [06.02. Пользовательский интерфейс](legacy/06.02-user-interface.md) (прежние данные)
 - [06.03. Спецификации микросервисов](legacy/06.03-microservice-specifications.md) (прежние данные)
 - [06.04. API и интеграционные контракты](legacy/06.04-api-and-integration-contracts.md) (прежние данные)
