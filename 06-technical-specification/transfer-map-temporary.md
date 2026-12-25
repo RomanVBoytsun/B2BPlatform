@@ -339,3 +339,8 @@ sequenceDiagram
 ## Консолидация 06.04.03
 
  dd6bc37: семь внутренних operationId, пять существующих событий, DTO, четыре UML sequence diagrams и существующая иллюстрация Recovery. AP-04 AGREED, реализация OPEN. OPEN: OWNER enum, Setup READY до первого Grant, 202/FAILED, allowlist, FR/AC, recovery fencing/evidence/enforcement. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.04 Workforce & Identity Link.
+
+
+## Консолидация 06.04.04
+
+0d53f0c: 18 operationId (17 пользовательских, один внутренний), пять событий, DTO и четыре UML sequence diagrams. OPEN: If-Match Position, устойчивый словарь AccountOperation, слоты, nullable employeeId, recovery security, межсервисные проверки и FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.05 Access Management.
