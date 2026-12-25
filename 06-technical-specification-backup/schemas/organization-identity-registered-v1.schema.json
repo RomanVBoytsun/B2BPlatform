@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/organization-identity-registered-v1.schema.json",
+  "title": "OrganizationIdentityRegistered v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "organization.identity-registered.v1"
+        },
+        "producerService": {
+          "const": "organization-service"
+        },
+        "aggregateType": {
+          "const": "Organization"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "organizationId",
+            "subjectType",
+            "countryCode",
+            "registrationKey"
+          ],
+          "properties": {
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "subjectType": {
+              "type": "string",
+              "enum": [
+                "LEGAL_ENTITY",
+                "SOLE_PROPRIETOR"
+              ]
+            },
+            "countryCode": {
+              "const": "RU"
+            },
+            "registrationKey": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

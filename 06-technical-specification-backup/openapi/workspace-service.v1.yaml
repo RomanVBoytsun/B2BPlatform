@@ -1,0 +1,123 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Workspace Service API
+  version: 1.0.0-draft
+  description: Проект API персональной панели и проекции задач; решения по задачам выполняются в Workflow Service.
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/workspace/dashboard:
+    get:
+      operationId: getPersonalDashboard
+      summary: Получить персональную стартовую панель
+      description: Текущий пользователь и организационный контекст определяются сервером. Задачи фильтруются по актуальным назначениям и полномочиям до выдачи сведений и счётчиков. Доступные функции и уведомления Communication могут загружаться UI отдельно; Workspace не владеет уведомлениями. При невозможности обязательной проверки защищённые сведения не выдаются.
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Доступная пользователю панель
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Dashboard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/workspace/tasks:
+    get:
+      operationId: listMyTasks
+      summary: Получить полный список задач текущего пользователя без пагинации в прототипе
+      description: Только собственные актуальные назначения в текущей организации. Фильтр state применяется в разрешённой области. Устаревшая проекция не является основанием доступа. При отсутствии доступных задач возвращается пустой items. При применимости ADR-131 требуется собственный permit до завершения передачи ответа.
+      parameters:
+        - name: state
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Полный набор задач текущего пользователя в разрешённой области; пагинация в прототипе не применяется
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/TaskProjection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /api/v1/workspace/tasks/{taskId}:
+    parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getTaskContext
+      summary: Получить доступный контекст задачи
+      description: Не раскрывает внутренние шаги другой стороны. Workspace проверяет текущее назначение и права до выдачи контекста, включая сохранённую ссылку. При переходе Contract и Workflow повторно проверяют собственный доступ. Связь определяется contractId, не внутренним номером. Просмотр не завершает задачу. При применимости ADR-131 требуется собственный permit.
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Контекст задачи
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TaskProjection' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Dashboard:
+      type: object
+      additionalProperties: false
+      required: [userId, tasks]
+      properties:
+        userId: { type: string, format: uuid, readOnly: true }
+        tasks:
+          type: array
+          items: { $ref: '#/components/schemas/TaskProjection' }
+    TaskProjection:
+      type: object
+      additionalProperties: false
+      required: [taskId, processInstanceId, contractId, state]
+      properties:
+        taskId: { type: string, format: uuid }
+        processInstanceId: { type: string, format: uuid }
+        contractId: { type: string, format: uuid }
+        state: { type: string }
+        title: { type: [string, 'null'] }
+        dueAt: { type: [string, 'null'], format: date-time, description: На этапе 0 не используется для сроков или эскалаций }
+        sourceStepId: { type: string, format: uuid }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Объект отсутствует или недоступен
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }

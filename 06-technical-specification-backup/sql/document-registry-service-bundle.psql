@@ -1,0 +1,5 @@
+-- psql composition/verification bundle for Document Registry DDL draft.
+-- Run from this file's directory context; \ir resolves paths relative to this script.
+\set ON_ERROR_STOP on
+\ir shared-infrastructure-v1.0.2.sql
+\ir document-registry-service-draft.sql

@@ -1,0 +1,382 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Tenant Lifecycle Service API
+  version: 1.0.0-draft
+  description: Закрытый внутренний API. Проект контракта для согласования.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+security:
+  - serviceBearer: []
+paths:
+  /internal/api/v1/tenants:
+    post:
+      operationId: createOrGetTenant
+      summary: Идемпотентно создать или получить тенант организации
+      description: "Только доверенный внутренний сервис. Один tenant на organizationId. Для основания USER требуется подтверждённый подписанный вступивший в силу договор по FR-020; unsigned REGISTERED недостаточен. Конкурентные запросы не создают второй тенант. Существующий TERMINATED не реактивируется автоматически на этапе 0. Основание CLIENT проверяется у авторитетного сервиса. Не активирует участие. Не принимает физические имена БД или connection strings. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      tags: [Tenant]
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TenantCreate'
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Существующий тенант возвращён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '201':
+          description: Тенант создан в состоянии подготовки
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    get:
+      operationId: getTenant
+      description: "При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+      summary: Получить состояние тенанта
+      tags: [Tenant]
+      responses:
+        '200':
+          description: Тенант
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /internal/api/v1/tenants/{tenantId}/initialization:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    post:
+      operationId: initializeTenant
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      summary: Запустить или продолжить первичную настройку
+      description: "Проверяет первого администратора через Workforce и инициирует назначение роли через Access Management. Сотрудник должен принадлежать той же Organization; прямое создание User или RoleAssignment в Tenant Lifecycle запрещено. Первоначальное назначение единственного администратора требует Audit ACK по ADR-148/132; повтор не создаёт второе назначение. Частичная ошибка сохраняет готовые БД. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      tags: [Tenant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TenantInitialization'
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '202':
+          description: Операция принята
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Operation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/ready:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    post:
+      operationId: markTenantReady
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      summary: Подтвердить готовность тенанта
+      description: "Только после успешного provisioning и миграций всех обязательных БД, проверки подключения всех обязательных БД, подтверждения первого администратора Workforce и назначения роли через Access Management с обязательным Audit ACK. Повторно проверяются актуальные основания; READY не означает активацию Participation или выдачу ClientGrant. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      tags: [Tenant]
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Тенант переведён в ACTIVE после проверки текущей готовности и авторитетного основания; для первого CLIENT требуется ACTIVE входящий Grant. Исторический READY сам по себе недостаточен.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/type:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    patch:
+      operationId: changeTenantType
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      summary: Изменить тип тенанта
+      description: "Tenant ID и Organization ID сохраняются. CLIENT → USER только при готовом тенанте и авторитетном ACTIVE Participation после проверки подписания, вступления в силу и ACK; до этого CLIENT и его действующие доступы сохраняются. USER → CLIENT при прекращении участия и наличии действующих полученных клиентских доступов; новые операции по утраченным основаниям запрещаются немедленно. Существующие БД и кадровые данные сохраняются. При отсутствии всех оснований применяется terminateTenant, а не смена типа. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      tags: [Tenant]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [tenantType, expectedVersion]
+              properties:
+                tenantType:
+                  type: string
+                  enum: [CLIENT, USER]
+                expectedVersion:
+                  type: integer
+                  minimum: 1
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Тип изменён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/termination:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    post:
+      operationId: terminateTenant
+      description: "Проверить отсутствие действующего участия и полученных клиентских оснований. Немедленно блокировать вход и новые операции при утрате всех оснований, не ожидая аудита. Сохранить БД, кадровые данные, учётные записи и назначения. DECOMMISSIONED и автоматическая реактивация не входят в этап 0. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      summary: Прекратить тенант при отсутствии всех оснований
+      tags: [Tenant]
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Тенант прекращён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/tenants/{tenantId}/placements:
+    parameters:
+      - $ref: '#/components/parameters/TenantId'
+    get:
+      operationId: getTenantPlacements
+      description: "Только доверенная сервисная идентичность и разрешённые пары organizationId/serviceId. Runtime получает только размещения собственного сервиса; административный доступ проверяется отдельно. Не возвращать секреты, connection strings или версии схемы. Отсутствие READY не разрешает ленивое создание БД или обход каталога. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorId'
+        - $ref: '#/components/parameters/XActorOrganizationId'
+      summary: Получить каталог размещений
+      tags: [Provisioning]
+      responses:
+        '200':
+          description: Размещения сервисных БД
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Placement'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор внутреннего HTTP-запроса по ADR-133.
+      schema: { type: string }
+    XCorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной идентификатор цепочки запросов по ADR-133.
+      schema: { type: string }
+    XCausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: Указывается при наличии причинной команды или события.
+      schema: { type: string }
+    XActorId:
+      name: X-Actor-Id
+      in: header
+      required: false
+      description: Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий.
+      schema: { type: string, format: uuid }
+    XActorOrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      description: Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе пользователя; проверяется получателем.
+      schema: { type: string, format: uuid }
+    TenantId:
+      name: tenantId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string }
+  schemas:
+    TenantCreate:
+      type: object
+      additionalProperties: false
+      required: [organizationId, tenantType, participationBasis]
+      properties:
+        organizationId: { type: string, format: uuid }
+        tenantType: { type: string, enum: [CLIENT, USER] }
+        participationBasis:
+          type: object
+          additionalProperties: false
+          required: [basisType, basisId]
+          properties:
+            basisType: { type: string, enum: [OWNER_PLATFORM, ACCESSION_AGREEMENT, CLIENT_RELATIONSHIP] }
+            basisId: { type: string, format: uuid }
+    TenantInitialization:
+      type: object
+      additionalProperties: false
+      required: [firstAdministratorUserId]
+      properties:
+        firstAdministratorUserId: { type: string, format: uuid }
+    Tenant:
+      type: object
+      additionalProperties: false
+      required: [tenantId, organizationId, tenantType, tenantState, setupState, version]
+      properties:
+        tenantId: { type: string, format: uuid, readOnly: true }
+        organizationId: { type: string, format: uuid, readOnly: true }
+        tenantType: { type: string, enum: [CLIENT, USER] }
+        tenantState: { type: string, enum: [CREATING, ACTIVE, TERMINATED, DECOMMISSIONED] }
+        setupState: { type: string, enum: [NOT_STARTED, IN_PROGRESS, READY] }
+        version: { type: integer, minimum: 1, readOnly: true }
+        createdAt: { type: string, format: date-time, readOnly: true }
+        activatedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        terminatedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+        decommissionedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+    Placement:
+      type: object
+      additionalProperties: false
+      required: [organizationId, serviceId, placementState]
+      properties:
+        organizationId: { type: string, format: uuid }
+        serviceId: { type: string }
+        databaseName: { type: string, readOnly: true }
+        placementState: { type: string, enum: [PROVISIONING, READY, MAINTENANCE, FAILED] }
+        lastOperationId: { type: string, format: uuid, readOnly: true }
+    Operation:
+      type: object
+      required: [operationId, state]
+      properties:
+        operationId: { type: string, format: uuid }
+        state: { type: string, enum: [ACCEPTED, RUNNING, SUCCEEDED, FAILED] }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка запроса
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Тенант не найден
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт состояния или уникальности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }

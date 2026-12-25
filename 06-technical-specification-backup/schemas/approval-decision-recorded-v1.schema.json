@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/approval-decision-recorded-v1.schema.json",
+  "title": "ApprovalDecisionRecorded v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "approval.decision-recorded.v1"
+        },
+        "producerService": {
+          "const": "workflow-approval-service"
+        },
+        "aggregateType": {
+          "const": "ProcessInstance"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "decisionId",
+            "processInstanceId",
+            "contractId",
+            "stepId",
+            "decisionType",
+            "participantUserId",
+            "decidedAt",
+            "approvalRevision"
+          ],
+          "properties": {
+            "decisionId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "processInstanceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contractId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "stepId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "decisionType": {
+              "type": "string",
+              "enum": [
+                "APPROVE",
+                "CONFIRM",
+                "REJECT"
+              ]
+            },
+            "participantUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "comment": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "decidedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "approvalRevision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,300 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Workflow & Approval Service API
+  version: 1.0.0-draft
+  description: "Контракт фиксированного маршрута CONTRACT_PARTY_APPROVAL_V1: параллельное согласование назначенными сотрудниками стороны, затем последовательное утверждение одним назначенным сотрудником; два независимых маршрута Заказчика и Исполнителя."
+security:
+  - bearerAuth: []
+paths:
+  /internal/api/v1/approval-processes:
+    post:
+      operationId: startApprovalProcess
+      summary: Запустить фиксированный процесс по договору
+      description: "Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Только NEW; Workflow выбирает опубликованное неизменяемое определение CONTRACT_PARTY_APPROVAL_V1 v1 и сохраняет его версию в экземпляре. Стороны сверяются с авторитетным договором. Пользовательский конструктор отсутствует. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      security:
+        - serviceBearer: []
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+        - $ref: '#/components/parameters/XActorIdRequired'
+        - $ref: '#/components/parameters/XActorOrganizationIdRequired'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [contractId, approvalRevision, customerOrganizationId, executorOrganizationId]
+              properties:
+                contractId: { type: string, format: uuid }
+                approvalRevision: { type: integer, minimum: 1 }
+                customerOrganizationId: { type: string, format: uuid }
+                executorOrganizationId: { type: string, format: uuid }
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '202':
+          description: Процесс принят
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProcessAccepted' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/approval-processes/{processId}:
+    parameters:
+      - name: processId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getApprovalProcess
+      summary: Получить доступное состояние процесса
+      description: Актуальная проверка членства, полномочий и scope при каждом чтении. Внутренние участники и решения другой стороны не раскрываются. При применимости ADR-131 требуется собственный permit до завершения передачи ответа.
+      responses:
+        '200':
+          description: Состояние процесса без раскрытия внутренних шагов другой стороны
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ProcessSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/approval-processes/{processId}/my-route:
+    parameters:
+      - name: processId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getMyApprovalRoute
+      summary: Получить маршрут только собственной стороны
+      description: Сторона определяется сервером из проверенного контекста. Повторная авторизация обязательна, включая сохранённые ссылки. При применимости ADR-131 требуется собственный permit.
+      responses:
+        '200':
+          description: Маршрут текущей стороны
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [routeId, state, steps]
+                properties:
+                  routeId: { type: string, format: uuid }
+                  state: { type: string }
+                  steps:
+                    type: array
+                    items: { $ref: '#/components/schemas/ApprovalStep' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/approval-processes/{processId}/my-route/participants:
+    parameters:
+      - name: processId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    put:
+      operationId: configureApprovalRouteParticipants
+      summary: Настроить участников собственного маршрута
+      description: "Доступно Администратору или Руководителю собственной стороны с approval.route.configure_participants только до активации маршрута. reviewerUserIds содержит одного или нескольких конкретных сотрудников; approverUserId — одного конкретного сотрудника для последовательного финального шага. Workflow проверяет принадлежность и действующий Employment каждого пользователя через Workforce. Роль без конкретного userId не является назначением. Проверяются актуальное системное членство и полномочия; конкурентные настройки сериализуются с активацией маршрута. Настроенный маршрут может исполняться до настройки второй стороны."
+      x-required-permissions: [approval.route.configure_participants]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reviewerUserIds, approverUserId]
+              properties:
+                reviewerUserIds:
+                  type: array
+                  minItems: 1
+                  uniqueItems: true
+                  items: { type: string, format: uuid }
+                approverUserId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Участники собственного маршрута назначены; параллельные шаги согласования активированы
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApprovalRouteConfigured' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/approval-steps/{stepId}/decisions:
+    parameters:
+      - name: stepId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: submitApprovalDecision
+      summary: Принять решение по активному назначенному шагу
+      description: "Требуется approval.step.decide, актуальное членство и назначение текущего пользователя, активный шаг и актуальная approvalRevision. PARTY_REVIEW допускает CONFIRM или REJECT, PARTY_APPROVAL допускает APPROVE или REJECT. Конкурентные решения сериализуются; повтор того же ключа и тела возвращает исходный результат после проверки доступа. Отказ немедленно закрывает незавершённые шаги обоих маршрутов. Локальное решение не означает окончательного результата договора: итог передаётся Contract только после обязательного Audit ACK по ADR-132. При применимости ADR-131 требуется собственный permit."
+      x-required-permissions: [approval.step.decide]
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [decisionType]
+              properties:
+                decisionType: { type: string, enum: [APPROVE, CONFIRM, REJECT] }
+                comment: { type: [string, 'null'] }
+      responses:
+        '201':
+          description: Локальное решение зафиксировано; окончательный итог договора не подтверждается этим ответом
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ApprovalDecision' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор внутреннего HTTP-запроса по ADR-133.
+      schema: { type: string }
+    XCorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной идентификатор цепочки запросов по ADR-133.
+      schema: { type: string }
+    XCausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: Указывается при наличии причинной команды или события.
+      schema: { type: string }
+    XActorIdRequired:
+      name: X-Actor-Id
+      in: header
+      required: true
+      description: Проверенный внутренний User ID для вызова по инициативе пользователя.
+      schema: { type: string, format: uuid }
+    XActorOrganizationIdRequired:
+      name: X-Organization-Id
+      in: header
+      required: true
+      description: Проверенный организационный scope для вызова по инициативе пользователя.
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string }
+  schemas:
+    ProcessAccepted:
+      type: object
+      required: [processId, state, approvalRevision]
+      properties:
+        processId: { type: string, format: uuid }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
+        state: { type: string, enum: [STARTED, RUNNING] }
+    ProcessSummary:
+      type: object
+      required: [processId, state, contractId, approvalRevision]
+      properties:
+        processId: { type: string, format: uuid }
+        contractId: { type: string, format: uuid }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
+        state: { type: string }
+        ownRouteState: { type: string }
+    ApprovalRouteConfigured:
+      type: object
+      additionalProperties: false
+      required: [routeId, state, reviewStepCount, approverAssigned]
+      properties:
+        routeId: { type: string, format: uuid }
+        state: { type: string, const: ACTIVE }
+        reviewStepCount: { type: integer, minimum: 1 }
+        approverAssigned: { type: boolean, const: true }
+    ApprovalStep:
+      type: object
+      required: [stepId, stepCode, state, sequence, assignedToCurrentUser, allowedDecisionTypes]
+      properties:
+        stepId: { type: string, format: uuid }
+        stepCode: { type: string, enum: [PARTY_REVIEW, PARTY_APPROVAL] }
+        state: { type: string, enum: [PENDING, ACTIVE, CONFIRMED, APPROVED, REJECTED, CANCELLED] }
+        sequence: { type: integer, minimum: 1 }
+        parallelGroup: { type: [string, 'null'] }
+        assignedToCurrentUser: { type: boolean }
+        allowedDecisionTypes:
+          type: array
+          items: { type: string, enum: [CONFIRM, APPROVE, REJECT] }
+    ApprovalDecision:
+      type: object
+      required: [decisionId, stepId, decisionType, decidedAt, approvalRevision]
+      properties:
+        decisionId: { type: string, format: uuid, readOnly: true }
+        stepId: { type: string, format: uuid }
+        approvalRevision: { type: integer, minimum: 1, readOnly: true }
+        decisionType: { type: string, enum: [APPROVE, CONFIRM, REJECT] }
+        comment: { type: [string, 'null'] }
+        decidedAt: { type: string, format: date-time, readOnly: true }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Объект отсутствует или недоступен
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт состояния или повтор решения
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }

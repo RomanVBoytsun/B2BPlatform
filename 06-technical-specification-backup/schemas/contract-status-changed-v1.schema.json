@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/contract-status-changed-v1.schema.json",
+  "title": "ContractStatusChanged v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "contract.status-changed.v1"
+        },
+        "producerService": {
+          "const": "contract-service"
+        },
+        "aggregateType": {
+          "const": "Contract"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contractId",
+            "previousStatus",
+            "currentStatus",
+            "creationMode"
+          ],
+          "properties": {
+            "contractId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "previousStatus": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "ON_APPROVAL",
+                "APPROVED",
+                "SIGNED",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            },
+            "currentStatus": {
+              "type": "string",
+              "enum": [
+                "DRAFT",
+                "ON_APPROVAL",
+                "APPROVED",
+                "SIGNED",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            },
+            "actualTerminationDate": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "date"
+            },
+            "creationMode": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONCLUDED"
+              ]
+            }
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "DRAFT"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "ON_APPROVAL",
+                    "CANCELLED",
+                    "SIGNED"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "ON_APPROVAL"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "APPROVED",
+                    "CANCELLED",
+                    "DRAFT"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "APPROVED"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "SIGNED",
+                    "CANCELLED"
+                  ]
+                }
+              }
+            },
+            {
+              "properties": {
+                "previousStatus": {
+                  "const": "SIGNED"
+                },
+                "currentStatus": {
+                  "enum": [
+                    "COMPLETED"
+                  ]
+                }
+              }
+            }
+          ],
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "creationMode": {
+                    "const": "CONCLUDED"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "previousStatus": {
+                    "enum": [
+                      "DRAFT",
+                      "SIGNED"
+                    ]
+                  },
+                  "currentStatus": {
+                    "enum": [
+                      "SIGNED",
+                      "COMPLETED",
+                      "CANCELLED"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "not": {
+                  "properties": {
+                    "previousStatus": {
+                      "const": "DRAFT"
+                    },
+                    "currentStatus": {
+                      "const": "SIGNED"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

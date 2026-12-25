@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/accession-agreement-registered-v1.schema.json",
+  "title": "accession.agreement-registered.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "accession.agreement-registered.v1"
+        },
+        "producerService": {
+          "const": "participation-accession-service"
+        },
+        "aggregateType": {
+          "const": "AccessionAgreement"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "agreementId",
+            "ownerOrganizationId",
+            "joiningOrganizationId",
+            "effectiveDate",
+            "registeredAt",
+            "joiningCounterpartyId"
+          ],
+          "properties": {
+            "agreementId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "joiningOrganizationId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "effectiveDate": {
+              "type": "string",
+              "format": "date"
+            },
+            "registeredAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "joiningCounterpartyId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

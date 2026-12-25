@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/counterparty-created-v1.schema.json",
+  "title": "counterparty.created.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "counterparty.created.v1"
+        },
+        "producerService": {
+          "const": "counterparty-service"
+        },
+        "aggregateType": {
+          "const": "LocalCounterparty"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "counterpartyId",
+            "ownerOrganizationId"
+          ],
+          "properties": {
+            "counterpartyId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

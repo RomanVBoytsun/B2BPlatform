@@ -1,0 +1,203 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Independent Audit Service API
+  version: 1.0.0-draft
+  description: Закрытый API приёма аудита и ограниченного чтения. Изменение/удаление принятой записи не предусмотрено.
+paths:
+  /internal/api/v1/audit-events:
+    post:
+      operationId: acceptAuditEvent
+      summary: Принять событие от доверенного producer
+      security:
+        - serviceBearer: []
+      parameters:
+        - $ref: '#/components/parameters/XRequestId'
+        - $ref: '#/components/parameters/XCorrelationId'
+        - $ref: '#/components/parameters/XCausationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AuditEventSubmission' }
+      description: Идемпотентность определяется исключительно eventId из тела AuditEventSubmission. Повтор того же eventId с идентичным содержимым возвращает исходное подтверждение; тот же eventId с другим содержимым возвращает 409 Conflict. Отдельный Idempotency-Key не используется. Producer определяется по проверенной service identity, проверяются разрешённость категории и scope. Повтор не допускает подмену producer; секреты и содержимое предметных объектов запрещены. correlationId в теле обязателен и должен в точности совпадать с X-Correlation-Id; при отсутствии или несовпадении возвращается 400 без записи AuditEvent/Inbox.
+      responses:
+        '200':
+          description: Событие устойчиво записано или ранее записано с тем же eventId и содержимым от того же доверенного producer; ответ возвращается только после commit AuditEvent и Inbox. ACK не подтверждает окончательный предметный переход
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AuditReceipt' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/audit-events:
+    get:
+      operationId: queryAuditEvents
+      summary: Поиск аудиторских событий с отдельным разрешением
+      x-required-permissions: [audit.read]
+      description: "Требует audit.read в доверенном платформенном control plane Владельца. Обычные пользователи организаций и их организационные роли не получают доступ к queryAuditEvents. Сервер ограничивает результат явно разрешёнными категориями и объектами; query-параметр organizationId является только фильтром внутри разрешённого scope и не расширяет доступ. Полная разрешённая коллекция без пагинации. Факт чтения фиксируется независимо по ADR-129 до выдачи результата; при невозможности обязательной проверки или фиксации результат не выдаётся."
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: organizationId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - name: objectId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+        - name: from
+          in: query
+          required: false
+          schema: { type: string, format: date-time }
+        - name: to
+          in: query
+          required: false
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Разрешённые записи аудита
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/AuditEvent' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    XRequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор внутреннего HTTP-запроса по ADR-133.
+      schema: { type: string }
+    XCorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной UUID идентификатор цепочки запросов по ADR-133; должен совпадать с correlationId тела AuditEventSubmission.
+      schema: { type: string, format: uuid }
+    XCausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: UUID причинной команды или события; указывается при наличии.
+      schema: { type: string, format: uuid }
+  schemas:
+    AuditEventSubmission:
+      type: object
+      additionalProperties: false
+      required: [eventId, category, actorReference, organizationId, objectType, objectId, occurredAt, operationId, correlationId, result]
+      dependentRequired:
+        phase: [requestDigest]
+        requestDigest: [phase]
+      allOf:
+        - if:
+            properties:
+              category: { const: CLIENT_ACCESS_LIFECYCLE }
+            required: [category]
+          then:
+            required: [phase, requestDigest]
+      properties:
+        phase: { type: string, enum: [PREPARATION, FINAL_OUTCOME] }
+        requestDigest: { type: string, pattern: '^[0-9a-f]{64}$', description: SHA-256 digest of the immutable operation request as defined by the owning service }
+        eventId: { type: string, format: uuid }
+        category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
+        actorReference: { type: string, minLength: 1, pattern: '.*\S.*' }
+        organizationId: { type: string, format: uuid }
+        objectType: { type: string, minLength: 1, pattern: '.*\S.*' }
+        objectId: { type: string, format: uuid }
+        occurredAt: { type: string, format: date-time }
+        operationId: { type: string, format: uuid }
+        correlationId: { type: string, format: uuid }
+        result: { type: string, minLength: 1, pattern: '.*\S.*' }
+    AuditReceipt:
+      description: Подтверждение устойчивой записи конкретного события, не подтверждение предметного commit. Получатель сверяет eventId с ожидаемым событием и сохранённым контекстом операции; поздний ACK не возобновляет терминальную операцию.
+      type: object
+      required: [eventId, accepted, acceptedAt]
+      dependentRequired:
+        phase: [requestDigest, operationId, producerServiceId, objectId]
+        requestDigest: [phase]
+      properties:
+        phase: { type: string, enum: [PREPARATION, FINAL_OUTCOME] }
+        requestDigest: { type: string, pattern: '^[0-9a-f]{64}$', description: SHA-256 digest of the immutable operation request as defined by the owning service }
+        eventId: { type: string, format: uuid }
+        accepted: { type: boolean, const: true }
+        acceptedAt: { type: string, format: date-time }
+        duplicate: { type: boolean }
+        operationId: { type: string, format: uuid, description: Идентификатор операции из принятого события }
+        producerServiceId: { type: string, description: Аутентифицированный производитель принятого события }
+        objectId: { type: string, format: uuid, description: Объект принятого события }
+    AuditEvent:
+      type: object
+      additionalProperties: false
+      dependentRequired:
+        phase: [requestDigest]
+        requestDigest: [phase]
+      required: [auditEventId, eventId, producerServiceId, category, actorReference, organizationId, objectType, objectId, occurredAt, operationId, correlationId, result]
+      properties:
+        phase: { type: string, enum: [PREPARATION, FINAL_OUTCOME] }
+        requestDigest: { type: string, pattern: '^[0-9a-f]{64}$', description: SHA-256 digest of the immutable operation request as defined by the owning service }
+        auditEventId: { type: string, format: uuid, readOnly: true }
+        eventId: { type: string, format: uuid }
+        producerServiceId: { type: string, readOnly: true, description: Derived by Independent Audit from the authenticated service identity; never supplied by the producer. }
+        category: { type: string, enum: [ORGANIZATION_LIFECYCLE, IDENTITY_ACCESS_MANAGEMENT, CONTRACT_CREATE_UPDATE, CONTRACT_APPROVAL, CLIENT_ACCESS_LIFECYCLE] }
+        actorReference: { type: string, minLength: 1, pattern: '.*\S.*' }
+        organizationId: { type: string, format: uuid }
+        objectType: { type: string, minLength: 1, pattern: '.*\S.*' }
+        objectId: { type: string, format: uuid }
+        occurredAt: { type: string, format: date-time }
+        operationId: { type: string, format: uuid }
+        correlationId: { type: string, format: uuid }
+        result: { type: string, minLength: 1, pattern: '.*\S.*' }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка валидации
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт идемпотентности
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+
+    Unavailable:
+      description: Обязательная проверка или устойчивая запись недоступна; ACK или результат чтения не выдаётся.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }

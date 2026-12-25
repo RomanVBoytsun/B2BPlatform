@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/access-client-revoking-v1.schema.json",
+  "title": "access.client-revoking.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "access.client-revoking.v1"
+        },
+        "producerService": {
+          "const": "access-management-service"
+        },
+        "aggregateType": {
+          "const": "ClientGrant"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clientGrantId",
+            "executorOrganizationId",
+            "clientOrganizationId",
+            "state",
+            "accessVersion",
+            "revocationStartedAt"
+          ],
+          "properties": {
+            "clientGrantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "executorOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "clientOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "const": "REVOKING"
+            },
+            "accessVersion": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "revocationStartedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

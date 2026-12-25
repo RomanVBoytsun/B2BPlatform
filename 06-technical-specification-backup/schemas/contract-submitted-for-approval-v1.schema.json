@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/contract-submitted-for-approval-v1.schema.json",
+  "title": "contract.submitted-for-approval.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "contract.submitted-for-approval.v1"
+        },
+        "producerService": {
+          "const": "contract-service"
+        },
+        "aggregateType": {
+          "const": "Contract"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contractId",
+            "processInstanceId",
+            "approvalRevision"
+          ],
+          "properties": {
+            "contractId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "processInstanceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "approvalRevision": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

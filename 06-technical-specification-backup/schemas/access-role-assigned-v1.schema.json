@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/access-role-assigned-v1.schema.json",
+  "title": "access.role-assigned.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "access.role-assigned.v1"
+        },
+        "producerService": {
+          "const": "access-management-service"
+        },
+        "aggregateType": {
+          "const": "RoleAssignment"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "roleAssignmentId",
+            "organizationId",
+            "userId",
+            "roleCode",
+            "assignedAt"
+          ],
+          "properties": {
+            "roleAssignmentId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "roleCode": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Код роли из управляемого платформой каталога"
+            },
+            "assignedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

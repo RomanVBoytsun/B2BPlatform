@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/access-client-granted-v1.schema.json",
+  "title": "access.client-granted.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "access.client-granted.v1"
+        },
+        "producerService": {
+          "const": "access-management-service"
+        },
+        "aggregateType": {
+          "const": "ClientGrant"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "clientGrantId",
+            "executorOrganizationId",
+            "clientOrganizationId",
+            "state",
+            "accessVersion",
+            "grantedAt"
+          ],
+          "properties": {
+            "clientGrantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "executorOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "clientOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "const": "ACTIVE"
+            },
+            "accessVersion": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "grantedAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

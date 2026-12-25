@@ -1,0 +1,455 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Document Registry Service API
+  version: 1.0.0-draft
+  description: Учётные карточки и внешние юридические номера без файлов, сканов, версий и ЭДО. В прототипе documentType и status — необязательные nullable-строки без enum-каталогов и статусной машины. Списки DocumentCard и ExternalLegalNumber возвращают полные коллекции в разрешённом организационном scope без пагинации; cursor/offset/page/limit не используются.
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/documents:
+    get:
+      operationId: listDocumentCards
+      summary: Реестр учётных карточек в разрешённой организационной области
+      description: "Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по ADR-131."
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - name: documentType
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: Карточки в разрешённой области; полная разрешённая коллекция без пагинации
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/DocumentCard' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /internal/api/v1/documents:
+    post:
+      operationId: createDocumentCard
+      summary: Создать учётную карточку документа
+      description: "Трассировка: FR-047 / AC-47. Внутренняя операция только для Contract Service как координатора FR-047. Требуется serviceAuth и проверяемый Actor Context по API-012 с полномочием document.register. ownerOrganizationId определяется сервером из Actor Context, а не из тела запроса. Прямой пользовательский вызов запрещён."
+      security:
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorIdRequired'
+        - $ref: '#/components/parameters/OrganizationIdRequired'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DocumentCardCreate' }
+      responses:
+        '201':
+          description: Карточка создана
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/documents/{documentId}:
+    parameters:
+      - $ref: '#/components/parameters/DocumentId'
+    get:
+      operationId: getDocumentCard
+      summary: Получить карточку в разрешённой организационной области
+      description: "Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers игнорируются как источник контекста. При serviceAuth доверенный backend Contract или Counterparty обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Counterparty использует операцию только для чтения связанных карточек по W108 и не получает прав на создание карточек или регистрационные команды. Получатель проверяет service identity, пользователя и организационный scope. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131."
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
+      responses:
+        '200':
+          description: Карточка
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DocumentCard' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /internal/api/v1/legal-number-reservations/{operationId}:
+    put:
+      operationId: reserveContractLegalNumbers
+      summary: Атомарно зарезервировать все ключи перед SIGNED
+      description: Только доверенный Contract Service; проверяемый Actor Context владельца с contract.mark_signed и document.register. Реквизиты и окончательная дата из неизменяемого снимка операции Contract, не от браузера. Канонизация как ADR-146. Один набор в БД владельца, повтор того же operationId и тела возвращает прежний результат, изменение тела или конфликт любого ключа даёт 409. Резерв не виден пользователям и конфликтует с обычной регистрацией. ownerOrganizationId обязан совпадать с проверенным организационным контекстом. При ABORTED tombstone поздний reserve отклоняется.
+      security:
+        - serviceAuth: []
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/ActorIdRequired'
+        - $ref: '#/components/parameters/OrganizationIdRequired'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LegalNumberReservationRequest' }
+      responses:
+        '200':
+          description: Весь набор удерживается за этим объектом и операцией
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /internal/api/v1/legal-number-reservations/{operationId}/settlement:
+    put:
+      operationId: settleContractLegalNumbers
+      summary: Завершить или снять резерв по авторитетному исходу Contract
+      description: Только доверенный Contract Service с долговечным COMMITTED или ABORTED; сверить scope, contractId и operationId. COMMITTED переводит весь резерв в окончательные регистрации владельца, ABORTED освобождает ключи и оставляет tombstone даже если резерв ещё не создан. Повтор терминального исхода идемпотентен; противоположный исход запрещён. Не освобождать по TTL или недоступности Contract. Восстановление системное, исход не принимается от пользователя. Не требует сохранения пользовательских полномочий после локального COMMITTED или ABORTED. ACK только после устойчивой локальной транзакции; обязательство аудита регистраций сохраняется в Outbox.
+      security:
+        - serviceAuth: []
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LegalNumberSettlement' }
+      responses:
+        '200':
+          description: Терминальный исход применён
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/external-legal-numbers:
+    post:
+      operationId: registerExternalLegalNumber
+      summary: Зарегистрировать внешний юридический номер для договорного объекта
+      description: "Трассировка: FR-049 / AC-49. Обычная регистрация только после фиксации подписания; резерв другого договора конфликтует, резерв того же объекта ожидает завершения. Требуется permission document.register. Поддерживаются договор организации перевозок и договор присоединения. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; Actor headers от браузера не используются. При serviceAuth доверенный backend обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Организация из проверенного контекста должна совпадать с одной из сторон договора. Регистрации сторон независимы; юридический ключ проверяется в области регистрирующей организации. При межорганизационном доступе требуется собственный permit Document Registry до завершения операции. documentType определяется сервером из подтверждённого типа объекта; организация и тип документа из тела запроса не принимаются."
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExternalLegalNumberRegistration' }
+      responses:
+        '200':
+          description: Существующая регистрация того же юридического ключа и договорного объекта
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExternalLegalNumber'
+        '201':
+          description: Внешний номер зарегистрирован; повтор с тем же Idempotency-Key и содержимым возвращает исходные статус 201 и тело ответа
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ExternalLegalNumber' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /api/v1/external-legal-numbers/{registeredObjectType}/{registeredObjectId}:
+    get:
+      operationId: listExternalLegalNumbers
+      summary: Получить внешние юридические номера договорного объекта для стороны из Actor Context
+      description: "Трассировка: FR-049 / AC-49 / A-05. Требуется permission document.read. Перед чтением Document Registry проверяет актуальный registration-reference и допустимое состояние: хозяйственный договор SIGNED/COMPLETED; договор присоединения REGISTERED/TERMINATED с signedAt и conclusionDate. Для собственной области permit не требуется. Межорганизационное чтение требует действующий ClientGrant и Operation Permit по ADR-131; после отзыва ClientGrant доступ запрещён. Возвращаются только регистрации организации из проверенного Actor Context; source и externalNumberDate другой стороны не раскрываются. Повторная выдача ранее сохранённого ответа не обходит повторную проверку доступа."
+      security:
+        - bearerAuth: []
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorId'
+        - $ref: '#/components/parameters/OrganizationId'
+        - name: registeredObjectType
+          in: path
+          required: true
+          schema: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
+        - name: registeredObjectId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Коллекция внешних юридических номеров, источников и дат текущей стороны; полная разрешённая коллекция без пагинации
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { $ref: '#/components/schemas/ExternalLegalNumber' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /internal/api/v1/documents/{documentId}/reference-check:
+    parameters:
+      - $ref: '#/components/parameters/DocumentId'
+    get:
+      operationId: verifyDocumentCardReference
+      summary: Проверить существование и доступность карточки для Contract Service
+      description: "Трассировка: FR-045 / AC-45. Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется."
+      security:
+        - serviceAuth: []
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
+        - $ref: '#/components/parameters/CausationId'
+        - $ref: '#/components/parameters/ActorIdRequired'
+        - $ref: '#/components/parameters/OrganizationIdRequired'
+      responses:
+        '204':
+          description: Карточка существует и доступна в переданном доверенном контексте
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '500': { $ref: '#/components/responses/InternalServerError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
+  parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      description: Идентификатор конкретного HTTP-запроса по общему контракту ADR-133.
+      schema: { type: string }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      description: Сквозной идентификатор цепочки вызовов по общему контракту ADR-133.
+      schema: { type: string }
+    CausationId:
+      name: X-Causation-Id
+      in: header
+      required: false
+      description: Идентификатор непосредственной причинной команды/события, если применимо.
+      schema: { type: string }
+    ActorId:
+      name: X-Actor-Id
+      in: header
+      required: false
+      description: Внутренний User ID. Обязателен вместе с X-Organization-Id при serviceAuth-вызове по инициативе пользователя; при bearerAuth не передаётся и не используется. Получатель связывает значение с проверенной service identity и самостоятельно проверяет пользователя и scope.
+      schema: { type: string, format: uuid }
+    OrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      description: Организационный scope. Обязателен вместе с X-Actor-Id при serviceAuth-вызове по инициативе пользователя; при bearerAuth не передаётся и не используется. Не является самостоятельным доказательством доступа.
+      schema: { type: string, format: uuid }
+    ActorIdRequired:
+      name: X-Actor-Id
+      in: header
+      required: true
+      description: Внутренний User ID из проверенного контекста; обязателен для serviceAuth-операции по инициативе пользователя.
+      schema: { type: string, format: uuid }
+    OrganizationIdRequired:
+      name: X-Organization-Id
+      in: header
+      required: true
+      description: Организационный scope из проверенного контекста; обязателен для serviceAuth-операции по инициативе пользователя.
+      schema: { type: string, format: uuid }
+    DocumentId:
+      name: documentId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string }
+  schemas:
+    DocumentCardCreate:
+      type: object
+      additionalProperties: false
+      description: FR-047 перечисляет состав реквизитов, но не устанавливает обязательность пользовательских полей. documentType и status — необязательные nullable-строки без enum; ownerOrganizationId и documentId назначаются сервером.
+      properties:
+        documentType: { type: [string, 'null'] }
+        documentNumber: { type: [string, 'null'] }
+        documentDate: { type: [string, 'null'], format: date }
+        authorSender: { type: [string, 'null'] }
+        status: { type: [string, 'null'] }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+    DocumentCard:
+      type: object
+      additionalProperties: false
+      required: [documentId, ownerOrganizationId]
+      properties:
+        documentId: { type: string, format: uuid, readOnly: true }
+        documentType: { type: [string, 'null'] }
+        documentNumber: { type: [string, 'null'] }
+        documentDate: { type: [string, 'null'], format: date }
+        authorSender: { type: [string, 'null'] }
+        ownerOrganizationId: { type: string, format: uuid, readOnly: true }
+        status: { type: [string, 'null'] }
+        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
+    LegalNumberReservationRequest:
+      type: object
+      additionalProperties: false
+      required: [contractId, ownerOrganizationId, contractVersion, customerRegistrationKey, customerOrganizationId, conclusionDate, numbers]
+      properties:
+        contractId: { type: string, format: uuid }
+        ownerOrganizationId: { type: string, format: uuid }
+        contractVersion: { type: integer, minimum: 1 }
+        customerRegistrationKey: { type: string, minLength: 1 }
+        customerOrganizationId: { type: [string, 'null'], format: uuid }
+        conclusionDate: { type: string, format: date }
+        numbers:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            additionalProperties: false
+            required: [externalNumber, source, externalNumberDate]
+            properties:
+              externalNumber: { type: string, minLength: 1, pattern: '.*\S.*' }
+              source: { type: string, minLength: 1, pattern: '.*\S.*' }
+              externalNumberDate: { type: string, format: date }
+    LegalNumberSettlement:
+      type: object
+      additionalProperties: false
+      required: [contractId, ownerOrganizationId, outcome]
+      properties:
+        contractId: { type: string, format: uuid }
+        ownerOrganizationId: { type: string, format: uuid }
+        outcome: { type: string, enum: [COMMITTED, ABORTED] }
+    ExternalLegalNumberRegistration:
+      type: object
+      additionalProperties: false
+      required: [registeredObjectType, registeredObjectId, externalNumber, source, externalNumberDate]
+      description: "Юридическая идентичность определяется сервером по подтверждённому owner reference: стороны, вид, conclusionDate и externalNumber. externalNumberDate и source принадлежат факту регистрации текущей стороны. Caller-supplied documentType, стороны и conclusionDate не принимаются. До подтверждения подписания authoritative registration-reference возвращает 409."
+      properties:
+        registeredObjectType:
+          type: string
+          enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT]
+          description: Target object type; must be confirmed by the owner service reference API.
+        registeredObjectId: { type: string, format: uuid }
+        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: Юридический номер или явное значение б/н }
+        source: { type: string, minLength: 1, pattern: '.*\S.*' }
+        externalNumberDate: { type: string, format: date }
+    ExternalLegalNumber:
+      type: object
+      additionalProperties: false
+      required: [externalNumberId, registeredObjectType, registeredObjectId, documentType, customerOrganizationId, executorOrganizationId, conclusionDate, registeringOrganizationId, externalNumber, source, externalNumberDate]
+      properties:
+        externalNumberId: { type: string, format: uuid }
+        registeredObjectType: { type: string, enum: [TRANSPORT_ORGANIZATION, ACCESSION_AGREEMENT] }
+        registeredObjectId: { type: string, format: uuid }
+        documentType: { type: string, readOnly: true }
+        customerOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
+        executorOrganizationId: { type: string, format: uuid, readOnly: true }
+        conclusionDate: { type: string, format: date, readOnly: true }
+        registeringOrganizationId: { type: string, format: uuid, readOnly: true }
+        externalNumber: { type: string }
+        source: { type: string }
+        externalNumberDate: { type: string, format: date }
+    ApiError:
+      type: object
+      additionalProperties: false
+      required: [code, message, correlationId]
+      properties:
+        code:
+          type: string
+          enum:
+            - VALIDATION_ERROR
+            - AUTHENTICATION_REQUIRED
+            - PERMISSION_DENIED
+            - RESOURCE_NOT_FOUND
+            - IDEMPOTENCY_KEY_REUSED
+            - EXTERNAL_NUMBER_CONFLICT
+            - INTERNAL_ERROR
+            - DEPENDENCY_UNAVAILABLE
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    InternalServerError:
+      description: Необработанная внутренняя ошибка без внутренних деталей; code = INTERNAL_ERROR
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость временно недоступна; code = DEPENDENCY_UNAVAILABLE
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    BadRequest:
+      description: Ошибка валидации; code = VALIDATION_ERROR
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован; code = AUTHENTICATION_REQUIRED
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий или не совпадает организационный scope; code = PERMISSION_DENIED
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Объект отсутствует или недоступен в текущем scope; code = RESOURCE_NOT_FOUND
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт; EXTERNAL_NUMBER_CONFLICT означает полное совпадение юридического ключа FR-049 у разных договоров; IDEMPOTENCY_KEY_REUSED означает повтор ключа с другим телом
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }

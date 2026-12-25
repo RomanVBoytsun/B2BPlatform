@@ -1,0 +1,265 @@
+openapi: 3.1.0
+info:
+  title: B2BPlatform Communication Service API
+  version: 1.0.0-draft
+  description: Проект API внутреннего и межорганизационного чата и внутренних уведомлений.
+security:
+  - bearerAuth: []
+paths:
+  /api/v1/chats:
+    get:
+      operationId: listAvailableChats
+      summary: Получить доступные текущему пользователю диалоги
+      description: Полная коллекция без пагинации. Актуальное членство и основание проверяются до выдачи сведений; при применимости ADR-131 собственный permit удерживается до завершения передачи ответа.
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Диалоги
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Chat' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      operationId: createChat
+      summary: Создать диалог при наличии допустимого основания
+      description: INTERNAL только внутри организации. INTERORGANIZATIONAL только Пользователь и Клиент с действующим ClientGrant либо Владелец и Пользователь с действующим участием. W188 исключён. Каждая сторона управляет только собственными участниками; переданные идентификаторы не доказывают полномочия. При применимости ADR-131 требуется permit.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [chatType, participantUserIds]
+              properties:
+                chatType: { type: string, enum: [INTERNAL, INTERORGANIZATIONAL] }
+                participantUserIds:
+                  type: array
+                  minItems: 1
+                  uniqueItems: true
+                  items: { type: string, format: uuid }
+                basisReference:
+                  type: [object, 'null']
+                  additionalProperties: false
+                  properties:
+                    executorOrganizationId: { type: string, format: uuid }
+                    clientOrganizationId: { type: string, format: uuid }
+                    clientGrantId: { type: string, format: uuid }
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '201':
+          description: Диалог создан
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Chat' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/chats/{chatId}:
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: getChat
+      summary: Получить диалог после повторной проверки доступа
+      description: Проверить текущее членство и основание, включая поколение ClientGrant. Повторная выдача доступа не восстанавливает прежнее членство. При применимости ADR-131 требуется permit.
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Диалог
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Chat' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /api/v1/chats/{chatId}/messages:
+    parameters:
+      - name: chatId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      operationId: listChatMessages
+      summary: Получить доступную текстовую историю
+      description: "Cursor-based выдача в стабильном хронологическом порядке по createdAt, messageId; cursor продолжает выборку после последнего элемента предыдущей страницы. Размер страницы не настраивается клиентом. Доступ к диалогу повторно проверяется на каждом запросе, включая интервал членства и поколение ClientGrant. Cursor не является основанием доступа и привязан к разрешённому диалогу. При применимости ADR-131 собственный permit удерживается до окончания передачи ответа."
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '200':
+          description: Сообщения
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Message' }
+                  nextCursor: { type: [string, 'null'] }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      operationId: sendChatMessage
+      summary: Отправить текстовое сообщение
+      description: Только актуальный участник активного диалога при действующем основании. При применимости ADR-131 permit до записи; сообщение и локальные обязательства доставки фиксируются атомарно. Повтор того же ключа не создаёт второе сообщение.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [text]
+              properties:
+                text: { type: string, minLength: 1 }
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '201':
+          description: Сообщение принято
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Message' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /api/v1/notifications:
+    get:
+      operationId: listMyNotifications
+      summary: Получить персональные уведомления
+      description: Только текущий адресат и разрешённый организационный контекст. Полная коллекция без пагинации. Проверить актуальные права и поколение до раскрытия содержания, ссылок, факта наличия и счётчиков. При применимости ADR-131 требуется permit.
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: Уведомления текущего пользователя
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Notification' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /api/v1/notifications/{notificationId}/read:
+    parameters:
+      - name: notificationId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      operationId: markNotificationRead
+      description: "Повторная отметка того же уведомления тем же адресатом не меняет первоначальную дату прочтения и не создаёт событие повторно; Idempotency-Key отдельно не требуется. Только текущий адресат после проверки актуального доступа; read_at допустим только после доставки."
+      summary: Отметить персональное уведомление прочитанным
+      responses:
+        '503': { $ref: '#/components/responses/Unavailable' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '200':
+          description: Состояние обновлено
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Notification' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string }
+  schemas:
+    Chat:
+      type: object
+      required: [chatId, chatType, state]
+      properties:
+        chatId: { type: string, format: uuid, readOnly: true }
+        chatType: { type: string, enum: [INTERNAL, INTERORGANIZATIONAL] }
+        state: { type: string, enum: [ACTIVE, CLOSED] }
+        basisReference: { type: [object, 'null'] }
+    Message:
+      type: object
+      required: [messageId, chatId, senderUserId, text, createdAt]
+      properties:
+        messageId: { type: string, format: uuid, readOnly: true }
+        chatId: { type: string, format: uuid }
+        senderUserId: { type: string, format: uuid, readOnly: true }
+        text: { type: string }
+        createdAt: { type: string, format: date-time, readOnly: true }
+    Notification:
+      type: object
+      required: [notificationId, category, occurredAt, deliveryState, read]
+      properties:
+        notificationId: { type: string, format: uuid }
+        category: { type: string, enum: [W190, W191, W192, W193, W194, W195, W196, W197] }
+        occurredAt: { type: string, format: date-time }
+        deliveryState: { type: string, enum: [PENDING, DELIVERED, FAILED] }
+        read: { type: boolean }
+        sourceReference: { type: [string, 'null'] }
+    ApiError:
+      type: object
+      required: [code, message, correlationId]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        correlationId: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Ошибка запроса
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unauthorized:
+      description: Не аутентифицирован
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Forbidden:
+      description: Недостаточно полномочий
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    NotFound:
+      description: Объект отсутствует или недоступен
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Conflict:
+      description: Конфликт состояния/повтор
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }
+    Unavailable:
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ApiError' }

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/contract-created-v1.schema.json",
+  "title": "contract.created.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "contract.created.v1"
+        },
+        "producerService": {
+          "const": "contract-service"
+        },
+        "aggregateType": {
+          "const": "Contract"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contractId",
+            "ownerOrganizationId",
+            "customerOrganizationId",
+            "executorOrganizationId",
+            "customerCounterpartyId",
+            "creationMode",
+            "status"
+          ],
+          "properties": {
+            "contractId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "customerOrganizationId": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "uuid"
+            },
+            "executorOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "customerCounterpartyId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "creationMode": {
+              "type": "string",
+              "enum": [
+                "NEW",
+                "CONCLUDED"
+              ]
+            },
+            "status": {
+              "const": "DRAFT"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/approval-task-created-v1.schema.json",
+  "title": "approval.task-created.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "approval.task-created.v1"
+        },
+        "producerService": {
+          "const": "workflow-approval-service"
+        },
+        "aggregateType": {
+          "const": "ProcessStep"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "taskReferenceId",
+            "processInstanceId",
+            "contractId",
+            "stepId",
+            "organizationId",
+            "assignedUserId",
+            "approvalRevision"
+          ],
+          "properties": {
+            "taskReferenceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "processInstanceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "contractId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "stepId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "assignedUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "approvalRevision": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "assignedRoleCode": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "ADMINISTRATOR",
+                "MANAGER",
+                "EMPLOYEE",
+                null
+              ]
+            }
+          },
+          "required": ["assignedUserId"]
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}
