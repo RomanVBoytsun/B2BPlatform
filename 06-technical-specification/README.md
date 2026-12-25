@@ -21,6 +21,8 @@
 
 ## Прежние данные
 
+- [06.04. API и интеграционные контракты](legacy/2026-12-26/06.04-api-and-integration-contracts.md) (исторические данные от 2026-12-26)
+
 - [06.04. API и интеграционные контракты](legacy/06.04-api-and-integration-contracts.md) (прежние данные)
 - [06.05. Сквозные процессы и механизмы](legacy/06.05-cross-cutting-processes.md) (прежние данные)
 - [06.06. Технические требования к реализации](legacy/06.06-implementation-requirements.md) (прежние данные)
