@@ -13,9 +13,11 @@ paths:
     post:
       operationId: registerOrganizationIdentity
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Зарегистрировать запрос на рассмотрение идентичности
-      description: "Только уполномоченный сотрудник Владельца; не создаёт Organization без принятого решения. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Только уполномоченный сотрудник Владельца; не создаёт Organization без принятого решения. Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
       tags: [Identity]
       requestBody:
         required: true
@@ -44,6 +46,9 @@ paths:
     parameters:
       - $ref: '#/components/parameters/OrganizationId'
     get:
+      parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
       operationId: getOrganization
       summary: Получить глобальную карточку организации
       description: Повторная проверка актуального права и scope при каждом чтении, включая сохранённую ссылку. Недоступный объект неотличим от отсутствующего (404); при применимости ADR-131 требуется permit.
@@ -69,9 +74,11 @@ paths:
     patch:
       operationId: updateOrganizationLegalDetails
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Изменить наименование и юридический адрес
-      description: "Только уполномоченный пользователь собственной организации, без согласования Владельцем. subjectType, countryCode, registrationKey, inn и organizationId неизменяемы после регистрации (FR-002). Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Только уполномоченный пользователь собственной организации, без согласования Владельцем. subjectType, countryCode, registrationKey, inn и organizationId неизменяемы после регистрации (FR-002). Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
       tags: [Organization]
       requestBody:
         required: true
@@ -111,6 +118,8 @@ paths:
         При применимости ADR-131 требуется permit. Открытие карточки проверяется отдельно.
       tags: [Organization]
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
         - name: query
           in: query
           required: true
@@ -145,6 +154,8 @@ paths:
       description: Только уполномоченный сотрудник Владельца в административном контексте FR-003. Не является пользовательским поиском FR-062 и не предоставляет доступ.
       tags: [Identity]
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
         - name: registrationKey
           in: query
           required: true
@@ -180,8 +191,10 @@ paths:
         schema: { type: string, format: uuid }
     post:
       operationId: recordOrganizationIdentityVerification
-      description: "Только уполномоченный сотрудник Владельца. Первичная проверка не создаёт организацию и не подтверждает полномочия подписанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Только уполномоченный сотрудник Владельца. Первичная проверка не создаёт организацию и не подтверждает полномочия подписанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Зафиксировать результат первичной проверки
       tags: [Identity]
@@ -213,9 +226,11 @@ paths:
     post:
       operationId: decideOrganizationIdentityMatch
       parameters:
+        - $ref: '#/components/parameters/RequestId'
+        - $ref: '#/components/parameters/CorrelationId'
         - $ref: '#/components/parameters/IdempotencyKey'
       summary: Подтвердить сопоставление или регистрацию новой идентичности
-      description: "Решение принимает уполномоченный сотрудник Владельца после первичной проверки; допускается сопоставление с существующей записью или регистрация новой при наличии основания FR-001. При неоднозначности решение не принимается; автопривязка и слияние запрещены. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: "Решение принимает уполномоченный сотрудник Владельца после первичной проверки; допускается сопоставление с существующей записью или регистрация новой при наличии основания FR-001. При неоднозначности решение не принимается; автопривязка и слияние запрещены. Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
       tags: [Identity]
       requestBody:
         required: true
@@ -249,11 +264,21 @@ components:
       scheme: bearer
       bearerFormat: JWT
   parameters:
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: true
+      schema: { type: string, minLength: 1 }
+    CorrelationId:
+      name: X-Correlation-Id
+      in: header
+      required: true
+      schema: { type: string, minLength: 1 }
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      description: Ключ повторного выполнения команды по общим правилам 06.03 и 06.07.
+      description: Ключ повторного выполнения команды по общим правилам 06.04.00.
       schema: { type: string }
     OrganizationId:
       name: organizationId
@@ -270,9 +295,9 @@ components:
       properties:
         organizationId: { type: string, format: uuid, readOnly: true }
         subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR], readOnly: true }
-        countryCode: { type: string, readOnly: true }
-        registrationKey: { type: string, readOnly: true }
-        inn: { type: string, readOnly: true }
+        countryCode: { type: string, const: RU, readOnly: true }
+        registrationKey: { type: string, minLength: 1, maxLength: 20, readOnly: true }
+        inn: { type: string, minLength: 1, maxLength: 12, readOnly: true }
         legalName: { type: string, minLength: 1 }
         legalAddress: { type: string, minLength: 1 }
         version: { type: integer, format: int64, minimum: 1, readOnly: true }
@@ -296,8 +321,8 @@ components:
       properties:
         subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
         countryCode: { type: string, const: RU }
-        registrationKey: { type: string, minLength: 1 }
-        inn: { type: string, minLength: 1 }
+        registrationKey: { type: string, minLength: 1, maxLength: 20 }
+        inn: { type: string, minLength: 1, maxLength: 12 }
         legalName: { type: string, minLength: 1 }
         legalAddress: { type: string, minLength: 1 }
     OrganizationSearchItem:
@@ -324,8 +349,6 @@ components:
       required: [result]
       properties:
         result: { type: string, enum: [PASSED, FAILED] }
-        responsibleUserId: { type: string, format: uuid, readOnly: true }
-        checkedAt: { type: string, format: date-time, readOnly: true }
     VerificationRecord:
       type: object
       additionalProperties: false
@@ -346,6 +369,7 @@ components:
         matchedOrganizationId: { type: string, format: uuid }
         registrationBasisType: { type: string, enum: [OWNER_INITIALIZATION, ACCESSION_AGREEMENT, CLIENT_ACCESS] }
         accessionAgreementId: { type: string, format: uuid }
+        activationOperationId: { type: string, format: uuid }
         executorOrganizationId: { type: string, format: uuid }
         contractId: { type: string, format: uuid }
       allOf:
@@ -367,7 +391,7 @@ components:
             properties:
               registrationBasisType: { const: CLIENT_ACCESS }
           then:
-            required: [executorOrganizationId, contractId]
+            required: [activationOperationId, executorOrganizationId, contractId]
     IdentityMatchDecisionResult:
       type: object
       additionalProperties: false
