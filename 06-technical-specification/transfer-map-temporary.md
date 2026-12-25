@@ -334,3 +334,8 @@ sequenceDiagram
 ## Консолидация 06.04.02
 
 8bd81b5: восемь operationId (семь пользовательских, один внутренний), четыре существующих события, DTO и три UML sequence diagrams. OPEN: терминальная семантика PENDING/202, operation identifier, If-Match, версии, ACK, точные маршруты, FR/AC и тесты. Устаревшее описание SIGNED в историческом каталоге отмечено; состояние договора остаётся REGISTERED. Источники сохранены, машинные контракты не изменены. Следующий подраздел — 06.04.03 Tenant Lifecycle.
+
+
+## Консолидация 06.04.03
+
+ dd6bc37: семь внутренних operationId, пять существующих событий, DTO, четыре UML sequence diagrams и существующая иллюстрация Recovery. AP-04 AGREED, реализация OPEN. OPEN: OWNER enum, Setup READY до первого Grant, 202/FAILED, allowlist, FR/AC, recovery fencing/evidence/enforcement. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.04 Workforce & Identity Link.
