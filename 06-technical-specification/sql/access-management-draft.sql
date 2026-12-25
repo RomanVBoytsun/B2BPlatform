@@ -148,7 +148,8 @@ CREATE TABLE app.client_grant_activation_operation (
     operation_id uuid PRIMARY KEY,
     reserved_grant_id uuid NOT NULL UNIQUE,
     executor_organization_id uuid NOT NULL,
-    client_organization_id uuid NOT NULL,
+    client_organization_id uuid,
+    client_counterparty_id uuid NOT NULL,
     contract_basis_id uuid NOT NULL,
     request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
     expected_audit_event_id uuid NOT NULL UNIQUE,
@@ -158,12 +159,16 @@ CREATE TABLE app.client_grant_activation_operation (
     created_at timestamptz NOT NULL DEFAULT now(),
     resolved_at timestamptz,
     CHECK (executor_organization_id <> client_organization_id),
+    CHECK (outcome <> 'COMMITTED' OR client_organization_id IS NOT NULL),
     CHECK (resolved_at IS NULL OR resolved_at >= created_at),
     CHECK ((outcome = 'PENDING' AND resolved_at IS NULL)
         OR (outcome IN ('COMMITTED','NO_EFFECT') AND resolved_at IS NOT NULL))
 );
 CREATE UNIQUE INDEX uq_client_grant_activation_pending_pair
     ON app.client_grant_activation_operation (executor_organization_id, client_organization_id)
+    WHERE outcome = 'PENDING' AND client_organization_id IS NOT NULL;
+CREATE UNIQUE INDEX uq_client_grant_activation_pending_counterparty
+    ON app.client_grant_activation_operation (executor_organization_id, client_counterparty_id)
     WHERE outcome = 'PENDING';
 -- All grant and activation writers must serialize on the same directed pair.
 CREATE TABLE app.client_grant_pair_admission (
