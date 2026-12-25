@@ -125,3 +125,30 @@ A-03/A-04: юридическая дата отдельно от signed_at, пр
 Дополнительно закрыт ранее отмеченный вопрос молчаливого обрезания: STG-065 уже запрещает его. Предлагаемое уточнение типов: для точных числовых значений не использовать float/double; счётчики ограничивать согласно предметной семантике, не подменять положительные версии неотрицательными. Требуется согласование перед нормативной записью.
 
 Статус: первичная сверка 6 из 7 исторических документов. Предметные DDL не запускались, нормативные файлы и SQL не изменены. Следующий источник: 35-dto-physical-model-mapping.md. После него — закрытие остаточных проверок и проверка ссылок, не автоматическое удаление legacy.
+
+
+### 35-dto-physical-model-mapping.md — первичный аудит трассировки
+
+STG-115–116 внесены в 06.03.01 коммитом d40308b85afe432add0749d275945c64cc431009.
+
+Историческая матрица прочитана, включая правила, словари и остатки 6.2.4. Сопоставлены выборочные поля новых моделей. Матрица не является доказательством реализации.
+
+| Область | Результат / остаток |
+|---|---|
+| Organization | char(2), varchar(20), varchar(12) присутствуют в новом словаре; сверить ограничения DTO, REJECT и version |
+| Participation | agreementId mapping, nullable effectiveFrom, optional version и integer/bigint проверить в 06.04; A-02 локальный триггер не заменяет прикладные проверки |
+| Tenant | OWNER отсутствует в старом CHECK; placementId, databaseName, serviceId, OWNER_PLATFORM basis проверить по контракту |
+| Workforce | Старый межбазовый FK employee.person_id не переносить; новые account_operation_slot и affiliation_slot отражены в 06.03.06; version/If-Match, externalAccountId и FR-014 требуют сверки |
+| Access | Новые activation_operation, pair_admission, revocation_context отражены в 06.03.07; сверить DTO organizationId, revocationAuditAcknowledgedAt, callerServiceId, evidence и generation |
+| Counterparty | Проверить DTO контактов, candidate ADR-148, projection и приватность |
+| Contract | creation_mode, proposed_external_numbers, contract_signing_operation отражены в 06.03.09; старый основной словарь неполон; A-01/A-03/A-04 и permissions сверить с API |
+| Registry | legal_number_reservation и reservation_id отражены в 06.03.10; reserve/settle serviceAuth и F-03 проверить в 06.04 |
+| Workflow | Определения и переходы отражены в 06.03.11; route aggregateVersion, revision, assignments сверить с событиями |
+| Workspace | Конкретный пользователь, sourceVersion и nullable assignedRoleCode требуют сверки |
+| Communication | Проверить basis, sender, cursor, recipient/delivery mapping |
+| Audit | phase/request_digest отражены в 06.03.14; сверить категории и ACK DTO |
+| Общие правила | required и nullable независимы; camelCase/snake_case с явными исключениями; DTO без колонки классифицировать; REFERENCES/AND/OR не колонки; согласованно изменять DDL, API, события, миграции и тесты |
+
+Правила трассировки и матрицу соответствия DTO/DDL перенести в 06.04, а не дублировать физические словари. Сохранить исторический источник до завершения переноса. Историческая запись об успешном выполнении 12 DDL не подтверждает текущий запуск, EF Bundle или upgrade path.
+
+Первичный аудит 7 из 7 Markdown-источников завершён. Это не закрытие 06.03: остаются постатейные проверки FR/ADR, фактическое сопоставление 12 активных SQL и словарей, проверка 26 SQL/PSQL материалов, исправления, входящие ссылки и перенос требований в будущие подразделы. Не удалять legacy и не начинать 06.04 до закрытия относящихся к 06.03 остаточных проверок. SQL не изменён и не исполнен.
