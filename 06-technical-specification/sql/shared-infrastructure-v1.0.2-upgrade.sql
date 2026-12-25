@@ -21,6 +21,9 @@ ALTER TABLE infra.outbox_event
     DROP CONSTRAINT IF EXISTS ck_outbox_event_aggregate_version;
 
 ALTER TABLE infra.outbox_event
+    ALTER COLUMN aggregate_version TYPE bigint;
+
+ALTER TABLE infra.outbox_event
     ADD CONSTRAINT ck_outbox_event_aggregate_version
     CHECK (aggregate_version >= 1) NOT VALID;
 
