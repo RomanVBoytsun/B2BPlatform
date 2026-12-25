@@ -359,3 +359,8 @@ sequenceDiagram
 ## Консолидация 06.04.07
 
 7f40a79: 16 operationId, восемь исходящих событий, DTO и четыре UML sequence diagrams. OPEN: резервирование/settlement, основание Grant, LINK_PENDING, назначение ответственных, W138–W139, версии и FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.08 Document Registry.
+
+
+## Консолидация 06.04.08
+
+79d4409: восемь operationId (шесть DOC-OP и два существующих reserve/settlement), одно событие, DTO, четыре UML sequence diagrams. OPEN: расхождение области регистратора с ADR-146, contractVersion в request_payload, фильтры, ожидание settlement, аудит номеров и FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.09 Workflow & Approval.
