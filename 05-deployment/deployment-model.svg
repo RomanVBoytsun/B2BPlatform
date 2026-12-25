@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1160" viewBox="0 0 1600 1160" role="img" aria-labelledby="title desc">
-<title id="title">B2BPlatform — модель развёртывания прототипа</title>
+<title id="title">B2B-платформа — модель развёртывания прототипа</title>
 <desc id="desc">Логическая схема односерверного прототипа. Интернет подключается только к Caddy по HTTPS 443. Caddy маршрутизирует к десяти публичным API и пользовательским OIDC endpoints Keycloak. Двенадцать микросервисов представлены один раз; два внутренних API не публикуются. Runtime подключается к PgBouncer по TLS, PgBouncer к PostgreSQL по TLS. Provisioner и Migrator имеют отдельные ограниченные маршруты к PostgreSQL. Keycloak подключается напрямую к собственной базе. Jaeger принимает OTLP внутри Application Network и доступен администраторам по защищённому маршруту. pgBackRest работает внутри PostgreSQL контейнера с локальным доступом к PGDATA/WAL и отдельным POSIX repository volume. Management/Backup — логическая административная зона, не отдельная Docker-сеть.</desc>
 <defs>
 <style>
@@ -11,14 +11,14 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <marker id="tr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto"><path d="M1 1L10 6L1 11" fill="none" stroke="#7654a6" stroke-width="1.8"/></marker>
 </defs>
 <rect width="1600" height="1160" fill="#f8fafc"/>
-<text x="55" y="58" class="title">B2BPlatform — модель развёртывания</text>
-<text x="55" y="88" class="sub">Прототип · один Ubuntu Server 26.04.1 LTS · 12 микросервисов · 5 инфраструктурных контейнеров</text>
+<text x="55" y="58" class="title">B2B-платформа — модель развёртывания</text>
+<text x="55" y="88" class="sub">Прототип · один Ubuntu Server LTS · 12 микросервисов · 5 инфраструктурных контейнеров</text>
 <rect x="50" y="120" width="1500" height="135" rx="18" fill="#f1f5f9" stroke="#b6c3d1" stroke-width="2"/>
 <text x="75" y="153" class="zone">Внешний доступ / Edge Network</text>
 <rect x="80" y="174" width="260" height="58" rx="10" class="box"/>
 <text x="210" y="199" text-anchor="middle" class="node">Интернет</text><text x="210" y="219" text-anchor="middle" class="detail">HTTPS · TCP 443</text>
 <rect x="560" y="166" width="420" height="74" rx="12" class="public"/>
-<text x="770" y="196" text-anchor="middle" class="node">Caddy 2.11.9</text>
+<text x="770" y="196" text-anchor="middle" class="node">Caddy</text>
 <text x="770" y="219" text-anchor="middle" class="detail">Единственная публичная точка входа · TLS · frontend</text>
 <path d="M340 203H560" class="line"/><text x="450" y="190" text-anchor="middle" class="label">443</text>
 <rect x="1110" y="174" width="360" height="58" rx="10" fill="#fff" stroke="#c58b43" stroke-width="1.5"/>
@@ -34,10 +34,10 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <text x="380" y="525" text-anchor="middle" class="node">2 внутренних API: Tenant Lifecycle и Audit</text>
 <path d="M770 240V285H380V350" class="line"/><text x="560" y="273" text-anchor="middle" class="label">HTTPS к 10 публичным API</text>
 <rect x="760" y="350" width="310" height="105" rx="12" class="data"/>
-<text x="915" y="384" text-anchor="middle" class="node">Keycloak 26.8.3</text><text x="915" y="409" text-anchor="middle" class="detail">Пользовательские OIDC через Caddy</text><text x="915" y="432" text-anchor="middle" class="detail">Admin Console — закрыта от Интернета</text>
+<text x="915" y="384" text-anchor="middle" class="node">Keycloak</text><text x="915" y="409" text-anchor="middle" class="detail">Пользовательские OIDC через Caddy</text><text x="915" y="432" text-anchor="middle" class="detail">Admin Console — закрыта от Интернета</text>
 <path d="M770 240V330H915V350" class="line"/><text x="1000" y="321" text-anchor="middle" class="label">OIDC HTTPS</text>
 <rect x="1140" y="350" width="330" height="105" rx="12" class="audit"/>
-<text x="1305" y="384" text-anchor="middle" class="node">Jaeger 2.23.0</text><text x="1305" y="409" text-anchor="middle" class="detail">OTLP HTTPS · трассы в памяти</text><text x="1305" y="432" text-anchor="middle" class="detail">Query UI — только администраторам</text>
+<text x="1305" y="384" text-anchor="middle" class="node">Jaeger</text><text x="1305" y="409" text-anchor="middle" class="detail">OTLP HTTPS · трассы в памяти</text><text x="1305" y="432" text-anchor="middle" class="detail">Query UI — только администраторам</text>
 <path d="M670 470H1105V420H1140" class="trace"/><text x="905" y="457" text-anchor="middle" class="label">OTLP HTTPS · внутренний маршрут</text>
 <text x="1150" y="496" class="small">Не является Independent Audit</text>
 <text x="1150" y="516" class="small">Не блокирует бизнес-операции</text>
@@ -50,9 +50,9 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <rect x="90" y="730" width="330" height="125" rx="12" class="box"/>
 <text x="255" y="766" text-anchor="middle" class="node">Runtime микросервисов</text><text x="255" y="793" text-anchor="middle" class="detail">Отдельные роли PostgreSQL</text><text x="255" y="818" text-anchor="middle" class="detail">Прямой доступ к PostgreSQL запрещён</text>
 <rect x="550" y="730" width="300" height="125" rx="12" class="data"/>
-<text x="700" y="766" text-anchor="middle" class="node">PgBouncer 1.26.2</text><text x="700" y="793" text-anchor="middle" class="detail">Session pooling</text><text x="700" y="818" text-anchor="middle" class="detail">TLS inbound / outbound</text>
+<text x="700" y="766" text-anchor="middle" class="node">PgBouncer</text><text x="700" y="793" text-anchor="middle" class="detail">Session pooling</text><text x="700" y="818" text-anchor="middle" class="detail">TLS inbound / outbound</text>
 <rect x="1010" y="730" width="440" height="125" rx="12" class="infra"/>
-<text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL 18.7 · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">Б3 · Central Owner DB · Owner Business</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB</text>
+<text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">Б3 · Central Owner DB · Owner Business</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB · Workforce DB</text>
 <path d="M420 792H550" class="dbline"/><text x="485" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M850 792H1010" class="dbline"/><text x="930" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M915 455V650H1230V730" class="dbline"/><text x="1080" y="642" text-anchor="middle" class="label">Keycloak → собственная БД · прямой TLS</text>
@@ -62,7 +62,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <path d="M790 894H1230V855" class="admin"/>
 
 <rect x="1010" y="875" width="440" height="38" rx="8" fill="#fff" stroke="#d39a50"/>
-<text x="1230" y="900" text-anchor="middle" class="detail">pgBackRest 2.60.1 внутри PostgreSQL-контейнера</text>
+<text x="1230" y="900" text-anchor="middle" class="detail">pgBackRest внутри PostgreSQL-контейнера</text>
 
 <rect x="50" y="955" width="1500" height="150" rx="18" fill="#fff7ed" stroke="#d39a50" stroke-width="2"/>
 <text x="75" y="990" class="zone">Management / Backup Zone — логическая зона, не отдельная Docker-сеть</text>
