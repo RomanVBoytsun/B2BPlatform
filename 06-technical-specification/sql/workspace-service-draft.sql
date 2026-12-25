@@ -8,7 +8,7 @@ CREATE TABLE app.task_projection (
     process_instance_id uuid NOT NULL,
     contract_id uuid NOT NULL,
     organization_id uuid NOT NULL,
-    assigned_user_id uuid,
+    assigned_user_id uuid NOT NULL,
     assigned_role_code text,
     task_state text NOT NULL,
     title text,
@@ -17,8 +17,6 @@ CREATE TABLE app.task_projection (
     source_version bigint NOT NULL,
     CONSTRAINT ck_task_projection_state
         CHECK (task_state IN ('PENDING', 'ACTIVE', 'COMPLETED', 'REJECTED', 'CANCELLED')),
-    CONSTRAINT ck_task_projection_assignee
-        CHECK (assigned_user_id IS NOT NULL OR assigned_role_code IS NOT NULL),
     CONSTRAINT ck_task_projection_version
         CHECK (source_version > 0)
 );
