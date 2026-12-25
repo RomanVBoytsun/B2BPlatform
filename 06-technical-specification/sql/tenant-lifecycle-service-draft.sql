@@ -5,7 +5,7 @@ CREATE SCHEMA IF NOT EXISTS infra;
 CREATE TABLE app.tenant (
     tenant_id uuid PRIMARY KEY,
     organization_id uuid NOT NULL UNIQUE,
-    tenant_type text NOT NULL CHECK (tenant_type IN ('CLIENT', 'USER')),
+    tenant_type text NOT NULL CHECK (tenant_type IN ('OWNER', 'CLIENT', 'USER')),
     tenant_state text NOT NULL CHECK (tenant_state IN ('CREATING', 'ACTIVE', 'TERMINATED', 'DECOMMISSIONED')),
     setup_state text NOT NULL DEFAULT 'NOT_STARTED'
         CHECK (setup_state IN ('NOT_STARTED', 'IN_PROGRESS', 'READY')),
