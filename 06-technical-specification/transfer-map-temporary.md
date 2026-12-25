@@ -349,3 +349,8 @@ sequenceDiagram
 ## Консолидация 06.04.05
 
 9d7b936: 18 operationId, пять событий, DTO и четыре UML sequence diagrams. OPEN: Eligibility Authority, область сериализации Б3, первоначальное назначение, терминальный NO_EFFECT, PENDING_AUDIT DTO, ACK/evidence, FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.06 Counterparty.
+
+
+## Консолидация 06.04.06
+
+5bce602: семь operationId, три исходящих события, три входящих события ClientGrant, DTO и четыре UML sequence diagrams. OPEN: кандидат и приглашение, If-Match, сервисные проверки, serviceAuth Organization, FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.07 Contract.
