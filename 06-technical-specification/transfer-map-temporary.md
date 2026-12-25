@@ -329,3 +329,8 @@ sequenceDiagram
 ## Консолидация 06.04.00–06.04.01
 
 Согласованный стандарт и оглавление 06.04 записаны (976d39a, e601854). Organization API: 92e8cd1, семь operationId, DTO, логические зависимости и три UML sequence diagrams. Источники 03-api-requirements, 07-api-contract-design и Organization OpenAPI сохранены; полнота переноса исторических материалов не подтверждена. Машинный контракт OPEN: связь operationId/registrationRequestId, REJECT, контроль версии, ACK, точные события и маршруты. Тесты не запускались. Следующий подраздел — 06.04.02 Participation & Accession.
+
+
+## Консолидация 06.04.02
+
+8bd81b5: восемь operationId (семь пользовательских, один внутренний), четыре существующих события, DTO и три UML sequence diagrams. OPEN: терминальная семантика PENDING/202, operation identifier, If-Match, версии, ACK, точные маршруты, FR/AC и тесты. Устаревшее описание SIGNED в историческом каталоге отмечено; состояние договора остаётся REGISTERED. Источники сохранены, машинные контракты не изменены. Следующий подраздел — 06.04.03 Tenant Lifecycle.
