@@ -38,7 +38,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <path d="M770 240V330H915V350" class="line"/><text x="1000" y="321" text-anchor="middle" class="label">OIDC HTTPS</text>
 <rect x="1140" y="350" width="330" height="105" rx="12" class="audit"/>
 <text x="1305" y="384" text-anchor="middle" class="node">Jaeger</text><text x="1305" y="409" text-anchor="middle" class="detail">OTLP HTTPS · трассы в памяти</text><text x="1305" y="432" text-anchor="middle" class="detail">Query UI — только администраторам</text>
-<path d="M670 470H1105V420H1140" class="trace"/><text x="905" y="457" text-anchor="middle" class="label">OTLP HTTPS · внутренний маршрут</text>
+<path d="M670 470H1105V420H1140" class="trace"/><text x="905" y="487" text-anchor="middle" class="label">OTLP HTTPS · внутренний маршрут</text>
 <text x="1150" y="496" class="small">Не является Independent Audit</text>
 <text x="1150" y="516" class="small">Не блокирует бизнес-операции</text>
 <rect x="760" y="500" width="310" height="72" rx="12" class="box"/>
@@ -55,11 +55,11 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">Б3 · Central Owner DB · Owner Business</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB</text><text x="1230" y="839" text-anchor="middle" class="detail">Workforce DB · Recovery Control DB</text>
 <path d="M420 792H550" class="dbline"/><text x="485" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M850 792H1010" class="dbline"/><text x="930" y="777" text-anchor="middle" class="label">TLS</text>
-<path d="M915 455V650H1230V730" class="dbline"/><text x="1080" y="642" text-anchor="middle" class="label">Keycloak → собственная БД · прямой TLS</text>
+<path d="M1070 440H1085V650H1230V730" class="dbline"/><text x="1080" y="642" text-anchor="middle" class="label">Keycloak → собственная БД · прямой TLS</text>
 
 <rect x="90" y="875" width="700" height="38" rx="8" fill="#fff7ed" stroke="#d39a50"/>
 <text x="440" y="900" text-anchor="middle" class="detail">Provisioner / Migrator → PostgreSQL: прямой TLS, отдельные роли</text>
-<path d="M790 894H1230V855" class="admin"/>
+<path d="M790 894H970V840H1010" class="admin"/>
 
 <rect x="1010" y="875" width="440" height="38" rx="8" fill="#fff" stroke="#d39a50"/>
 <text x="1230" y="900" text-anchor="middle" class="detail">pgBackRest внутри PostgreSQL-контейнера</text>
