@@ -225,6 +225,60 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+  /internal/api/v1/accession-agreements/{agreementId}/validate-registration-basis:
+    post:
+      operationId: validateAccessionRegistrationBasis
+      summary: Проверить основание регистрации глобальной идентичности
+      description: Только Organization Service с проверенным service identity и контекстом инициатора. Без изменения предметных данных. Проверяется актуальное основание и соответствие юридического ключа локальной карточки; глобальный ID Клиента не требуется. Недоступность проверки не считается подтверждением.
+      parameters:
+        - name: agreementId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: X-Request-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: X-Correlation-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: X-Actor-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: X-Organization-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [subjectType, countryCode, registrationKey]
+              properties:
+                subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
+                countryCode: { type: string, const: RU }
+                registrationKey: { type: string, minLength: 1, maxLength: 20 }
+
+      responses:
+        '200':
+          description: Авторитетный результат проверки
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [basisConfirmed]
+                properties:
+                  basisConfirmed: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 components:
   securitySchemes:
     bearerAuth:
