@@ -269,3 +269,22 @@ sequenceDiagram
 ```
 
 Статический аудит 4/4 инфраструктурных SQL завершён; исполнение и проверка системного каталога не проводились. SQL и нормативные документы не изменены. Следующий этап — семь предложений Z-02, затем объединённые drafts и bundle. Legacy сохраняется.
+
+
+### SQL — этап 6: семь предложений Z-02
+
+Прочитаны все семь proposal SQL, ADR-148 (включая AP-03), действующие B02 и B06 (включая AP-04), выборочно 06.03.01/05/07/08. Ни один proposal не является утверждённой миграцией.
+
+| Файл | Покрытие / остаток |
+|---|---|
+| counterparty-z02-candidate-proposal.sql | admin_candidate, составной FK контакта, immutable identity; CP-DM-038–043 покрывают семантику, физическая модель открыта. Не переносить таблицу автоматически; version строки не fence после delete/recreate. |
+| z02-b02-activation-proposal.sql | pair_admission, activation_operation, PENDING/COMMITTED/NO_EFFECT, digest, generation; ACM-DM-044–045 и действующий draft покрывают часть структуры. Проверить immutable binding и terminal history. |
+| z02-b02-atomic-proposal.sql | grant_fact/grant_outbox и локальная generation — синтетические fixtures. B02 требует атомарного ACTIVE + outcome + Outbox, авторитетного решения после ACK, закрытия допуска в Eligibility Authority; локальный boolean не доказательство ACK, локальная generation не Recovery Authority. |
+| z02-coordination-proposal.sql | target_state, pair_gate, change_intent, initial_reservation — проект координации. Не утверждать состояния/таблицы автоматически. Проверить актуальные ET/PT, порядок принятия, неизвестный исход, аннулирование только пары. |
+| z02-initial-assignment-proposal.sql | target_guard, assignment_operation, bootstrap_fact — кандидат физической модели. ADR-148 требует единственного первого ADMINISTRATOR, устойчивого факта прежнего назначения, ACK и атомарного результата; отдельные таблицы и точные состояния не утверждены. |
+| z02-invitation-proposal.sql | invitation, duration_days, business_zone, zone_rules_version, acceptance_no. ADR-148: 3 календарных дня по бизнес-зоне по умолчанию, настройка только для новых приглашений, AP-03 допускает поздний ACK после своевременного принятия. Физический словарь и владелец требуют сверки с актуальными ET. |
+| z02-recovery-authority-proposal.sql | authority, recovery_session, synthetic_evidence и fixture-функции не дают разрешения на live writers. B06 AP-04 согласовал Recovery Authority внутри Tenant Lifecycle, отдельную Recovery Control DB существующего кластера вне заменяемого Б3, обязательное резервирование, десятиусловный барьер и явное разрешение. В 06.03.01/05 по проверенным текстам отсутствует явное описание Recovery Control DB/Authority; требуется нормативное дополнение после сверки архитектуры. |
+
+Критический остаток: не смешивать восстановление инфраструктуры (AP-04, этап 0) с восстановлением единственного администратора (ADR-148, этап 2). Не вводить новый сервис, второй кластер, автоматическое открытие при потере authority или синтетические доказательства. B02 и B06 прямо оставляют реализацию и испытания открытыми. Сверка всех ET/PT/EA/RC и B01–B09 ещё не завершена; предложения сохраняются до проверки зависимостей тестовых fixtures. SQL не изменён и не исполнен.
+
+Следующий этап — два объединённых drafts и Document Registry bundle, затем нормативная сверка и пакет исправлений. Первичный просмотр SQL/PSQL: 23/26. Legacy сохраняется.
