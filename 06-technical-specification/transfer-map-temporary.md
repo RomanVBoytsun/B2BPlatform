@@ -344,3 +344,8 @@ sequenceDiagram
 ## Консолидация 06.04.04
 
 0d53f0c: 18 operationId (17 пользовательских, один внутренний), пять событий, DTO и четыре UML sequence diagrams. OPEN: If-Match Position, устойчивый словарь AccountOperation, слоты, nullable employeeId, recovery security, межсервисные проверки и FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.05 Access Management.
+
+
+## Консолидация 06.04.05
+
+9d7b936: 18 operationId, пять событий, DTO и четыре UML sequence diagrams. OPEN: Eligibility Authority, область сериализации Б3, первоначальное назначение, терминальный NO_EFFECT, PENDING_AUDIT DTO, ACK/evidence, FR/AC. Машинные контракты не изменены, тесты не запускались, исторические источники сохранены. Следующий подраздел — 06.04.06 Counterparty.
