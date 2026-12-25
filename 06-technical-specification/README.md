@@ -75,11 +75,11 @@
 | [24. Тесты остальных сервисов](24-remaining-service-test-cases.md) | Сценарии остальных сервисов |
 | [25. Каталог событий](25-event-catalog-and-schemas.md) | Общий envelope и каталог событий |
 | [26. Стандарт физической модели PostgreSQL](26-postgresql-physical-model-standard.md) | Типы, ограничения, индексы и миграции |
-| [35. Матрица DTO → физическая модель PostgreSQL](35-dto-physical-model-mapping.md) | Связь 12 сервисных DDL с таблицами и колонками |
-| [36. Первоначальное подключение Клиента и приглашения (Z-02)](36-client-onboarding-invitations.md) | Утверждённые условия и границы; синхронизация API/DDL новых приглашений перед разработкой |
 | [27. Проект каталога разрешений](27-permission-catalog-proposal.md) | Permission codes и вопросы распределения по ролям |
 | [29. Исполнение процессов согласования](29-workflow-execution-specification.md) | Шаги, решения, маршруты, задачи и транзакционные правила |
 | [30. Формы и состояния UI](30-ui-form-and-state-specification.md) | Поля, состояния и проверяемое поведение frontend |
+| [35. Матрица DTO → физическая модель PostgreSQL](35-dto-physical-model-mapping.md) | Связь 12 сервисных DDL с таблицами и колонками |
+| [36. Первоначальное подключение Клиента и приглашения (Z-02)](36-client-onboarding-invitations.md) | Утверждённые условия и границы; синхронизация API/DDL новых приглашений перед разработкой |
 
 ## Машинно-читаемые API-контракты
 
@@ -209,14 +209,14 @@ DDL для всех 12 сервисов представлен отдельны�
 
 Документы ниже содержат уже выполненную техническую проработку отдельных архитектурных механизмов. Они дополняют настоящее ТЗ и не заменяют функциональные спецификации, API-контракты или протоколы испытаний.
 
-- [01. PostgreSQL: роли, права и подготовка БД](01-postgresql-roles-and-database-provisioning.md) — роли, grants, схемы app/infra, provisioning и проверки.
-- [02. PgBouncer: маршрутизация и runtime-подключения](02-pgbouncer-runtime-connections.md) — SCRAM, session pooling, Npgsql и сетевые ограничения.
-- [03. Tenant Lifecycle: provisioning БД и каталог размещений](03-tenant-database-provisioning-and-catalog.md) — идемпотентное создание БД, каталог и частичные сбои.
-- [04. Operation permit и отзыв клиентского доступа](04-operation-permit-and-access-revocation.md) — сериализация операций, permit и отзыв ClientGrant.
-- [05. EF Core migration bundle: сборка и выполнение](05-ef-core-migration-bundle-execution.md) — подготовка и выполнение миграций.
-- [06. pgBackRest: резервирование и восстановление](06-pgbackrest-backup-and-restore.md) — full backup, WAL/PITR и восстановление.
-- [07. Аутентификация межсервисных вызовов](07-service-to-service-authentication.md) — Keycloak Client Credentials и проверка сервисной идентичности.
-- [08. Последовательность технической проверки прототипа](08-technical-verification-sequence.md) — порядок и сквозные технические проверки.
+- [06.1. PostgreSQL: роли, права и подготовка БД](01-postgresql-roles-and-database-provisioning.md) — роли, grants, схемы app/infra, provisioning и проверки.
+- [06.2. PgBouncer: маршрутизация и runtime-подключения](02-pgbouncer-runtime-connections.md) — SCRAM, session pooling, Npgsql и сетевые ограничения.
+- [06.3. Tenant Lifecycle: provisioning БД и каталог размещений](03-tenant-database-provisioning-and-catalog.md) — идемпотентное создание БД, каталог и частичные сбои.
+- [06.4. Operation permit и отзыв клиентского доступа](04-operation-permit-and-access-revocation.md) — сериализация операций, permit и отзыв ClientGrant.
+- [06.5. EF Core migration bundle: сборка и выполнение](05-ef-core-migration-bundle-execution.md) — подготовка и выполнение миграций.
+- [06.6. pgBackRest: резервирование и восстановление](06-pgbackrest-backup-and-restore.md) — full backup, WAL/PITR и восстановление.
+- [06.7. Аутентификация межсервисных вызовов](07-service-to-service-authentication.md) — Keycloak Client Credentials и проверка сервисной идентичности.
+- [06.8. Последовательность технической проверки прототипа](08-technical-verification-sequence.md) — порядок и сквозные технические проверки.
 
 ## Граница документа
 
