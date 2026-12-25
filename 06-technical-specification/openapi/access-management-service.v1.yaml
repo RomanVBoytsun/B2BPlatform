@@ -230,7 +230,7 @@ paths:
     post:
       operationId: grantClientAccess
       summary: Предоставить доступ организации-Клиенту
-      description: Только уполномоченный Исполнитель. Contract проверяет достоверный факт заключения договора (SIGNED или COMPLETED) по локальной карточке Исполнителя и её подтверждённую связь с clientOrganizationId; Tenant Lifecycle подтверждает готовность. До обязательного Audit acknowledgement PENDING_AUDIT является проекцией устойчивой activation operation с зарезервированным Grant ID и не предоставляет доступ. При доказанном NO_EFFECT Grant не создаётся; неизвестный исход сохраняет резерв. Сессия проверяется при приёме команды. После ACK Eligibility Authority проверяет полномочие инициатора и обязательные бизнес-основания по FR-026. При утрате или неподтверждении условия доступ не открывается; поздний ACK не авторизует выдачу. Если невозможно доказать сохранение обязательных бизнес-оснований до фиксации ACTIVE, активация запрещена. Неопределённый исход сохраняет резерв пары до авторитетной сверки; повтор запроса не создаёт второй резерв. Клиент не выдаёт доступ самому себе.
+      description: Только уполномоченный Исполнитель. Contract проверяет достоверный факт заключения договора (SIGNED или COMPLETED) по локальной карточке Исполнителя и её подтверждённую связь с clientOrganizationId при наличии; решение сохраняется до глобальной регистрации; Tenant Lifecycle подтверждает готовность. До обязательного Audit acknowledgement PENDING_AUDIT является проекцией устойчивой activation operation с зарезервированным Grant ID и не предоставляет доступ. При доказанном NO_EFFECT Grant не создаётся; неизвестный исход сохраняет резерв. Сессия проверяется при приёме команды. После ACK Eligibility Authority проверяет полномочие инициатора и обязательные бизнес-основания по FR-026. При утрате или неподтверждении условия доступ не открывается; поздний ACK не авторизует выдачу. Если невозможно доказать сохранение обязательных бизнес-оснований до фиксации ACTIVE, активация запрещена. Неопределённый исход сохраняет резерв пары до авторитетной сверки; повтор запроса не создаёт второй резерв. Клиент не выдаёт доступ самому себе.
       tags: [ClientAccess]
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
@@ -247,7 +247,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ClientGrant'
+                $ref: '#/components/schemas/ClientGrantActivationOperationResult'
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -536,6 +536,61 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
+  /internal/api/v1/client-grant-activation-operations/{operationId}/validate-registration-basis:
+    post:
+      operationId: validateClientAccessRegistrationBasis
+      summary: Проверить основание регистрации глобальной идентичности
+      description: Только Organization Service с проверенным service identity и контекстом инициатора. Без изменения предметных данных. Проверяется актуальное основание и соответствие юридического ключа локальной карточки; глобальный ID Клиента не требуется. Недоступность проверки не считается подтверждением.
+      parameters:
+        - name: operationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: X-Request-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: X-Correlation-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: X-Actor-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+        - name: X-Organization-Id
+          in: header
+          required: true
+          schema: { type: string, minLength: 1 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [subjectType, countryCode, registrationKey, executorOrganizationId, contractId]
+              properties:
+                subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
+                countryCode: { type: string, const: RU }
+                registrationKey: { type: string, minLength: 1, maxLength: 20 }
+                executorOrganizationId: { type: string, format: uuid }
+                contractId: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Авторитетный результат проверки
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [basisConfirmed]
+                properties:
+                  basisConfirmed: { type: boolean }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '503': { $ref: '#/components/responses/Unavailable' }
 components:
   securitySchemes:
     bearerAuth:
@@ -628,11 +683,22 @@ components:
         revocationAuditAcknowledgedAt: { type: [string, 'null'], format: date-time, readOnly: true }
         assignedAt: { type: string, format: date-time, readOnly: true }
         revokedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+    ClientGrantActivationOperationResult:
+      type: object
+      additionalProperties: false
+      required: [operationId, executorOrganizationId, clientCounterpartyId, clientOrganizationId, outcome]
+      properties:
+        operationId: { type: string, format: uuid }
+        executorOrganizationId: { type: string, format: uuid }
+        clientCounterpartyId: { type: string, format: uuid }
+        clientOrganizationId: { type: [string, 'null'], format: uuid }
+        outcome: { type: string, enum: [PENDING, COMMITTED, NO_EFFECT] }
     ClientGrantCreate:
       type: object
       additionalProperties: false
-      required: [clientOrganizationId, contractBasisReference]
+      required: [clientCounterpartyId, contractBasisReference]
       properties:
+        clientCounterpartyId: { type: string, format: uuid }
         clientOrganizationId: { type: string, format: uuid }
         contractBasisReference:
           type: object
