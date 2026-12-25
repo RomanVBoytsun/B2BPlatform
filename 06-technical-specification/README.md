@@ -17,7 +17,6 @@
 
 ## Прежние данные
 
-- [06.02. Спецификации микросервисов](legacy/06.02-microservice-specifications.md) (прежние данные)
 - [06.03. Данные и хранилища](legacy/06.03-data-and-storage.md) (прежние данные)
 - [06.04. API и интеграционные контракты](legacy/06.04-api-and-integration-contracts.md) (прежние данные)
 - [06.05. Сквозные процессы и механизмы](legacy/06.05-cross-cutting-processes.md) (прежние данные)
