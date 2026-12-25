@@ -237,3 +237,35 @@ sequenceDiagram
 ```
 
 SQL не исполнен и не изменён. Риски не равнозначны доказанным дефектам полной реализации; нужны FR/ADR, права и тесты конкурентности. Следующий этап — четыре инфраструктурных DDL и upgrade, затем семь Z-02, два объединённых drafts и bundle. Legacy сохраняется.
+
+
+### SQL — этап 5: инфраструктурные версии и upgrade
+
+Полностью прочитаны четыре shared-infrastructure SQL и принятый ADR-144; сверены ключевые положения 06.03.02 (INF-002,010–011,058–073).
+
+| Версия | Изменение |
+|---|---|
+| v1.0.0 | 4 локальные таблицы, schema_version text, aggregate_version bigint >= 0; 14+13+8+13 = 48 колонок |
+| v1.0.1 | schema_version integer >= 1 в Outbox/Inbox; Outbox добавляет tenant_id, aggregate_type, operation_id; Inbox добавляет operation_id; aggregate_version integer >= 0; 52 колонки |
+| v1.0.2 | aggregate_version bigint >= 1; остальные структуры сохраняются; 52 колонки |
+| upgrade | BEGIN, проверка строк с version < 1, DROP старого CHECK, ADD CHECK NOT VALID, VALIDATE, COMMIT |
+
+Существенное расхождение: upgrade v1.0.1 → v1.0.2 не меняет тип aggregate_version integer на bigint, хотя канонический fresh DDL использует bigint. Следовательно, обновлённая БД не совпадает с новой по типу. Предлагается после согласования добавить ALTER COLUMN aggregate_version TYPE bigint в транзакцию upgrade, проверить блокировки и EF mapping; не менять канонический тип. Проверить, применялся ли уже upgrade: для уже обновлённых БД нужен согласованный отдельный путь, а не только правка старого скрипта. Прямой upgrade v1.0.0 не предусмотрен данным файлом; не выдумывать operation_id или aggregate_type для исторических событий.
+
+Проверка version < 1 до ALTER не блокирует все конкурентные записи; окончательный VALIDATE защищает от успешного завершения с нарушением, но возможен откат миграции. Режим допуска runtime на миграции сверить в 06.06. Не исправлять нулевые версии автоматически. Исторические версии сохранить по прямому указанию ADR-144 и INF-062, несмотря на общую очистку legacy; заголовки старых файлов о canonical/new bundles не являются актуальной нормой.
+
+```mermaid
+sequenceDiagram
+    participant M as Service Migrator
+    participant D as Service DB
+    M->>D: BEGIN и проверка aggregate_version
+    alt Есть версия менее 1
+        D-->>M: Ошибка, транзакция не может завершиться
+    else Проверка пройдена
+        M->>D: Заменить CHECK и VALIDATE
+        Note over M,D: Текущий upgrade не расширяет integer до bigint
+        M->>D: COMMIT при успехе
+    end
+```
+
+Статический аудит 4/4 инфраструктурных SQL завершён; исполнение и проверка системного каталога не проводились. SQL и нормативные документы не изменены. Следующий этап — семь предложений Z-02, затем объединённые drafts и bundle. Legacy сохраняется.
