@@ -52,7 +52,7 @@ text{font-family:Arial,sans-serif;fill:#172033}.title{font-size:32px;font-weight
 <rect x="550" y="730" width="300" height="125" rx="12" class="data"/>
 <text x="700" y="766" text-anchor="middle" class="node">PgBouncer</text><text x="700" y="793" text-anchor="middle" class="detail">Session pooling</text><text x="700" y="818" text-anchor="middle" class="detail">TLS inbound / outbound</text>
 <rect x="1010" y="730" width="440" height="125" rx="12" class="infra"/>
-<text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">Б3 · Central Owner DB · Owner Business</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB · Workforce DB</text>
+<text x="1230" y="766" text-anchor="middle" class="node">PostgreSQL · один кластер</text><text x="1230" y="793" text-anchor="middle" class="detail">Б3 · Central Owner DB · Owner Business</text><text x="1230" y="818" text-anchor="middle" class="detail">Independent Audit DB · Keycloak DB</text><text x="1230" y="839" text-anchor="middle" class="detail">Workforce DB · Recovery Control DB</text>
 <path d="M420 792H550" class="dbline"/><text x="485" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M850 792H1010" class="dbline"/><text x="930" y="777" text-anchor="middle" class="label">TLS</text>
 <path d="M915 455V650H1230V730" class="dbline"/><text x="1080" y="642" text-anchor="middle" class="label">Keycloak → собственная БД · прямой TLS</text>
