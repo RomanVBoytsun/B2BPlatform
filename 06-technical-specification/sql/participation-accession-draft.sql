@@ -225,3 +225,24 @@ BEGIN
 END; $$;
 CREATE TRIGGER trg_accession_termination BEFORE UPDATE OF state ON app.accession_agreement
 FOR EACH ROW EXECUTE FUNCTION app.enforce_accession_termination();
+
+-- Durable outcome of an operation admitted by Access Management, in the owning database.
+-- PENDING is retained upon unknown outcome; no TTL deletion or automatic cancellation.
+CREATE TABLE app.protected_operation_outcome (
+    operation_id uuid PRIMARY KEY,
+    grant_id uuid NOT NULL,
+    access_version bigint NOT NULL CHECK (access_version > 0),
+    caller_service_id text NOT NULL CHECK (length(btrim(caller_service_id)) > 0),
+    resource_scope text NOT NULL CHECK (length(btrim(resource_scope)) > 0),
+    recovery_generation bigint NOT NULL CHECK (recovery_generation > 0),
+    outcome text NOT NULL CHECK (outcome IN ('PENDING','CONFIRMED_COMPLETED','CONFIRMED_CANCELLED')),
+    evidence_id text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    resolved_at timestamptz,
+    CHECK ((outcome='PENDING') = (resolved_at IS NULL)),
+    CHECK ((outcome='PENDING' AND evidence_id IS NULL) OR
+        (outcome <> 'PENDING' AND evidence_id IS NOT NULL AND length(btrim(evidence_id)) > 0))
+);
+-- Bind the admission before protected effects; persist confirmed write outcomes atomically with
+-- business changes, read/stream outcomes only after completion of delivery; no-effect only with
+-- authoritative proof that further execution/delivery cannot occur. Restore requires current fencing/evidence.

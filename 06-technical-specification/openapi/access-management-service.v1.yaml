@@ -1,11 +1,8 @@
 openapi: 3.1.0
 info:
   title: B2BPlatform Access Management Service API
-  version: 1.0.0-draft
-  description: API прототипа. Только три системные роли; организационные роли и редактирование
-    их permissions не входят в Этап 0. Базовая матрица Администратор/Руководитель/Сотрудник
-    согласована и описана в 06.27; object-level scope и специальные полномочия проверяются
-    отдельно.
+  version: 1.0.0
+  description: Системные роли, ClientGrant, Eligibility Authority и Operation Permit; авторитетная БД вне хозяйственных Б3.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
 - bearerAuth: []
@@ -34,6 +31,17 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: role.read
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
   /api/v1/users/{userId}/role-assignments:
     parameters:
     - name: userId
@@ -67,18 +75,28 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: user.read
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
     post:
       operationId: assignUserRole
       summary: Назначить фиксированную системную роль
-      description: Для критического назначения права вступают в силу только после
-        обязательного подтверждения Independent Audit по ADR-132; до этого состояние
-        PENDING_AUDIT. Обычная команда не назначает второго или заменяющего ADMINISTRATOR;
-        единственное первоначальное назначение выполняется специальной процедурой
-        FR-022/ADR-148.
+      description: Для критического назначения права вступают в силу только после обязательного подтверждения Independent Audit по ADR-132; до
+        этого состояние PENDING_AUDIT. Обычная команда не назначает второго или заменяющего ADMINISTRATOR; единственное первоначальное назначение
+        выполняется специальной процедурой FR-022/ADR-148.
       tags:
       - Roles
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -91,19 +109,24 @@ paths:
               properties:
                 roleCode:
                   type: string
-                  minLength: 1
-                  description: Код предопределённой роли из управляемого платформой
-                    каталога
+                  enum:
+                  - MANAGER
+                  - EMPLOYEE
       responses:
         '503':
           $ref: '#/components/responses/Unavailable'
         '202':
-          description: Назначение принято и ожидает обязательного подтверждения аудита;
-            права ещё не предоставлены
+          description: Устойчиво принято; повтор того же ключа возвращает состояние
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RoleAssignment'
+                $ref: '#/components/schemas/RoleAssignmentOperation'
+          headers:
+            ETag:
+              required: true
+              schema: &id001
+                type: string
+                pattern: ^"[1-9][0-9]*"$
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -112,6 +135,19 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+        '200':
+          description: Терминальный результат исходной операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignmentOperation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-required-permission: role.assign
   /api/v1/role-assignments/{assignmentId}/revoke:
     parameters:
     - name: assignmentId
@@ -124,22 +160,28 @@ paths:
       operationId: revokeRoleAssignment
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       summary: Отозвать назначение роли
-      description: Переход в REVOKING немедленно прекращает права, обеспечиваемые
-        только этим назначением, с сохранением прав других ACTIVE назначений; REVOKED
-        фиксируется после обязательного подтверждения аудита. Повтор команды обрабатывается
-        по Idempotency-Key согласно 06.07.
+      description: Переход в REVOKING немедленно прекращает права, обеспечиваемые только этим назначением, с сохранением прав других ACTIVE назначений;
+        REVOKED фиксируется после обязательного подтверждения аудита. Повтор команды обрабатывается по Idempotency-Key согласно 06.07.
       tags:
       - Roles
       responses:
         '503':
           $ref: '#/components/responses/Unavailable'
         '202':
-          description: Отзыв начат; назначение находится в REVOKING
+          description: Устойчиво принято; повтор того же ключа возвращает состояние
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/RoleAssignment'
+                $ref: '#/components/schemas/RoleAssignmentOperation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -148,6 +190,23 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '200':
+          description: Терминальный результат исходной операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoleAssignmentOperation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: role.assign
   /api/v1/roles/{roleCode}/permissions:
     parameters:
     - name: roleCode
@@ -181,6 +240,17 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: role.read
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
   /api/v1/users/{userId}/effective-permissions:
     get:
       operationId: getEffectivePermissions
@@ -192,10 +262,12 @@ paths:
         schema:
           type: string
           format: uuid
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       responses:
         '200':
-          description: Объединение разрешений только ACTIVE назначений при актуальном
-            основании членства; object-level scope проверяется отдельно
+          description: Объединение разрешений только ACTIVE назначений при актуальном основании членства; object-level scope проверяется отдельно
           content:
             application/json:
               schema:
@@ -215,6 +287,13 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: user.read
   /internal/api/v1/permissions/evaluate:
     post:
       operationId: evaluatePermission
@@ -225,11 +304,9 @@ paths:
       - $ref: '#/components/parameters/XActorId'
       - $ref: '#/components/parameters/XActorOrganizationId'
       summary: Проверить permission для пользователя, ресурса и действия
-      description: Только доверенный backend/service identity. Переданный Actor Context
-        проверяется и не заменяет permission evaluation. При пользовательской инициативе
-        доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет
-        service identity, пользователя, полномочия и scope. Операция только проверяет
-        полномочие, не изменяет назначение или ClientGrant; Idempotency-Key не требуется.
+      description: Только доверенный backend/service identity. Переданный Actor Context проверяется и не заменяет permission evaluation. При пользовательской
+        инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и
+        scope. Операция только проверяет полномочие, не изменяет назначение или ClientGrant; Idempotency-Key не требуется.
       security:
       - serviceAuth: []
       requestBody:
@@ -279,6 +356,12 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/role-assignments/{assignmentId}:
     get:
       operationId: getRoleAssignment
@@ -290,6 +373,9 @@ paths:
         schema:
           type: string
           format: uuid
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       responses:
         '200':
           description: Назначение роли
@@ -297,33 +383,34 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/RoleAssignment'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: user.read
   /api/v1/client-grants:
     post:
       operationId: grantClientAccess
       summary: Предоставить доступ организации-Клиенту
-      description: Только уполномоченный Исполнитель. Contract проверяет достоверный
-        факт заключения договора (SIGNED или COMPLETED) по локальной карточке Исполнителя
-        и её подтверждённую связь с clientOrganizationId при наличии; решение сохраняется
-        до глобальной регистрации; Tenant Lifecycle подтверждает готовность. До обязательного
-        Audit acknowledgement PENDING_AUDIT является проекцией устойчивой activation
-        operation с зарезервированным Grant ID и не предоставляет доступ. При доказанном
-        NO_EFFECT Grant не создаётся; неизвестный исход сохраняет резерв. Сессия проверяется
-        при приёме команды. После ACK Eligibility Authority проверяет полномочие инициатора
-        и обязательные бизнес-основания по FR-026. При утрате или неподтверждении
-        условия доступ не открывается; поздний ACK не авторизует выдачу. Если невозможно
-        доказать сохранение обязательных бизнес-оснований до фиксации ACTIVE, активация
-        запрещена. Неопределённый исход сохраняет резерв пары до авторитетной сверки;
-        повтор запроса не создаёт второй резерв. Клиент не выдаёт доступ самому себе.
+      description: Решение по локальной карточке. PENDING — только операция; ClientGrant создаётся при COMMITTED. SIGNED/COMPLETED, устойчивый
+        ACK, актуальное полномочие и основания в Authority DB. Неизвестность сохраняет резерв; NO_EFFECT только при доказанном отсутствии Grant.
       tags:
       - ClientAccess
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -334,12 +421,15 @@ paths:
         '503':
           $ref: '#/components/responses/Unavailable'
         '202':
-          description: Решение о выдаче принято; до ACK Independent Audit и повторной
-            проверки обязательных условий Grant не становится ACTIVE
+          description: Решение о выдаче принято; до ACK Independent Audit и повторной проверки обязательных условий Grant не становится ACTIVE
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/ClientGrantActivationOperationResult'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -348,6 +438,19 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+        '200':
+          description: Терминальный результат исходной выдачи
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrantActivationOperationResult'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '404':
+          $ref: '#/components/responses/NotFound'
+      x-required-permission: client_access.grant
   /api/v1/client-grants/{grantId}:
     parameters:
     - name: grantId
@@ -359,8 +462,7 @@ paths:
     get:
       operationId: getClientGrant
       summary: Получить состояние выдачи доступа
-      description: Неопределённость авторитетного состояния не интерпретируется как
-        отсутствие Grant. PENDING_AUDIT не предоставляет доступ.
+      description: Неопределённость авторитетного состояния не интерпретируется как отсутствие Grant. PENDING_AUDIT не предоставляет доступ.
       tags:
       - ClientAccess
       responses:
@@ -372,12 +474,22 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ClientGrant'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
   /api/v1/client-grants/{grantId}/revocation:
     parameters:
     - name: grantId
@@ -390,25 +502,30 @@ paths:
       operationId: beginClientGrantRevocation
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       summary: Начать отзыв клиентского доступа
-      description: Атомарно переводит Grant в REVOKING без увеличения access_version;
-        новые permit, включая permit для чтения истории, запрещаются. REVOKED и увеличение
-        access_version фиксируются атомарно только после завершения/сверки всех permit
-        и отдельного обязательного Audit acknowledgement отзыва. После REVOKED Клиенту
-        недоступны текущие и исторические хозяйственные сведения этой пары; история
-        данных сохраняется без отдельного основания чтения (FR-027, ADR-036). Повтор
-        команды обрабатывается по Idempotency-Key согласно 06.07.
+      description: Атомарно переводит Grant в REVOKING без увеличения access_version; новые permit, включая permit для чтения истории, запрещаются.
+        REVOKED и увеличение access_version фиксируются атомарно только после завершения/сверки всех permit и отдельного обязательного Audit acknowledgement
+        отзыва. После REVOKED Клиенту недоступны текущие и исторические хозяйственные сведения этой пары; история данных сохраняется без отдельного
+        основания чтения (FR-027, ADR-036). Повтор команды обрабатывается по Idempotency-Key согласно 06.07.
       tags:
       - ClientAccess
       responses:
         '503':
           $ref: '#/components/responses/Unavailable'
         '202':
-          description: Отзыв начат; Grant находится в Revoking
+          description: REVOKING
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ClientGrant'
+                $ref: '#/components/schemas/RevocationOperation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
@@ -417,6 +534,23 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '200':
+          description: REVOKED
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RevocationOperation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: client_access.revoke
   /internal/api/v1/client-grants/{grantId}/permits:
     parameters:
     - name: grantId
@@ -436,17 +570,8 @@ paths:
       security:
       - serviceAuth: []
       summary: Получить permit для защищённой операции
-      description: Только аутентифицированный сервис-исполнитель. Выдача возможна
-        только при ACTIVE и совпадении expectedAccessVersion с текущей access_version.
-        Проверка и запись permit сериализуются с началом отзыва. До выдачи permit
-        защищённые данные не читаются и не изменяются. При пользовательской инициативе
-        доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет
-        service identity, пользователя, полномочия и scope. Повтор с тем же operationId
-        и теми же параметрами возвращает уже зафиксированный результат без второго
-        permit; несовпадение параметров даёт 409. Повтор не разрешает новую операцию
-        после REVOKING и не возобновляет RELEASED permit. Владелец вызывающей операции
-        определяется из проверенной service identity, callerServiceId в теле сверяется
-        с ней. Idempotency-Key отдельно не требуется.
+      description: Сериализация с Grant, закрытием периода Participation, Account/Affiliation, применимыми разрешениями и recovery gate. Повтор
+        возвращает исторический результат без нового допуска; RELEASED не возобновляется.
       tags:
       - OperationPermit
       requestBody:
@@ -468,6 +593,18 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+        '200':
+          description: Ранее выданный permit; не новый допуск
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OperationPermit'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /internal/api/v1/operation-permits/{operationId}/release:
     parameters:
     - name: operationId
@@ -478,13 +615,10 @@ paths:
         format: uuid
     post:
       operationId: releaseOperationPermit
-      description: При пользовательской инициативе доверенный вызывающий сервис передаёт
-        оба Actor headers; получатель проверяет service identity, пользователя, полномочия
-        и scope. Только доверенный сервис-владелец операции. Release после подтверждённого
-        завершения или безопасной отмены, включая окончание потоковой передачи. Утрата
-        пользовательских прав не блокирует техническое завершение ранее допущенной
-        операции. Повтор release того же operationId не повторяет эффект; Idempotency-Key
-        отдельно не требуется.
+      description: При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity,
+        пользователя, полномочия и scope. Только доверенный сервис-владелец операции. Release после подтверждённого завершения или безопасной
+        отмены, включая окончание потоковой передачи. Утрата пользовательских прав не блокирует техническое завершение ранее допущенной операции.
+        Повтор release того же operationId не повторяет эффект; Idempotency-Key отдельно не требуется.
       parameters:
       - $ref: '#/components/parameters/XRequestId'
       - $ref: '#/components/parameters/XCorrelationId'
@@ -511,17 +645,18 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}:
     get:
       operationId: getGrantByPair
       summary: Получить текущее состояние доступа направленной пары
-      description: Пользовательский доступ в разрешённом scope. Доверенный Counterparty
-        Service может сверить только направленную пару для read-only проекции по service
-        identity; пользовательская инициатива требует проверяемого Actor Context.
-        Ответ 404 в разрешённом сервисном scope означает отсутствие текущего Grant;
-        отказ в полномочиях не трактуется как отсутствие. При serviceAuth X-Request-Id
-        и X-Correlation-Id обязательны; Actor Context передаётся только при пользовательской
-        инициативе. При bearerAuth Actor Context формируется сервером.
+      description: Пользовательский доступ в разрешённом scope. Доверенный Counterparty Service может сверить только направленную пару для read-only
+        проекции по service identity; пользовательская инициатива требует проверяемого Actor Context. Ответ 404 в разрешённом сервисном scope
+        означает отсутствие текущего Grant; отказ в полномочиях не трактуется как отсутствие. При serviceAuth X-Request-Id и X-Correlation-Id
+        обязательны; Actor Context передаётся только при пользовательской инициативе. При bearerAuth Actor Context формируется сервером.
       security:
       - bearerAuth: []
       - serviceAuth: []
@@ -552,19 +687,24 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ClientGrant'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}/history:
     get:
       operationId: getGrantHistory
       summary: Получить историю периодов доступа пары в разрешённом scope
-      description: Возвращает факты периодов ClientGrant, а не хозяйственную историю
-        пары. Не предоставляет разрешение на чтение ранее доступных договоров, документов
-        и иных сведений отозванной связи (FR-027, ADR-036).
+      description: Возвращает факты периодов ClientGrant, а не хозяйственную историю пары. Не предоставляет разрешение на чтение ранее доступных
+        договоров, документов и иных сведений отозванной связи (FR-027, ADR-036).
       parameters:
       - name: executorOrganizationId
         in: path
@@ -578,6 +718,9 @@ paths:
         schema:
           type: string
           format: uuid
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       responses:
         '200':
           description: История Grant пары
@@ -596,6 +739,12 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/client-grants/{grantId}/revocation-operation:
     get:
       operationId: getRevocationOperation
@@ -607,48 +756,37 @@ paths:
         schema:
           type: string
           format: uuid
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       responses:
         '200':
-          description: Состояние отзыва, permit и audit acknowledgement
+          description: Подтверждённый результат
           content:
             application/json:
               schema:
-                type: object
-                required:
-                - grantId
-                - state
-                - activePermitCount
-                - auditAcknowledged
-                properties:
-                  grantId:
-                    type: string
-                    format: uuid
-                  state:
-                    type: string
-                    enum:
-                    - PENDING_AUDIT
-                    - ACTIVE
-                    - REVOKING
-                    - REVOKED
-                  activePermitCount:
-                    type: integer
-                    minimum: 0
-                  auditAcknowledged:
-                    type: boolean
+                $ref: '#/components/schemas/RevocationOperation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: client_access.revoke
   /internal/api/v1/operation-permits:
     get:
       operationId: listActivePermits
       summary: Получить незавершённые permit для восстановления и сверки
-      description: Только доверенные service identities с отдельным permission; не
-        публикуется через Caddy. При пользовательской инициативе доверенный вызывающий
-        сервис передаёт оба Actor headers; получатель проверяет service identity,
-        пользователя, полномочия и scope.
+      description: Только доверенные service identities с отдельным permission; не публикуется через Caddy. При пользовательской инициативе доверенный
+        вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope.
       security:
       - serviceAuth: []
       parameters:
@@ -680,17 +818,18 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /internal/api/v1/operation-permits/{operationId}/reconciliation:
     post:
       operationId: reconcileOperationPermit
       summary: Зафиксировать подтверждённый исход незавершённой операции
-      description: Permit освобождается только при подтверждённом завершении или безопасной
-        отмене от сервиса-владельца операции. TTL или недоступность вызывающего сервиса
-        не являются доказательством. При пользовательской инициативе доверенный вызывающий
-        сервис передаёт оба Actor headers; получатель проверяет service identity,
-        пользователя, полномочия и scope. Повтор подтверждённого результата с тем
-        же operationId, outcome и evidenceId не повторяет эффект; конфликтующий результат
-        отклоняется с 409. Idempotency-Key отдельно не требуется.
+      description: Access Management напрямую запрашивает устойчивый исход у подтверждённого сервиса-владельца по operationId, grantId, accessVersion,
+        scope и recoveryGeneration; evidenceId только ссылка. Сверить все поля и итог; неизвестность сохраняет ACQUIRED.
       security:
       - serviceAuth: []
       parameters:
@@ -741,19 +880,17 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /internal/api/v1/client-grant-activation-operations/{operationId}/validate-registration-basis:
     post:
       operationId: validateClientAccessRegistrationBasis
       summary: Проверить основание регистрации глобальной идентичности
-      description: Только Organization Service с проверенным service identity и контекстом
-        инициатора. Без изменения предметных данных. Проверяется актуальное основание
-        и соответствие юридического ключа локальной карточки; глобальный ID Клиента
-        не требуется. Недоступность проверки не считается подтверждением. Источник
-        должен совпадать с владельцем и локальной карточкой основания; регистрационный
-        ключ сравнивается после удаления внешних пробелов. Для CLIENT_ACCESS владелец
-        источника равен Исполнителю; для договора присоединения — владелец договора.
-        Договорное основание проверяется по подтверждённому достоверному факту заключения
-        SIGNED или COMPLETED, если это хозяйственный договор.
+      description: Только Organization Service с проверенным service identity и контекстом инициатора. Без изменения предметных данных. Проверяется
+        актуальное основание и соответствие юридического ключа локальной карточки; глобальный ID Клиента не требуется. Недоступность проверки
+        не считается подтверждением. Источник должен совпадать с владельцем и локальной карточкой основания; регистрационный ключ сравнивается
+        после удаления внешних пробелов. Для CLIENT_ACCESS владелец источника равен Исполнителю; для договора присоединения — владелец договора.
+        Договорное основание проверяется по подтверждённому достоверному факту заключения SIGNED или COMPLETED, если это хозяйственный договор.
       parameters:
       - name: operationId
         in: path
@@ -770,21 +907,21 @@ paths:
       - name: X-Correlation-Id
         in: header
         required: true
-        schema: &id001
+        schema: &id002
           type: string
           format: uuid
       - name: X-Actor-Id
         in: header
         required: true
-        schema: *id001
+        schema: *id002
       - name: X-Organization-Id
         in: header
         required: true
-        schema: *id001
+        schema: *id002
       - name: X-Causation-Id
         in: header
         required: false
-        schema: *id001
+        schema: *id002
       requestBody:
         required: true
         content:
@@ -819,8 +956,8 @@ paths:
                 contractId:
                   type: string
                   format: uuid
-                sourceOwnerOrganizationId: *id001
-                sourceCounterpartyId: *id001
+                sourceOwnerOrganizationId: *id002
+                sourceCounterpartyId: *id002
       responses:
         '200':
           description: Авторитетный результат проверки
@@ -842,6 +979,328 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '503':
           $ref: '#/components/responses/Unavailable'
+        '404':
+          $ref: '#/components/responses/NotFound'
+      security:
+      - serviceAuth: []
+  /api/v1/client-grant-activation-operations/{operationId}:
+    get:
+      operationId: getClientGrantActivationOperation
+      summary: Получить устойчивый результат выдачи
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema: &id003
+          type: string
+          format: uuid
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrantActivationOperationResult'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: client_access.grant
+  /api/v1/client-grant-activation-operations/{operationId}/cancel:
+    post:
+      operationId: cancelClientGrantActivation
+      summary: Отменить PENDING либо начать отзыв уже созданного Grant
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema: *id003
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrantActivationOperationResult'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '202':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClientGrantActivationOperationResult'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: client_access.revoke
+  /internal/api/v1/initial-administrator-assignments:
+    post:
+      operationId: prepareInitialAdministratorAssignment
+      summary: Подготовить единственное первоначальное назначение
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      responses:
+        '202':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitialAdministratorOperation'
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitialAdministratorOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InitialAdministratorRequest'
+      security:
+      - serviceAuth: []
+  /internal/api/v1/initial-administrator-assignments/{operationId}:
+    get:
+      operationId: getInitialAdministratorAssignment
+      summary: Сверить устойчивый результат назначения
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema: *id003
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitialAdministratorOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      security:
+      - serviceAuth: []
+  /internal/api/v1/initial-administrator-assignments/{operationId}/cancel:
+    post:
+      operationId: cancelInitialAdministratorAssignment
+      summary: Сериализовать отмену и окончательный результат; сохранить tombstone до prepare
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema: *id003
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitialAdministratorOperation'
+        '202':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitialAdministratorOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InitialAdministratorRequest'
+      security:
+      - serviceAuth: []
+  /internal/api/v1/eligibility-bases/open:
+    post:
+      operationId: openEligibilityBasis
+      summary: Авторитетное открытие точного поколения
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EligibilityResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EligibilityCommand'
+      security:
+      - serviceAuth: []
+  /internal/api/v1/eligibility-bases/close:
+    post:
+      operationId: closeEligibilityBasis
+      summary: Авторитетное закрытие точного поколения
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EligibilityResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EligibilityCommand'
+      security:
+      - serviceAuth: []
+  /internal/api/v1/eligibility-bases/status:
+    post:
+      operationId: getEligibilityBasis
+      summary: Авторитетная сверка основания и результата команды
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      responses:
+        '200':
+          description: Подтверждённый результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EligibilityResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EligibilityStatusQuery'
       security:
       - serviceAuth: []
 components:
@@ -882,8 +1341,7 @@ components:
       name: X-Actor-Id
       in: header
       required: false
-      description: Обязателен вместе с X-Organization-Id при доверенном вызове по
-        инициативе пользователя; не является доказательством полномочий.
+      description: Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий.
       schema:
         type: string
         format: uuid
@@ -891,8 +1349,7 @@ components:
       name: X-Organization-Id
       in: header
       required: false
-      description: Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе
-        пользователя; проверяется получателем.
+      description: Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе пользователя; проверяется получателем.
       schema:
         type: string
         format: uuid
@@ -900,35 +1357,42 @@ components:
       name: X-Request-Id
       in: header
       required: false
-      description: Обязателен при serviceAuth-вызове; при пользовательском запросе
-        контекст формируется сервером.
+      description: Обязателен при serviceAuth-вызове; при пользовательском запросе контекст формируется сервером.
       schema:
         type: string
     XCorrelationIdForService:
       name: X-Correlation-Id
       in: header
       required: false
-      description: Обязателен при serviceAuth-вызове; при пользовательском запросе
-        контекст формируется сервером.
+      description: Обязателен при serviceAuth-вызове; при пользовательском запросе контекст формируется сервером.
       schema:
         type: string
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      schema:
+      schema: &id006
         type: string
+        minLength: 1
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema: *id001
   schemas:
     Role:
       type: object
       additionalProperties: false
       required:
       - roleCode
+      - displayName
       properties:
         roleCode:
           type: string
-          minLength: 1
-          description: Код предопределённой роли из управляемого платформой каталога
+          enum:
+          - ADMINISTRATOR
+          - MANAGER
+          - EMPLOYEE
         displayName:
           type: string
           readOnly: true
@@ -957,6 +1421,14 @@ components:
       - roleCode
       - state
       - version
+      - organizationId
+      - affiliationId
+      - assignedAt
+      - auditAcknowledgedAt
+      - revocationStartedAt
+      - revocationAuditAcknowledgedAt
+      - revokedAt
+      - cancelledAt
       properties:
         assignmentId:
           type: string
@@ -968,8 +1440,10 @@ components:
           readOnly: true
         roleCode:
           type: string
-          minLength: 1
-          description: Код предопределённой роли из управляемого платформой каталога
+          enum:
+          - ADMINISTRATOR
+          - MANAGER
+          - EMPLOYEE
         state:
           type: string
           enum:
@@ -977,6 +1451,7 @@ components:
           - ACTIVE
           - REVOKING
           - REVOKED
+          - CANCELLED
         version:
           type: integer
           minimum: 1
@@ -1009,6 +1484,13 @@ components:
           - 'null'
           format: date-time
           readOnly: true
+        organizationId: *id003
+        affiliationId: *id003
+        cancelledAt: &id004
+          type:
+          - string
+          - 'null'
+          format: date-time
     ClientGrantActivationOperationResult:
       type: object
       additionalProperties: false
@@ -1018,6 +1500,9 @@ components:
       - clientCounterpartyId
       - clientOrganizationId
       - outcome
+      - reservedGrantId
+      - version
+      - revocationOperationId
       properties:
         operationId:
           type: string
@@ -1039,6 +1524,16 @@ components:
           - PENDING
           - COMMITTED
           - NO_EFFECT
+        reservedGrantId: *id003
+        version: &id005
+          type: integer
+          minimum: 1
+          format: int64
+        revocationOperationId: &id007
+          type:
+          - string
+          - 'null'
+          format: uuid
     ClientGrantCreate:
       type: object
       additionalProperties: false
@@ -1075,6 +1570,14 @@ components:
       - state
       - accessVersion
       - version
+      - participationId
+      - contractBasisId
+      - grantedAt
+      - auditAcknowledgedAt
+      - revocationStartedAt
+      - revocationAuditAcknowledgedAt
+      - revokedAt
+      - participationGeneration
       properties:
         grantId:
           type: string
@@ -1090,7 +1593,6 @@ components:
         state:
           type: string
           enum:
-          - PENDING_AUDIT
           - ACTIVE
           - REVOKING
           - REVOKED
@@ -1124,6 +1626,13 @@ components:
           - 'null'
           format: date-time
           readOnly: true
+        participationId: *id003
+        contractBasisId: *id003
+        revocationAuditAcknowledgedAt: *id004
+        participationGeneration:
+          type: integer
+          minimum: 1
+          format: int64
     OperationPermitRequest:
       type: object
       additionalProperties: false
@@ -1132,6 +1641,9 @@ components:
       - callerServiceId
       - operationKind
       - expectedAccessVersion
+      - recoveryGeneration
+      - resourceScope
+      - affiliationId
       properties:
         operationId:
           type: string
@@ -1144,6 +1656,9 @@ components:
           type: integer
           minimum: 1
           description: Ожидаемое поколение доступа по ADR-131
+        recoveryGeneration: *id005
+        resourceScope: *id006
+        affiliationId: *id007
     OperationPermit:
       type: object
       additionalProperties: false
@@ -1152,6 +1667,18 @@ components:
       - grantId
       - accessVersion
       - state
+      - callerServiceId
+      - operationKind
+      - resourceScope
+      - participationId
+      - recoveryGeneration
+      - affiliationId
+      - acquiredAt
+      - releasedAt
+      - reconciliationState
+      - reconciledAt
+      - reconciliationEvidenceId
+      - participationGeneration
       properties:
         operationId:
           type: string
@@ -1191,6 +1718,16 @@ components:
           type:
           - string
           - 'null'
+        callerServiceId: *id006
+        operationKind: *id006
+        resourceScope: *id006
+        participationId: *id003
+        recoveryGeneration: *id005
+        affiliationId: *id007
+        participationGeneration:
+          type: integer
+          minimum: 1
+          format: int64
     ApiError:
       type: object
       required:
@@ -1204,7 +1741,382 @@ components:
           type: string
         correlationId:
           type: string
-          format: uuid
+        details:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - field
+            - code
+            properties:
+              field: *id006
+              code: *id006
+    RoleAssignmentOperation:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - assignmentId
+      - operationType
+      - outcome
+      - version
+      properties:
+        operationId: *id003
+        assignmentId: *id003
+        operationType:
+          type: string
+          enum:
+          - ASSIGN
+          - REVOKE
+        outcome:
+          type: string
+          enum:
+          - PENDING
+          - COMMITTED
+          - NO_EFFECT
+        version: *id005
+    RevocationOperation:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - grantId
+      - state
+      - activePermitCount
+      - auditAcknowledged
+      - version
+      properties:
+        operationId: *id003
+        grantId: *id003
+        state:
+          type: string
+          enum:
+          - REVOKING
+          - REVOKED
+        activePermitCount: &id008
+          type: integer
+          minimum: 0
+          format: int64
+        auditAcknowledged:
+          type: boolean
+        version: *id005
+    InitialAdministratorRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - organizationId
+      - tenantId
+      - userId
+      - affiliationId
+      - invitationId
+      - reservationId
+      - acceptanceSequence
+      - setupEvidenceReference
+      - recoveryGeneration
+      properties:
+        operationId: *id003
+        organizationId: *id003
+        tenantId: *id003
+        userId: *id003
+        affiliationId: *id003
+        invitationId: *id007
+        reservationId: *id003
+        acceptanceSequence:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+        setupEvidenceReference: *id006
+        recoveryGeneration: *id005
+      allOf:
+      - if:
+          properties:
+            invitationId:
+              type: 'null'
+        then:
+          properties:
+            acceptanceSequence:
+              type: 'null'
+        else:
+          properties:
+            acceptanceSequence:
+              type: integer
+              minimum: 1
+    InitialAdministratorOperation:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - organizationId
+      - reservationId
+      - userId
+      - affiliationId
+      - outcome
+      - assignmentId
+      - version
+      properties:
+        operationId: *id003
+        organizationId: *id003
+        reservationId: *id003
+        userId: *id003
+        affiliationId: *id003
+        outcome:
+          type: string
+          enum:
+          - PENDING
+          - COMMITTED
+          - NO_EFFECT
+        assignmentId: *id007
+        version: *id005
+    EligibilityScope:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - participationId
+        properties:
+          basisType:
+            const: PARTICIPATION
+          participationId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - accountReferenceId
+        - personId
+        properties:
+          basisType:
+            const: ACCOUNT
+          accountReferenceId: *id003
+          personId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - affiliationId
+        - userId
+        - employeeId
+        - employmentId
+        - accountReferenceId
+        properties:
+          basisType:
+            const: AFFILIATION
+          affiliationId: *id003
+          userId: *id003
+          employeeId: *id003
+          employmentId: *id003
+          accountReferenceId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - contractId
+        - clientCounterpartyId
+        properties:
+          basisType:
+            const: CONTRACT_CONCLUSION
+          contractId: *id003
+          clientCounterpartyId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - organizationId
+        properties:
+          basisType:
+            const: ORGANIZATION_IDENTITY
+          organizationId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - counterpartyId
+        - linkedOrganizationId
+        properties:
+          basisType:
+            const: COUNTERPARTY_LINK
+          counterpartyId: *id003
+          linkedOrganizationId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - tenantId
+        properties:
+          basisType:
+            const: TENANT_LIFECYCLE
+          tenantId: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - basisType
+        - tenantId
+        properties:
+          basisType:
+            const: SETUP_READINESS
+          tenantId: *id003
+    EligibilityCommand:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - basisId
+      - organizationId
+      - expectedVersion
+      - generation
+      - recoveryGeneration
+      - evidenceReference
+      - scope
+      properties:
+        operationId: *id003
+        basisId: *id003
+        organizationId: *id003
+        expectedVersion: *id008
+        generation: *id005
+        recoveryGeneration: *id005
+        evidenceReference: *id006
+        scope:
+          $ref: '#/components/schemas/EligibilityScope'
+    EligibilityBasis:
+      type: object
+      additionalProperties: false
+      required:
+      - basisId
+      - organizationId
+      - scope
+      - generation
+      - version
+      - state
+      - recoveryGeneration
+      - lastOperationId
+      properties:
+        basisId: *id003
+        organizationId: *id003
+        scope:
+          $ref: '#/components/schemas/EligibilityScope'
+        generation: *id005
+        version: *id005
+        state:
+          type: string
+          enum:
+          - OPEN
+          - CLOSED
+        recoveryGeneration: *id005
+        lastOperationId: *id003
+    EligibilityStatusQuery:
+      type: object
+      additionalProperties: false
+      required:
+      - basisId
+      - organizationId
+      - basisType
+      - generation
+      - operationId
+      properties:
+        basisId: *id003
+        organizationId: *id003
+        basisType:
+          type: string
+          enum:
+          - PARTICIPATION
+          - ACCOUNT
+          - AFFILIATION
+          - CONTRACT_CONCLUSION
+          - ORGANIZATION_IDENTITY
+          - COUNTERPARTY_LINK
+          - TENANT_LIFECYCLE
+          - SETUP_READINESS
+        generation: *id005
+        operationId: *id007
+    EligibilityResult:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - basis
+      - outcome
+      properties:
+        operationId: *id007
+        basis:
+          oneOf:
+          - $ref: '#/components/schemas/EligibilityBasis'
+          - type: 'null'
+        outcome:
+          type: string
+          enum:
+          - APPLIED
+          - NO_EFFECT
+          - NOT_FOUND
+      allOf:
+      - if:
+          properties:
+            outcome:
+              const: NOT_FOUND
+        then:
+          properties:
+            basis:
+              type: 'null'
+      description: Outcome — неизменяемый исход указанной команды; basis — текущее состояние запрошенного поколения. Старый успешный OPEN сам
+        по себе не доказывает актуальный допуск.
+    ProtectedOperationOutcomeQuery:
+      type: object
+      additionalProperties: false
+      required:
+      - grantId
+      - accessVersion
+      - callerServiceId
+      - resourceScope
+      - recoveryGeneration
+      properties:
+        grantId: *id003
+        accessVersion: *id005
+        callerServiceId: *id006
+        resourceScope: *id006
+        recoveryGeneration: *id005
+    ProtectedOperationOutcome:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - grantId
+      - accessVersion
+      - callerServiceId
+      - resourceScope
+      - recoveryGeneration
+      - outcome
+      - evidenceId
+      properties:
+        operationId: *id003
+        grantId: *id003
+        accessVersion: *id005
+        callerServiceId: *id006
+        resourceScope: *id006
+        recoveryGeneration: *id005
+        outcome:
+          type: string
+          enum:
+          - CONFIRMED_COMPLETED
+          - CONFIRMED_CANCELLED
+          - UNKNOWN
+        evidenceId:
+          type:
+          - string
+          - 'null'
+      allOf:
+      - if:
+          properties:
+            outcome:
+              enum:
+              - CONFIRMED_COMPLETED
+              - CONFIRMED_CANCELLED
+        then:
+          properties:
+            evidenceId:
+              type: string
+              minLength: 1
   responses:
     BadRequest:
       description: Ошибка запроса
@@ -1237,8 +2149,19 @@ components:
           schema:
             $ref: '#/components/schemas/ApiError'
     Unavailable:
-      description: Обязательная зависимость недоступна; операция не считается успешно
-        завершённой.
+      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PreconditionFailed:
+      description: Несовпадение версии
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PreconditionRequired:
+      description: Необходим If-Match
       content:
         application/json:
           schema:

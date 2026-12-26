@@ -16,10 +16,9 @@ paths:
       - $ref: '#/components/parameters/XCorrelationId'
       - $ref: '#/components/parameters/XCausationId'
       summary: Зарегистрировать договор присоединения
-      description: Действие уполномоченного сотрудника Владельца с accession.manage. ownerOrganizationId определяется сервером
-        из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации
-        перевозок. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. Присоединяемая сторона задаётся joiningCounterpartyId
-        владельца. Глобальный ID не обязателен.
+      description: Действие уполномоченного сотрудника Владельца с accession.manage. ownerOrganizationId определяется сервером из платформенного
+        контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок. Повтор команды обрабатывается
+        по Idempotency-Key согласно 06.07. Присоединяемая сторона задаётся joiningCounterpartyId владельца. Глобальный ID не обязателен.
       x-required-permissions:
       - accession.manage
       tags:
@@ -58,9 +57,9 @@ paths:
     patch:
       operationId: updateAccessionAgreement
       summary: Указать или исправить внутренний номер и юридическую дату до подписания
-      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context с accession.internal_number.update
-        может изменить internalNumber и conclusionDate до signedAt. ownerOrganizationId берётся из серверного контекста. Номер
-        может отсутствовать до подписания. После signedAt изменение запрещено.
+      description: Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context с accession.internal_number.update может
+        изменить internalNumber и conclusionDate до signedAt. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до
+        подписания. После signedAt изменение запрещено.
       x-required-permissions:
       - accession.internal_number.update
       parameters:
@@ -108,8 +107,8 @@ paths:
     get:
       operationId: getAccessionAgreement
       summary: Получить карточку договора присоединения
-      description: Актуальная авторизация и scope при каждом чтении; недоступный объект не раскрывается. Внешние номера только
-        текущей стороны, локальный ID контрагента только владельцу.
+      description: Актуальная авторизация и scope при каждом чтении; недоступный объект не раскрывается. Внешние номера только текущей стороны,
+        локальный ID контрагента только владельцу.
       tags:
       - Accession
       responses:
@@ -148,13 +147,12 @@ paths:
     post:
       operationId: markAccessionAgreementSigned
       summary: Зафиксировать факт подписания договора присоединения
-      description: Только доверенный пользователь платформенного control plane с accession.mark_signed может зафиксировать
-        факт внешнего подписания. Договор остаётся в состоянии REGISTERED; SIGNED не является состоянием AccessionAgreement.
-        Требуются актуальный If-Match/version, непустой internalNumber и фактическая conclusionDate, заранее внесённая уполномоченным
-        сотрудником Владельца. conclusionDate — календарная юридическая дата; signedAt — отдельное системное UTC-время фиксации
-        факта внешнего подписания, не юридическая дата и не реальное время подписания сторонами. Операция атомарно фиксирует
-        signedAt и Outbox. Ручная регистрация способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147).
-        После фиксации обе даты и номер неизменяемы. Подписание не активирует Participation.
+      description: Только доверенный пользователь платформенного control plane с accession.mark_signed может зафиксировать факт внешнего подписания.
+        Договор остаётся в состоянии REGISTERED; SIGNED не является состоянием AccessionAgreement. Требуются актуальный If-Match/version, непустой
+        internalNumber и фактическая conclusionDate, заранее внесённая уполномоченным сотрудником Владельца. conclusionDate — календарная юридическая
+        дата; signedAt — отдельное системное UTC-время фиксации факта внешнего подписания, не юридическая дата и не реальное время подписания
+        сторонами. Операция атомарно фиксирует signedAt и Outbox. Ручная регистрация способа/доказательств подписи и подписанные файлы не входят
+        в прототип (ADR-106/147). После фиксации обе даты и номер неизменяемы. Подписание не активирует Participation.
       x-required-permissions:
       - accession.mark_signed
       parameters:
@@ -195,13 +193,13 @@ paths:
     get:
       operationId: getAccessionRegistrationReference
       summary: Подтвердить договор присоединения для регистрации внешнего номера
-      description: 'Закрытый вызов Document Registry для проверки договорного объекта при регистрации и чтении внешнего юридического
-        номера. Допустимы состояния REGISTERED и TERMINATED, но только при signedAt != null и заполненной неизменяемой conclusionDate.
-        REGISTERED без signedAt и TERMINATED без signedAt возвращают 409. TERMINATED доступен только как исторический объект:
-        вызов не меняет договор, Participation или Tenant и не реактивирует участие. Только serviceAuth; Actor Context, полномочия,
-        сторону и scope проверяет получатель по API-012. Межорганизационный доступ дополнительно требует действующий ClientGrant
-        и Operation Permit по ADR-131. customerRegistrationKey — неизменяемый снимок ключа; глобальный ID проверяется по текущей
-        связи конкретной карточки, при отсутствии подтверждённой связи null. Область уникальности — Владелец договора.'
+      description: 'Закрытый вызов Document Registry для проверки договорного объекта при регистрации и чтении внешнего юридического номера. Допустимы
+        состояния REGISTERED и TERMINATED, но только при signedAt != null и заполненной неизменяемой conclusionDate. REGISTERED без signedAt и
+        TERMINATED без signedAt возвращают 409. TERMINATED доступен только как исторический объект: вызов не меняет договор, Participation или
+        Tenant и не реактивирует участие. Только serviceAuth; Actor Context, полномочия, сторону и scope проверяет получатель по API-012. Межорганизационный
+        доступ дополнительно требует действующий ClientGrant и Operation Permit по ADR-131. customerRegistrationKey — неизменяемый снимок ключа;
+        глобальный ID проверяется по текущей связи конкретной карточки, при отсутствии подтверждённой связи null. Область уникальности — Владелец
+        договора.'
       security:
       - serviceAuth: []
       parameters:
@@ -286,20 +284,20 @@ paths:
       - $ref: '#/components/parameters/XCorrelationId'
       - $ref: '#/components/parameters/XCausationId'
       summary: Активировать участие организации
-      description: Создаёт/активирует отдельный период участия только при REGISTERED, signedAt != null, непустом internalNumber,
-        conclusionDate != null, наступившей effectiveDate в бизнес-часовой зоне платформы, отсутствии прекращения, подтверждённой
-        глобальной идентичности и связи контрагента, TenantReady и полномочии Владельца. До ACK Independent Audit период остаётся
-        PENDING; после ACK условия повторно проверяются, активация сериализуется с прекращением. Отсутствие договорного условия
-        даёт 409; ошибка проверки закрывает доступ. Не создаёт и не изменяет тенант самостоятельно. Повтор команды обрабатывается
-        по Idempotency-Key согласно 06.07. 202 после устойчивого принятия до завершения, включая ожидание авторитетного открытия
-        допуска. После ACK и подготовки целевого типа фиксируется предметный ACTIVE; допуск открывается последним с проверкой
-        поколения и всех оснований. 200 только после подтверждения открытия допуска и при CLIENT → USER подтверждения фиксации действующего типа. Повтор с исходным ключом возвращает актуальный
-        статус, поздний ACK не открывает прекращённый период.
+      description: Создаёт/активирует отдельный период участия только при REGISTERED, signedAt != null, непустом internalNumber, conclusionDate
+        != null, наступившей effectiveDate в бизнес-часовой зоне платформы, отсутствии прекращения, подтверждённой глобальной идентичности и связи
+        контрагента, TenantReady и полномочии Владельца. До ACK Independent Audit период остаётся PENDING; после ACK условия повторно проверяются,
+        активация сериализуется с прекращением. Отсутствие договорного условия даёт 409; ошибка проверки закрывает доступ. Не создаёт и не изменяет
+        тенант самостоятельно. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. 202 после устойчивого принятия до завершения,
+        включая ожидание авторитетного открытия допуска. После ACK и подготовки целевого типа фиксируется предметный ACTIVE; допуск открывается
+        последним с проверкой поколения и всех оснований. 200 только после подтверждения открытия допуска и при CLIENT → USER подтверждения фиксации
+        действующего типа. Повтор с исходным ключом возвращает актуальный статус, поздний ACK не открывает прекращённый период.
       tags:
       - Participation
       responses:
         '200':
-          description: Активация полностью завершена; авторитетный допуск открыт и при переходе CLIENT → USER подтверждена фиксация действующего типа.
+          description: Активация полностью завершена; авторитетный допуск открыт и при переходе CLIENT → USER подтверждена фиксация действующего
+            типа.
           content:
             application/json:
               schema:
@@ -339,15 +337,13 @@ paths:
       - $ref: '#/components/parameters/XCorrelationId'
       - $ref: '#/components/parameters/XCausationId'
       summary: Прекратить договор присоединения и связанный период участия
-      description: Только уполномоченный сотрудник Владельца с accession.manage. Прекращение ACTIVE немедленно закрывает функции
-        Пользователя и новые операции по исходящим ClientGrant через Access Management; асинхронное событие не является единственным
-        барьером доступа. Ранее разрешённые операции безопасно завершаются. Окончательный результат требует завершения отзывов
-        и ACK по ADR-131/132. Прекращение PENDING исключает позднюю активацию и не отзывает доступы другого действующего периода.
-        Полученные клиентские доступы сохраняются. Tenant Lifecycle самостоятельно оценивает оставшиеся основания тенанта.
-        Повтор команды обрабатывается по Idempotency-Key согласно 06.07. Только действующее подписанное основание. 202 после
-        устойчивого принятия; неизвестный исход ограничения не открывает новый допуск. 200 после подтверждения ограничения,
-        предметного прекращения, завершения исходящих отзывов и ранее разрешённых операций, переоценки тенанта и обязательного
-        ACK.
+      description: Только уполномоченный сотрудник Владельца с accession.manage. Прекращение ACTIVE немедленно закрывает функции Пользователя
+        и новые операции по исходящим ClientGrant через Access Management; асинхронное событие не является единственным барьером доступа. Ранее
+        разрешённые операции безопасно завершаются. Окончательный результат требует завершения отзывов и ACK по ADR-131/132. Прекращение PENDING
+        исключает позднюю активацию и не отзывает доступы другого действующего периода. Полученные клиентские доступы сохраняются. Tenant Lifecycle
+        самостоятельно оценивает оставшиеся основания тенанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. Только действующее
+        подписанное основание. 202 после устойчивого принятия; неизвестный исход ограничения не открывает новый допуск. 200 после подтверждения
+        ограничения, предметного прекращения, завершения исходящих отзывов и ранее разрешённых операций, переоценки тенанта и обязательного ACK.
       x-required-permissions:
       - accession.manage
       tags:
@@ -393,9 +389,8 @@ paths:
     get:
       operationId: getOrganizationParticipation
       summary: Получить состояние участия организации
-      description: Только разрешённая область текущего пользователя; исторический период не предоставляет доступ. Повторная
-        проверка прав при каждом чтении. Полная разрешённая коллекция, сортировка createdAt DESC, participationId DESC; без
-        пагинации.
+      description: Только разрешённая область текущего пользователя; исторический период не предоставляет доступ. Повторная проверка прав при
+        каждом чтении. Полная разрешённая коллекция, сортировка createdAt DESC, participationId DESC; без пагинации.
       tags:
       - Participation
       parameters:
@@ -431,11 +426,10 @@ paths:
     post:
       operationId: validateAccessionRegistrationBasis
       summary: Проверить основание регистрации глобальной идентичности
-      description: 'Только Organization Service с проверенным service identity и контекстом инициатора. Проверить конкретный
-        договор: REGISTERED, signedAt и номер и conclusionDate заполнены, effectiveDate наступила в бизнес-часовой зоне, отсутствие
-        прекращения, точное совпадение владельца, локальной карточки и нормализованного регистрационного ключа (внешние пробелы
-        удалены), subjectType и countryCode по подтверждённой карточке. Глобальный ID не требуется. Не меняет данные. Недоступность
-        проверки не считается подтверждением.'
+      description: 'Только Organization Service с проверенным service identity и контекстом инициатора. Проверить конкретный договор: REGISTERED,
+        signedAt и номер и conclusionDate заполнены, effectiveDate наступила в бизнес-часовой зоне, отсутствие прекращения, точное совпадение
+        владельца, локальной карточки и нормализованного регистрационного ключа (внешние пробелы удалены), subjectType и countryCode по подтверждённой
+        карточке. Глобальный ID не требуется. Не меняет данные. Недоступность проверки не считается подтверждением.'
       parameters:
       - name: agreementId
         in: path
@@ -520,6 +514,61 @@ paths:
           $ref: '#/components/responses/InternalServerError'
       security:
       - serviceAuth: []
+  /internal/api/v1/protected-operation-outcomes/{operationId}/query:
+    post:
+      operationId: getParticipationProtectedOperationOutcome
+      summary: Защищённая сверка результата операции владельцем по исходному permit
+      description: Только Access Management. Проверить точный сохранённый контекст, отсутствие дальнейшего эффекта/передачи и актуальность восстановления.
+        Отсутствие записи, время ожидания или неизвестность не доказывают отмену.
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: operationId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: X-Request-Id
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Correlation-Id
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: X-Causation-Id
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProtectedOperationOutcomeQuery'
+      responses:
+        '200':
+          description: Подтверждённый исход или UNKNOWN
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProtectedOperationOutcome'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/Unavailable'
 components:
   securitySchemes:
     bearerAuth:
@@ -561,8 +610,7 @@ components:
       name: X-Actor-Id
       in: header
       required: false
-      description: Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством
-        полномочий.
+      description: Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий.
       schema:
         type: string
         format: uuid
@@ -706,8 +754,8 @@ components:
         externalLegalNumbers:
           type: array
           readOnly: true
-          description: Только записи текущей стороны при чтении; пустой массив при отсутствии разрешённых записей. Не локальные
-            данные. При недоступности обязательной проверки 503.
+          description: Только записи текущей стороны при чтении; пустой массив при отсутствии разрешённых записей. Не локальные данные. При недоступности
+            обязательной проверки 503.
           items:
             type: object
             additionalProperties: false
@@ -778,8 +826,8 @@ components:
           - string
           - 'null'
           format: date
-          description: Календарная дата предметной активации после ACK в бизнес-часовой зоне; null до активации или при прекращении
-            до неё. Авторитетный допуск подтверждается отдельно.
+          description: Календарная дата предметной активации после ACK в бизнес-часовой зоне; null до активации или при прекращении до неё. Авторитетный
+            допуск подтверждается отдельно.
         effectiveTo:
           type:
           - string
@@ -915,6 +963,76 @@ components:
           - COMPLETED
           - CANCELLED
           - REJECTED
+    ProtectedOperationOutcomeQuery:
+      type: object
+      additionalProperties: false
+      required:
+      - grantId
+      - accessVersion
+      - callerServiceId
+      - resourceScope
+      - recoveryGeneration
+      properties:
+        grantId:
+          type: string
+          format: uuid
+        accessVersion: &id003
+          type: integer
+          minimum: 1
+          format: int64
+        callerServiceId: &id002
+          type: string
+          minLength: 1
+        resourceScope: *id002
+        recoveryGeneration: *id003
+    ProtectedOperationOutcome:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - grantId
+      - accessVersion
+      - callerServiceId
+      - resourceScope
+      - recoveryGeneration
+      - outcome
+      - evidenceId
+      properties:
+        operationId: &id004
+          type: string
+          format: uuid
+        grantId: *id004
+        accessVersion: &id006
+          type: integer
+          minimum: 1
+          format: int64
+        callerServiceId: &id005
+          type: string
+          minLength: 1
+        resourceScope: *id005
+        recoveryGeneration: *id006
+        outcome:
+          type: string
+          enum:
+          - CONFIRMED_COMPLETED
+          - CONFIRMED_CANCELLED
+          - UNKNOWN
+        evidenceId:
+          type:
+          - string
+          - 'null'
+      allOf:
+      - if:
+          properties:
+            outcome:
+              enum:
+              - CONFIRMED_COMPLETED
+              - CONFIRMED_CANCELLED
+        then:
+          properties:
+            evidenceId:
+              type: string
+              minLength: 1
   responses:
     BadRequest:
       description: Ошибка валидации

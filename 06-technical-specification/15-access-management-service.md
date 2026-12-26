@@ -129,48 +129,9 @@ Operation Permit:
 
 С начала REVOKING новые permit для чтения и изменения хозяйственных данных отзываемой связи, в том числе исторических, запрещены. Ранее допущенные операции завершаются по ADR-131. После REVOKED Клиенту недоступны все текущие и исторические сведения пары, включая завершённые договоры, документы, задачи, переписку, уведомления, поиск и сохранённые ссылки (FR-027, ADR-036). Хозяйственные данные и факты аудита сохраняются без самостоятельного разрешения исторического чтения. История периодов ClientGrant в разрешённом служебном/организационном scope не является историей хозяйственных отношений и не предоставляет доступ к ней. Полученные Клиентом доступы к другим Исполнителям и собственные разрешённые данные сохраняются; доступ по этой паре возможен заново только при новом ACTIVE ClientGrant.
 
-## 7. API
+## 7. API и события
 
-OpenAPI: [access-management-service.v1.yaml](openapi/access-management-service.v1.yaml).
-
-| operationId | Назначение | FR/AC | Проверки |
-|---|---|---|---|
-| listFixedRoles | Получить фиксированный системный каталог ролей | FR-013/AC-13 | ACM-03, ACM-13–15 |
-| listRolePermissions | Получить разрешения системной роли | FR-013/AC-13 | ACM-03, ACM-13–15 |
-| listUserRoleAssignments | Получить назначения ролей пользователя в разрешённом scope | FR-015/AC-15 | ACM-01–02, ACM-13–15, ACM-22 |
-| assignUserRole | Назначить фиксированную роль с проверкой кадрового основания | FR-015/AC-15, FR-016/AC-16 | ACM-01, ACM-13–14 |
-| getRoleAssignment | Получить назначение роли | FR-015/AC-15 | ACM-13–15 |
-| revokeRoleAssignment | Отозвать назначение роли | FR-015/AC-15, FR-016/AC-16 | ACM-02, ACM-14, ACM-22 |
-| evaluatePermission | Проверить permission для конкретной операции и scope | FR-014/AC-14, FR-015/AC-15, FR-016/AC-16 | ACM-13–22 |
-| getEffectivePermissions | Получить эффективный набор разрешений пользователя | FR-015/AC-15 | ACM-01–02, ACM-22 |
-| grantClientAccess | Предоставить ClientGrant при подтверждённом договорном основании | FR-026/AC-26 | ACM-04–06 |
-| getClientGrant | Получить состояние конкретного ClientGrant | FR-026/AC-26, FR-027/AC-27 | ACM-05, ACM-07–11 |
-| getGrantByPair | Получить актуальный Grant по паре организаций | FR-026/AC-26, FR-027/AC-27 | ACM-05, ACM-09–11 |
-| getGrantHistory | Получить историю выдачи/отзыва Grant в разрешённом scope; не предоставляет права чтения хозяйственной истории отозванной пары | FR-026/AC-26, FR-027/AC-27 | ACM-09–11, OP-11 |
-| beginClientGrantRevocation | Начать отзыв и запретить новые permit, включая permit для чтения исторических сведений | FR-027/AC-27 | ACM-07–11, OP-11 |
-| getRevocationOperation | Получить состояние операции отзыва | FR-027/AC-27 | ACM-08, ACM-11 |
-| acquireOperationPermit | Зарегистрировать допущенную in-flight операцию | FR-042/AC-42 | ACM-07, ACM-12 |
-| releaseOperationPermit | Освободить permit после завершения операции | FR-042/AC-42 | ACM-08, ACM-12 |
-| listActivePermits | Получить активные permit в разрешённом scope | FR-042/AC-42 | ACM-12, ACM-23 |
-| reconcileOperationPermit | Сверить неопределённый исход permit и завершить reconciliation | FR-042/AC-42 | ACM-11–12 |
-
-Операции списка ролей/permissions в прототипе возвращают только системный каталог. Операции создания и изменения организационных ролей отсутствуют в API Этапа 0. Архитектура данных отделяет системные Role/Permission/RolePermission от RoleAssignment; последующий этап может добавить организационно-ограниченный RoleDefinition без изменения владельца системного каталога. Это не означает наличие такой функции в прототипе. Внутренние операции permit/reconciliation не публикуются через Caddy.
-
-Все API используют HTTPS; внутренние операции — service identity и проверяемый Actor Context. Проверяются permission, scope, идемпотентность и актуальная версия. Для ClientGrant основание подтверждается Contract Service, готовность тенанта — Tenant Lifecycle. Для назначений проверяется Workforce. В прототипе операции списков ролей, permissions, назначений, истории Grant и активных permit возвращают полные коллекции в разрешённом scope без пагинации. Универсальный формат пагинации не вводится.
-
-## 8. События и владельцы данных
-
-Producer:
-- access.role-assigned.v1 — только после подтверждённого вступления назначения в силу;
-- access.role-revoked.v1 — после окончательного подтверждения отзыва;
-- access.client-granted.v1 — после ACTIVE;
-- access.client-revoking.v1 — после перехода в REVOKING;
-- access.client-revoked.v1 — после завершения permit/reconciliation и обязательного аудита.
-
-Намерения критических операций и аудиторские события надёжно фиксируются в Outbox. Audit acknowledgement не заменяется доменным событием. Consumers:
-- Counterparty отображает/снимает признак «Клиент»;
-- Communication и бизнес-сервисы проверяют актуальное состояние доступа у Access Management, не полагаясь только на проекцию;
-- Workspace обновляет read-only представления ролей/доступов при необходимости.
+Контракты — [06.04.05. API Access Management Service](06.04-api-contracts/06.04.05-access-management-service.md).
 
 ## 9. Безопасность
 
@@ -260,35 +221,6 @@ sequenceDiagram
 
 Порядок ACK и release может различаться. Схема не вводит распределённую транзакцию и не разрешает автоматическое закрытие permit по TTL. Независимые пары не затрагиваются.
 
-## Сверка OpenAPI 6.2.3.5
-
-18 операций сохранены. В OpenAPI исправлено увеличение access_version только при окончательном REVOKED и добавлен обязательный expectedAccessVersion в OperationPermitRequest согласно 06.04/ADR-131. Повтор acquire не возобновляет RELEASED permit. Технический release ранее допущенной операции не зависит от сохранения пользовательских прав, но требует проверенной идентичности сервиса-владельца. ACK первоначальной выдачи не заменяет ACK отзыва. Проверить DTO, DDL, события, ACM/OP-тесты и все вызывающие сервисы на совместимость нового обязательного поля. Отдельно проверить машинное представление первоначального назначения администратора ADR-148; новый endpoint не вводится.
-
-```mermaid
-sequenceDiagram
-    participant S as Предметный сервис
-    participant A as Access Management
-    participant E as Исполнитель
-    participant I as Independent Audit
-    S->>A: acquire(operationId, expectedAccessVersion=v)
-    A->>A: ACTIVE и версия v, атомарная запись permit
-    A-->>S: Permit
-    E->>A: beginClientGrantRevocation
-    A->>A: REVOKING, версия v
-    par Новая операция
-        S->>A: acquire с новым operationId
-        A-->>S: Отказ
-    and Ранее допущенная операция
-        S->>S: Завершение операции и передачи ответа
-        S->>A: release исходного operationId
-    and Аудит отзыва
-        A->>I: Доставка обязательного факта
-        I-->>A: Устойчивый ACK
-    end
-    A->>A: При нуле permit и ACK, REVOKED и v+1
-```
-
-При неизвестном исходе вместо release выполняется reconciliation с доказательством завершения или безопасной отмены. TTL не закрывает permit. Схема логическая; тесты не исполнены.
 
 ## 6.2.4.3.247–253 — B05 bootstrap history proposal
 [Decision proposal](z02-b05-audit-bootstrap-history.md). T1 pending + preparation outbox; T2 verified ACK; T3 role + immutable BootstrapFact + terminal outcome + final outbox atomically. All admin paths must respect history, including legacy/Owner setup. Restore ambiguity blocks bootstrap. Phase semantics, backfill and B06 remain open; tests NOT RUN.

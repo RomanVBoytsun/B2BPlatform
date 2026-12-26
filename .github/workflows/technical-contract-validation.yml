@@ -195,8 +195,8 @@ jobs:
               failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
           if len(sql_files) != 19:
               failures.append(f"Expected 19 SQL files, found {len(sql_files)}")
-          if len(operation_ids) != 126:
-              failures.append(f"Expected 126 operationId values, found {len(operation_ids)}")
+          if len(operation_ids) != 136:
+              failures.append(f"Expected 136 operationId values, found {len(operation_ids)}")
 
           if failures:
               print("\nValidation failures:")
@@ -242,7 +242,7 @@ jobs:
           }
 
           expected_tables = {
-              "access_management": ["permission", "role", "role_permission", "role_assignment", "client_grant", "operation_permit"],
+              "access_management": ["permission", "role", "role_permission", "role_assignment", "client_grant", "operation_permit", "eligibility_basis", "eligibility_basis_guard", "eligibility_command", "role_assignment_operation", "initial_administrator_guard", "initial_administrator_operation", "initial_administrator_fact", "permit_reconciliation_evidence"],
               "communication": ["chat", "chat_participant", "chat_message", "notification"],
               "contract": ["contract", "contract_party", "contract_party_snapshot", "contract_representative", "contract_signatory", "contract_terms", "contract_responsible", "contract_document_reference", "contract_history", "contract_signing_operation"],
               "counterparty": ["local_counterparty", "contact_person", "counterparty_contract_reference", "counterparty_document_reference", "client_grant_projection"],

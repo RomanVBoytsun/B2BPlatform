@@ -55,7 +55,7 @@ def verify(conn, name):
         run("UPDATE z02_assignment_proposal.assignment_operation SET state='COMMITTED',audit_acknowledged_at=now() WHERE operation_id=%s",u(2))
         run("INSERT INTO app.role(role_code,role_name) VALUES ('FIXTURE','Fixture')")
         for n in (10,11):
-            run("INSERT INTO app.role_assignment(role_assignment_id,organization_id,user_id,role_code,assigned_by_user_id,state,audit_acknowledged_at) VALUES (%s,%s,%s,'FIXTURE',%s,'ACTIVE',now())",u(n),u(1),u(n+10),u(9))
+            run("INSERT INTO app.role_assignment(role_assignment_id,organization_id,user_id,role_code,affiliation_id,assigned_by_user_id,state,audit_acknowledged_at) VALUES (%s,%s,%s,'FIXTURE',%s,%s,'ACTIVE',now())",u(n),u(1),u(n+10),u(n+20),u(9))
         run(q,u(5),u(1),u(6),"CANCELLED_NO_EFFECT",None,None)
         q = "INSERT INTO z02_assignment_proposal.bootstrap_fact VALUES (%s,%s,%s,now())"
         run(q,u(1),u(2),u(10))
