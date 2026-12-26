@@ -50,6 +50,18 @@ CREATE TABLE app.contact_person (
 CREATE INDEX ix_contact_person_counterparty
     ON app.contact_person (counterparty_id, full_name);
 
+-- Candidate for first client administrator; one selected contact per card.
+ALTER TABLE app.contact_person ADD CONSTRAINT uq_contact_card_id UNIQUE (counterparty_id, contact_person_id);
+CREATE TABLE app.admin_candidate (
+  counterparty_id uuid PRIMARY KEY REFERENCES app.local_counterparty(counterparty_id) ON DELETE RESTRICT,
+  contact_person_id uuid NOT NULL,
+  version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  updated_by uuid NOT NULL,
+  CONSTRAINT fk_admin_candidate_contact FOREIGN KEY (counterparty_id, contact_person_id)
+    REFERENCES app.contact_person(counterparty_id, contact_person_id) ON DELETE RESTRICT ON UPDATE RESTRICT
+);
+-- Parent card CAS and invitation/assignment fencing are mandatory before changing candidate.
 CREATE TABLE app.counterparty_contract_reference (
     counterparty_contract_reference_id uuid PRIMARY KEY,
     counterparty_id uuid NOT NULL
@@ -87,10 +99,23 @@ CREATE TABLE app.client_grant_projection (
 CREATE INDEX ix_client_grant_projection_client
     ON app.client_grant_projection (client_organization_id, grant_state);
 
+CREATE TABLE app.protected_operation_outcome (
+  operation_id uuid PRIMARY KEY,
+  grant_id uuid NOT NULL,
+  access_version bigint NOT NULL CHECK (access_version > 0),
+  caller_service_id text NOT NULL,
+  resource_scope text NOT NULL,
+  recovery_generation bigint NOT NULL CHECK (recovery_generation > 0),
+  outcome text NOT NULL CHECK (outcome IN ('CONFIRMED_COMPLETED','CONFIRMED_CANCELLED','UNKNOWN')),
+  evidence_id uuid,
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT ck_counterparty_outcome_evidence CHECK
+    ((outcome = 'UNKNOWN' AND evidence_id IS NULL) OR (outcome <> 'UNKNOWN' AND evidence_id IS NOT NULL))
+);
 -- Local contacts are private to the card owner; ClientGrant does not expose them to another organization.
 -- owner_organization_id, organization_id, responsible_employee_id, contract_id, document_card_id and grant_id are cross-service references; no cross-database FKs.
--- clientFlag is computed from the single client_grant_projection, joined by owner_organization_id and confirmed organization_id; absent row => false. No duplicate flag or Grant columns in local_counterparty.
--- Only ACTIVE Grant projection sets client_flag=true. REVOKING/REVOKED/PENDING_AUDIT set it false.
+-- clientFlag is computed from the single client_grant_projection, joined by owner_organization_id and confirmed organization_id; absent row without authoritative confirmation => UNKNOWN (clientFlag null). No duplicate flag or Grant columns in local_counterparty.
+-- Only authoritatively confirmed ACTIVE sets clientFlag=true; UNKNOWN stays null. REVOKING/REVOKED/PENDING_AUDIT set it false.
 -- Compare aggregate_version/access_version only for the same grant_id; a new grant or absent projection requires authoritative reconciliation by pair. Inbox deduplicates events; serialize projection changes per pair.
 -- Organization identity is checked through Organization Service before organization_id is linked.
 -- Global legal/registration details are read-only from Organization Service; no editable duplicate is stored.
@@ -110,3 +135,17 @@ $identity$;
 CREATE TRIGGER trg_counterparty_identity_immutable
 BEFORE UPDATE ON app.local_counterparty
 FOR EACH ROW EXECUTE FUNCTION app.prevent_counterparty_identity_change();
+
+CREATE OR REPLACE FUNCTION app.prevent_contact_identity_change()
+RETURNS trigger LANGUAGE plpgsql AS $contact_guard$
+BEGIN
+  IF NEW.contact_person_id IS DISTINCT FROM OLD.contact_person_id
+     OR NEW.counterparty_id IS DISTINCT FROM OLD.counterparty_id THEN
+    RAISE EXCEPTION 'Contact identity is immutable' USING ERRCODE = '23514';
+  END IF;
+  RETURN NEW;
+END;
+$contact_guard$;
+CREATE TRIGGER trg_contact_identity_immutable
+BEFORE UPDATE ON app.contact_person FOR EACH ROW
+EXECUTE FUNCTION app.prevent_contact_identity_change();
