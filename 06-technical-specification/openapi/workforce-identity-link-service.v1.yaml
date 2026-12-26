@@ -1,23 +1,31 @@
 openapi: 3.1.0
 info:
   title: B2BPlatform Workforce & Identity Link Service API
-  version: 1.0.0-draft
-  description: Draft API for Person, Employee, Employment, User and Keycloak identity references. Credentials and sessions remain in Keycloak; roles remain in Access Management.
+  version: 1.0.0
+  description: API кадровых данных и связей идентичности. Keycloak владеет аутентификацией; Access Management — полномочиями.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
-  - bearerAuth: []
+- bearerAuth: []
 paths:
   /api/v1/employees:
     get:
       operationId: listEmployees
       summary: Реестр сотрудников своей организации
       parameters:
-        - name: search
-          in: query
-          schema: { type: string }
-        - name: employmentState
-          in: query
-          schema: { type: string, enum: [WORKING, DISMISSED] }
+      - name: search
+        in: query
+        schema:
+          type: string
+      - name: employmentState
+        in: query
+        schema:
+          type: string
+          enum:
+          - WORKING
+          - DISMISSED
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       responses:
         '200':
           description: Реестр сотрудников
@@ -25,36 +33,69 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
-                    items: { $ref: '#/components/schemas/Employee' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+                    items:
+                      $ref: '#/components/schemas/Employee'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: employee.read
     post:
       operationId: createEmployee
       summary: Создать кадровую карточку сотрудника
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/EmployeeCreate' }
+            schema:
+              $ref: '#/components/schemas/EmployeeCreate'
       responses:
         '201':
           description: Сотрудник создан
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Employee' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Employee'
+          headers:
+            ETag:
+              required: true
+              schema: &id001
+                type: string
+                pattern: ^"[1-9][0-9]*"$
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      x-required-permission: employee.create
   /api/v1/employees/{employeeId}:
     parameters:
-      - $ref: '#/components/parameters/EmployeeId'
+    - $ref: '#/components/parameters/EmployeeId'
     get:
       operationId: getEmployee
       summary: Получить карточку сотрудника
@@ -63,33 +104,73 @@ paths:
           description: Карточка сотрудника
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Employee' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/Employee'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      x-required-permission: employee.read
     patch:
       operationId: updateEmployee
-      description: "Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: Повтор команды обрабатывается по Idempotency-Key согласно 06.07.
       summary: Изменить разрешённые сведения сотрудника
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/EmployeeUpdate' }
+            schema:
+              $ref: '#/components/schemas/EmployeeUpdate'
       responses:
         '200':
           description: Карточка изменена
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Employee' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Employee'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: employee.update
   /api/v1/positions:
     get:
       operationId: listPositions
@@ -101,18 +182,36 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
-                    items: { $ref: '#/components/schemas/Position' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+                    items:
+                      $ref: '#/components/schemas/Position'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      x-required-permission: employee.read
     post:
       operationId: createPosition
       summary: Создать должность
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -120,32 +219,56 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [name]
+              required:
+              - name
               properties:
-                name: { type: string, minLength: 1 }
+                name:
+                  type: string
+                  minLength: 1
       responses:
         '201':
           description: Должность создана
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Position' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Position'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      x-required-permission: position.manage
   /api/v1/positions/{positionId}:
     parameters:
-      - name: positionId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: positionId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     patch:
       operationId: updatePosition
-      description: "Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: Повтор команды обрабатывается по Idempotency-Key согласно 06.07.
       summary: Переименовать должность без изменения её идентификатора
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -153,28 +276,54 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [name]
+              required:
+              - name
               properties:
-                name: { type: string, minLength: 1 }
+                name:
+                  type: string
+                  minLength: 1
       responses:
         '200':
           description: Должность переименована
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Position' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Position'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: position.manage
   /api/v1/employees/{employeeId}/employments:
     parameters:
-      - $ref: '#/components/parameters/EmployeeId'
+    - $ref: '#/components/parameters/EmployeeId'
     post:
       operationId: startEmployment
-      description: "Новый период не восстанавливает прежнее системное членство или роли автоматически."
+      description: Новый период не восстанавливает прежнее системное членство или роли автоматически.
       summary: Начать новый период трудовой принадлежности
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -182,33 +331,64 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [positionId, effectiveFrom]
+              required:
+              - positionId
+              - effectiveFrom
               properties:
-                positionId: { type: string, format: uuid }
-                effectiveFrom: { type: string, format: date }
+                positionId:
+                  type: string
+                  format: uuid
+                effectiveFrom:
+                  type: string
+                  format: date
+                makeCurrent:
+                  type: boolean
+                  default: false
       responses:
         '201':
           description: Период Employment создан
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Employment' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Employment'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      x-required-permission: employment.manage
   /api/v1/employments/{employmentId}/terminate:
     parameters:
-      - name: employmentId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: employmentId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     post:
       operationId: terminateEmployment
-      description: "Прекращение конкретного Employment немедленно исключает доступ на этом основании, независимо от задержки событий. История сохраняется; автоматическая замена последнего администратора запрещена."
+      description: Прекращение конкретного Employment немедленно исключает доступ на этом основании, независимо от задержки событий. История сохраняется;
+        автоматическая замена последнего администратора запрещена.
       summary: Завершить конкретный период Employment
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -216,27 +396,65 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [effectiveTo]
+              required:
+              - effectiveTo
               properties:
-                effectiveTo: { type: string, format: date }
+                effectiveTo:
+                  type: string
+                  format: date
+                currentEmploymentId: &id003
+                  type:
+                  - string
+                  - 'null'
+                  format: uuid
       responses:
         '200':
           description: Период Employment завершён
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Employment' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Employment'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '202':
+          description: Принято; повтор исходной команды возвращает текущее состояние
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkforceOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: employment.manage
   /api/v1/users:
     get:
       operationId: listUsers
       summary: Реестр внутренних пользователей в разрешённом организационном scope
       parameters:
-        - name: search
-          in: query
-          schema: { type: string }
+      - name: search
+        in: query
+        schema:
+          type: string
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       responses:
         '200':
           description: Пользователи; назначения ролей получаются из Access Management
@@ -244,19 +462,33 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
-                    items: { $ref: '#/components/schemas/UserSummary' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+                    items:
+                      $ref: '#/components/schemas/UserSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      x-required-permission: user.read
     post:
       operationId: createUser
-      description: "FR-014: только подтверждённая активная трудовая принадлежность и разрешённый организационный scope; не более одного текущего системного членства. Создание User не назначает роли автоматически."
+      description: Кадровая карточка текущей организации и подтверждённая Person обязательны; User сам по себе не предоставляет доступ.
       summary: Создать внутреннего пользователя на подтверждённом основании
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -264,26 +496,44 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [personId]
+              required:
+              - personId
+              - employeeId
               properties:
-                personId: { type: string, format: uuid }
-                employeeId: { type: [string, 'null'], format: uuid }
+                personId: &id002
+                  type: string
+                  format: uuid
+                employeeId: *id002
       responses:
         '201':
           description: Внутренний User создан
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/UserSummary' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      x-required-permission: user.manage
   /api/v1/users/{userId}:
     parameters:
-      - name: userId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     get:
       operationId: getUser
       summary: Получить карточку внутреннего пользователя
@@ -292,22 +542,41 @@ paths:
           description: Карточка пользователя и read-only проекция ролей
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/UserSummary' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      x-required-permission: user.read
   /api/v1/users/{userId}/accounts:
     parameters:
-      - name: userId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     post:
       operationId: createOrLinkAccount
       summary: Создать или связать внешнюю Account через Keycloak
-      description: Workforce проверяет ограничение FR-009 — не более одной текущей Account на Person (ACTIVE или BLOCKED); TERMINATED и REPLACED сохраняются в истории. Конкурентные команды не создают вторую текущую Account. Пароли и секреты передаются только в Keycloak flow и не сохраняются в Workforce.
+      description: Сначала устойчивый слот Person и уникальный технический идентификатор для новой Account; неизвестный исход сверяется по нему.
+        Существующая Account связывается только по подтверждённому issuer/subject и без неоднозначности.
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -315,33 +584,68 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [personId]
+              required:
+              - personId
+              - employeeId
+              - identityDecisionId
               properties:
-                personId: { type: string, format: uuid }
-                email: { type: string, format: email }
+                personId: *id002
+                employeeId: *id002
+                identityDecisionId: *id002
+                email:
+                  type: string
+                  format: email
+                accountBasisId:
+                  type: string
+                  format: uuid
+                  description: Обязателен при создании новой Account после TERMINATED/REPLACED; подтверждённое основание для этой Person
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '202':
           description: Операция создания/связывания Account принята; результат отслеживается по operationId
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/AccountOperation' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '200':
+          description: Терминальный результат той же операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      x-required-permission: user.manage
   /api/v1/accounts/{accountReferenceId}/state:
     parameters:
-      - name: accountReferenceId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: accountReferenceId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     put:
       operationId: changeAccountState
-      description: "FR-009/010/016: ACTIVE и BLOCKED учитываются как текущая Account; TERMINATED и REPLACED исторические. Прекращённая Account не восстанавливается. При ограничении доступа старые сессии не дают права на новые операции; сверка результата Keycloak по operationId."
+      description: Закрытие допуска предшествует ограничению в Keycloak; после подтверждения результата и отзыва всех сессий фиксируется итог.
+        Терминальное состояние не обращается.
       summary: Изменить состояние внешней учётной записи через Keycloak
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
       requestBody:
         required: true
         content:
@@ -349,52 +653,98 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [targetState]
+              required:
+              - targetState
               properties:
                 targetState:
                   type: string
-                  enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED]
+                  enum:
+                  - ACTIVE
+                  - BLOCKED
+                  - TERMINATED
+                  - REPLACED
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '202':
           description: Команда принята; результат синхронизации отслеживается по operationId
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/AccountOperation' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '200':
+          description: Терминальный результат той же операции
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: user.manage
   /api/v1/account-operations/{operationId}:
     parameters:
-      - name: operationId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: operationId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     get:
       operationId: getAccountOperation
-      description: "Только разрешённый scope исходной операции; неизвестный результат сверяется, а не инициирует повторное создание Account."
+      description: Только разрешённый scope исходной операции; неизвестный результат сверяется, а не инициирует повторное создание Account.
       summary: Получить состояние асинхронной операции синхронизации с Keycloak
       responses:
         '200':
           description: Состояние операции
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/AccountOperation' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      x-required-permission: user.manage
   /internal/api/v1/identities/resolve:
     post:
       operationId: resolveUserByExternalIdentity
       parameters:
-        - $ref: '#/components/parameters/XRequestId'
-        - $ref: '#/components/parameters/XCorrelationId'
-        - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XOrganizationId'
       security:
-        - serviceAuth: []
+      - serviceAuth: []
       summary: Разрешить проверенный issuer/subject в внутреннего User
-      description: "Доступно только доверенному backend после проверки OIDC-токена. Клиент не может передавать произвольный subject как доказательство личности. Операция разрешения идентичности только читает данные; Idempotency-Key не требуется. Actor Context формируется после разрешения User, а не принимается как доказательство идентичности. Для допуска к защищённой операции отдельно проверяются текущая Account, активное Employment, системное членство и полномочия; недоступность обязательной проверки не разрешает доступ."
+      description: Доступно только доверенному backend после проверки OIDC-токена. Клиент не может передавать произвольный subject как доказательство
+        личности. Операция разрешения идентичности только читает данные; Idempotency-Key не требуется. Actor Context формируется после разрешения
+        User, а не принимается как доказательство идентичности. Для допуска к защищённой операции отдельно проверяются текущая Account, активное
+        Employment, системное членство и полномочия; недоступность обязательной проверки не разрешает доступ.
       requestBody:
         required: true
         content:
@@ -402,43 +752,82 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [issuer, subject]
+              required:
+              - issuer
+              - subject
               properties:
-                issuer: { type: string, minLength: 1 }
-                subject: { type: string, minLength: 1 }
+                issuer:
+                  type: string
+                  minLength: 1
+                subject:
+                  type: string
+                  minLength: 1
       responses:
         '200':
           description: Внутренний User и состояние Account
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/ResolvedIdentity' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/ResolvedIdentity'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/accounts/{accountReferenceId}:
     parameters:
-      - name: accountReferenceId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: accountReferenceId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     get:
       operationId: getAccountState
-      description: "Состояние ссылки не заменяет проверку актуальной трудовой принадлежности, системного членства и полномочий."
+      description: Состояние ссылки не заменяет проверку актуальной трудовой принадлежности, системного членства и полномочий.
       summary: Получить синхронизированное состояние внешней Account
       responses:
         '200':
           description: Состояние ссылки на внешнюю учётную запись
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/AccountReference' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-  /api/v1/account-recovery:
+              schema:
+                $ref: '#/components/schemas/AccountReference'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      x-required-permission: user.read
+  /internal/api/v1/account-recovery:
     post:
       operationId: initiateAccountRecovery
-      summary: Инициировать восстановление через Keycloak
-      description: "Workforce передаёт пользователя в Keycloak recovery flow. Проверка личности и восстановление секрета выполняются Keycloak; блокировки и основания доступа не снимаются. Восстановление УЗ единственного администратора при компрометации не входит в этап 0 (ADR-148); не допускается обход этого ограничения через recovery. Операция передаёт инициирование в Keycloak recovery flow, не изменяет предметную БД, учётные данные или права Workforce. Idempotency-Key для локальной команды не требуется; повторное обращение к recovery регулируется Keycloak, а не повторной записью в Workforce."
+      summary: Восстановление обычного пользователя по одноразовому проверенному доказательству
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XOrganizationId'
       requestBody:
         required: true
         content:
@@ -446,13 +835,381 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [email]
+              required:
+              - accountReferenceId
+              - identityVerificationId
               properties:
-                email: { type: string, format: email }
+                accountReferenceId: *id002
+                identityVerificationId: *id002
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
         '202':
-          description: Универсальное подтверждение приёма запроса; ответ не раскрывает наличие или состояние учётной записи
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '200':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      security:
+      - serviceAuth: []
+      description: Только защищённая операторская процедура. Доказательство потребляется атомарно при принятии; повторы с прежним ключом возвращают
+        состояние той же операции. Нет самостоятельного восстановления по email.
+  /internal/api/v1/employees/{employeeId}/identity:
+    post:
+      operationId: confirmEmployeeIdentity
+      summary: Подтвердить проверенное решение о новой или существующей Person для конкретной карточки
+      parameters:
+      - name: employeeId
+        in: path
+        required: true
+        schema: *id002
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XOrganizationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - organizationId
+              - identityDecisionId
+              - personId
+              properties:
+                organizationId: *id002
+                identityDecisionId: *id002
+                personId: *id003
+      responses:
+        '200':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+        '202':
+          description: Принято; повтор возвращает состояние
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkforceOperation'
+      security:
+      - serviceAuth: []
+  /api/v1/users/{userId}/affiliation:
+    post:
+      operationId: establishUserAffiliation
+      summary: Установить системную принадлежность
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: *id002
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - employeeId
+              - employmentId
+              - accountReferenceId
+              properties:
+                employeeId: *id002
+                employmentId: *id002
+                accountReferenceId: *id002
+      responses:
+        '201':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Affiliation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '202':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkforceOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+      x-required-permission: user.manage
+  /api/v1/users/{userId}/affiliation/terminate:
+    post:
+      operationId: terminateUserAffiliation
+      summary: Прекратить конкретное поколение принадлежности
+      parameters:
+      - name: userId
+        in: path
+        required: true
+        schema: *id002
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - affiliationId
+              properties:
+                affiliationId: *id002
+      responses:
+        '200':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Affiliation'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '202':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WorkforceOperation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: user.manage
+  /internal/api/v1/affiliations/validate:
+    post:
+      operationId: validateUserAffiliation
+      summary: Проверить актуальное кадровое основание и отсутствие закрытия допуска
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XOrganizationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - userId
+              - organizationId
+              - accountReferenceId
+              properties:
+                userId: *id002
+                organizationId: *id002
+                accountReferenceId: *id002
+      responses:
+        '200':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasisValidation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      security:
+      - serviceAuth: []
+  /internal/api/v1/initial-administrator/validate:
+    post:
+      operationId: validateInitialAdministrator
+      summary: Проверить подтверждённого кандидата; не назначать роль
+      parameters:
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XOrganizationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - invitationId
+              - userId
+              - organizationId
+              - employeeId
+              - employmentId
+              - accountReferenceId
+              properties:
+                invitationId: *id002
+                userId: *id002
+                organizationId: *id002
+                employeeId: *id002
+                employmentId: *id002
+                accountReferenceId: *id002
+      responses:
+        '200':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BasisValidation'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      security:
+      - serviceAuth: []
+  /api/v1/employees/{employeeId}/current-position:
+    put:
+      operationId: changeCurrentPosition
+      summary: Выбрать действующий Employment как определяющий текущую должность
+      parameters:
+      - name: employeeId
+        in: path
+        required: true
+        schema: *id002
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - employmentId
+              properties:
+                employmentId: *id002
+      responses:
+        '200':
+          description: Успешный результат
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Employee'
+          headers:
+            ETag:
+              required: true
+              schema: *id001
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+      x-required-permission: employment.manage
 components:
   securitySchemes:
     serviceAuth:
@@ -471,96 +1228,227 @@ components:
       in: header
       required: true
       description: Идентификатор внутреннего HTTP-запроса по ADR-133.
-      schema: { type: string }
+      schema:
+        type: string
     XCorrelationId:
       name: X-Correlation-Id
       in: header
       required: true
       description: Сквозной идентификатор цепочки запросов по ADR-133.
-      schema: { type: string }
+      schema:
+        type: string
     XCausationId:
       name: X-Causation-Id
       in: header
       required: false
       description: Указывается при наличии причинной команды или события.
-      schema: { type: string }
+      schema:
+        type: string
     EmployeeId:
       name: employeeId
       in: path
       required: true
-      schema: { type: string, format: uuid }
+      schema:
+        type: string
+        format: uuid
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string }
+      schema: &id005
+        type: string
+        minLength: 1
     IfMatch:
       name: If-Match
       in: header
       required: true
-      schema: { type: string }
+      schema: *id001
+    XActorId:
+      name: X-Actor-Id
+      in: header
+      required: false
+      schema: *id002
+    XOrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      schema: *id002
   schemas:
     EmployeeCreate:
       type: object
       additionalProperties: false
-      required: [surname, givenName, email, phone]
+      required:
+      - surname
+      - givenName
+      - email
+      - phone
       properties:
-        surname: { type: string, minLength: 1 }
-        givenName: { type: string, minLength: 1 }
-        patronymic: { type: [string, 'null'] }
-        email: { type: string, format: email }
-        phone: { type: string, minLength: 1 }
-        personId: { type: [string, 'null'], format: uuid }
+        surname:
+          type: string
+          minLength: 1
+        givenName:
+          type: string
+          minLength: 1
+        patronymic:
+          type:
+          - string
+          - 'null'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          minLength: 1
     EmployeeUpdate:
       type: object
       additionalProperties: false
       minProperties: 1
       properties:
-        surname: { type: string, minLength: 1 }
-        givenName: { type: string, minLength: 1 }
-        patronymic: { type: [string, 'null'] }
-        email: { type: string, format: email }
-        phone: { type: string, minLength: 1 }
+        surname:
+          type: string
+          minLength: 1
+        givenName:
+          type: string
+          minLength: 1
+        patronymic:
+          type:
+          - string
+          - 'null'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+          minLength: 1
     Employee:
       type: object
       additionalProperties: false
-      required: [employeeId, surname, givenName, email, phone, employmentState]
+      required:
+      - employeeId
+      - surname
+      - givenName
+      - email
+      - phone
+      - employmentState
+      - version
+      - currentEmploymentId
+      - currentPositionId
+      - personId
       properties:
-        employeeId: { type: string, format: uuid, readOnly: true }
-        surname: { type: string }
-        givenName: { type: string }
-        patronymic: { type: [string, 'null'] }
-        email: { type: string, format: email }
-        phone: { type: string }
-        personId: { type: [string, 'null'], format: uuid, readOnly: true }
-        employmentState: { type: string, enum: [WORKING, DISMISSED], readOnly: true }
+        employeeId:
+          type: string
+          format: uuid
+          readOnly: true
+        surname:
+          type: string
+        givenName:
+          type: string
+        patronymic:
+          type:
+          - string
+          - 'null'
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        personId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+        employmentState:
+          type: string
+          enum:
+          - WORKING
+          - DISMISSED
+          readOnly: true
+        version: &id004
+          type: integer
+          minimum: 1
+          format: int64
+        currentEmploymentId: *id003
+        currentPositionId: *id003
     Position:
       type: object
-      required: [positionId, name]
+      required:
+      - positionId
+      - name
+      - version
       properties:
-        positionId: { type: string, format: uuid, readOnly: true }
-        name: { type: string }
+        positionId:
+          type: string
+          format: uuid
+          readOnly: true
+        name:
+          type: string
+        version: *id004
     Employment:
       type: object
-      required: [employmentId, employeeId, positionId, effectiveFrom]
+      required:
+      - employmentId
+      - employeeId
+      - positionId
+      - effectiveFrom
+      - version
+      - effectiveTo
       properties:
-        employmentId: { type: string, format: uuid, readOnly: true }
-        employeeId: { type: string, format: uuid, readOnly: true }
-        positionId: { type: string, format: uuid }
-        effectiveFrom: { type: string, format: date }
-        effectiveTo: { type: [string, 'null'], format: date }
+        employmentId:
+          type: string
+          format: uuid
+          readOnly: true
+        employeeId:
+          type: string
+          format: uuid
+          readOnly: true
+        positionId:
+          type: string
+          format: uuid
+        effectiveFrom:
+          type: string
+          format: date
+        effectiveTo:
+          type:
+          - string
+          - 'null'
+          format: date
+        version: *id004
     UserSummary:
       type: object
-      required: [userId]
+      required:
+      - userId
+      - employeeId
+      - personId
+      - affiliation
+      - accountReferenceId
+      - accountState
       properties:
-        userId: { type: string, format: uuid, readOnly: true }
-        personId: { type: [string, 'null'], format: uuid, readOnly: true }
-        employeeId: { type: [string, 'null'], format: uuid, readOnly: true }
+        userId:
+          type: string
+          format: uuid
+          readOnly: true
+        personId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+        employeeId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
         accountState:
           anyOf:
-            - type: string
-              enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED]
-            - type: 'null'
+          - type: string
+            enum:
+            - ACTIVE
+            - BLOCKED
+            - TERMINATED
+            - REPLACED
+          - type: 'null'
         roleAssignments:
           type: array
           readOnly: true
@@ -568,63 +1456,229 @@ components:
           items:
             type: object
             properties:
-              roleCode: { type: string, minLength: 1, description: Код предопределённой роли из управляемого платформой каталога }
-              organizationId: { type: string, format: uuid }
+              roleCode:
+                type: string
+                minLength: 1
+                description: Код предопределённой роли из управляемого платформой каталога
+              organizationId:
+                type: string
+                format: uuid
+        affiliation:
+          oneOf:
+          - $ref: '#/components/schemas/Affiliation'
+          - type: 'null'
+        accountReferenceId: *id003
     AccountReference:
       type: object
-      required: [accountReferenceId, personId, accountState]
+      required:
+      - accountReferenceId
+      - personId
+      - accountState
+      - version
+      - updatedAt
       properties:
-        accountReferenceId: { type: string, format: uuid, readOnly: true }
-        personId: { type: string, format: uuid, readOnly: true }
-        accountState: { type: string, enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED] }
-        externalAccountId: { type: string, readOnly: true }
+        accountReferenceId:
+          type: string
+          format: uuid
+          readOnly: true
+        personId:
+          type: string
+          format: uuid
+          readOnly: true
+        accountState:
+          type: string
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - TERMINATED
+          - REPLACED
+        version: *id004
+        updatedAt:
+          type: string
+          format: date-time
     AccountOperation:
       type: object
-      required: [operationId, state]
+      additionalProperties: false
+      required:
+      - operationId
+      - state
+      - type
+      - reconciliationRequired
+      - accountReferenceId
+      - errorCode
       properties:
-        operationId: { type: string, format: uuid }
-        state: { type: string, enum: [ACCEPTED, RUNNING, SUCCEEDED, FAILED] }
+        operationId: *id002
+        state:
+          type: string
+          enum:
+          - ACCEPTED
+          - RUNNING
+          - SUCCEEDED
+          - FAILED
+        type:
+          type: string
+          enum:
+          - CREATE_OR_LINK
+          - CHANGE_STATE
+          - RECOVERY
+        reconciliationRequired:
+          type: boolean
+        accountReferenceId: *id003
+        errorCode:
+          type:
+          - string
+          - 'null'
     ResolvedIdentity:
       type: object
-      required: [userId, accountState]
+      required:
+      - userId
+      - accountState
+      - accountReferenceId
       properties:
-        userId: { type: string, format: uuid }
-        accountState: { type: string, enum: [ACTIVE, BLOCKED, TERMINATED, REPLACED] }
+        userId:
+          type: string
+          format: uuid
+        accountState:
+          type: string
+          enum:
+          - ACTIVE
+          - BLOCKED
+          - TERMINATED
+          - REPLACED
+        accountReferenceId: *id002
     ApiError:
       type: object
-      required: [code, message, correlationId]
+      required:
+      - code
+      - message
+      - correlationId
       properties:
-        code: { type: string }
-        message: { type: string }
-        correlationId: { type: string, format: uuid }
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+        details:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required:
+            - field
+            - code
+            properties:
+              field: *id005
+              code: *id005
+    Affiliation:
+      type: object
+      additionalProperties: false
+      required:
+      - affiliationId
+      - userId
+      - organizationId
+      - employeeId
+      - employmentId
+      - accountReferenceId
+      - state
+      - version
+      properties:
+        affiliationId: *id002
+        userId: *id002
+        organizationId: *id002
+        employeeId: *id002
+        employmentId: *id002
+        accountReferenceId: *id002
+        state:
+          type: string
+          enum:
+          - ACTIVE
+          - TERMINATED
+        version: *id004
+    WorkforceOperation:
+      type: object
+      additionalProperties: false
+      required:
+      - operationId
+      - state
+      - reconciliationRequired
+      properties:
+        operationId: *id002
+        state:
+          type: string
+          enum:
+          - ACCEPTED
+          - RUNNING
+        reconciliationRequired:
+          type: boolean
+    BasisValidation:
+      type: object
+      additionalProperties: false
+      required:
+      - valid
+      - affiliationId
+      - version
+      properties:
+        valid:
+          type: boolean
+        affiliationId: *id003
+        version:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
   responses:
     BadRequest:
       description: Некорректный запрос
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unauthorized:
       description: Не аутентифицирован
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Forbidden:
       description: Недостаточно полномочий
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     NotFound:
       description: Объект отсутствует или недоступен
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Conflict:
       description: Конфликт состояния, уникальности или конкурентного изменения
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unavailable:
       description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PreconditionFailed:
+      description: Версия не совпадает
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    PreconditionRequired:
+      description: Требуется If-Match
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Unprocessable:
+      description: Предметное ограничение
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'

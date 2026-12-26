@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/workforce-affiliation-changed-v1.schema.json",
+  "title": "workforce.affiliation-changed.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "workforce.affiliation-changed.v1"
+        },
+        "producerService": {
+          "const": "workforce-identity-link-service"
+        },
+        "aggregateType": {
+          "const": "Affiliation"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "affiliationId",
+            "userId",
+            "organizationId",
+            "employeeId",
+            "employmentId",
+            "accountReferenceId",
+            "state"
+          ],
+          "properties": {
+            "affiliationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "userId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "employeeId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "employmentId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "accountReferenceId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "ACTIVE",
+                "TERMINATED"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -56,6 +56,7 @@
       "tenant-state-changed-v1.schema.json",
       "tenant-type-changed-v1.schema.json",
       "workforce-account-state-changed-v1.schema.json",
+      "workforce-affiliation-changed-v1.schema.json",
       "workforce-employee-changed-v1.schema.json",
       "workforce-employment-ended-v1.schema.json",
       "workforce-employment-started-v1.schema.json",

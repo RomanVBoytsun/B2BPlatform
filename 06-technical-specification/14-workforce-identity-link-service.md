@@ -115,36 +115,9 @@ Workforce инициирует команду Keycloak и фиксирует р�
 
 Детальный состав Person, Employee, Position, Employment, User, Account reference и ExternalIdentityLink — [06.17](17-core-services-data-model.md#5-workforce--identity-link-service). Правила FR-009 для одной текущей Account (ACTIVE/BLOCKED) и независимость Person–User определены в разделе 2.
 
-## 5. API
+## 5. API и события
 
-Машинно-читаемый контракт: [workforce-identity-link-service.v1.yaml](openapi/workforce-identity-link-service.v1.yaml).
-
-| operationId | Назначение | FR/AC | Проверки |
-|---|---|---|---|
-| listEmployees / createEmployee / getEmployee / updateEmployee | Реестр и карточка сотрудника | FR-005/AC-05 | WFL-01–02 |
-| listPositions / createPosition / updatePosition | Должности организации | FR-006/AC-06 | WFL-03 |
-| startEmployment / terminateEmployment | Начало и завершение периода работы | FR-007/AC-07 | WFL-04, WFL-08 |
-| listUsers / getUser | Реестр и карточка внутреннего пользователя с данными о ролях из Access Management | FR-008/AC-08 | WFL-05–06 |
-| createUser | Создание внутреннего User на подтверждённом основании | FR-009/AC-09 | WFL-05–06 |
-| createOrLinkAccount | Создание/связывание внешней Account через Keycloak; проверка подтверждённого основания | FR-009/AC-09 | WFL-05–06 |
-| changeAccountState | Активация, блокировка, разблокировка, прекращение или замена через Keycloak | FR-010/AC-10, FR-016/AC-16 | WFL-07–09 |
-| resolveUserByExternalIdentity | Разрешение проверенного issuer/subject в User | FR-012/AC-12, FR-014/AC-14 | WFL-06 |
-| getAccountState | Получение синхронизированного состояния внешней учётной записи | FR-010/AC-10, FR-016/AC-16 | WFL-07–09 |
-| getAccountOperation | Получить состояние синхронизации/команды Keycloak | FR-017/AC-17 | WFL-07, WFL-09 |
-| initiateAccountRecovery | Инициация перехода к Keycloak recovery flow; не реализует восстановление пароля в Workforce | FR-012/AC-12, FR-017/AC-17 | WFL-06, WFL-09 |
-
-Назначение/отзыв ролей и получение окончательного permission decision выполняются Access Management, не Workforce. Операции Workforce проверяют service identity, Actor Context, permission и организационный scope. В прототипе `listEmployees`, `listPositions` и `listUsers` возвращают полные коллекции в разрешённом организационном scope без пагинации; используются только явно описанные OpenAPI фильтры. Универсальный формат пагинации не вводится по правилам 06.7.
-
-## 6. События
-
-Workforce — producer:
-- workforce.employee-changed.v1 — создание/изменение кадровой карточки;
-- workforce.employment-started.v1 — начало периода Employment;
-- workforce.employment-ended.v1 — прекращение периода Employment;
-- workforce.user-created.v1 — создан внутренний User;
-- workforce.account-state-changed.v1 — изменено состояние внешней Account после подтверждения Keycloak; событие не является командой и не инициирует повторный вызов изменения состояния в Keycloak. Employee, Employment и AccountReference используют собственную положительную version, увеличиваемую при изменении в транзакции с Outbox. Факт создания User имеет версию события 1. Payload — по 06.25.
-
-События не содержат пароли, токены, данные сессий или избыточные персональные данные. Access Management потребляет employment-ended для прекращения прав, основанных именно на этом Employment. Блокировка Account распространяется на последующие входы и сессии через Keycloak; событие не отзывает независимые клиентские связи.
+Нормативные интерфейсы, DTO, ошибки и интеграционные события определены в [06.04.04. API Workforce & Identity Link Service](06.04-api-contracts/06.04.04-workforce-identity-link-service.md).
 
 ## 7. Транзакционные и интеграционные границы
 
@@ -239,36 +212,6 @@ sequenceDiagram
 ```
 
 Схема логическая, не вводит новые endpoints. Действительность сессии проверяется по FR-016; для операций под ClientGrant permit завершается по ADR-131 после завершения операции, при неизвестном результате требуется сверка. Существующая сессия не заменяет проверку основания.
-
-## Сверка OpenAPI 6.2.3.4
-
-18 операций сохранены. Уточнены FR-009, FR-014, FR-016 и независимость восстановления секрета от восстановления прав. Прекращение Employment не следует автоматически отождествлять с прекращением Account. Проверить DTO и DDL ограничения текущей Account и системного членства, а также тесты конкурентных команд и неизвестного результата Keycloak.
-
-```mermaid
-sequenceDiagram
-    actor U as Пользователь
-    participant K as Keycloak
-    participant B as Backend
-    participant W as Workforce
-    participant A as Access Management
-    U->>B: Защищённый запрос с токеном
-    B->>K: Проверка токена по доверенной конфигурации
-    B->>W: resolveUserByExternalIdentity
-    W->>W: Проверить текущую Account и Employment и членство
-    alt Основание подтверждено
-        B->>A: Проверить актуальные права и scope
-        alt Доступ разрешён
-            Note over B: Permit при применимости ADR-131
-            B-->>U: Разрешённый результат
-        else Доступ запрещён
-            B-->>U: Отказ без раскрытия данных
-        end
-    else Основание отсутствует или не подтверждено
-        B-->>U: Отказ без раскрытия данных
-    end
-```
-
-Логическая схема: проверка JWT может выполняться локально по доверенным ключам, не требуется сетевой вызов Keycloak для каждого запроса. Permit завершается по ADR-131. Исполнение тестов не подтверждено.
 
 
 ## 6.2.4.3.179–186 — Z-02 Workforce Integration (проект)

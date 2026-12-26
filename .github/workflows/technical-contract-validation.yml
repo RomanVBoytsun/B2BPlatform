@@ -146,8 +146,8 @@ jobs:
               missing = sorted(expected_schema_names - schema_names)
               extra = sorted(schema_names - expected_schema_names)
               failures.append(f"Event catalog/schema mismatch; missing={missing}, extra={extra}")
-          if len(event_types) != 41 or len(internal_event_types) != 3 or len(event_types) - len(internal_event_types) != 38:
-              failures.append(f"Expected 41 event types (38 interservice, 3 internal), found {len(event_types)}")
+          if len(event_types) != 42 or len(internal_event_types) != 3 or len(event_types) - len(internal_event_types) != 39:
+              failures.append(f"Expected 42 event types (39 interservice, 3 internal), found {len(event_types)}")
 
           for path in sql_files:
               try:
@@ -183,7 +183,7 @@ jobs:
           print(f"OpenAPI files: {len(openapi_files)}")
           print(f"JSON Schema files: {len(schema_files)}")
           print(f"SQL files parsed: {len(sql_files)}")
-          print(f"Event types: {len(event_types)} (38 interservice, 3 internal)")
+          print(f"Event types: {len(event_types)} (39 interservice, 3 internal)")
           print(f"Event payload schemas: {len(schema_names)}")
           print(f"operationId values: {len(operation_ids)}")
           print(f"API inventory operationId values: {len(listed_operation_ids)}")
@@ -195,8 +195,8 @@ jobs:
               failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
           if len(sql_files) != 19:
               failures.append(f"Expected 19 SQL files, found {len(sql_files)}")
-          if len(operation_ids) != 120:
-              failures.append(f"Expected 120 operationId values, found {len(operation_ids)}")
+          if len(operation_ids) != 126:
+              failures.append(f"Expected 126 operationId values, found {len(operation_ids)}")
 
           if failures:
               print("\nValidation failures:")

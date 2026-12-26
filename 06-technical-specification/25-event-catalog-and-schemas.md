@@ -1,6 +1,6 @@
 # 06.25. Каталог межсервисных событий и схемы сообщений
 
-- **Статус:** каталог содержит 38 межсервисных событий и 3 внутренних; для всех 38 межсервисных событий предусмотрены отдельные payload-схемы. Совместимость producer/consumer и интеграционные испытания проверяются отдельно по 06.34.
+- **Статус:** каталог содержит 39 межсервисных событий и 3 внутренних; для всех 39 межсервисных событий предусмотрены отдельные payload-схемы. Совместимость producer/consumer и интеграционные испытания проверяются отдельно по 06.34.
 - **Формат:** JSON, JSON Schema Draft 2020-12.
 - **Доставка:** Outbox/Inbox, at-least-once.
 - **Важно:** приведённые имена — предлагаемые технические имена событий, не утверждённые публичные контракты. Смысл событий следует из FR/ADR; payload ограничен минимальным техническим и бизнес-контекстом.
@@ -50,6 +50,7 @@
 | workforce.employment-ended.v1 | Workforce | Access Management | Прекращён конкретный период трудовой принадлежности |
 | workforce.user-created.v1 | Workforce | Access Management, Independent Audit, Communication | Создан внутренний User |
 | workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit, Communication | Подтверждено изменение состояния внешней Account в Keycloak |
+| workforce.affiliation-changed.v1 | Workforce | Access Management, Independent Audit | Подтверждена или прекращена конкретная системная принадлежность |
 | access.role-assigned.v1 | Access Management | Workspace, Audit, Communication | Назначена роль |
 | access.role-revoked.v1 | Access Management | Workspace, Audit, Communication | Отозвана роль |
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Предоставлен доступ пары |
@@ -116,6 +117,7 @@
 - workforce.employment-ended.v1 публикуется после завершения конкретного Employment. Access Management прекращает только права, полученные через соответствующее основание; независимые основания и другие действующие клиентские связи сохраняются.
 - workforce.user-created.v1 публикуется после создания внутреннего User.
 - workforce.account-state-changed.v1 публикуется только после подтверждения соответствующего изменения внешней Account со стороны Keycloak. При неизвестном исходе команды событие об успешном изменении не публикуется; операция остаётся в состоянии сверки. Событие — подтверждённый результат, не команда Keycloak: adapter не отправляет повторную команду при получении/повторе этого события.
+- workforce.affiliation-changed.v1 публикуется при подтверждённом ACTIVE/TERMINATED конкретного поколения принадлежности; получатели не восстанавливают права по запоздалому событию.
 - События не содержат пароли, хеши, access/refresh tokens, session identifiers или данные recovery flow. Персональные данные передаются только в минимальном объёме, необходимом согласованному потребителю.
 - Workforce не публикует события назначения/отзыва ролей: RoleAssignment принадлежит Access Management.
 
@@ -177,6 +179,7 @@
 | workforce.employment-ended.v1 | Workforce | Access Management | Payload-схема есть | workforce-employment-ended-v1.schema.json |
 | workforce.user-created.v1 | Workforce | Access Management, Independent Audit, Communication | Payload-схема есть | workforce-user-created-v1.schema.json |
 | workforce.account-state-changed.v1 | Workforce | Access Management, Keycloak adapter, Independent Audit, Communication | Payload-схема есть | workforce-account-state-changed-v1.schema.json |
+| workforce.affiliation-changed.v1 | Workforce | Access Management, Independent Audit | Payload-схема есть | workforce-affiliation-changed-v1.schema.json |
 | access.role-assigned.v1 | Access Management | Workspace, Audit, Communication | Payload-схема есть | access-role-assigned-v1.schema.json |
 | access.role-revoked.v1 | Access Management | Workspace, Audit, Communication | Payload-схема есть | access-role-revoked-v1.schema.json |
 | access.client-granted.v1 | Access Management | Counterparty, Communication, Audit, Tenant Lifecycle | Payload-схема есть | access-client-granted-v1.schema.json |
@@ -204,14 +207,14 @@
 
 ### Итог покрытия
 
-- Всего записей каталога: 41.
+- Всего записей каталога: 42.
 - Внутренние события одного сервиса/его модулей: 3 (`tenant.created.v1`, `chat.message-created.v1`, `notification.delivered.v1`); отдельный межсервисный payload-контракт для них не требуется. Существующая схема chat-message-created сохраняется как контракт между внутренними модулями.
-- Межсервисные события: 38.
-- Межсервисные payload-схемы, существующие в репозитории: 38.
+- Межсервисные события: 39.
+- Межсервисные payload-схемы, существующие в репозитории: 39.
 - Межсервисные события без отдельной payload-схемы: 0.
 - В папке также есть общая `event-envelope-v1.schema.json`; она не заменяет payload-схемы.
 
-Все 38 межсервисных событий имеют отдельные payload-схемы. Наличие и синтаксическая корректность схемы не заменяют контрактные испытания producer/consumer.
+Все 39 межсервисных событий имеют отдельные payload-схемы. Наличие и синтаксическая корректность схемы не заменяют контрактные испытания producer/consumer.
 
 ## 2.9. Контракты событий базовых сервисов
 
@@ -233,6 +236,7 @@
 | [workforce.employment-ended.v1](schemas/workforce-employment-ended-v1.schema.json) | Employment | employmentId | employmentId, employeeId, organizationId, effectiveTo |
 | [workforce.user-created.v1](schemas/workforce-user-created-v1.schema.json) | User | userId | userId, personId |
 | [workforce.account-state-changed.v1](schemas/workforce-account-state-changed-v1.schema.json) | AccountReference | accountReferenceId | accountReferenceId, personId, accountState |
+| [workforce.affiliation-changed.v1](schemas/workforce-affiliation-changed-v1.schema.json) | Affiliation | affiliationId | affiliationId, userId, organizationId, employeeId, employmentId, accountReferenceId, state |
 | [access.role-revoked.v1](schemas/access-role-revoked-v1.schema.json) | RoleAssignment | roleAssignmentId | roleAssignmentId, organizationId, userId, roleCode, revokedAt |
 | [access.client-revoking.v1](schemas/access-client-revoking-v1.schema.json) | ClientGrant | clientGrantId | clientGrantId, executorOrganizationId, clientOrganizationId, state, accessVersion, revocationStartedAt |
 
@@ -283,7 +287,7 @@
 3. До переключения producer все потребители должны поддерживать новую версию. В период перехода потребители принимают согласованные версии v1 и v2; producer переключается только после подтверждения готовности всех потребителей.
 4. Удаление поддержки v1 допускается после подтверждённого перехода всех producer/consumer и отдельной фиксации результата в реестре изменений.
 5. Изменения каталога — добавление, объединение или исключение событий — допускаются только при подтверждённой трассировке FR/ADR и отсутствии потери самостоятельного бизнес-факта. Текущий каталог сохраняется без сокращения до завершения сквозной сверки по 06.34.
-6. Наличие 38 межсервисных payload-схем закрывает проектную задачу определения структуры; фактическая совместимость producer/consumer подтверждается только испытаниями по 06.34.
+6. Наличие 39 межсервисных payload-схем закрывает проектную задачу определения структуры; фактическая совместимость producer/consumer подтверждается только испытаниями по 06.34.
 
 Критические операции и необходимость синхронного ACK определяются исключительно ADR-132; отдельный дублирующий каталог в 06.25 не ведётся.
 

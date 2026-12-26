@@ -25,9 +25,6 @@ Person, Employee, Employment, User и Account не объединяются в �
 
 Логические понятия: Person; Employee; Employment; Position; User; ExternalIdentityLink; AccountStatus. Полные атрибуты, кардинальности, правила повторного найма, уникальности контактов и жизненный цикл link требуют отдельного решения. Кардинальности из ADR-010, оставленные открытыми, нельзя додумывать.
 
-## API и взаимодействие
-
-Логические операции: employee registry CRUD в пределах FR; должности; employment start/end; user registration/status; resolve internal User by validated Keycloak subject. Keycloak OIDC endpoints используются через стандартный протокол; пароли не передаются сервису как хранимые данные.
 
 ## Безопасность и аудит
 

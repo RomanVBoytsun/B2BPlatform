@@ -42,6 +42,7 @@ CREATE INDEX ix_employee_person
 
 CREATE TABLE app.position (
     position_id uuid PRIMARY KEY,
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     organization_id uuid NOT NULL,
     name text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
@@ -59,6 +60,7 @@ CREATE TABLE app.employment (
     position_id uuid NOT NULL,
     effective_from date NOT NULL,
     effective_to date,
+    is_current_position boolean NOT NULL DEFAULT false,
     created_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT fk_employment_employee_org
         FOREIGN KEY (organization_id, employee_id)
@@ -67,8 +69,10 @@ CREATE TABLE app.employment (
         FOREIGN KEY (organization_id, position_id)
         REFERENCES app.position(organization_id, position_id) ON DELETE RESTRICT,
     CONSTRAINT ck_employment_period
-        CHECK (effective_to IS NULL OR effective_to >= effective_from)
+        CHECK (effective_to IS NULL OR effective_to >= effective_from),
+    CHECK (NOT is_current_position OR effective_to IS NULL)
 );
+CREATE UNIQUE INDEX uq_employment_current_position ON app.employment (organization_id, employee_id) WHERE is_current_position;
 CREATE INDEX ix_employment_employee_period
     ON app.employment (employee_id, effective_from DESC);
 CREATE INDEX ix_employment_org_position
@@ -97,6 +101,8 @@ CREATE TABLE app.account_reference (
     version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
     person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
     external_account_id text NOT NULL,
+    admission_closed boolean NOT NULL DEFAULT true,
+    admission_generation bigint NOT NULL DEFAULT 1 CHECK (admission_generation > 0),
     account_state text NOT NULL
         CHECK (account_state IN ('ACTIVE', 'BLOCKED', 'TERMINATED', 'REPLACED')),
     created_at timestamptz NOT NULL DEFAULT now(),
@@ -110,6 +116,7 @@ CREATE TABLE app.account_reference (
             OR
             (account_state IN ('ACTIVE', 'BLOCKED') AND terminated_at IS NULL)
         ),
+    CONSTRAINT ck_account_reference_closed CHECK (account_state = 'ACTIVE' OR admission_closed),
     CONSTRAINT uq_account_reference_external_id UNIQUE (external_account_id)
 );
 -- FR-009: one Person can have at most one current Account; BLOCKED remains current until terminated/replaced.
@@ -123,7 +130,7 @@ CREATE TABLE app.external_identity_link (
     user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
     issuer text NOT NULL,
     subject text NOT NULL,
-    account_reference_id uuid REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT,
+    account_reference_id uuid NOT NULL REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT,
     linked_at timestamptz NOT NULL DEFAULT now(),
     CONSTRAINT ck_identity_issuer_not_empty CHECK (length(trim(issuer)) > 0),
     CONSTRAINT ck_identity_subject_not_empty CHECK (length(trim(subject)) > 0),
@@ -137,15 +144,87 @@ CREATE INDEX ix_external_identity_link_user
 -- No uniqueness constraint is imposed on Person-User or concurrent Employment periods.
 -- Cross-service organization references are identifiers only; no cross-database FKs.
 
+-- GLOBAL: scoped user registration, retained independently of active affiliation.
+CREATE TABLE app.user_employee_link (
+    user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
+    organization_id uuid NOT NULL,
+    employee_id uuid NOT NULL,
+    person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    PRIMARY KEY (user_id, organization_id, employee_id)
+);
+-- GLOBAL: verified operator decisions; only evidence references, never identity documents or secrets.
+CREATE TABLE app.employee_identity_decision (
+    decision_id uuid PRIMARY KEY,
+    organization_id uuid NOT NULL,
+    employee_id uuid NOT NULL,
+    person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    decision_kind text NOT NULL CHECK (decision_kind IN ('REGISTER','MATCH')),
+    operator_id uuid NOT NULL,
+    evidence_reference text NOT NULL CHECK (length(trim(evidence_reference)) > 0),
+    confirmed_at timestamptz NOT NULL,
+    applied_at timestamptz
+);
+CREATE TABLE app.account_recovery_verification (
+    verification_id uuid PRIMARY KEY,
+    account_reference_id uuid NOT NULL REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT,
+    operator_id uuid NOT NULL,
+    evidence_reference text NOT NULL CHECK (length(trim(evidence_reference)) > 0),
+    confirmed_at timestamptz NOT NULL,
+    expires_at timestamptz NOT NULL CHECK (expires_at > confirmed_at),
+    consumed_by_operation_id uuid UNIQUE,
+    consumed_at timestamptz,
+    CHECK ((consumed_at IS NULL) = (consumed_by_operation_id IS NULL)),
+    CHECK (consumed_at IS NULL OR (consumed_at >= confirmed_at AND consumed_at < expires_at))
+);
+-- GLOBAL: stable correlation is generated before external create; never derived from email.
+CREATE TABLE app.account_operation (
+    operation_id uuid PRIMARY KEY,
+    person_id uuid NOT NULL REFERENCES app.person(person_id) ON DELETE RESTRICT,
+    organization_id uuid NOT NULL,
+    actor_id uuid NOT NULL,
+    operation_type text NOT NULL CHECK (operation_type IN ('CREATE_OR_LINK','CHANGE_STATE','RECOVERY')),
+    state text NOT NULL CHECK (state IN ('ACCEPTED','RUNNING','SUCCEEDED','FAILED')),
+    request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
+    technical_external_id uuid UNIQUE,
+    command_context jsonb NOT NULL, -- scoped IDs and non-secret request fields
+    account_reference_id uuid REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT,
+    target_state text CHECK (target_state IN ('ACTIVE','BLOCKED','TERMINATED','REPLACED')),
+    reconciliation_required boolean NOT NULL DEFAULT false,
+    phase text NOT NULL,
+    error_code text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    completed_at timestamptz,
+    CHECK ((state IN ('SUCCEEDED','FAILED')) = (completed_at IS NOT NULL)),
+    CHECK (state <> 'SUCCEEDED' OR account_reference_id IS NOT NULL),
+    CHECK (NOT reconciliation_required OR state = 'RUNNING')
+);
+ALTER TABLE app.account_recovery_verification ADD FOREIGN KEY (consumed_by_operation_id)
+    REFERENCES app.account_operation(operation_id) ON DELETE RESTRICT;
 -- GLOBAL: durable admission slots. These are reservations, not authorization.
 CREATE TABLE app.account_operation_slot (
     person_id uuid PRIMARY KEY REFERENCES app.person(person_id) ON DELETE RESTRICT,
-    operation_id uuid NOT NULL UNIQUE,
+    operation_id uuid NOT NULL UNIQUE REFERENCES app.account_operation(operation_id) ON DELETE RESTRICT,
     request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
     created_at timestamptz NOT NULL DEFAULT now()
 );
+CREATE TABLE app.affiliation_history (
+    affiliation_id uuid PRIMARY KEY,
+    user_id uuid NOT NULL REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
+    organization_id uuid NOT NULL,
+    employee_id uuid NOT NULL,
+    employment_id uuid NOT NULL,
+    account_reference_id uuid NOT NULL REFERENCES app.account_reference(account_reference_id) ON DELETE RESTRICT,
+    state text NOT NULL CHECK (state IN ('PENDING','ACTIVE','CLOSING','TERMINATED','CANCELLED')),
+    version bigint NOT NULL DEFAULT 1 CHECK (version > 0),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    ended_at timestamptz,
+    CHECK ((state IN ('TERMINATED','CANCELLED')) = (ended_at IS NOT NULL))
+);
+CREATE UNIQUE INDEX uq_affiliation_nonterminal ON app.affiliation_history(user_id)
+    WHERE state IN ('PENDING','ACTIVE','CLOSING');
 CREATE TABLE app.affiliation_slot (
     user_id uuid PRIMARY KEY REFERENCES app.platform_user(user_id) ON DELETE RESTRICT,
+    affiliation_id uuid NOT NULL UNIQUE REFERENCES app.affiliation_history(affiliation_id) ON DELETE RESTRICT,
     organization_id uuid NOT NULL,
     employee_id uuid NOT NULL,
     employment_id uuid NOT NULL,
@@ -155,4 +234,31 @@ CREATE TABLE app.affiliation_slot (
 );
 -- Slot acquisition and release must be serialized by the owning service.
 -- Unknown external outcomes retain reservations. No TTL release.
--- Terminal operation history, external correlation and migration are not implemented by these tables.
+-- GLOBAL or B3 in the DB owning the corresponding operation intent (no cross-DB FK).
+CREATE TABLE app.workforce_operation (
+    operation_id uuid PRIMARY KEY,
+    organization_id uuid NOT NULL,
+    actor_id uuid NOT NULL,
+    operation_type text NOT NULL CHECK (operation_type IN ('CONFIRM_IDENTITY','ESTABLISH_AFFILIATION','TERMINATE_AFFILIATION','TERMINATE_EMPLOYMENT','CREATE_USER')),
+    aggregate_id uuid NOT NULL,
+    expected_version bigint CHECK (expected_version > 0),
+    request_digest text NOT NULL CHECK (request_digest ~ '^[0-9a-f]{64}$'),
+    -- References and dates only, never secrets or raw identity evidence.
+    command_context jsonb NOT NULL,
+    state text NOT NULL CHECK (state IN ('ACCEPTED','RUNNING','SUCCEEDED','FAILED')),
+    phase text NOT NULL,
+    reconciliation_required boolean NOT NULL DEFAULT false,
+    result_reference uuid,
+    error_code text,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    completed_at timestamptz,
+    CHECK ((state IN ('SUCCEEDED','FAILED')) = (completed_at IS NOT NULL)),
+    CHECK (NOT reconciliation_required OR state = 'RUNNING')
+);
+-- At least one primary employment while a worker has active periods: serialized by locking Employee
+-- and validated within the same transaction; the partial index forbids two primary periods.
+-- Slot/history updates, closed admission and operation intent are atomic in GLOBAL DB.
+-- Account actual state is independently confirmed; admission_closed=true denies even while state=ACTIVE.
+-- Multiple stores use durable intents, scoped versions and reconciliation, not distributed SQL.
+
+
