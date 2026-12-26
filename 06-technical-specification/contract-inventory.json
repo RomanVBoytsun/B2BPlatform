@@ -78,6 +78,7 @@
       "independent-audit-draft.sql",
       "organization-service-draft.sql",
       "participation-accession-draft.sql",
+      "recovery-control-db-draft.sql",
       "shared-infrastructure-v1.0.1.sql",
       "shared-infrastructure-v1.0.2-upgrade.sql",
       "shared-infrastructure-v1.0.2.sql",

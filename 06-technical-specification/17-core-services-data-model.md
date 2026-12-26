@@ -100,6 +100,8 @@ effective_to отсутствует до TERMINATED; effective_from и activated
 
 ## 4. Tenant Lifecycle Service
 
+Прекращение до активации допускается при подтверждённой утрате всех оснований; activated_at остаётся NULL. Устойчивые операции подготовки типа и Recovery Control DB — [06.03.05. Модель данных Tenant Lifecycle Service](06.03-data-models/06.03.05-tenant-lifecycle-service.md).
+
 ### Tenant
 
 | Поле | Тип | Обязательность | Правило |
@@ -109,7 +111,7 @@ effective_to отсутствует до TERMINATED; effective_from и activated
 | tenant_type | Enum: Клиент / Пользователь | Да | Может изменяться по FR-024/025 |
 | tenant_state | Enum: Создаётся / Активно / Прекращено / Выведено из эксплуатации | Да | Только разрешённые переходы |
 | created_at / updated_at | timestamptz | Да | Системное UTC |
-| activated_at | timestamptz | Нет до готовности | Факт активации |
+| activated_at | timestamptz | Нет до первой активации; null при прекращении CREATING | Факт активации |
 | terminated_at | timestamptz | Нет до прекращения | Факт прекращения |
 | state_reason | Ссылка на подтверждённое основание | Для прекращения | Основание FR-023 |
 
@@ -117,7 +119,7 @@ effective_to отсутствует до TERMINATED; effective_from и activated
 
 ### Tenant lifecycle and setup state
 
-Коды tenant_type: CLIENT / USER; tenant_state: CREATING / ACTIVE / TERMINATED / DECOMMISSIONED. Независимые дополнительные поля: setup_state (NOT_STARTED / IN_PROGRESS / READY), version (optimistic concurrency token), decommissioned_at (при выводе из эксплуатации).
+Коды tenant_type: OWNER / CLIENT / USER; tenant_state: CREATING / ACTIVE / TERMINATED / DECOMMISSIONED. Независимые дополнительные поля: setup_state (NOT_STARTED / IN_PROGRESS / READY), version (optimistic concurrency token), decommissioned_at (при выводе из эксплуатации).
 
 ACTIVE requires setup_state READY and a confirmed valid basis. TERMINATED preserves Tenant and data; DECOMMISSIONED is not an automatic consequence of termination and does not imply physical deletion.
 

@@ -49,7 +49,7 @@ A-04: Document Registry — reserveContractLegalNumbers (PUT internal legal-numb
 |---|---|
 | organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch; searchAccessibleOrganizations; getOrganizationLinkEvidence; initializeOwnerOrganization |
 | participation-accession | registerAccessionAgreement; updateAccessionAgreement; getAccessionAgreement; markAccessionAgreementSigned; getAccessionRegistrationReference; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation; validateAccessionRegistrationBasis |
-| tenant-lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
+| tenant-lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements; activateTenant; getTenantReadiness; prepareTenantType; beginRecovery; getRecoveryStatus; recordRecoveryEvidence; authorizeRecoveryResume; checkRecoveryAdmission |
 | workforce-identity-link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; getAccountOperation; resolveUserByExternalIdentity; getAccountState; initiateAccountRecovery |
 | access-management | listFixedRoles; listUserRoleAssignments; assignUserRole; revokeRoleAssignment; listRolePermissions; getEffectivePermissions; evaluatePermission; getRoleAssignment; grantClientAccess; getClientGrant; beginClientGrantRevocation; acquireOperationPermit; releaseOperationPermit; getGrantByPair; getGrantHistory; getRevocationOperation; listActivePermits; reconcileOperationPermit; validateClientAccessRegistrationBasis |
 | counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterparty; listCounterpartyContracts; listCounterpartyDocuments; linkCounterpartyToOrganization; validateIdentitySource |
@@ -60,17 +60,17 @@ A-04: Document Registry — reserveContractLegalNumbers (PUT internal legal-numb
 | communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | independent-audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 112 операций.**
+**Инвентаризировано: 120 операций.**
 
 ## 6.2.3 — фактическая инвентаризация OpenAPI
 
-Снимок main: 12 файлов, 112 объявлений operationId, 112 различных идентификаторов. Подсчёт по строкам operationId со скалярным идентификатором; одноимённые свойства DTO исключены, не заменяет семантическую валидацию YAML.
+Снимок main: 12 файлов, 120 объявлений operationId, 120 различных идентификаторов. Подсчёт по строкам operationId со скалярным идентификатором; одноимённые свойства DTO исключены, не заменяет семантическую валидацию YAML.
 
 | Сервис | OpenAPI | Количество | operationId |
 |---|---|---:|---|
 | organization | [3.1.0](openapi/organization-service.v1.yaml) | 9 | `registerOrganizationIdentity`, `getOrganization`, `updateOrganizationLegalDetails`, `findOrganizationMatchCandidates`, `recordOrganizationIdentityVerification`, `decideOrganizationIdentityMatch`, `searchAccessibleOrganizations`, `getOrganizationLinkEvidence`, `initializeOwnerOrganization` |
 | participation-accession | [3.1.0](openapi/participation-accession-service.v1.yaml) | 9 | `registerAccessionAgreement`, `updateAccessionAgreement`, `getAccessionAgreement`, `markAccessionAgreementSigned`, `getAccessionRegistrationReference`, `activateParticipation`, `terminateAccessionAgreement`, `getOrganizationParticipation`, `validateAccessionRegistrationBasis` |
-| tenant-lifecycle | [3.1.0](openapi/tenant-lifecycle-service.v1.yaml) | 7 | `createOrGetTenant`, `getTenant`, `initializeTenant`, `markTenantReady`, `changeTenantType`, `terminateTenant`, `getTenantPlacements` |
+| tenant-lifecycle | [3.1.0](openapi/tenant-lifecycle-service.v1.yaml) | 15 | `createOrGetTenant`, `getTenant`, `initializeTenant`, `markTenantReady`, `changeTenantType`, `terminateTenant`, `getTenantPlacements`, `activateTenant`, `getTenantReadiness`, `prepareTenantType`, `beginRecovery`, `getRecoveryStatus`, `recordRecoveryEvidence`, `authorizeRecoveryResume`, `checkRecoveryAdmission` |
 | workforce-identity-link | [3.1.0](openapi/workforce-identity-link-service.v1.yaml) | 18 | `listEmployees`, `createEmployee`, `getEmployee`, `updateEmployee`, `listPositions`, `createPosition`, `updatePosition`, `startEmployment`, `terminateEmployment`, `listUsers`, `createUser`, `getUser`, `createOrLinkAccount`, `changeAccountState`, `getAccountOperation`, `resolveUserByExternalIdentity`, `getAccountState`, `initiateAccountRecovery` |
 | access-management | [3.1.0](openapi/access-management-service.v1.yaml) | 19 | `listFixedRoles`, `listUserRoleAssignments`, `assignUserRole`, `revokeRoleAssignment`, `listRolePermissions`, `getEffectivePermissions`, `evaluatePermission`, `getRoleAssignment`, `grantClientAccess`, `getClientGrant`, `beginClientGrantRevocation`, `acquireOperationPermit`, `releaseOperationPermit`, `getGrantByPair`, `getGrantHistory`, `getRevocationOperation`, `listActivePermits`, `reconcileOperationPermit`, `validateClientAccessRegistrationBasis` |
 | counterparty | [3.1.0](openapi/counterparty-service.v1.yaml) | 8 | `listLocalCounterparties`, `createLocalCounterparty`, `getLocalCounterparty`, `updateLocalCounterparty`, `listCounterpartyContracts`, `listCounterpartyDocuments`, `linkCounterpartyToOrganization`, `validateIdentitySource` |

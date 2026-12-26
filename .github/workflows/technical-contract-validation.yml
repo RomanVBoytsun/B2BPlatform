@@ -193,10 +193,10 @@ jobs:
               failures.append(f"Expected 12 OpenAPI drafts, found {len(openapi_files)}")
           if len(schema_files) != 40:
               failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
-          if len(sql_files) != 18:
-              failures.append(f"Expected 18 SQL files, found {len(sql_files)}")
-          if len(operation_ids) != 112:
-              failures.append(f"Expected 112 operationId values, found {len(operation_ids)}")
+          if len(sql_files) != 19:
+              failures.append(f"Expected 19 SQL files, found {len(sql_files)}")
+          if len(operation_ids) != 120:
+              failures.append(f"Expected 120 operationId values, found {len(operation_ids)}")
 
           if failures:
               print("\nValidation failures:")
@@ -207,7 +207,7 @@ jobs:
           print("All OpenAPI, JSON Schema, and SQL static validations passed.")
           PY
 
-      - name: Execute all 12 service DDL drafts against PostgreSQL 18.7
+      - name: Execute all 12 service DDL drafts and Recovery Control DB against PostgreSQL 18.7
         env:
           PGHOST: localhost
           PGPORT: 5432
@@ -235,6 +235,7 @@ jobs:
               "organization": "organization-service-draft.sql",
               "participation_accession": "participation-accession-draft.sql",
               "tenant_lifecycle": "tenant-lifecycle-service-draft.sql",
+              "recovery_control": "recovery-control-db-draft.sql",
               "workflow_approval": "workflow-approval-draft.sql",
               "workforce_identity_link": "workforce-identity-link-draft.sql",
               "workspace": "workspace-service-draft.sql",
@@ -248,8 +249,9 @@ jobs:
               "document_registry": ["document_card", "external_legal_number", "external_legal_number_registration", "legal_number_reservation"],
               "independent_audit": ["audit_event"],
               "organization": ["organization", "identity_registration_request", "identity_verification", "identity_match_decision"],
-              "participation_accession": ["accession_agreement", "participation"],
-              "tenant_lifecycle": ["tenant", "tenant_database_placement", "provisioning_operation"],
+              "participation_accession": ["accession_agreement", "participation", "accession_operation"],
+              "tenant_lifecycle": ["tenant", "tenant_database_placement", "provisioning_operation", "tenant_type_preparation", "tenant_command_operation"],
+              "recovery_control": ["recovery_authority", "recovery_incident", "recovery_scope_member", "recovery_scope_fence", "recovery_evidence", "recovery_resume_authorization"],
               "workflow_approval": ["process_instance", "process_route", "process_step", "approval_decision"],
               "workforce_identity_link": ["person", "employee", "position", "employment", "platform_user", "user_person_link", "account_reference", "external_identity_link"],
               "workspace": ["task_projection"],

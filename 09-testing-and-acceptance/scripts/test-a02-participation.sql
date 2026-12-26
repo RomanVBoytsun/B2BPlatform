@@ -15,7 +15,7 @@ BEGIN
     VALUES (agreement, owner_org, local_card, 'test-registration-key', 'TEST-A02',
             CURRENT_DATE - 2, CURRENT_DATE - 1);
 
-    -- A pending period is permissible, but direct ACTIVE INSERT is not.
+    -- Unsigned agreement permits neither PENDING nor ACTIVE.
     BEGIN
         INSERT INTO app.participation (participation_id, organization_id, accession_agreement_id,
             participation_type, state, effective_from, activated_at)
@@ -24,32 +24,30 @@ BEGIN
     EXCEPTION WHEN check_violation THEN NULL;
     END;
 
-    INSERT INTO app.participation (participation_id, organization_id, accession_agreement_id,
-        participation_type, effective_from)
-    VALUES (period, joining_org, agreement, 'USER', CURRENT_DATE);
-
     BEGIN
-        UPDATE app.participation SET state='ACTIVE', activated_at=now()
-        WHERE participation_id=period;
-        RAISE EXCEPTION 'A-02 regression: unsigned ACTIVE update accepted';
+        INSERT INTO app.participation (participation_id, organization_id, accession_agreement_id, participation_type)
+        VALUES (period, joining_org, agreement, 'USER');
+        RAISE EXCEPTION 'A-02 regression: unsigned PENDING accepted';
     EXCEPTION WHEN check_violation THEN NULL;
     END;
 
     -- Global ID may remain NULL on historical agreement (A-01).
     UPDATE app.accession_agreement SET signed_at=now()
     WHERE accession_agreement_id=agreement;
-    UPDATE app.participation SET state='ACTIVE', activated_at=now()
+    INSERT INTO app.participation (participation_id, organization_id, accession_agreement_id, participation_type)
+    VALUES (period, joining_org, agreement, 'USER');
+    UPDATE app.participation SET state='ACTIVE', effective_from=CURRENT_DATE, activated_at=now()
     WHERE participation_id=period;
     IF NOT EXISTS (SELECT 1 FROM app.participation WHERE participation_id=period AND state='ACTIVE') THEN
         RAISE EXCEPTION 'A-02 regression: signed local basis not accepted';
     END IF;
 
-    UPDATE app.accession_agreement
-       SET state='TERMINATED', termination_date=CURRENT_DATE, terminated_at=now()
-     WHERE accession_agreement_id=agreement;
     UPDATE app.participation
        SET state='TERMINATED', effective_to=CURRENT_DATE, terminated_at=now()
      WHERE participation_id=period;
+    UPDATE app.accession_agreement
+       SET state='TERMINATED', termination_date=CURRENT_DATE, terminated_at=now()
+     WHERE accession_agreement_id=agreement;
 
     BEGIN
         UPDATE app.participation SET state='ACTIVE', effective_to=NULL, terminated_at=NULL

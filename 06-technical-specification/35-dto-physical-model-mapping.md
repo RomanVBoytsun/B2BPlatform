@@ -119,7 +119,7 @@
 |---|---|
 | `tenant_id` | uuid PRIMARY KEY |
 | `organization_id` | uuid NOT NULL UNIQUE |
-| `tenant_type` | text NOT NULL CHECK (tenant_type IN ('CLIENT', 'USER')) |
+| `tenant_type` | text NOT NULL CHECK (tenant_type IN ('OWNER', 'CLIENT', 'USER')) |
 | `tenant_state` | text NOT NULL CHECK (tenant_state IN ('CREATING', 'ACTIVE', 'TERMINATED', 'DECOMMISSIONED')) |
 | `setup_state` | text NOT NULL DEFAULT 'NOT_STARTED' |
 | `created_at` | timestamptz NOT NULL DEFAULT now() |
@@ -155,6 +155,9 @@
 | `started_at` | timestamptz NOT NULL DEFAULT now() |
 | `completed_at` | timestamptz |
 | `failure_code` | text |
+| `idempotency_record_id` | uuid UNIQUE |
+
+Специализированные записи подготовки типа, длительных команд и Recovery Control DB — [06.03.05. Модель данных Tenant Lifecycle Service](06.03-data-models/06.03.05-tenant-lifecycle-service.md).
 
 ### Workforce & Identity Link
 

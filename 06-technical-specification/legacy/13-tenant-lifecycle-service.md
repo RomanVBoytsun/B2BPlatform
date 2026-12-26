@@ -25,10 +25,6 @@
 
 Логические понятия: Tenant; TenantType; TenantStatus; ProvisioningOperation; ServiceDatabasePlacement; PlacementStatus; ProvisioningAttempt. Существуют технические спецификации PostgreSQL, PgBouncer, provisioning и migration bundle. Необходимо утвердить точные поля каталога, уникальность пары organization_id/service_id, версии схемы и правила кеширования.
 
-## API и события
-
-Логические операции: create-or-get tenant; read tenant state; change tenant type/state; request provisioning; get placement; report provisioning result. Внутренние provisioning/placement endpoints закрыты от публичного доступа. Конкретные маршруты и DTO должны быть синхронизированы с документом 06.3.
-
 ## Надёжность и безопасность
 
 Tenant Lifecycle координирует provisioning, но не хранит кластерные учётные данные. Provisioner отделён. Tenant не становится Active до успешной подготовки обязательных БД и миграций. Повтор безопасен; частичный сбой сохраняет завершённые результаты и повторяет незавершённое. Клиент не передаёт connection string или имя БД как доверенное значение.

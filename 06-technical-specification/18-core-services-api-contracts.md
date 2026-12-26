@@ -8,12 +8,6 @@
 
 Первичная проверка привязана к запросу регистрации идентичности, а не к ещё не созданной Organization. Изменение реквизитов не изменяет идентичность.
 
-## 3. Tenant Lifecycle Service
-
-[OpenAPI](openapi/tenant-lifecycle-service.v1.yaml) · [06.S03](13-tenant-lifecycle-service.md)
-
-Техническая подготовка и смена типа выполняются доверенным сервисным контуром. Пользовательский клиент не задаёт имя физической БД, секреты или произвольный service_id.
-
 ## 4. Workforce & Identity Link Service
 
 [OpenAPI](openapi/workforce-identity-link-service.v1.yaml) · [06.S04](14-workforce-identity-link-service.md)

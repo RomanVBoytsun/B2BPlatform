@@ -42,7 +42,7 @@
 | participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Участие Пользователя прекращено |
 | tenant.created.v1 | Tenant Lifecycle | Tenant Lifecycle (внутреннее) | Создана запись Tenant в CREATING; не означает готовность |
 | tenant.provisioning-started.v1 | Tenant Lifecycle | Internal Provisioner | Запущено provisioning |
-| tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Тенант готов |
+| tenant.ready.v1 | Tenant Lifecycle | Participation, Workforce | Первоначальная настройка READY, lifecycle CREATING; не открывает доступ |
 | tenant.type-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Изменён тип тенанта |
 | tenant.state-changed.v1 | Tenant Lifecycle | Access Management, Workspace, Communication | Изменено состояние тенанта |
 | workforce.employee-changed.v1 | Workforce | Workspace | Создана или изменена кадровая карточка сотрудника |
@@ -123,9 +123,9 @@
 
 - tenant.created.v1 — внутреннее событие Tenant Lifecycle: создана запись Tenant в состоянии CREATING; само событие не означает готовность, отдельная межсервисная подписка не вводится.
 - tenant.provisioning-started.v1 — начата координация подготовки обязательных размещений.
-- tenant.ready.v1 — envelope.organizationId и envelope.tenantId обязательны и соответствуют одноимённым полям payload; все обязательные размещения имеют состояние READY, первоначальная настройка завершена, первый администратор проверен Workforce и назначен Access Management; событие не заменяет проверку договорного основания в Participation.
+- tenant.ready.v1 — envelope.organizationId и envelope.tenantId обязательны и соответствуют одноимённым полям payload; все обязательные размещения имеют состояние READY, первоначальная настройка завершена, первый администратор проверен Workforce и назначен Access Management; payload содержит setupState=READY, tenantState=CREATING и tenantType OWNER/CLIENT/USER; событие не означает активацию Tenant и не заменяет проверку договорного основания в Participation.
 - tenant.type-changed.v1 — Tenant Lifecycle изменил CLIENT/USER после проверки подтверждённого основания. tenant_id и organization_id сохраняются.
-- tenant.state-changed.v1 — изменено состояние CREATING/ACTIVE/TERMINATED/DECOMMISSIONED. TERMINATED сохраняет Tenant и данные; DECOMMISSIONED не означает физическое удаление.
+- tenant.state-changed.v1 — переход CREATING→ACTIVE, CREATING→TERMINATED или ACTIVE→TERMINATED; TERMINATED сохраняет Tenant и данные, при прекращении до активации activatedAt=null. DECOMMISSIONED вне этапа 0.
 
 События type-changed и state-changed содержат различные предыдущее и текущее значения; Tenant Lifecycle проверяет разрешённость перехода по 06.14 до записи Outbox. Событие provisioning-started фиксирует начало подготовки (setupState=IN_PROGRESS), не означает готовность и не заменяет закрытый API Provisioner.
 

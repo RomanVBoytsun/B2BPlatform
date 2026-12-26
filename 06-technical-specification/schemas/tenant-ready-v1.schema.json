@@ -44,7 +44,8 @@
             "tenantId",
             "organizationId",
             "tenantType",
-            "tenantState"
+            "tenantState",
+            "setupState"
           ],
           "properties": {
             "tenantId": {
@@ -58,12 +59,16 @@
             "tenantType": {
               "type": "string",
               "enum": [
+                "OWNER",
                 "CLIENT",
                 "USER"
               ]
             },
             "tenantState": {
-              "const": "ACTIVE"
+              "const": "CREATING"
+            },
+            "setupState": {
+              "const": "READY"
             }
           }
         },
