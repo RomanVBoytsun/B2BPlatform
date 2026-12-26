@@ -2,35 +2,50 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Counterparty Service API
   version: 1.0.0-draft
-  description: >
-    Контракт локальной карточки по FR-033/034: локальные реквизиты, хозяйственное описание,
-    контакты, ответственный и внутренний комментарий. Локальные поля доступны только владельцу карточки;
-    ClientGrant не раскрывает их другой организации. Одна связанная карточка на пару владелец/Organization.
+  description: 'Контракт локальной карточки по FR-033/034: локальные реквизиты, хозяйственное
+    описание, контакты, ответственный и внутренний комментарий. Локальные поля доступны
+    только владельцу карточки; ClientGrant не раскрывает их другой организации. Одна
+    связанная карточка на пару владелец/Organization.
+
+    '
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
-  - bearerAuth: []
+- bearerAuth: []
 paths:
   /api/v1/counterparties:
     get:
       operationId: listLocalCounterparties
       summary: Получить локальные карточки контрагентов текущей организации
-      description: "Возвращает полный локальный реестр в scope владельца без пагинации. search ищет по local_name и registration_numbers; linked фильтрует по наличию подтверждённой связи с Organization; subjectType фильтрует связанные карточки по подтверждённому Organization.subjectType и не сохраняется в LocalCounterparty. При subjectType несвязанные карточки не возвращаются. FR-062: без этого фильтра поиск включает несвязанные карточки; scope и permission проверяются до поиска и выдачи. Точное совпадение чужой карточки не раскрывает её существование."
+      description: 'Возвращает полный локальный реестр в scope владельца без пагинации.
+        search ищет по local_name и registration_numbers; linked фильтрует по наличию
+        подтверждённой связи с Organization; subjectType фильтрует связанные карточки
+        по подтверждённому Organization.subjectType и не сохраняется в LocalCounterparty.
+        При subjectType несвязанные карточки не возвращаются. FR-062: без этого фильтра
+        поиск включает несвязанные карточки; scope и permission проверяются до поиска
+        и выдачи. Точное совпадение чужой карточки не раскрывает её существование.'
       parameters:
-        - name: search
-          in: query
-          required: false
-          description: Поиск по локальному наименованию и регистрационным номерам.
-          schema: { type: string }
-        - name: linked
-          in: query
-          required: false
-          description: Фильтр по наличию подтверждённой связи с Organization.
-          schema: { type: boolean }
-        - name: subjectType
-          in: query
-          required: false
-          description: Классификация связанной Organization; при использовании фильтра несвязанные карточки исключаются.
-          schema: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
+      - name: search
+        in: query
+        required: false
+        description: Поиск по локальному наименованию и регистрационным номерам.
+        schema:
+          type: string
+      - name: linked
+        in: query
+        required: false
+        description: Фильтр по наличию подтверждённой связи с Organization.
+        schema:
+          type: boolean
+      - name: subjectType
+        in: query
+        required: false
+        description: Классификация связанной Organization; при использовании фильтра
+          несвязанные карточки исключаются.
+        schema:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
       responses:
         '200':
           description: Локальный реестр без данных карточек других Исполнителей
@@ -38,149 +53,211 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
-                    items: { $ref: '#/components/schemas/LocalCounterparty' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+                    items:
+                      $ref: '#/components/schemas/LocalCounterparty'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
     post:
       operationId: createLocalCounterparty
-      summary: Создать локальную карточку контрагента без глобальной регистрации и выдачи доступа
+      summary: Создать локальную карточку контрагента без глобальной регистрации и
+        выдачи доступа
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/LocalCounterpartyCreate' }
+            schema:
+              $ref: '#/components/schemas/LocalCounterpartyCreate'
       responses:
         '201':
           description: Локальная карточка создана в контуре Исполнителя
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/LocalCounterparty' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/LocalCounterparty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/counterparties/{counterpartyId}:
     parameters:
-      - name: counterpartyId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: counterpartyId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     get:
       operationId: getLocalCounterparty
       summary: Получить локальную карточку в scope её владельца
-      description: Повторная проверка актуального permission и scope при каждом открытии, включая сохранённую ссылку. ClientGrant не предоставляет доступ к локальным контактам и комментариям другого владельца.
+      description: Повторная проверка актуального permission и scope при каждом открытии,
+        включая сохранённую ссылку. ClientGrant не предоставляет доступ к локальным
+        контактам и комментариям другого владельца.
       responses:
         '200':
           description: Локальная карточка и доступные подтверждённые глобальные сведения
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/LocalCounterparty' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/LocalCounterparty'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
     patch:
       operationId: updateLocalCounterparty
       summary: Изменить локальные сведения карточки владельцем
-      description: "Владелец карточки может изменять локальные реквизиты и сведения до и после сопоставления. Глобальные реквизиты после сопоставления read-only из Organization Service. contacts, если передан, атомарно заменяет весь список; если поле отсутствует, список не меняется. Локальные сведения не раскрываются Клиенту после ClientGrant. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: Владелец карточки может изменять локальные реквизиты и сведения
+        до и после сопоставления. Глобальные реквизиты после сопоставления read-only
+        из Organization Service. contacts, если передан, атомарно заменяет весь список;
+        если поле отсутствует, список не меняется. Локальные сведения не раскрываются
+        Клиенту после ClientGrant. Повтор команды обрабатывается по Idempotency-Key
+        согласно 06.07.
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/LocalCounterpartyUpdate' }
+            schema:
+              $ref: '#/components/schemas/LocalCounterpartyUpdate'
       responses:
         '200':
           description: Локальная карточка обновлена
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/LocalCounterparty' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/LocalCounterparty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/counterparties/{counterpartyId}/contracts:
     parameters:
-      - name: counterpartyId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: counterpartyId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     get:
       operationId: listCounterpartyContracts
       summary: Получить ссылки на договоры организации перевозок локального контрагента
-      description: Возвращаются только ссылки после проверки актуального доступа у Contract Service; недоступные объекты не раскрываются, при невозможности обязательной проверки возвращается 503.
+      description: Возвращаются только ссылки после проверки актуального доступа у
+        Contract Service; недоступные объекты не раскрываются, при невозможности обязательной
+        проверки возвращается 503.
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Связанные договоры в доступном scope
           content:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
                     items:
                       type: object
                       additionalProperties: false
-                      required: [contractId]
+                      required:
+                      - contractId
                       properties:
-                        contractId: { type: string, format: uuid }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+                        contractId:
+                          type: string
+                          format: uuid
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/counterparties/{counterpartyId}/documents:
     parameters:
-      - name: counterpartyId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: counterpartyId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     get:
       operationId: listCounterpartyDocuments
       summary: Получить ссылки на карточки документов локального контрагента
-      description: Возвращаются только ссылки после проверки актуального доступа у Document Registry; недоступные объекты не раскрываются, при невозможности обязательной проверки возвращается 503.
+      description: Возвращаются только ссылки после проверки актуального доступа у
+        Document Registry; недоступные объекты не раскрываются, при невозможности
+        обязательной проверки возвращается 503.
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Связанные карточки документов в доступном scope
           content:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
                     items:
                       type: object
                       additionalProperties: false
-                      required: [documentCardId]
+                      required:
+                      - documentCardId
                       properties:
-                        documentCardId: { type: string, format: uuid }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+                        documentCardId:
+                          type: string
+                          format: uuid
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/counterparties/{counterpartyId}/identity-link:
     parameters:
-      - name: counterpartyId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: counterpartyId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     post:
       operationId: linkCounterpartyToOrganization
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
       summary: Связать локальную карточку с подтверждённой глобальной идентичностью
-      description: "Counterparty вызывает Organization Service GET /api/v1/organizations/{organizationId}; успешный ответ подтверждает существование записи, которая создаётся только после ручного решения FR-003. organizationId не считается подтверждённым только по клиентскому вводу. Конкурентное связывание двух карточек одного владельца с одной Organization отклоняется с 409 без слияния. Связь не создаёт ClientGrant. Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: Только уполномоченный сотрудник Исполнителя в собственном scope.
+        Перед первой связью получить getOrganizationLinkEvidence с decisionId, ownerOrganizationId,
+        counterpartyId, organizationId; проверить соответствие ключа и страны локальной
+        карточки в транзакции. Один UUID глобальной записи не доказывает решение.
+        Повтор установленной связи идемпотентен; замена, слияние и выдача ClientGrant
+        запрещены.
       requestBody:
         required: true
         content:
@@ -188,165 +265,429 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [organizationId]
+              required:
+              - organizationId
+              - decisionId
               properties:
-                organizationId: { type: string, format: uuid }
+                organizationId:
+                  type: string
+                  format: uuid
+                decisionId: &id001
+                  type: string
+                  format: uuid
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Связь установлена; локальная карточка сохранена
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/LocalCounterparty' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/LocalCounterparty'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/api/v1/counterparties/{counterpartyId}/validate-identity-source:
+    post:
+      operationId: validateIdentitySource
+      summary: Проверить карточку — источник ручного рассмотрения идентичности
+      description: Только service identity Organization и проверенный контекст уполномоченного
+        процесса Владельца. Сравнить владельца, страну и регистрационный ключ после
+        удаления внешних пробелов с данными конкретной карточки; не выдавать локальные
+        хозяйственные сведения. Операция только для чтения.
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: counterpartyId
+        in: path
+        required: true
+        schema: *id001
+      - name: X-Request-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+      - name: X-Correlation-Id
+        in: header
+        required: true
+        schema: *id001
+      - name: X-Causation-Id
+        in: header
+        required: false
+        schema: *id001
+      - name: X-Actor-Id
+        in: header
+        required: true
+        schema: *id001
+      - name: X-Organization-Id
+        in: header
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required:
+              - ownerOrganizationId
+              - countryCode
+              - registrationKey
+              properties:
+                ownerOrganizationId: *id001
+                countryCode:
+                  type: string
+                  const: RU
+                registrationKey:
+                  type: string
+                  minLength: 1
+                  pattern: \S
+                  maxLength: 20
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required:
+                - sourceConfirmed
+                properties:
+                  sourceConfirmed:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/Unavailable'
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
   parameters:
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string }
+      schema:
+        type: string
     IfMatch:
       name: If-Match
       in: header
       required: true
-      schema: { type: string }
+      schema:
+        type: string
   schemas:
     LocalCounterpartyCreate:
       type: object
       additionalProperties: false
-      required: [localName, countryCode]
+      required:
+      - localName
+      - countryCode
       properties:
-        localName: { type: string, minLength: 1, pattern: '.*\S.*' }
-        countryCode: { type: string, const: RU, description: ISO 3166-1 alpha-2; only RU is enabled in the prototype. }
+        localName:
+          type: string
+          minLength: 1
+          pattern: .*\S.*
+        countryCode:
+          type: string
+          const: RU
+          description: ISO 3166-1 alpha-2; only RU is enabled in the prototype.
         registrationNumbers:
           type: array
-          items: { type: string, minLength: 1 }
-        legalAddress: { type: [string, 'null'] }
-        postalAddress: { type: [string, 'null'] }
-        interactionDescription: { type: [string, 'null'] }
-        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
-        internalComment: { type: [string, 'null'] }
+          items:
+            type: string
+            minLength: 1
+        legalAddress:
+          type:
+          - string
+          - 'null'
+        postalAddress:
+          type:
+          - string
+          - 'null'
+        interactionDescription:
+          type:
+          - string
+          - 'null'
+        responsibleEmployeeId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        internalComment:
+          type:
+          - string
+          - 'null'
         contacts:
           type: array
-          description: Optional complete initial list of private contact persons; 0..N.
-          items: { $ref: '#/components/schemas/ContactPersonInput' }
+          description: Optional complete initial list of private contact persons;
+            0..N.
+          items:
+            $ref: '#/components/schemas/ContactPersonInput'
     LocalCounterpartyUpdate:
       type: object
       additionalProperties: false
       minProperties: 1
       properties:
-        localName: { type: string, minLength: 1, pattern: '.*\S.*' }
-        countryCode: { type: string, const: RU }
+        localName:
+          type: string
+          minLength: 1
+          pattern: .*\S.*
+        countryCode:
+          type: string
+          const: RU
         registrationNumbers:
           type: array
-          items: { type: string, minLength: 1 }
-        legalAddress: { type: [string, 'null'] }
-        postalAddress: { type: [string, 'null'] }
-        interactionDescription: { type: [string, 'null'] }
-        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
-        internalComment: { type: [string, 'null'] }
+          items:
+            type: string
+            minLength: 1
+        legalAddress:
+          type:
+          - string
+          - 'null'
+        postalAddress:
+          type:
+          - string
+          - 'null'
+        interactionDescription:
+          type:
+          - string
+          - 'null'
+        responsibleEmployeeId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        internalComment:
+          type:
+          - string
+          - 'null'
         contacts:
           type: array
-          description: If supplied, atomically replaces the complete private contact list; [] clears it.
-          items: { $ref: '#/components/schemas/ContactPersonInput' }
+          description: If supplied, atomically replaces the complete private contact
+            list; [] clears it.
+          items:
+            $ref: '#/components/schemas/ContactPersonInput'
     ContactPersonInput:
       type: object
       additionalProperties: false
-      required: [fullName]
+      required:
+      - fullName
       properties:
-        fullName: { type: string, minLength: 1, pattern: '.*\S.*' }
-        positionTitle: { type: [string, 'null'] }
-        phone: { type: [string, 'null'] }
-        email: { type: [string, 'null'], format: email }
-        comment: { type: [string, 'null'] }
+        fullName:
+          type: string
+          minLength: 1
+          pattern: .*\S.*
+        positionTitle:
+          type:
+          - string
+          - 'null'
+        phone:
+          type:
+          - string
+          - 'null'
+        email:
+          type:
+          - string
+          - 'null'
+          format: email
+        comment:
+          type:
+          - string
+          - 'null'
     ContactPerson:
       type: object
       additionalProperties: false
-      required: [contactPersonId, fullName]
+      required:
+      - contactPersonId
+      - fullName
       properties:
-        contactPersonId: { type: string, format: uuid, readOnly: true }
-        fullName: { type: string }
-        positionTitle: { type: [string, 'null'] }
-        phone: { type: [string, 'null'] }
-        email: { type: [string, 'null'] }
-        comment: { type: [string, 'null'] }
+        contactPersonId:
+          type: string
+          format: uuid
+          readOnly: true
+        fullName:
+          type: string
+        positionTitle:
+          type:
+          - string
+          - 'null'
+        phone:
+          type:
+          - string
+          - 'null'
+        email:
+          type:
+          - string
+          - 'null'
+        comment:
+          type:
+          - string
+          - 'null'
     LocalCounterparty:
       type: object
       additionalProperties: false
-      required: [counterpartyId, ownerOrganizationId, localName, countryCode, contacts, clientFlag]
+      required:
+      - counterpartyId
+      - ownerOrganizationId
+      - localName
+      - countryCode
+      - contacts
+      - clientFlag
       properties:
-        counterpartyId: { type: string, format: uuid, readOnly: true }
-        ownerOrganizationId: { type: string, format: uuid, readOnly: true }
-        organizationId: { type: [string, 'null'], format: uuid, readOnly: true }
-        localName: { type: string }
-        countryCode: { type: string, const: RU }
+        counterpartyId:
+          type: string
+          format: uuid
+          readOnly: true
+        ownerOrganizationId:
+          type: string
+          format: uuid
+          readOnly: true
+        organizationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+        localName:
+          type: string
+        countryCode:
+          type: string
+          const: RU
         registrationNumbers:
           type: array
-          items: { type: string }
-        legalAddress: { type: [string, 'null'] }
-        postalAddress: { type: [string, 'null'] }
-        interactionDescription: { type: [string, 'null'] }
-        responsibleEmployeeId: { type: [string, 'null'], format: uuid }
-        internalComment: { type: [string, 'null'] }
+          items:
+            type: string
+        legalAddress:
+          type:
+          - string
+          - 'null'
+        postalAddress:
+          type:
+          - string
+          - 'null'
+        interactionDescription:
+          type:
+          - string
+          - 'null'
+        responsibleEmployeeId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        internalComment:
+          type:
+          - string
+          - 'null'
         contacts:
           type: array
-          items: { $ref: '#/components/schemas/ContactPerson' }
-        clientFlag: { type: boolean, readOnly: true, description: Read-only проекция ACTIVE ClientGrant, не источник авторизации; REVOKING применяется даже при неизменном accessVersion по aggregateVersion. Привязка organizationId сама по себе не даёт доступ. }
-        clientGrantId: { type: [string, 'null'], format: uuid, readOnly: true }
-        clientGrantAccessVersion: { type: [integer, 'null'], minimum: 1, readOnly: true }
+          items:
+            $ref: '#/components/schemas/ContactPerson'
+        clientFlag:
+          type: boolean
+          readOnly: true
+          description: Read-only проекция ACTIVE ClientGrant
+          ? не источник авторизации; REVOKING применяется даже при неизменном accessVersion
+            по aggregateVersion. Привязка organizationId сама по себе не даёт доступ.
+          : null
+        clientGrantId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+        clientGrantAccessVersion:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+          readOnly: true
         globalDetails:
-          type: [object, 'null']
+          type:
+          - object
+          - 'null'
           readOnly: true
           properties:
-            legalName: { type: string }
-            legalAddress: { type: string }
-            inn: { type: string }
-            registrationKey: { type: string }
+            legalName:
+              type: string
+            legalAddress:
+              type: string
+            inn:
+              type: string
+            registrationKey:
+              type: string
     ApiError:
       type: object
-      required: [code, message, correlationId]
+      required:
+      - code
+      - message
+      - correlationId
       properties:
-        code: { type: string }
-        message: { type: string }
-        correlationId: { type: string, format: uuid }
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+          format: uuid
   responses:
     BadRequest:
       description: Ошибка валидации
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unauthorized:
       description: Не аутентифицирован
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Forbidden:
       description: Недостаточно полномочий
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     NotFound:
       description: Объект отсутствует или недоступен
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Conflict:
       description: Конфликт связи или конкурентного изменения
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unavailable:
-      description: Обязательная зависимость недоступна; операция не считается успешно завершённой.
+      description: Обязательная зависимость недоступна; операция не считается успешно
+        завершённой.
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'

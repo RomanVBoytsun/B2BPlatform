@@ -26,20 +26,20 @@
 
 | Сервис | operationId |
 |---|---|
-| Organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch; searchAccessibleOrganizations |
-| Participation & Accession | registerAccessionAgreement; updateAccessionAgreement; getAccessionAgreement; markAccessionAgreementSigned; getAccessionRegistrationReference; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation |
+| Organization | registerOrganizationIdentity; getOrganization; updateOrganizationLegalDetails; findOrganizationMatchCandidates; recordOrganizationIdentityVerification; decideOrganizationIdentityMatch; searchAccessibleOrganizations; getOrganizationLinkEvidence; initializeOwnerOrganization |
+| Participation & Accession | registerAccessionAgreement; updateAccessionAgreement; getAccessionAgreement; markAccessionAgreementSigned; getAccessionRegistrationReference; activateParticipation; terminateAccessionAgreement; getOrganizationParticipation; validateAccessionRegistrationBasis |
 | Tenant Lifecycle | createOrGetTenant; getTenant; initializeTenant; markTenantReady; changeTenantType; terminateTenant; getTenantPlacements |
 | Workforce & Identity Link | listEmployees; createEmployee; getEmployee; updateEmployee; listPositions; createPosition; updatePosition; startEmployment; terminateEmployment; listUsers; createUser; getUser; createOrLinkAccount; changeAccountState; resolveUserByExternalIdentity; getAccountState; getAccountOperation; initiateAccountRecovery |
-| Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit |
-| Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterparty; linkCounterpartyToOrganization; listCounterpartyContracts; listCounterpartyDocuments |
-| Contract | listContracts; createTransportContract; registerConcludedContract; getContract; updateContractDraft; getContractRegistrationReference; submitContractForApproval; applyApprovalResult; markContractSigned; completeContract; cancelContract; getContractHistory; registerDocumentForContract; linkDocumentToContract; listContractDocuments; unlinkDocumentFromContract |
+| Access Management | listFixedRoles; listRolePermissions; listUserRoleAssignments; assignUserRole; getRoleAssignment; revokeRoleAssignment; evaluatePermission; getEffectivePermissions; grantClientAccess; getClientGrant; getGrantByPair; getGrantHistory; beginClientGrantRevocation; getRevocationOperation; acquireOperationPermit; releaseOperationPermit; listActivePermits; reconcileOperationPermit; validateClientAccessRegistrationBasis |
+| Counterparty | listLocalCounterparties; createLocalCounterparty; getLocalCounterparty; updateLocalCounterparty; linkCounterpartyToOrganization; listCounterpartyContracts; listCounterpartyDocuments; validateIdentitySource |
+| Contract | listContracts; createTransportContract; registerConcludedContract; getContract; updateContractDraft; getContractRegistrationReference; submitContractForApproval; applyApprovalResult; markContractSigned; completeContract; cancelContract; getContractHistory; registerDocumentForContract; linkDocumentToContract; listContractDocuments; unlinkDocumentFromContract; validateContractRegistrationBasis |
 | Document Registry | listDocumentCards; createDocumentCard; getDocumentCard; registerExternalLegalNumber; listExternalLegalNumbers; verifyDocumentCardReference; reserveContractLegalNumbers; settleContractLegalNumbers |
 | Workflow & Approval | startApprovalProcess; configureApprovalRouteParticipants; getApprovalProcess; getMyApprovalRoute; submitApprovalDecision |
 | Workspace | getPersonalDashboard; listMyTasks; getTaskContext |
 | Communication | listAvailableChats; createChat; getChat; listChatMessages; sendChatMessage; listMyNotifications; markNotificationRead |
 | Independent Audit | acceptAuditEvent; queryAuditEvents |
 
-**Инвентаризировано: 106 operationId в 12 OpenAPI drafts.** Набор совпадает один к одному с инвентаризацией 06.15. Для всех 106 операций FR/AC и диапазоны проверочных сценариев указаны в API-таблицах 06.S01–06.S12. Это проектная трассировка, а не подтверждение автоматизации или выполнения тестов; field-level mapping, producer/consumer и исполняемые тестовые методы остаются в остатке 06.31.
+**Инвентаризировано: 112 operationId в 12 OpenAPI drafts.** Набор совпадает один к одному с инвентаризацией 06.15. Трассировка операций Organization и связанных проверок основания, источника и связывания — в [06.04.01. API Organization Service](06.04-api-contracts/06.04.01-organization-service.md); остальной объём сверяется в соответствующих подразделах. Это проектная трассировка, а не подтверждение автоматизации или выполнения тестов; field-level mapping, producer/consumer и исполняемые тестовые методы остаются в остатке 06.31.
 
 ### Дополнительные проверки Contract
 
@@ -66,7 +66,7 @@
 ### Дополнительные проверки Counterparty
 
 - Создание локальной карточки не создаёт Organization, Tenant или ClientGrant.
-- Связывание допускается только после успешного чтения существующей Organization через Organization Service; случайный UUID и несуществующая запись отклоняются.
+- Связывание допускается только при подтверждённом решении о конкретной карточке, её владельце и глобальном ID; произвольный UUID не является доказательством. См. [06.04.01. API Organization Service](06.04-api-contracts/06.04.01-organization-service.md).
 - Для связанной карточки действует UNIQUE(owner_organization_id, organization_id); до сопоставления дубликаты по названию/адресу не блокируются.
 - Две карточки разных Исполнителей, связанные с одной Organization, сохраняют независимые локальные данные.
 - Связи Contract/Document Registry содержат только внешние ID; прямой доступ к чужим БД и изменение чужих объектов запрещены.
@@ -248,17 +248,17 @@ SQL-файлы в репозитории пока являются DDL drafts. �
 
 ## 8. Единые требования к HTTP-контрактам
 
-Проверки Z-06-75–81 применяются ко всем 106 операциям и выполняются перед допуском сервиса:
+Проверки Z-06-75–81 применяются ко всем 112 операциям и выполняются перед допуском сервиса:
 
 | ID | Проверка | Ожидаемый результат |
 |---|---|---|
-| API-V01 | Строгий разбор 12 YAML, дубли ключей, ссылки $ref, path parameters, required/properties, уникальность operationId | Все файлы разбираются, ссылки разрешены, 106 уникальные операции |
+| API-V01 | Строгий разбор 12 YAML, дубли ключей, ссылки $ref, path parameters, required/properties, уникальность operationId | Все файлы разбираются, ссылки разрешены, 112 уникальных операций |
 | API-V02 | Вызвать внутренние операции permit с пользовательским bearer token, затем с допустимой service identity | Пользовательский вызов отклонён; сервисный вызов проходит дальнейшие проверки scope и операции |
 | API-V03 | Вызвать 24 операции с service identity без X-Request-Id или X-Correlation-Id, передать только один Actor header при пользовательской инициативе | Некорректный внутренний контракт отклоняется; оба Actor header нужны только при пользовательской инициативе; пользовательский bearer не даёт доверенный Actor Context |
 | API-V04 | Повторить изменяющую команду с одинаковым Idempotency-Key и телом, затем с другим телом; проверить ключ короче прежних 16 символов | Первый повтор возвращает исходный результат, отличающееся тело даёт 409, произвольный минимум 16 не применяется |
 | API-V05 | Повторить acquire/release/reconcile по operationId, отметку прочтения, запросы разрешения идентичности/проверки полномочия | Нет повторного предметного эффекта; противоречивые параметры permit отклоняются; recovery остаётся в Keycloak |
 | API-V06 | Сделать обязательную зависимость недоступной в операции, которая требует её проверки | Безопасный 503 согласно 06.07, нет ложного успеха/раскрытия запрещённых данных; ранее принятая асинхронная операция сохраняет устойчивый статус и следует своему контракту повтора |
-| API-V07 | Сверить полный набор operationId из 12 OpenAPI drafts с таблицей инвентаризации 06.34 | 106 operationId совпадают один к одному; нет отсутствующих, лишних или дублирующихся операций |
+| API-V07 | Сверить полный набор operationId из 12 OpenAPI drafts с таблицей инвентаризации 06.34 | 112 operationId совпадают один к одному; нет отсутствующих, лишних или дублирующихся операций |
 | API-V08 | Сверить параметры и response shape всех list operations с 06.7 и сервисными спецификациями | Нет неподтверждённых cursor/offset/page/limit; Document Registry, Counterparty, Access Management, Workspace, listAvailableChats и listMyNotifications возвращают полные разрешённые коллекции; Counterparty search/linked/subjectType соответствуют FR-032 и 06.28; только listChatMessages использует cursor/nextCursor; scope проверяется для каждой страницы |
 
 

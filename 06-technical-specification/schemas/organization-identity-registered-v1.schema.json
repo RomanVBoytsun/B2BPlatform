@@ -8,7 +8,9 @@
     },
     {
       "type": "object",
-      "required": [],
+      "required": [
+        "organizationId"
+      ],
       "properties": {
         "eventType": {
           "const": "organization.identity-registered.v1"

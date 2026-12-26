@@ -2,96 +2,155 @@ openapi: 3.1.0
 info:
   title: B2BPlatform Contract Service API
   version: 1.0.0-draft
-  description: Контракт API для единственного хозяйственного типа прототипа — договора организации перевозок. На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены. Если executorOrganizationId передан, он обязан совпадать с проверенным контекстом Исполнителя; несовпадение отклоняется.
+  description: Контракт API для единственного хозяйственного типа прототипа — договора
+    организации перевозок. На этапе 0 инициатором хозяйственного договора является
+    только Исполнитель с contract.create; сервер определяет owner_organization_id
+    как executor_organization_id из проверенного Actor Context. Клиент не может инициировать
+    договор. Ручное назначение и изменение владельца запрещены. Если executorOrganizationId
+    передан, он обязан совпадать с проверенным контекстом Исполнителя; несовпадение
+    отклоняется.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
-  - bearerAuth: []
+- bearerAuth: []
 paths:
   /api/v1/contracts:
     get:
       operationId: listContracts
       summary: Реестр договоров в разрешённом организационном scope
       parameters:
-        - name: search
-          in: query
-          schema: { type: string }
-        - name: status
-          in: query
-          schema: { type: string, enum: [DRAFT, ON_APPROVAL, APPROVED, SIGNED, COMPLETED, CANCELLED] }
-        - name: direction
-          in: query
-          schema: { type: string, enum: [INCOMING, OUTGOING] }
-        - name: contractType
-          in: query
-          schema: { type: string, const: TRANSPORT_ORGANIZATION }
-        - name: responsibleEmployeeId
-          in: query
-          schema: { type: string, format: uuid }
-        - name: periodFrom
-          in: query
-          schema: { type: string, format: date }
-        - name: periodTo
-          in: query
-          schema: { type: string, format: date }
+      - name: search
+        in: query
+        schema:
+          type: string
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - DRAFT
+          - ON_APPROVAL
+          - APPROVED
+          - SIGNED
+          - COMPLETED
+          - CANCELLED
+      - name: direction
+        in: query
+        schema:
+          type: string
+          enum:
+          - INCOMING
+          - OUTGOING
+      - name: contractType
+        in: query
+        schema:
+          type: string
+          const: TRANSPORT_ORGANIZATION
+      - name: responsibleEmployeeId
+        in: query
+        schema:
+          type: string
+          format: uuid
+      - name: periodFrom
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: periodTo
+        in: query
+        schema:
+          type: string
+          format: date
       responses:
         '200':
           description: Договоры в разрешённой выборке; недоступные записи не раскрываются
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/ContractPage' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
+              schema:
+                $ref: '#/components/schemas/ContractPage'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
     post:
       operationId: createTransportContract
       summary: Создать DRAFT NEW договора организации перевозок
-      x-required-permissions: [contract.create]
-      x-conditional-permissions: proposedExternalNumbers requires document.register and owner scope
-      description: На этапе 0 инициатором хозяйственного договора является только Исполнитель с contract.create; сервер определяет owner_organization_id как executor_organization_id из проверенного Actor Context. Клиент не может инициировать договор. Ручное назначение и изменение владельца запрещены. Если executorOrganizationId передан, он обязан совпадать с проверенным контекстом Исполнителя; несовпадение отклоняется. Сторона CUSTOMER задаётся customerCounterpartyId; проверяется владелец карточки. Глобальный ID не обязателен. При передаче внутреннего номера проверяется contract.internal_number.update.
+      x-required-permissions:
+      - contract.create
+      x-conditional-permissions: proposedExternalNumbers requires document.register
+        and owner scope
+      description: На этапе 0 инициатором хозяйственного договора является только
+        Исполнитель с contract.create; сервер определяет owner_organization_id как
+        executor_organization_id из проверенного Actor Context. Клиент не может инициировать
+        договор. Ручное назначение и изменение владельца запрещены. Если executorOrganizationId
+        передан, он обязан совпадать с проверенным контекстом Исполнителя; несовпадение
+        отклоняется. Сторона CUSTOMER задаётся customerCounterpartyId; проверяется
+        владелец карточки. Глобальный ID не обязателен. При передаче внутреннего номера
+        проверяется contract.internal_number.update.
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ContractCreate' }
+            schema:
+              $ref: '#/components/schemas/ContractCreate'
       responses:
         '201':
           description: Создан DRAFT NEW; внутренний номер и дата могут отсутствовать
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/contracts/register-concluded:
     post:
       operationId: registerConcludedContract
       summary: Создать черновик ранее заключённого вне платформы договора
-      description: "Ранее заключённый договор, в том числе с неподключённым Заказчиком. contract.create и scope владельца; сервер назначает creationMode=CONCLUDED, статус DRAFT. Локальная карточка обязательна, глобальный ID необязателен. Дата и номер могут отсутствовать; при передаче внутреннего номера проверяется contract.internal_number.update. signedAt, снимки, Workflow и ClientGrant не создаются. Отдельная markContractSigned обязательна. Повтор идемпотентен."
-      x-required-permissions: [contract.create]
-      x-conditional-permissions: proposedExternalNumbers requires document.register and owner scope
+      description: Ранее заключённый договор, в том числе с неподключённым Заказчиком.
+        contract.create и scope владельца; сервер назначает creationMode=CONCLUDED,
+        статус DRAFT. Локальная карточка обязательна, глобальный ID необязателен.
+        Дата и номер могут отсутствовать; при передаче внутреннего номера проверяется
+        contract.internal_number.update. signedAt, снимки, Workflow и ClientGrant
+        не создаются. Отдельная markContractSigned обязательна. Повтор идемпотентен.
+      x-required-permissions:
+      - contract.create
+      x-conditional-permissions: proposedExternalNumbers requires document.register
+        and owner scope
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ConcludedContractRegistration' }
+            schema:
+              $ref: '#/components/schemas/ConcludedContractRegistration'
       responses:
         '201':
           description: Создан DRAFT CONCLUDED без фиксации подписания
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/contracts/{contractId}:
     parameters:
-      - $ref: '#/components/parameters/ContractId'
+    - $ref: '#/components/parameters/ContractId'
     get:
       operationId: getContract
       summary: Получить карточку договора
@@ -101,49 +160,80 @@ paths:
           description: Карточка в разрешённом scope
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
     patch:
       operationId: updateContractDraft
       summary: Изменить разрешённые поля до подписания
-      description: ownerOrganizationId был автоматически определён при создании и неизменяем. Только пользователь этой организации с contract.internal_number.update может менять internalNumber до подписания. Только владелец с contract.update может менять conclusionDate в DRAFT, ON_APPROVAL, APPROVED, включая null до SIGNED. После запуска согласования изменять можно только internalNumber, conclusionDate и proposedExternalNumbers; список требует document.register и scope владельца; результаты согласования и approvalRevision сохраняются. Подписание без номера или итоговой conclusionDate отклоняется.
-      x-required-permissions: [contract.update]
-      x-conditional-permissions: internalNumber requires contract.internal_number.update; conclusionDate requires contract.update; both require Actor Context organization_id = ownerOrganizationId
+      description: ownerOrganizationId был автоматически определён при создании и
+        неизменяем. Только пользователь этой организации с contract.internal_number.update
+        может менять internalNumber до подписания. Только владелец с contract.update
+        может менять conclusionDate в DRAFT, ON_APPROVAL, APPROVED, включая null до
+        SIGNED. После запуска согласования изменять можно только internalNumber, conclusionDate
+        и proposedExternalNumbers; список требует document.register и scope владельца;
+        результаты согласования и approvalRevision сохраняются. Подписание без номера
+        или итоговой conclusionDate отклоняется.
+      x-required-permissions:
+      - contract.update
+      x-conditional-permissions: internalNumber requires contract.internal_number.update;
+        conclusionDate requires contract.update; both require Actor Context organization_id
+        = ownerOrganizationId
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ContractUpdate' }
+            schema:
+              $ref: '#/components/schemas/ContractUpdate'
       responses:
         '200':
           description: Карточка обновлена
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /internal/api/v1/contracts/{contractId}/registration-reference:
     get:
       operationId: getContractRegistrationReference
       summary: Подтвердить договорный объект для регистрации внешнего номера
-      description: "Закрытый вызов Document Registry для подтверждения договорного объекта при регистрации и чтении внешнего юридического номера. Только serviceAuth; при пользовательской инициативе передаётся проверяемый Actor Context по API-012. Допустимы только SIGNED и COMPLETED при signedAt != null и заполненной окончательной conclusionDate; DRAFT, ON_APPROVAL, APPROVED и CANCELLED возвращают 409. COMPLETED сохраняет историческую юридическую идентичность. Вызов не изменяет статус и не предоставляет доступ сам по себе. Получатель проверяет service identity, пользователя, полномочия, сторону и scope; межорганизационный доступ дополнительно требует действующий ClientGrant и Operation Permit по ADR-131. Возвращаются только минимальные реквизиты объекта; источник и дата регистрации другой стороны не раскрываются."
+      description: Закрытый вызов Document Registry для подтверждения договорного
+        объекта при регистрации и чтении внешнего юридического номера. Только serviceAuth;
+        при пользовательской инициативе передаётся проверяемый Actor Context по API-012.
+        Допустимы только SIGNED и COMPLETED при signedAt != null и заполненной окончательной
+        conclusionDate; DRAFT, ON_APPROVAL, APPROVED и CANCELLED возвращают 409. COMPLETED
+        сохраняет историческую юридическую идентичность. Вызов не изменяет статус
+        и не предоставляет доступ сам по себе. Получатель проверяет service identity,
+        пользователя, полномочия, сторону и scope; межорганизационный доступ дополнительно
+        требует действующий ClientGrant и Operation Permit по ADR-131. Возвращаются
+        только минимальные реквизиты объекта; источник и дата регистрации другой стороны
+        не раскрываются.
       security:
-        - serviceAuth: []
+      - serviceAuth: []
       parameters:
-        - $ref: '#/components/parameters/XRequestId'
-        - $ref: '#/components/parameters/XCorrelationId'
-        - $ref: '#/components/parameters/XCausationId'
-        - $ref: '#/components/parameters/XActorId'
-        - $ref: '#/components/parameters/XActorOrganizationId'
-        - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      - $ref: '#/components/parameters/ContractId'
       responses:
         '200':
           description: Подтверждённый объект договора
@@ -152,82 +242,152 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [contractId, registeredObjectType, customerCounterpartyId, customerOrganizationId, executorOrganizationId, conclusionDate, customerRegistrationKey]
+                required:
+                - contractId
+                - registeredObjectType
+                - customerCounterpartyId
+                - customerOrganizationId
+                - executorOrganizationId
+                - conclusionDate
+                - customerRegistrationKey
                 properties:
-                  contractId: { type: string, format: uuid }
-                  registeredObjectType: { type: string, const: TRANSPORT_ORGANIZATION }
-                  customerRegistrationKey: { type: string, minLength: 1 }
-                  customerCounterpartyId: { type: string, format: uuid }
-                  customerOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
-                  executorOrganizationId: { type: string, format: uuid }
-                  conclusionDate: { type: string, format: date }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-        '500': { $ref: '#/components/responses/InternalServerError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+                  contractId:
+                    type: string
+                    format: uuid
+                  registeredObjectType:
+                    type: string
+                    const: TRANSPORT_ORGANIZATION
+                  customerRegistrationKey:
+                    type: string
+                    minLength: 1
+                  customerCounterpartyId:
+                    type: string
+                    format: uuid
+                  customerOrganizationId:
+                    type:
+                    - string
+                    - 'null'
+                    format: uuid
+                    readOnly: true
+                  executorOrganizationId:
+                    type: string
+                    format: uuid
+                  conclusionDate:
+                    type: string
+                    format: date
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/contracts/{contractId}/submit-for-approval:
     post:
       operationId: submitContractForApproval
       summary: Запустить предопределённое согласование только DRAFT NEW
-      description: CONCLUDED отклоняется; после отказа новая approvalRevision допускает повторный запуск фиксированного маршрута.
+      description: CONCLUDED отклоняется; после отказа новая approvalRevision допускает
+        повторный запуск фиксированного маршрута.
       parameters:
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '202':
           description: Процесс согласования запущен
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/OperationAccepted' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/OperationAccepted'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /internal/api/v1/contracts/{contractId}/approval-result:
     post:
       operationId: applyApprovalResult
       summary: Применить подтверждённый итог маршрутов Workflow
-      description: "Только доверенный Workflow service identity; вызов только после ACK Independent Audit для положительного итога либо REFUSED по ADR-132. Contract проверяет совпадение approvalRevision с текущей approval_revision и итог обеих сторон, затем самостоятельно меняет статус; при REFUSED возвращает NEW в DRAFT и повышает approvalRevision; Workflow не изменяет Contract DB. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope."
+      description: Только доверенный Workflow service identity; вызов только после
+        ACK Independent Audit для положительного итога либо REFUSED по ADR-132. Contract
+        проверяет совпадение approvalRevision с текущей approval_revision и итог обеих
+        сторон, затем самостоятельно меняет статус; при REFUSED возвращает NEW в DRAFT
+        и повышает approvalRevision; Workflow не изменяет Contract DB. При пользовательской
+        инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель
+        проверяет service identity, пользователя, полномочия и scope.
       security:
-        - serviceAuth: []
+      - serviceAuth: []
       parameters:
-        - $ref: '#/components/parameters/XRequestId'
-        - $ref: '#/components/parameters/XCorrelationId'
-        - $ref: '#/components/parameters/XCausationId'
-        - $ref: '#/components/parameters/XActorId'
-        - $ref: '#/components/parameters/XActorOrganizationId'
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/XRequestId'
+      - $ref: '#/components/parameters/XCorrelationId'
+      - $ref: '#/components/parameters/XCausationId'
+      - $ref: '#/components/parameters/XActorId'
+      - $ref: '#/components/parameters/XActorOrganizationId'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/ApprovalResult' }
+            schema:
+              $ref: '#/components/schemas/ApprovalResult'
       responses:
         '200':
           description: Результат применён
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/contracts/{contractId}/mark-signed:
     post:
       operationId: markContractSigned
       summary: Зафиксировать факт внешнего подписания
-      description: "Только Администратор или Руководитель организации ownerOrganizationId с permission contract.mark_signed может подтвердить, что стороны подписали договор вне платформы, и перевести CONCLUDED из DRAFT или NEW из APPROVED в SIGNED. Требуются актуальный If-Match/contractVersion, непустой internalNumber и фактическая conclusionDate (сохранённая либо переданная в теле команды). Отсутствие итоговой даты даёт 409. signedAt не передаётся клиентом: он устанавливается сервером как UTC-время фиксации факта внешнего подписания, не юридическая дата и не реальное время подписания сторонами. Ручная регистрация реального времени/способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). При наличии proposedExternalNumbers проверяется document.register; до SIGNED атомарно резервируются все ключи в Document Registry по окончательной дате. Конфликт даёт 409, недоступность до подтверждения 503, исходный статус сохраняется. До локального commit повторно проверяются версия, статус, полномочия и снимок. SIGNED, signedAt, снимки, история, Outbox, очистка предварительных номеров и COMMITTED фиксируются атомарно. При подтверждённом отказе локальной операции сохраняется ABORTED. Durable worker доставляет COMMITTED или ABORTED до ACK settlement; Registry публикует все регистрации либо снимает все резервы соответственно. Нет TTL; неизвестный исход сверяется по долговечной операции и тому же ключу. ACK settlement не заменяет Audit ACK итогов согласования."
-      x-required-permissions: [contract.mark_signed]
-      x-conditional-permissions: nonempty proposedExternalNumbers requires document.register and owner scope
+      description: 'Только Администратор или Руководитель организации ownerOrganizationId
+        с permission contract.mark_signed может подтвердить, что стороны подписали
+        договор вне платформы, и перевести CONCLUDED из DRAFT или NEW из APPROVED
+        в SIGNED. Требуются актуальный If-Match/contractVersion, непустой internalNumber
+        и фактическая conclusionDate (сохранённая либо переданная в теле команды).
+        Отсутствие итоговой даты даёт 409. signedAt не передаётся клиентом: он устанавливается
+        сервером как UTC-время фиксации факта внешнего подписания, не юридическая
+        дата и не реальное время подписания сторонами. Ручная регистрация реального
+        времени/способа/доказательств подписи и подписанные файлы не входят в прототип
+        (ADR-106/147). При наличии proposedExternalNumbers проверяется document.register;
+        до SIGNED атомарно резервируются все ключи в Document Registry по окончательной
+        дате. Конфликт даёт 409, недоступность до подтверждения 503, исходный статус
+        сохраняется. До локального commit повторно проверяются версия, статус, полномочия
+        и снимок. SIGNED, signedAt, снимки, история, Outbox, очистка предварительных
+        номеров и COMMITTED фиксируются атомарно. При подтверждённом отказе локальной
+        операции сохраняется ABORTED. Durable worker доставляет COMMITTED или ABORTED
+        до ACK settlement; Registry публикует все регистрации либо снимает все резервы
+        соответственно. Нет TTL; неизвестный исход сверяется по долговечной операции
+        и тому же ключу. ACK settlement не заменяет Audit ACK итогов согласования.'
+      x-required-permissions:
+      - contract.mark_signed
+      x-conditional-permissions: nonempty proposedExternalNumbers requires document.register
+        and owner scope
       parameters:
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/IfMatch'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
       requestBody:
         required: false
         content:
@@ -236,25 +396,36 @@ paths:
               type: object
               additionalProperties: false
               properties:
-                conclusionDate: { type: string, format: date, description: Фактическая юридическая дата; при отсутствии поля используется сохранённая дата }
+                conclusionDate:
+                  type: string
+                  format: date
+                  description: Фактическая юридическая дата; при отсутствии поля используется
+                    сохранённая дата
       responses:
         '200':
-          description: Локальный COMMITTED и SIGNED сохранены; при наличии номеров резерв удерживается до ACK settlement, публикация регистраций может ожидаться
+          description: Локальный COMMITTED и SIGNED сохранены; при наличии номеров
+            резерв удерживается до ACK settlement, публикация регистраций может ожидаться
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/contracts/{contractId}/complete:
     post:
       operationId: completeContract
       summary: Завершить подписанный договор
       parameters:
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: false
         content:
@@ -263,23 +434,29 @@ paths:
               type: object
               additionalProperties: false
               properties:
-                actualTerminationDate: { type: string, format: date }
+                actualTerminationDate:
+                  type: string
+                  format: date
       responses:
         '200':
           description: Договор завершён
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/contracts/{contractId}/cancel:
     post:
       operationId: cancelContract
       summary: Отменить договор до подписания
       parameters:
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -287,25 +464,34 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [reason]
+              required:
+              - reason
               properties:
-                reason: { type: string, minLength: 1 }
+                reason:
+                  type: string
+                  minLength: 1
       responses:
         '200':
           description: Договор отменён
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/Contract' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '409': { $ref: '#/components/responses/Conflict' }
+              schema:
+                $ref: '#/components/schemas/Contract'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/contracts/{contractId}/history:
     get:
       operationId: getContractHistory
       summary: Получить историю изменений договора в разрешённом scope
-      description: Актуальная авторизация при каждом чтении; отзыв ClientGrant исключает новое чтение истории Клиентом. При применимости ADR-131 требуется permit до чтения и до окончания передачи ответа.
+      description: Актуальная авторизация при каждом чтении; отзыв ClientGrant исключает
+        новое чтение истории Клиентом. При применимости ADR-131 требуется permit до
+        чтения и до окончания передачи ответа.
       parameters:
-        - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/ContractId'
       responses:
         '200':
           description: История договора
@@ -313,28 +499,43 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
-                    items: { $ref: '#/components/schemas/ContractHistoryEntry' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+                    items:
+                      $ref: '#/components/schemas/ContractHistoryEntry'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/contracts/{contractId}/document-registration:
     post:
       operationId: registerDocumentForContract
       summary: Зарегистрировать карточку документа и связать её с договором
-      description: Координатор FR-047. Требуется permission document.register и доступ к целевому договору. Contract Service вызывает закрытый `POST /internal/api/v1/documents` Document Registry с service identity, неизменным Idempotency-Key и проверяемым Actor Context, затем сохраняет ContractDocumentReference в собственной локальной транзакции. Полный успех возвращается только после обеих фиксаций; распределённая транзакция не используется. Если карточка уже создана, но локальная связь не сохранена, возвращается 202 Accepted с устойчивым operationId и состоянием LINK_PENDING. Повтор с тем же ключом и телом повторяет вызов Document Registry с тем же ключом, получает прежний documentCardId и завершает локальную связь; повтор не создаёт вторую карточку или связь. Тот же ключ с другим телом возвращает 409.
+      description: Координатор FR-047. Требуется permission document.register и доступ
+        к целевому договору. Contract Service вызывает закрытый `POST /internal/api/v1/documents`
+        Document Registry с service identity, неизменным Idempotency-Key и проверяемым
+        Actor Context, затем сохраняет ContractDocumentReference в собственной локальной
+        транзакции. Полный успех возвращается только после обеих фиксаций; распределённая
+        транзакция не используется. Если карточка уже создана, но локальная связь
+        не сохранена, возвращается 202 Accepted с устойчивым operationId и состоянием
+        LINK_PENDING. Повтор с тем же ключом и телом повторяет вызов Document Registry
+        с тем же ключом, получает прежний documentCardId и завершает локальную связь;
+        повтор не создаёт вторую карточку или связь. Тот же ключ с другим телом возвращает
+        409.
       parameters:
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: './document-registry-service.v1.yaml#/components/schemas/DocumentCardCreate'
+              $ref: ./document-registry-service.v1.yaml#/components/schemas/DocumentCardCreate
       responses:
         '201':
           description: Карточка создана и связь с договором сохранена
@@ -343,35 +544,55 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [documentCardId]
+                required:
+                - documentCardId
                 properties:
-                  documentCardId: { type: string, format: uuid }
+                  documentCardId:
+                    type: string
+                    format: uuid
         '202':
-          description: Карточка создана; сохранение ContractDocumentReference ожидает безопасного повтора той же команды
+          description: Карточка создана; сохранение ContractDocumentReference ожидает
+            безопасного повтора той же команды
           content:
             application/json:
               schema:
                 type: object
                 additionalProperties: false
-                required: [operationId, documentCardId, state]
+                required:
+                - operationId
+                - documentCardId
+                - state
                 properties:
-                  operationId: { type: string, format: uuid }
-                  documentCardId: { type: string, format: uuid }
-                  state: { type: string, const: LINK_PENDING }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
-        '500': { $ref: '#/components/responses/InternalServerError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+                  operationId:
+                    type: string
+                    format: uuid
+                  documentCardId:
+                    type: string
+                    format: uuid
+                  state:
+                    type: string
+                    const: LINK_PENDING
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalServerError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
   /api/v1/contracts/{contractId}/documents:
     post:
       operationId: linkDocumentToContract
       summary: Связать договор с существующей карточкой документа
       parameters:
-        - $ref: '#/components/parameters/ContractId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:
         required: true
         content:
@@ -379,87 +600,129 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [documentCardId]
+              required:
+              - documentCardId
               properties:
-                documentCardId: { type: string, format: uuid }
+                documentCardId:
+                  type: string
+                  format: uuid
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '201':
           description: Связь создана; новая карточка документа не создаётся
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
     get:
       operationId: listContractDocuments
       summary: Получить связанные карточки документов в разрешённой области
       parameters:
-        - $ref: '#/components/parameters/ContractId'
+      - $ref: '#/components/parameters/ContractId'
       responses:
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
-          description: Список существующих карточек, связанных с этим экземпляром договора
+          description: Список существующих карточек, связанных с этим экземпляром
+            договора
           content:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
                     items:
                       type: object
                       additionalProperties: false
-                      required: [documentCardId]
+                      required:
+                      - documentCardId
                       properties:
-                        documentCardId: { type: string, format: uuid }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
+                        documentCardId:
+                          type: string
+                          format: uuid
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /api/v1/contracts/{contractId}/documents/{documentCardId}:
     delete:
       operationId: unlinkDocumentFromContract
-      description: "Повтор команды обрабатывается по Idempotency-Key согласно 06.07."
+      description: Повтор команды обрабатывается по Idempotency-Key согласно 06.07.
       summary: Удалить связь с карточкой документа без удаления самого документа
       parameters:
-        - $ref: '#/components/parameters/IdempotencyKey'
-        - $ref: '#/components/parameters/ContractId'
-        - name: documentCardId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/ContractId'
+      - name: documentCardId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
       responses:
-        '204': { description: Связь удалена }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '404': { $ref: '#/components/responses/NotFound' }
-        '409': { $ref: '#/components/responses/Conflict' }
+        '204':
+          description: Связь удалена
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /internal/api/v1/contracts/{contractId}/validate-registration-basis:
     post:
       operationId: validateContractRegistrationBasis
       summary: Проверить основание регистрации глобальной идентичности
-      description: Только Organization Service с проверенным service identity и контекстом инициатора. Без изменения предметных данных. Проверяется актуальное основание и соответствие юридического ключа локальной карточки; глобальный ID Клиента не требуется. Недоступность проверки не считается подтверждением.
+      description: Только Organization Service с проверенным service identity и контекстом
+        инициатора. Без изменения предметных данных. Проверяется актуальное основание
+        и соответствие юридического ключа локальной карточки; глобальный ID Клиента
+        не требуется. Недоступность проверки не считается подтверждением. Источник
+        должен совпадать с владельцем и локальной карточкой основания; регистрационный
+        ключ сравнивается после удаления внешних пробелов. Для CLIENT_ACCESS владелец
+        источника равен Исполнителю; для договора присоединения — владелец договора.
+        Договорное основание проверяется по подтверждённому достоверному факту заключения
+        SIGNED или COMPLETED, если это хозяйственный договор.
       parameters:
-        - name: contractId
-          in: path
-          required: true
-          schema: { type: string, format: uuid }
-        - name: X-Request-Id
-          in: header
-          required: true
-          schema: { type: string, minLength: 1 }
-        - name: X-Correlation-Id
-          in: header
-          required: true
-          schema: { type: string, minLength: 1 }
-        - name: X-Actor-Id
-          in: header
-          required: true
-          schema: { type: string, minLength: 1 }
-        - name: X-Organization-Id
-          in: header
-          required: true
-          schema: { type: string, minLength: 1 }
+      - name: contractId
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: X-Request-Id
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      - name: X-Correlation-Id
+        in: header
+        required: true
+        schema: &id001
+          type: string
+          format: uuid
+      - name: X-Actor-Id
+        in: header
+        required: true
+        schema: *id001
+      - name: X-Organization-Id
+        in: header
+        required: true
+        schema: *id001
+      - name: X-Causation-Id
+        in: header
+        required: false
+        schema: *id001
       requestBody:
         required: true
         content:
@@ -467,12 +730,31 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [subjectType, countryCode, registrationKey, executorOrganizationId]
+              required:
+              - subjectType
+              - countryCode
+              - registrationKey
+              - executorOrganizationId
+              - sourceOwnerOrganizationId
+              - sourceCounterpartyId
               properties:
-                subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
-                countryCode: { type: string, const: RU }
-                registrationKey: { type: string, minLength: 1, maxLength: 20 }
-                executorOrganizationId: { type: string, format: uuid }
+                subjectType:
+                  type: string
+                  enum:
+                  - LEGAL_ENTITY
+                  - SOLE_PROPRIETOR
+                countryCode:
+                  type: string
+                  const: RU
+                registrationKey:
+                  type: string
+                  minLength: 1
+                  maxLength: 20
+                executorOrganizationId:
+                  type: string
+                  format: uuid
+                sourceOwnerOrganizationId: *id001
+                sourceCounterpartyId: *id001
       responses:
         '200':
           description: Авторитетный результат проверки
@@ -481,13 +763,21 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [basisConfirmed]
+                required:
+                - basisConfirmed
                 properties:
-                  basisConfirmed: { type: boolean }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '403': { $ref: '#/components/responses/Forbidden' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+                  basisConfirmed:
+                    type: boolean
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+      security:
+      - serviceAuth: []
 components:
   securitySchemes:
     bearerAuth:
@@ -506,110 +796,226 @@ components:
       in: header
       required: true
       description: Идентификатор внутреннего HTTP-запроса по ADR-133.
-      schema: { type: string }
+      schema:
+        type: string
     XCorrelationId:
       name: X-Correlation-Id
       in: header
       required: true
       description: Сквозной идентификатор цепочки запросов по ADR-133.
-      schema: { type: string }
+      schema:
+        type: string
     XCausationId:
       name: X-Causation-Id
       in: header
       required: false
       description: Указывается при наличии причинной команды или события.
-      schema: { type: string }
+      schema:
+        type: string
     XActorId:
       name: X-Actor-Id
       in: header
       required: false
-      description: Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий.
-      schema: { type: string, format: uuid }
+      description: Обязателен вместе с X-Organization-Id при доверенном вызове по
+        инициативе пользователя; не является доказательством полномочий.
+      schema:
+        type: string
+        format: uuid
     XActorOrganizationId:
       name: X-Organization-Id
       in: header
       required: false
-      description: Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе пользователя; проверяется получателем.
-      schema: { type: string, format: uuid }
+      description: Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе
+        пользователя; проверяется получателем.
+      schema:
+        type: string
+        format: uuid
     ContractId:
       name: contractId
       in: path
       required: true
-      schema: { type: string, format: uuid }
+      schema:
+        type: string
+        format: uuid
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
-      schema: { type: string }
+      schema:
+        type: string
     IfMatch:
       name: If-Match
       in: header
       required: true
-      schema: { type: string }
+      schema:
+        type: string
   schemas:
     ContractPartyInput:
       type: object
       additionalProperties: false
-      required: [role]
+      required:
+      - role
       properties:
-        organizationId: { type: [string, 'null'], format: uuid }
-        counterpartyId: { type: string, format: uuid }
-        role: { type: string, enum: [CUSTOMER, EXECUTOR] }
+        organizationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        counterpartyId:
+          type: string
+          format: uuid
+        role:
+          type: string
+          enum:
+          - CUSTOMER
+          - EXECUTOR
     ContractCreate:
       type: object
       additionalProperties: false
-      required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, validFrom]
+      required:
+      - contractType
+      - customerCounterpartyId
+      - executorOrganizationId
+      - name
+      - subject
+      - validFrom
       properties:
         proposedExternalNumbers:
           type: array
-          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
-          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
-        contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        customerCounterpartyId: { type: string, format: uuid }
-        executorOrganizationId: { type: string, format: uuid }
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; изменяется только владельцем договора }
-        name: { type: string, minLength: 1 }
-        subject: { type: string, minLength: 1 }
-        validFrom: { type: string, format: date }
-        validTo: { type: [string, 'null'], format: date }
-        conclusionDate: { type: [string, 'null'], format: date }
-        registrationDate: { type: [string, 'null'], format: date }
-        effectiveDate: { type: [string, 'null'], format: date }
-        terms: { $ref: '#/components/schemas/ContractTerms' }
+          description: Предварительные номера владельца, не юридические регистрации;
+            отсутствие или [] означает нет заявленных номеров. После SIGNED список
+            не выдаётся.
+          items:
+            $ref: '#/components/schemas/ProposedExternalNumber'
+        contractType:
+          type: string
+          const: TRANSPORT_ORGANIZATION
+        customerCounterpartyId:
+          type: string
+          format: uuid
+        executorOrganizationId:
+          type: string
+          format: uuid
+        internalNumber:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          pattern: .*\S.*
+          description: Необязателен до подписания; изменяется только владельцем договора
+        name:
+          type: string
+          minLength: 1
+        subject:
+          type: string
+          minLength: 1
+        validFrom:
+          type: string
+          format: date
+        validTo:
+          type:
+          - string
+          - 'null'
+          format: date
+        conclusionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        registrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        terms:
+          $ref: '#/components/schemas/ContractTerms'
         representatives:
           type: array
-          items: { $ref: '#/components/schemas/ContractRepresentative' }
+          items:
+            $ref: '#/components/schemas/ContractRepresentative'
         signatories:
           type: array
-          items: { $ref: '#/components/schemas/ContractSignatory' }
+          items:
+            $ref: '#/components/schemas/ContractSignatory'
     ConcludedContractRegistration:
       type: object
       additionalProperties: false
-      required: [contractType, customerCounterpartyId, executorOrganizationId, name, subject, validFrom]
-      description: Черновик ранее заключённого договора; дата и номер обязательны только при markContractSigned.
+      required:
+      - contractType
+      - customerCounterpartyId
+      - executorOrganizationId
+      - name
+      - subject
+      - validFrom
+      description: Черновик ранее заключённого договора; дата и номер обязательны
+        только при markContractSigned.
       properties:
         proposedExternalNumbers:
           type: array
-          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
-          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
-        contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        customerCounterpartyId: { type: string, format: uuid }
-        executorOrganizationId: { type: string, format: uuid }
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\\S.*' }
-        name: { type: string, minLength: 1 }
-        subject: { type: string, minLength: 1 }
-        conclusionDate: { type: [string, 'null'], format: date }
-        registrationDate: { type: [string, 'null'], format: date }
-        effectiveDate: { type: [string, 'null'], format: date }
-        validFrom: { type: string, format: date }
-        validTo: { type: [string, 'null'], format: date }
-        terms: { $ref: '#/components/schemas/ContractTerms' }
+          description: Предварительные номера владельца, не юридические регистрации;
+            отсутствие или [] означает нет заявленных номеров. После SIGNED список
+            не выдаётся.
+          items:
+            $ref: '#/components/schemas/ProposedExternalNumber'
+        contractType:
+          type: string
+          const: TRANSPORT_ORGANIZATION
+        customerCounterpartyId:
+          type: string
+          format: uuid
+        executorOrganizationId:
+          type: string
+          format: uuid
+        internalNumber:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          pattern: .*\\S.*
+        name:
+          type: string
+          minLength: 1
+        subject:
+          type: string
+          minLength: 1
+        conclusionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        registrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        validFrom:
+          type: string
+          format: date
+        validTo:
+          type:
+          - string
+          - 'null'
+          format: date
+        terms:
+          $ref: '#/components/schemas/ContractTerms'
         representatives:
           type: array
-          items: { $ref: '#/components/schemas/ContractRepresentative' }
+          items:
+            $ref: '#/components/schemas/ContractRepresentative'
         signatories:
           type: array
-          items: { $ref: '#/components/schemas/ContractSignatory' }
+          items:
+            $ref: '#/components/schemas/ContractSignatory'
     ContractUpdate:
       type: object
       additionalProperties: false
@@ -617,189 +1023,429 @@ components:
       properties:
         proposedExternalNumbers:
           type: array
-          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
-          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Может быть изменён только владельцем договора до подписания }
-        name: { type: string, minLength: 1 }
-        subject: { type: string, minLength: 1 }
-        validFrom: { type: string, format: date }
-        validTo: { type: [string, 'null'], format: date }
-        conclusionDate: { type: [string, 'null'], format: date }
-        registrationDate: { type: [string, 'null'], format: date }
-        effectiveDate: { type: [string, 'null'], format: date }
-        terms: { $ref: '#/components/schemas/ContractTerms' }
+          description: Предварительные номера владельца, не юридические регистрации;
+            отсутствие или [] означает нет заявленных номеров. После SIGNED список
+            не выдаётся.
+          items:
+            $ref: '#/components/schemas/ProposedExternalNumber'
+        internalNumber:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          pattern: .*\S.*
+          description: Может быть изменён только владельцем договора до подписания
+        name:
+          type: string
+          minLength: 1
+        subject:
+          type: string
+          minLength: 1
+        validFrom:
+          type: string
+          format: date
+        validTo:
+          type:
+          - string
+          - 'null'
+          format: date
+        conclusionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        registrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        terms:
+          $ref: '#/components/schemas/ContractTerms'
         representatives:
           type: array
-          items: { $ref: '#/components/schemas/ContractRepresentative' }
+          items:
+            $ref: '#/components/schemas/ContractRepresentative'
         signatories:
           type: array
-          items: { $ref: '#/components/schemas/ContractSignatory' }
+          items:
+            $ref: '#/components/schemas/ContractSignatory'
     ProposedExternalNumber:
       type: object
       additionalProperties: false
-      required: [externalNumber, source, externalNumberDate]
+      required:
+      - externalNumber
+      - source
+      - externalNumberDate
       properties:
-        externalNumber: { type: string, minLength: 1, pattern: '.*\S.*', description: Внешний номер либо явное б/н }
-        source: { type: string, minLength: 1, pattern: '.*\S.*' }
-        externalNumberDate: { type: string, format: date }
+        externalNumber:
+          type: string
+          minLength: 1
+          pattern: .*\S.*
+          description: Внешний номер либо явное б/н
+        source:
+          type: string
+          minLength: 1
+          pattern: .*\S.*
+        externalNumberDate:
+          type: string
+          format: date
     ContractTerms:
       type: object
       additionalProperties: false
-      required: [subject, mainConditions]
+      required:
+      - subject
+      - mainConditions
       properties:
-        subject: { type: string, minLength: 1 }
-        mainConditions: { type: string, minLength: 1 }
+        subject:
+          type: string
+          minLength: 1
+        mainConditions:
+          type: string
+          minLength: 1
     ContractRepresentative:
       type: object
       additionalProperties: false
-      required: [partyRole, details]
+      required:
+      - partyRole
+      - details
       properties:
-        partyRole: { type: string, enum: [CUSTOMER, EXECUTOR] }
-        details: { type: object, additionalProperties: true }
+        partyRole:
+          type: string
+          enum:
+          - CUSTOMER
+          - EXECUTOR
+        details:
+          type: object
+          additionalProperties: true
     ContractSignatory:
       type: object
       additionalProperties: false
-      required: [partyRole, details]
+      required:
+      - partyRole
+      - details
       properties:
-        partyRole: { type: string, enum: [CUSTOMER, EXECUTOR] }
-        details: { type: object, additionalProperties: true }
+        partyRole:
+          type: string
+          enum:
+          - CUSTOMER
+          - EXECUTOR
+        details:
+          type: object
+          additionalProperties: true
     ContractResponsible:
       type: object
       additionalProperties: false
-      required: [partyRole, employeeId]
+      required:
+      - partyRole
+      - employeeId
       properties:
-        partyRole: { type: string, enum: [CUSTOMER, EXECUTOR] }
-        employeeId: { type: string, format: uuid }
+        partyRole:
+          type: string
+          enum:
+          - CUSTOMER
+          - EXECUTOR
+        employeeId:
+          type: string
+          format: uuid
     Contract:
       type: object
       additionalProperties: false
-      required: [contractId, creationMode, contractType, ownerOrganizationId, customerOrganizationId, executorOrganizationId, name, subject, validFrom, status, contractVersion]
+      required:
+      - contractId
+      - creationMode
+      - contractType
+      - ownerOrganizationId
+      - customerOrganizationId
+      - executorOrganizationId
+      - name
+      - subject
+      - validFrom
+      - status
+      - contractVersion
       properties:
         proposedExternalNumbers:
           readOnly: true
           type: array
-          description: Предварительные номера владельца, не юридические регистрации; отсутствие или [] означает нет заявленных номеров. После SIGNED список не выдаётся.
-          items: { $ref: '#/components/schemas/ProposedExternalNumber' }
-        creationMode: { type: string, enum: [NEW, CONCLUDED], readOnly: true }
-        contractId: { type: string, format: uuid, readOnly: true }
-        contractType: { type: string, const: TRANSPORT_ORGANIZATION }
-        internalNumber: { type: [string, 'null'], minLength: 1, pattern: '.*\S.*', description: Необязателен до подписания; после подписания обязателен и неизменяем }
-        ownerOrganizationId: { type: string, format: uuid, readOnly: true }
+          description: Предварительные номера владельца, не юридические регистрации;
+            отсутствие или [] означает нет заявленных номеров. После SIGNED список
+            не выдаётся.
+          items:
+            $ref: '#/components/schemas/ProposedExternalNumber'
+        creationMode:
+          type: string
+          enum:
+          - NEW
+          - CONCLUDED
+          readOnly: true
+        contractId:
+          type: string
+          format: uuid
+          readOnly: true
+        contractType:
+          type: string
+          const: TRANSPORT_ORGANIZATION
+        internalNumber:
+          type:
+          - string
+          - 'null'
+          minLength: 1
+          pattern: .*\S.*
+          description: Необязателен до подписания; после подписания обязателен и неизменяем
+        ownerOrganizationId:
+          type: string
+          format: uuid
+          readOnly: true
         externalLegalNumbers:
           type: array
           readOnly: true
-          description: Все внешние юридические номера, зарегистрированные текущей стороной; данные читаются из Document Registry и не хранятся Contract Service.
+          description: Все внешние юридические номера, зарегистрированные текущей
+            стороной; данные читаются из Document Registry и не хранятся Contract
+            Service.
           items:
             type: object
             additionalProperties: false
-            required: [registeringOrganizationId, documentType, externalNumber, source, externalNumberDate, conclusionDate]
+            required:
+            - registeringOrganizationId
+            - documentType
+            - externalNumber
+            - source
+            - externalNumberDate
+            - conclusionDate
             properties:
-              registeringOrganizationId: { type: string, format: uuid }
-              documentType: { type: string }
-              externalNumber: { type: string }
-              source: { type: string }
-              externalNumberDate: { type: string, format: date }
-              conclusionDate: { type: string, format: date }
-        customerCounterpartyId: { type: string, format: uuid, readOnly: true, description: Только в контуре владельца }
-        customerOrganizationId: { type: [string, 'null'], format: uuid, readOnly: true }
-        executorOrganizationId: { type: string, format: uuid }
-        name: { type: string }
-        subject: { type: string }
-        conclusionDate: { type: [string, 'null'], format: date }
-        registrationDate: { type: [string, 'null'], format: date }
-        effectiveDate: { type: [string, 'null'], format: date }
-        validFrom: { type: string, format: date }
-        validTo: { type: [string, 'null'], format: date }
-        actualTerminationDate: { type: [string, 'null'], format: date }
-        status: { type: string, enum: [DRAFT, ON_APPROVAL, APPROVED, SIGNED, COMPLETED, CANCELLED] }
-        signedAt: { type: [string, 'null'], format: date-time, readOnly: true }
+              registeringOrganizationId:
+                type: string
+                format: uuid
+              documentType:
+                type: string
+              externalNumber:
+                type: string
+              source:
+                type: string
+              externalNumberDate:
+                type: string
+                format: date
+              conclusionDate:
+                type: string
+                format: date
+        customerCounterpartyId:
+          type: string
+          format: uuid
+          readOnly: true
+          description: Только в контуре владельца
+        customerOrganizationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+          readOnly: true
+        executorOrganizationId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        subject:
+          type: string
+        conclusionDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        registrationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        effectiveDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        validFrom:
+          type: string
+          format: date
+        validTo:
+          type:
+          - string
+          - 'null'
+          format: date
+        actualTerminationDate:
+          type:
+          - string
+          - 'null'
+          format: date
+        status:
+          type: string
+          enum:
+          - DRAFT
+          - ON_APPROVAL
+          - APPROVED
+          - SIGNED
+          - COMPLETED
+          - CANCELLED
+        signedAt:
+          type:
+          - string
+          - 'null'
+          format: date-time
+          readOnly: true
         representatives:
           type: array
-          items: { $ref: '#/components/schemas/ContractRepresentative' }
+          items:
+            $ref: '#/components/schemas/ContractRepresentative'
         signatories:
           type: array
-          items: { $ref: '#/components/schemas/ContractSignatory' }
+          items:
+            $ref: '#/components/schemas/ContractSignatory'
         responsibles:
           type: array
-          items: { $ref: '#/components/schemas/ContractResponsible' }
-        terms: { $ref: '#/components/schemas/ContractTerms' }
-        contractVersion: { type: integer, minimum: 1, readOnly: true }
-        approvalRevision: { type: integer, minimum: 1, readOnly: true }
+          items:
+            $ref: '#/components/schemas/ContractResponsible'
+        terms:
+          $ref: '#/components/schemas/ContractTerms'
+        contractVersion:
+          type: integer
+          minimum: 1
+          readOnly: true
+        approvalRevision:
+          type: integer
+          minimum: 1
+          readOnly: true
     ApprovalResult:
       type: object
       additionalProperties: false
-      required: [approvalRevision, outcome, customerRouteCompleted, executorRouteCompleted, workflowOperationId]
+      required:
+      - approvalRevision
+      - outcome
+      - customerRouteCompleted
+      - executorRouteCompleted
+      - workflowOperationId
       properties:
-        approvalRevision: { type: integer, minimum: 1 }
-        outcome: { type: string, enum: [APPROVED, REFUSED] }
-        customerRouteCompleted: { type: boolean }
-        executorRouteCompleted: { type: boolean }
-        workflowOperationId: { type: string, format: uuid }
+        approvalRevision:
+          type: integer
+          minimum: 1
+        outcome:
+          type: string
+          enum:
+          - APPROVED
+          - REFUSED
+        customerRouteCompleted:
+          type: boolean
+        executorRouteCompleted:
+          type: boolean
+        workflowOperationId:
+          type: string
+          format: uuid
     ContractHistoryEntry:
       type: object
       additionalProperties: false
-      required: [historyId, changeType, initiatedByUserId, occurredAt]
+      required:
+      - historyId
+      - changeType
+      - initiatedByUserId
+      - occurredAt
       properties:
-        historyId: { type: string, format: uuid }
-        changeType: { type: string }
-        previousStatus: { type: [string, 'null'] }
-        newStatus: { type: [string, 'null'] }
-        initiatedByUserId: { type: string, format: uuid }
-        occurredAt: { type: string, format: date-time }
-        operationId: { type: string, format: uuid }
+        historyId:
+          type: string
+          format: uuid
+        changeType:
+          type: string
+        previousStatus:
+          type:
+          - string
+          - 'null'
+        newStatus:
+          type:
+          - string
+          - 'null'
+        initiatedByUserId:
+          type: string
+          format: uuid
+        occurredAt:
+          type: string
+          format: date-time
+        operationId:
+          type: string
+          format: uuid
     ContractPage:
       type: object
-      required: [items]
+      required:
+      - items
       properties:
         items:
           type: array
-          items: { $ref: '#/components/schemas/Contract' }
+          items:
+            $ref: '#/components/schemas/Contract'
     OperationAccepted:
       type: object
-      required: [operationId, status]
+      required:
+      - operationId
+      - status
       properties:
-        operationId: { type: string, format: uuid }
-        status: { type: string, const: ACCEPTED }
+        operationId:
+          type: string
+          format: uuid
+        status:
+          type: string
+          const: ACCEPTED
     ApiError:
       type: object
-      required: [code, message, correlationId]
+      required:
+      - code
+      - message
+      - correlationId
       properties:
-        code: { type: string }
-        message: { type: string }
-        correlationId: { type: string, format: uuid }
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
+          format: uuid
   responses:
     BadRequest:
       description: Ошибка валидации
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unauthorized:
       description: Не аутентифицирован
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Forbidden:
       description: Недостаточно полномочий
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     NotFound:
       description: Объект отсутствует или недоступен
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Conflict:
       description: Конфликт состояния/версии
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     InternalServerError:
       description: Необработанная внутренняя ошибка без внутренних деталей
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unavailable:
       description: Обязательная зависимость временно недоступна
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'

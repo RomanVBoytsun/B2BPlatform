@@ -17,7 +17,7 @@ CREATE TABLE app.organization (
         CHECK (subject_type IN ('LEGAL_ENTITY', 'SOLE_PROPRIETOR')),
     CONSTRAINT ck_organization_country_ru CHECK (country_code = 'RU'),
     CONSTRAINT ck_organization_registration_key_not_empty
-        CHECK (length(trim(registration_key)) > 0),
+        CHECK (length(trim(registration_key)) > 0 AND registration_key = trim(registration_key)),
     CONSTRAINT ck_organization_inn_not_empty
         CHECK (length(trim(inn)) > 0),
     CONSTRAINT ck_organization_legal_name_not_empty
@@ -39,11 +39,14 @@ CREATE TABLE app.identity_registration_request (
     legal_name text NOT NULL,
     legal_address text NOT NULL,
     created_at timestamptz NOT NULL DEFAULT now(),
+    source_owner_organization_id uuid,
+    source_counterparty_id uuid,
+    CONSTRAINT ck_identity_request_source_pair CHECK ((source_owner_organization_id IS NULL) = (source_counterparty_id IS NULL)),
     CONSTRAINT ck_identity_request_subject_type
         CHECK (subject_type IN ('LEGAL_ENTITY', 'SOLE_PROPRIETOR')),
     CONSTRAINT ck_identity_request_country_ru CHECK (country_code = 'RU'),
     CONSTRAINT ck_identity_request_registration_key_not_empty
-        CHECK (length(trim(registration_key)) > 0),
+        CHECK (length(trim(registration_key)) > 0 AND registration_key = trim(registration_key)),
     CONSTRAINT ck_identity_request_inn_not_empty
         CHECK (length(trim(inn)) > 0),
     CONSTRAINT ck_identity_request_legal_name_not_empty
@@ -60,7 +63,8 @@ CREATE TABLE app.identity_verification (
         REFERENCES app.identity_registration_request(registration_request_id) ON DELETE RESTRICT,
     result text NOT NULL CHECK (result IN ('PASSED', 'FAILED')),
     responsible_user_id uuid NOT NULL,
-    checked_at timestamptz NOT NULL DEFAULT now()
+    checked_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_identity_verification_request UNIQUE (registration_request_id)
 );
 CREATE INDEX ix_identity_verification_request_checked
     ON app.identity_verification (registration_request_id, checked_at DESC);
@@ -71,22 +75,30 @@ CREATE TABLE app.identity_match_decision (
         REFERENCES app.identity_registration_request(registration_request_id) ON DELETE RESTRICT,
     decision_type text NOT NULL
         CHECK (decision_type IN ('MATCH_EXISTING', 'REGISTER_NEW')),
+    registration_basis_type text,
     matched_organization_id uuid
         REFERENCES app.organization(organization_id) ON DELETE RESTRICT,
-    resulting_organization_id uuid
+    resulting_organization_id uuid NOT NULL
         REFERENCES app.organization(organization_id) ON DELETE RESTRICT,
     responsible_user_id uuid NOT NULL,
     decided_at timestamptz NOT NULL DEFAULT now(),
+    CONSTRAINT uq_identity_match_decision_request UNIQUE (registration_request_id),
+    CONSTRAINT ck_identity_decision_basis CHECK (
+        (decision_type = 'MATCH_EXISTING' AND registration_basis_type IS NULL)
+        OR (decision_type = 'REGISTER_NEW' AND registration_basis_type IS NOT NULL
+            AND registration_basis_type IN ('OWNER_INITIALIZATION','ACCESSION_AGREEMENT','CLIENT_ACCESS'))
+    ),
     CONSTRAINT ck_identity_decision_target
         CHECK (
-            (decision_type = 'MATCH_EXISTING' AND matched_organization_id IS NOT NULL)
+            (decision_type = 'MATCH_EXISTING' AND matched_organization_id IS NOT NULL AND resulting_organization_id = matched_organization_id)
             OR
             (decision_type = 'REGISTER_NEW' AND matched_organization_id IS NULL)
         )
 );
+CREATE UNIQUE INDEX uq_identity_owner_initialization ON app.identity_match_decision (registration_basis_type) WHERE registration_basis_type = 'OWNER_INITIALIZATION';
 CREATE INDEX ix_identity_decision_request
     ON app.identity_match_decision (registration_request_id, decided_at DESC);
 
 -- responsible_user_id is a cross-service reference; no FK to Workforce DB.
 -- No automatic identity matching or merging is implemented.
--- Verify registration-key normalization, uniqueness scope and legal formats against FR-001..004 before migration.
+-- API trims outer spaces before validation and comparison; no legal-format/check-digit validation in Stage 0. Verification PASSED and source-pair evidence are validated under the request lock by the service before commit. Cross-service references have no physical FK.

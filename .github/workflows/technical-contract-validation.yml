@@ -195,8 +195,8 @@ jobs:
               failures.append(f"Expected 40 JSON Schema files, found {len(schema_files)}")
           if len(sql_files) != 18:
               failures.append(f"Expected 18 SQL files, found {len(sql_files)}")
-          if len(operation_ids) != 106:
-              failures.append(f"Expected 106 operationId values, found {len(operation_ids)}")
+          if len(operation_ids) != 112:
+              failures.append(f"Expected 112 operationId values, found {len(operation_ids)}")
 
           if failures:
               print("\nValidation failures:")

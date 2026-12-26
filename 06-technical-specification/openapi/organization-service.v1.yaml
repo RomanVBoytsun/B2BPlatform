@@ -1,24 +1,28 @@
 openapi: 3.1.0
 info:
   title: B2BPlatform Organization Service API
-  version: 1.0.0-draft
-  description: >
-    Проект машинно-читаемого контракта Organization Service.
-    До утверждения Заказчиком и проверки с ADR/FR не является действующим API.
+  version: 1.0.0
+  description: Принятый контракт Organization Service этапа 0. Семантика и критерии
+    приёмки — 06.04.01.
 jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
 security:
-  - bearerAuth: []
+- bearerAuth: []
 paths:
   /api/v1/organizations/identity-registrations:
     post:
       operationId: registerOrganizationIdentity
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CausationId'
       summary: Зарегистрировать запрос на рассмотрение идентичности
-      description: "Только уполномоченный сотрудник Владельца; не создаёт Organization без принятого решения. Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
-      tags: [Identity]
+      description: Только уполномоченный сотрудник Владельца; не создаёт Organization
+        без принятого решения. Повтор команды обрабатывается по Idempotency-Key согласно
+        06.04.00. Для связи с локальной карточкой обязательна подтверждённая пара
+        sourceOwnerOrganizationId/sourceCounterpartyId.
+      tags:
+      - Identity
       requestBody:
         required: true
         content:
@@ -26,8 +30,10 @@ paths:
             schema:
               $ref: '#/components/schemas/IdentityRegistrationRequest'
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '201':
           description: Запрос сохранён
           content:
@@ -44,18 +50,27 @@ paths:
           $ref: '#/components/responses/Conflict'
   /api/v1/organizations/{organizationId}:
     parameters:
-      - $ref: '#/components/parameters/OrganizationId'
+    - $ref: '#/components/parameters/OrganizationId'
     get:
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/CausationId'
+      - $ref: '#/components/parameters/ActorId'
+      - $ref: '#/components/parameters/ActorOrganizationId'
       operationId: getOrganization
       summary: Получить глобальную карточку организации
-      description: Повторная проверка актуального права и scope при каждом чтении, включая сохранённую ссылку. Недоступный объект неотличим от отсутствующего (404); при применимости ADR-131 требуется permit.
-      tags: [Organization]
+      description: Повторная проверка актуального права и scope при каждом чтении,
+        включая сохранённую ссылку. Недоступный объект неотличим от отсутствующего
+        (404); при применимости ADR-131 требуется permit. Для доверенного сервиса
+        проверяется service identity и Actor Context при вызове по инициативе пользователя.
+      tags:
+      - Organization
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Карточка организации
           content:
@@ -68,18 +83,25 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '404':
           $ref: '#/components/responses/NotFound'
+        '400':
+          $ref: '#/components/responses/BadRequest'
   /api/v1/organizations/{organizationId}/legal-details:
     parameters:
-      - $ref: '#/components/parameters/OrganizationId'
+    - $ref: '#/components/parameters/OrganizationId'
     patch:
       operationId: updateOrganizationLegalDetails
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CausationId'
       summary: Изменить наименование и юридический адрес
-      description: "Только уполномоченный пользователь собственной организации, без согласования Владельцем. subjectType, countryCode, registrationKey, inn и organizationId неизменяемы после регистрации (FR-002). Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
-      tags: [Organization]
+      description: Только уполномоченный пользователь собственной организации, без
+        согласования Владельцем. subjectType, countryCode, registrationKey, inn и
+        organizationId неизменяемы после регистрации (FR-002). Повтор команды обрабатывается
+        по Idempotency-Key согласно 06.04.00.
+      tags:
+      - Organization
       requestBody:
         required: true
         content:
@@ -87,8 +109,10 @@ paths:
             schema:
               $ref: '#/components/schemas/OrganizationLegalDetailsPatch'
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Изменённая карточка
           content:
@@ -109,24 +133,32 @@ paths:
     get:
       operationId: searchAccessibleOrganizations
       summary: Поиск доступных глобальных организаций
-      description: >
-        FR-062. Поиск по наименованию или основным регистрационным сведениям
+      description: 'FR-062. Поиск по наименованию или основным регистрационным сведениям
         только в актуальной разрешённой области. Фильтрация до выдачи и подсчёта.
-        Точный ключ не расширяет права. Нет сопоставления, регистрации или выдачи доступа.
-        При отсутствии доступных совпадений items пуст и total равен нулю.
-        При невозможности подтвердить доступ защищённые сведения не выдаются.
-        При применимости ADR-131 требуется permit. Открытие карточки проверяется отдельно.
-      tags: [Organization]
+        Точный ключ не расширяет права. Нет сопоставления, регистрации или выдачи
+        доступа. При отсутствии доступных совпадений items пуст и total равен нулю.
+        При невозможности подтвердить доступ защищённые сведения не выдаются. При
+        применимости ADR-131 требуется permit. Открытие карточки проверяется отдельно.
+
+        '
+      tags:
+      - Organization
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - name: query
-          in: query
-          required: true
-          schema: { type: string, minLength: 1 }
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: query
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+      - $ref: '#/components/parameters/CausationId'
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Полная разрешённая коллекция без пагинации
           content:
@@ -134,13 +166,18 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [items, total]
+                required:
+                - items
+                - total
                 properties:
                   items:
                     type: array
                     items:
                       $ref: '#/components/schemas/OrganizationSearchItem'
-                  total: { type: integer, minimum: 0, description: Количество только доступных совпадений }
+                  total:
+                    type: integer
+                    minimum: 0
+                    description: Количество только доступных совпадений
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -151,32 +188,41 @@ paths:
     get:
       operationId: findOrganizationMatchCandidates
       summary: Найти кандидатов по регистрационному ключу
-      description: Только уполномоченный сотрудник Владельца в административном контексте FR-003. Не является пользовательским поиском FR-062 и не предоставляет доступ.
-      tags: [Identity]
+      description: Только уполномоченный сотрудник Владельца в административном контексте
+        FR-003. Не является пользовательским поиском FR-062 и не предоставляет доступ.
+      tags:
+      - Identity
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - name: registrationKey
-          in: query
-          required: true
-          schema:
-            type: string
-            minLength: 1
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - name: registrationKey
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          pattern: \S
+      - $ref: '#/components/parameters/CausationId'
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
-          description: Кандидаты для ручного рассмотрения; автоматическое сопоставление запрещено
+          description: Кандидаты для ручного рассмотрения; автоматическое сопоставление
+            запрещено
           content:
             application/json:
               schema:
                 type: object
-                required: [items]
+                required:
+                - items
                 properties:
                   items:
                     type: array
                     items:
                       $ref: '#/components/schemas/OrganizationMatchCandidate'
+                additionalProperties: false
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -185,19 +231,27 @@ paths:
           $ref: '#/components/responses/Forbidden'
   /api/v1/identity-registration-requests/{registrationRequestId}/verifications:
     parameters:
-      - name: registrationRequestId
-        in: path
-        required: true
-        schema: { type: string, format: uuid }
+    - name: registrationRequestId
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
     post:
       operationId: recordOrganizationIdentityVerification
-      description: "Только уполномоченный сотрудник Владельца. Первичная проверка не создаёт организацию и не подтверждает полномочия подписанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
+      description: 'Только уполномоченный сотрудник Владельца. Первичная проверка
+        не создаёт организацию и не подтверждает полномочия подписанта. Повтор команды
+        обрабатывается по Idempotency-Key согласно 06.04.00. Одна окончательная проверка
+        на запрос. Повтор нового ключа: 409 VERIFICATION_ALREADY_EXISTS; FAILED блокирует
+        решение.'
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CausationId'
       summary: Зафиксировать результат первичной проверки
-      tags: [Identity]
+      tags:
+      - Identity
       requestBody:
         required: true
         content:
@@ -205,9 +259,12 @@ paths:
             schema:
               $ref: '#/components/schemas/IdentityVerification'
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
-        '409': { $ref: '#/components/responses/Conflict' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+        '409':
+          $ref: '#/components/responses/Conflict'
         '201':
           description: Результат проверки зафиксирован
           content:
@@ -226,12 +283,20 @@ paths:
     post:
       operationId: decideOrganizationIdentityMatch
       parameters:
-        - $ref: '#/components/parameters/RequestId'
-        - $ref: '#/components/parameters/CorrelationId'
-        - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/RequestId'
+      - $ref: '#/components/parameters/CorrelationId'
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/CausationId'
       summary: Подтвердить сопоставление или регистрацию новой идентичности
-      description: "Решение принимает уполномоченный сотрудник Владельца после первичной проверки; допускается сопоставление с существующей записью или регистрация новой при наличии основания FR-001. При неоднозначности решение не принимается; автопривязка и слияние запрещены. Повтор команды обрабатывается по Idempotency-Key согласно 06.04.00."
-      tags: [Identity]
+      description: Решение принимает уполномоченный сотрудник Владельца после первичной
+        проверки; допускается сопоставление с существующей записью или регистрация
+        новой при наличии основания FR-001. При неоднозначности решение не принимается;
+        автопривязка и слияние запрещены. Повтор команды обрабатывается по Idempotency-Key
+        согласно 06.04.00. Проверка PASSED того же запроса обязательна; совпадение
+        юридического ключа и источника проверяется; OWNER_INITIALIZATION только через
+        отдельную внутреннюю процедуру.
+      tags:
+      - Identity
       requestBody:
         required: true
         content:
@@ -239,8 +304,10 @@ paths:
             schema:
               $ref: '#/components/schemas/IdentityMatchDecision'
       responses:
-        '500': { $ref: '#/components/responses/InternalError' }
-        '503': { $ref: '#/components/responses/Unavailable' }
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
         '200':
           description: Решение зафиксировано
           content:
@@ -257,29 +324,154 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /internal/api/v1/organizations/identity-match-decisions/{decisionId}/link-evidence:
+    get:
+      operationId: getOrganizationLinkEvidence
+      summary: Подтвердить решение по конкретной локальной карточке
+      description: Только доверенная service identity Counterparty и применимый Actor
+        Context. Все идентификаторы должны совпасть с окончательным успешным решением
+        и парой источника; произвольный organizationId не является доказательством.
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: decisionId
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          format: uuid
+      - name: ownerOrganizationId
+        in: query
+        required: true
+        schema: *id001
+      - name: counterpartyId
+        in: query
+        required: true
+        schema: *id001
+      - name: organizationId
+        in: query
+        required: true
+        schema: *id001
+      - &id002
+        name: X-Request-Id
+        in: header
+        required: true
+        schema: &id006
+          type: string
+          minLength: 1
+          pattern: \S
+      - &id003
+        name: X-Correlation-Id
+        in: header
+        required: true
+        schema: *id001
+      - &id004
+        name: X-Causation-Id
+        in: header
+        required: false
+        schema: *id001
+      - &id005
+        name: X-Actor-Id
+        in: header
+        required: true
+        schema: *id001
+      - name: X-Organization-Id
+        in: header
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdentityLinkEvidence'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
+  /internal/api/v1/organizations/owner-initialization:
+    post:
+      operationId: initializeOwnerOrganization
+      summary: Однократная защищённая первоначальная настройка Владельца
+      description: Только выделенная доверенная bootstrap service identity и проверенный
+        внутренний User ID оператора с индивидуальным полномочием первоначальной настройки.
+        До существования Владельца и его тенанта X-Organization-Id не передаётся.
+        Ручная проверка PASSED и решение о регистрации фиксируются процедурой вместе
+        с Organization, Outbox и аудиторским фактом; доступ не предоставляется. Второй
+        Владелец запрещён; повтор ключа возвращает исходный результат.
+      security:
+      - serviceAuth: []
+      parameters:
+      - *id002
+      - *id003
+      - *id004
+      - *id005
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OwnerInitializationRequest'
+      responses:
+        '200':
+          description: Успех
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IdentityMatchDecisionResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/Unavailable'
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
       bearerFormat: JWT
+    serviceAuth:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: /realms/b2b/protocol/openid-connect/token
+          scopes: {}
   parameters:
     RequestId:
       name: X-Request-Id
       in: header
       required: true
-      schema: { type: string, minLength: 1 }
+      schema:
+        type: string
+        minLength: 1
     CorrelationId:
       name: X-Correlation-Id
       in: header
       required: true
-      schema: { type: string, minLength: 1 }
+      schema: *id001
     IdempotencyKey:
       name: Idempotency-Key
       in: header
       required: true
       description: Ключ повторного выполнения команды по общим правилам 06.04.00.
-      schema: { type: string }
+      schema: *id006
     OrganizationId:
       name: organizationId
       in: path
@@ -287,185 +479,557 @@ components:
       schema:
         type: string
         format: uuid
+    CausationId: *id004
+    ActorId:
+      name: X-Actor-Id
+      in: header
+      required: false
+      schema: *id001
+    ActorOrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      schema: *id001
   schemas:
     Organization:
       type: object
       additionalProperties: false
-      required: [organizationId, subjectType, countryCode, registrationKey, inn, legalName, legalAddress, version, createdAt, updatedAt]
+      required:
+      - organizationId
+      - subjectType
+      - countryCode
+      - registrationKey
+      - inn
+      - legalName
+      - legalAddress
+      - version
+      - createdAt
+      - updatedAt
       properties:
-        organizationId: { type: string, format: uuid, readOnly: true }
-        subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR], readOnly: true }
-        countryCode: { type: string, const: RU, readOnly: true }
-        registrationKey: { type: string, minLength: 1, maxLength: 20, readOnly: true }
-        inn: { type: string, minLength: 1, maxLength: 12, readOnly: true }
-        legalName: { type: string, minLength: 1 }
-        legalAddress: { type: string, minLength: 1 }
-        version: { type: integer, format: int64, minimum: 1, readOnly: true }
-        createdAt: { type: string, format: date-time, readOnly: true }
-        updatedAt: { type: string, format: date-time, readOnly: true }
+        organizationId:
+          type: string
+          format: uuid
+          readOnly: true
+        subjectType:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
+          readOnly: true
+        countryCode:
+          type: string
+          const: RU
+          readOnly: true
+        registrationKey:
+          type: string
+          minLength: 1
+          maxLength: 20
+          readOnly: true
+          pattern: \S
+        inn:
+          type: string
+          minLength: 1
+          maxLength: 12
+          readOnly: true
+          pattern: \S
+        legalName:
+          type: string
+          minLength: 1
+          pattern: \S
+        legalAddress:
+          type: string
+          minLength: 1
+          pattern: \S
+        version:
+          type: integer
+          format: int64
+          minimum: 1
+          readOnly: true
+        createdAt:
+          type: string
+          format: date-time
+          readOnly: true
+        updatedAt:
+          type: string
+          format: date-time
+          readOnly: true
     OrganizationLegalDetailsPatch:
       type: object
       additionalProperties: false
-      required: [expectedVersion]
+      required:
+      - expectedVersion
       anyOf:
-        - required: [legalName]
-        - required: [legalAddress]
+      - required:
+        - legalName
+      - required:
+        - legalAddress
       properties:
-        expectedVersion: { type: integer, format: int64, minimum: 1 }
-        legalName: { type: string, minLength: 1 }
-        legalAddress: { type: string, minLength: 1 }
+        expectedVersion:
+          type: integer
+          format: int64
+          minimum: 1
+        legalName:
+          type: string
+          minLength: 1
+          pattern: \S
+        legalAddress:
+          type: string
+          minLength: 1
+          pattern: \S
     IdentityRegistrationRequest:
       type: object
       additionalProperties: false
-      required: [subjectType, countryCode, registrationKey, inn, legalName, legalAddress]
+      required:
+      - subjectType
+      - countryCode
+      - registrationKey
+      - inn
+      - legalName
+      - legalAddress
       properties:
-        subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
-        countryCode: { type: string, const: RU }
-        registrationKey: { type: string, minLength: 1, maxLength: 20 }
-        inn: { type: string, minLength: 1, maxLength: 12 }
-        legalName: { type: string, minLength: 1 }
-        legalAddress: { type: string, minLength: 1 }
+        subjectType:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
+        countryCode:
+          type: string
+          const: RU
+        registrationKey:
+          type: string
+          minLength: 1
+          maxLength: 20
+          pattern: \S
+          description: Удалить начальные и конечные пробелы до сохранения и сравнения;
+            пустое значение запрещено. Юридическая проверка формата и контрольных
+            разрядов не выполняется.
+        inn:
+          type: string
+          minLength: 1
+          maxLength: 12
+          pattern: \S
+        legalName:
+          type: string
+          minLength: 1
+          pattern: \S
+        legalAddress:
+          type: string
+          minLength: 1
+          pattern: \S
+        sourceOwnerOrganizationId: *id001
+        sourceCounterpartyId: *id001
+      dependentRequired:
+        sourceOwnerOrganizationId:
+        - sourceCounterpartyId
+        sourceCounterpartyId:
+        - sourceOwnerOrganizationId
     OrganizationSearchItem:
       type: object
       additionalProperties: false
-      required: [organizationId, subjectType, registrationKey, legalName]
+      required:
+      - organizationId
+      - subjectType
+      - registrationKey
+      - legalName
       properties:
-        organizationId: { type: string, format: uuid }
-        subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
-        registrationKey: { type: string }
-        legalName: { type: string }
+        organizationId:
+          type: string
+          format: uuid
+        subjectType:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
+        registrationKey:
+          type: string
+        legalName:
+          type: string
     OrganizationMatchCandidate:
       type: object
       additionalProperties: false
-      required: [organizationId, subjectType, registrationKey, legalName]
+      required:
+      - organizationId
+      - subjectType
+      - registrationKey
+      - legalName
       properties:
-        organizationId: { type: string, format: uuid }
-        subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
-        registrationKey: { type: string }
-        legalName: { type: string }
+        organizationId:
+          type: string
+          format: uuid
+        subjectType:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
+        registrationKey:
+          type: string
+        legalName:
+          type: string
     IdentityVerification:
       type: object
       additionalProperties: false
-      required: [result]
+      required:
+      - result
       properties:
-        result: { type: string, enum: [PASSED, FAILED] }
+        result:
+          type: string
+          enum:
+          - PASSED
+          - FAILED
     VerificationRecord:
       type: object
       additionalProperties: false
-      required: [verificationId, registrationRequestId, result, responsibleUserId, checkedAt]
+      required:
+      - verificationId
+      - registrationRequestId
+      - result
+      - responsibleUserId
+      - checkedAt
       properties:
-        verificationId: { type: string, format: uuid }
-        registrationRequestId: { type: string, format: uuid }
-        result: { type: string, enum: [PASSED, FAILED] }
-        responsibleUserId: { type: string, format: uuid }
-        checkedAt: { type: string, format: date-time }
+        verificationId:
+          type: string
+          format: uuid
+        registrationRequestId:
+          type: string
+          format: uuid
+        result:
+          type: string
+          enum:
+          - PASSED
+          - FAILED
+        responsibleUserId:
+          type: string
+          format: uuid
+        checkedAt:
+          type: string
+          format: date-time
     IdentityMatchDecision:
       type: object
       additionalProperties: false
-      required: [decision, registrationRequestId]
+      required:
+      - decision
+      - registrationRequestId
       properties:
-        registrationRequestId: { type: string, format: uuid }
-        decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW], description: MATCH_EXISTING допускается независимо от доступа; REGISTER_NEW требует основания FR-001. }
-        matchedOrganizationId: { type: string, format: uuid }
-        registrationBasisType: { type: string, enum: [OWNER_INITIALIZATION, ACCESSION_AGREEMENT, CLIENT_ACCESS] }
-        accessionAgreementId: { type: string, format: uuid }
-        activationOperationId: { type: string, format: uuid }
-        executorOrganizationId: { type: string, format: uuid }
-        contractId: { type: string, format: uuid }
-      allOf:
-        - if:
-            properties:
-              decision: { const: MATCH_EXISTING }
-          then:
-            required: [matchedOrganizationId]
-          else:
-            required: [registrationBasisType]
-        - if:
-            required: [registrationBasisType]
-            properties:
-              registrationBasisType: { const: ACCESSION_AGREEMENT }
-          then:
-            required: [accessionAgreementId]
-        - if:
-            required: [registrationBasisType]
-            properties:
-              registrationBasisType: { const: CLIENT_ACCESS }
-          then:
-            required: [activationOperationId, executorOrganizationId, contractId]
+        registrationRequestId:
+          type: string
+          format: uuid
+        decision:
+          type: string
+          enum:
+          - MATCH_EXISTING
+          - REGISTER_NEW
+          description: MATCH_EXISTING допускается независимо от доступа; REGISTER_NEW
+            требует основания FR-001.
+        matchedOrganizationId:
+          type: string
+          format: uuid
+        registrationBasisType:
+          type: string
+          enum:
+          - ACCESSION_AGREEMENT
+          - CLIENT_ACCESS
+        accessionAgreementId:
+          type: string
+          format: uuid
+        activationOperationId:
+          type: string
+          format: uuid
+        executorOrganizationId:
+          type: string
+          format: uuid
+        contractId:
+          type: string
+          format: uuid
+      oneOf:
+      - properties:
+          decision:
+            const: MATCH_EXISTING
+        required:
+        - matchedOrganizationId
+        not:
+          anyOf:
+          - required:
+            - registrationBasisType
+          - required:
+            - accessionAgreementId
+          - required:
+            - activationOperationId
+          - required:
+            - executorOrganizationId
+          - required:
+            - contractId
+      - properties:
+          decision:
+            const: REGISTER_NEW
+          registrationBasisType:
+            const: ACCESSION_AGREEMENT
+        required:
+        - registrationBasisType
+        - accessionAgreementId
+        not:
+          anyOf:
+          - required:
+            - matchedOrganizationId
+          - required:
+            - activationOperationId
+          - required:
+            - executorOrganizationId
+          - required:
+            - contractId
+      - properties:
+          decision:
+            const: REGISTER_NEW
+          registrationBasisType:
+            const: CLIENT_ACCESS
+        required:
+        - registrationBasisType
+        - activationOperationId
+        - executorOrganizationId
+        - contractId
+        not:
+          anyOf:
+          - required:
+            - matchedOrganizationId
+          - required:
+            - accessionAgreementId
     IdentityMatchDecisionResult:
       type: object
       additionalProperties: false
-      required: [decisionId, decision, registrationRequestId, matchedOrganizationId, organizationId, responsibleUserId, decidedAt]
+      required:
+      - decisionId
+      - decision
+      - registrationRequestId
+      - matchedOrganizationId
+      - organizationId
+      - responsibleUserId
+      - decidedAt
       properties:
-        decisionId: { type: string, format: uuid }
-        decision: { type: string, enum: [MATCH_EXISTING, REGISTER_NEW] }
-        matchedOrganizationId: { type: [string, 'null'], format: uuid }
-        organizationId: { type: string, format: uuid }
-        registrationRequestId: { type: string, format: uuid }
-        responsibleUserId: { type: string, format: uuid, readOnly: true }
-        decidedAt: { type: string, format: date-time }
+        decisionId:
+          type: string
+          format: uuid
+        decision:
+          type: string
+          enum:
+          - MATCH_EXISTING
+          - REGISTER_NEW
+        matchedOrganizationId:
+          type:
+          - string
+          - 'null'
+          format: uuid
+        organizationId:
+          type: string
+          format: uuid
+        registrationRequestId:
+          type: string
+          format: uuid
+        responsibleUserId:
+          type: string
+          format: uuid
+          readOnly: true
+        decidedAt:
+          type: string
+          format: date-time
+      allOf:
+      - if:
+          properties:
+            decision:
+              const: MATCH_EXISTING
+        then:
+          properties:
+            matchedOrganizationId: *id001
+        else:
+          properties:
+            matchedOrganizationId:
+              type: 'null'
     IdentityRegistrationRequestResult:
       type: object
       additionalProperties: false
-      required: [registrationRequestId, subjectType, countryCode, registrationKey, inn, legalName, legalAddress, createdAt]
+      required:
+      - registrationRequestId
+      - subjectType
+      - countryCode
+      - registrationKey
+      - inn
+      - legalName
+      - legalAddress
+      - createdAt
       properties:
-        registrationRequestId: { type: string, format: uuid }
-        subjectType: { type: string, enum: [LEGAL_ENTITY, SOLE_PROPRIETOR] }
-        countryCode: { type: string, const: RU }
-        registrationKey: { type: string, minLength: 1, maxLength: 20 }
-        inn: { type: string, minLength: 1, maxLength: 12 }
-        legalName: { type: string, minLength: 1 }
-        legalAddress: { type: string, minLength: 1 }
-        createdAt: { type: string, format: date-time }
+        registrationRequestId:
+          type: string
+          format: uuid
+        subjectType:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
+        countryCode:
+          type: string
+          const: RU
+        registrationKey:
+          type: string
+          minLength: 1
+          maxLength: 20
+          pattern: \S
+          description: Удалить начальные и конечные пробелы до сохранения и сравнения;
+            пустое значение запрещено. Юридическая проверка формата и контрольных
+            разрядов не выполняется.
+        inn:
+          type: string
+          minLength: 1
+          maxLength: 12
+          pattern: \S
+        legalName:
+          type: string
+          minLength: 1
+          pattern: \S
+        legalAddress:
+          type: string
+          minLength: 1
+          pattern: \S
+        createdAt:
+          type: string
+          format: date-time
+        sourceOwnerOrganizationId: *id001
+        sourceCounterpartyId: *id001
+      dependentRequired:
+        sourceOwnerOrganizationId:
+        - sourceCounterpartyId
+        sourceCounterpartyId:
+        - sourceOwnerOrganizationId
     ApiError:
       type: object
       additionalProperties: false
-      required: [code, message, correlationId]
+      required:
+      - code
+      - message
+      - correlationId
       properties:
-        code: { type: string }
-        message: { type: string }
-        correlationId: { type: string }
+        code:
+          type: string
+        message:
+          type: string
+        correlationId:
+          type: string
         details:
           type: array
           items:
             type: object
-            required: [field, code]
+            required:
+            - field
+            - code
             properties:
-              field: { type: string }
-              code: { type: string }
+              field:
+                type: string
+              code:
+                type: string
+    IdentityLinkEvidence:
+      type: object
+      additionalProperties: false
+      required:
+      - decisionId
+      - ownerOrganizationId
+      - counterpartyId
+      - organizationId
+      - countryCode
+      - registrationKey
+      properties:
+        decisionId: *id001
+        ownerOrganizationId: *id001
+        counterpartyId: *id001
+        organizationId: *id001
+        countryCode:
+          type: string
+          const: RU
+        registrationKey:
+          type: string
+          minLength: 1
+          pattern: \S
+          maxLength: 20
+    OwnerInitializationRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - subjectType
+      - countryCode
+      - registrationKey
+      - inn
+      - legalName
+      - legalAddress
+      - verificationResult
+      properties:
+        subjectType:
+          type: string
+          enum:
+          - LEGAL_ENTITY
+          - SOLE_PROPRIETOR
+        countryCode:
+          type: string
+          const: RU
+        registrationKey:
+          type: string
+          minLength: 1
+          maxLength: 20
+          pattern: \S
+          description: Удалить начальные и конечные пробелы до сохранения и сравнения;
+            пустое значение запрещено. Юридическая проверка формата и контрольных
+            разрядов не выполняется.
+        inn:
+          type: string
+          minLength: 1
+          maxLength: 12
+          pattern: \S
+        legalName:
+          type: string
+          minLength: 1
+          pattern: \S
+        legalAddress:
+          type: string
+          minLength: 1
+          pattern: \S
+        verificationResult:
+          type: string
+          const: PASSED
   responses:
     BadRequest:
       description: Ошибка валидации
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unauthorized:
       description: Не аутентифицирован
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Forbidden:
       description: Недостаточно полномочий
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     NotFound:
       description: Объект отсутствует или недоступен в текущем scope
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Conflict:
       description: Конфликт состояния, уникальности или конкурентного изменения
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     InternalError:
       description: Внутренняя ошибка
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
     Unavailable:
       description: Обязательное условие невозможно проверить
       content:
         application/json:
-          schema: { $ref: '#/components/schemas/ApiError' }
+          schema:
+            $ref: '#/components/schemas/ApiError'
