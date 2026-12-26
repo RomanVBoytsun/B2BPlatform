@@ -91,11 +91,12 @@ decision_id, registration_request_id, decision_type, matched_organization_id (т
 - accession_agreement_id — договорное основание;
 - participation_type — USER;
 - state — PENDING / ACTIVE / TERMINATED;
-- effective_from / effective_to — период действия;
+- effective_from — календарная дата предметной активации после ACK (nullable до активации); effective_to — дата прекращения;
+- created_at — системное время создания периода;
 - activated_at / terminated_at — временные отметки фиксации переходов;
 - version — положительная bigint, увеличивается при изменении периода в транзакции с Outbox.
 
-effective_to отсутствует до TERMINATED. Исторические периоды не перезаписываются; повторная команда активации идемпотентна. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
+effective_to отсутствует до TERMINATED; effective_from и activated_at отсутствуют до активации, в том числе у прекращённого PENDING периода. Специализированная запись выполнения описана в [06.03.04. Модель данных Participation & Accession Service](06.03-data-models/06.03.04-participation-accession-service.md). Исторические периоды не перезаписываются; повторная команда активации идемпотентна. Одновременно допускается не более одного ACTIVE периода USER для organization_id. Повторное участие создаётся отдельной записью периода. Tenant ID принадлежит Tenant Lifecycle и не дублируется как владеющее поле Participation.
 
 ## 4. Tenant Lifecycle Service
 

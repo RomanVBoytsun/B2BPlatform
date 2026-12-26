@@ -105,7 +105,8 @@
 | `REFERENCES` | app.accession_agreement(accession_agreement_id) ON DELETE RESTRICT |
 | `participation_type` | text NOT NULL CHECK (participation_type = 'USER') |
 | `state` | text NOT NULL DEFAULT 'PENDING' |
-| `effective_from` | date NOT NULL |
+| `effective_from` | date NULL |
+| `created_at` | timestamptz NOT NULL DEFAULT now() |
 | `effective_to` | date |
 | `activated_at` | timestamptz |
 | `terminated_at` | timestamptz |
@@ -807,7 +808,7 @@ A-04: creationMode → contract.creation_mode (неизменяемо); proposed
 | Сервис | Подтверждено | Открытый дефект или вопрос |
 |---|---|---|
 | Organization | UUID, тип субъекта, RU, уникальность country + subject + registration key | DTO не ограничивает registrationKey 20 и inn 12 символами; REJECT в результате отсутствует в DDL; version отсутствует в DTO; проверить FR и контракт конкурентности |
-| Participation | agreementId → accession_agreement_id; conclusionDate → conclusion_date; внешние номера принадлежат Registry; tenantId внешний | Исправлен шаблон internalNumber Update; version optional; effectiveFrom nullable в DTO при NOT NULL периода; проверить представление отсутствующего периода; version integer против bigint других агрегатов |
+| Participation | agreementId → accession_agreement_id; conclusionDate → conclusion_date; внешние номера принадлежат Registry; tenantId внешний | version договора обязательна (integer); effectiveFrom nullable в DTO и SQL до активации; activatedAt / terminatedAt отражают системные моменты; версия периода bigint; устойчивый контекст операции в app.accession_operation |
 | Tenant | Совпадают enum tenant/setup/placement/operation; уникальность организации и пары org/service | Placement не содержит placementId; databaseName optional; проверить технический контракт каталога, ограничения длины serviceId/databaseName и OWNER_PLATFORM basis |
 
 Ограничения Tenant: составной FK (tenant_id, organization_id) на tenant; хронология activated_at <= terminated_at <= decommissioned_at при соответствующих состояниях. Это не колонки. Не изменены enum и обязательность полей без проверки сценариев. JSON Schema событий и runtime SQL ещё не проверены.

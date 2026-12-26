@@ -37,7 +37,7 @@
 | organization.identity-match-confirmed.v1 | Organization | Counterparty | Подтверждено сопоставление |
 | organization.verification-recorded.v1 | Organization | Participation | Зафиксирована первичная проверка |
 | accession.agreement-registered.v1 | Participation | Tenant Lifecycle | Зарегистрировано основание присоединения |
-| accession.agreement-signed.v1 | Participation | Independent Audit | Зафиксирован переход договора присоединения в SIGNED после подтверждения внешнего подписания; signedAt — системное время перехода, без регистрации способа/доказательств подписания; payload содержит итоговый internalNumber |
+| accession.agreement-signed.v1 | Participation | Independent Audit | Зафиксирован факт внешнего подписания договора присоединения; состояние остаётся REGISTERED; signedAt — системное время фиксации, без регистрации способа/доказательств подписания; payload содержит итоговый internalNumber |
 | participation.activated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Участие Пользователя активировано |
 | participation.terminated.v1 | Participation | Tenant Lifecycle, Access Management, Communication | Участие Пользователя прекращено |
 | tenant.created.v1 | Tenant Lifecycle | Tenant Lifecycle (внутреннее) | Создана запись Tenant в CREATING; не означает готовность |

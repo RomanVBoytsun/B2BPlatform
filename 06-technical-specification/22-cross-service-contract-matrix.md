@@ -9,7 +9,7 @@
 | Document Registry | Participation & Accession | Проверить договор присоединения и получить обе стороны перед регистрацией/чтением внешнего юридического номера | Закрытый HTTPS GET `getAccessionRegistrationReference`; возвращает ownerOrganizationId и joiningOrganizationId; service identity + Actor Context по API-012 при пользовательской инициативе | FR-049 |
 
 | Participation & Accession | Document Registry | Зарегистрировать/прочитать внешний юридический номер договора присоединения от имени стороны, определённой Actor Context; уникальность по составному юридическому ключу FR-049: Заказчик + Исполнитель + вид договора + юридическая дата + внешний номер либо канонический признак «б/н»; организация-регистратор в ключ не входит | HTTPS API; service identity + проверенный Actor Context | FR-049 |
-| Participation & Accession | Access Management | При прекращении ACTIVE периода инициировать отзыв выданных ClientGrant; PENDING не отзывает права другого периода, полученные grants сохраняются | Outbox event participation.terminated.v1 → обработка Access Management | FR-019, FR-027, ADR-131 |
+| Participation & Accession | Access Management | При прекращении ACTIVE периода инициировать отзыв выданных ClientGrant; PENDING не отзывает права другого периода, полученные grants сохраняются | Авторитетное закрытие допуска до TERMINATED; Outbox event participation.terminated.v1 → обработка Access Management | FR-019, FR-027, ADR-131 |
 | Tenant Lifecycle | Provisioner | Создать БД/роли/размещение | Закрытый внутренний API | ADR-127, PR |
 | Tenant Lifecycle | Workforce | Проверить принадлежность и действительность первого администратора | HTTPS API | FR-022 |
 | Tenant Lifecycle | Access Management | Назначить фиксированную роль «Администратор» первому сотруднику после подтверждения Workforce | HTTPS command + result | FR-022, FR-015 |
@@ -59,7 +59,7 @@ Workflow фиксирует завершение независимых марш
 
 ### Прекращение участия организации
 
-Participation & Accession фиксирует прекращение договора и периода участия, затем публикует participation.terminated.v1 с previousState. При прекращении ACTIVE Access Management отзывает выданные этой организацией ClientGrant, сохраняя полученные ею grants. Прекращение PENDING не отзывает действующие права другого периода. Tenant Lifecycle независимо оценивает оставшиеся клиентские основания и определяет тип/состояние тенанта. Participation не изменяет ClientGrant или Tenant напрямую. Событие означает факт прекращения участия, но не подтверждение завершения downstream-операций; результаты обрабатываются и подтверждаются владельцами соответствующих данных.
+Participation & Accession сначала обеспечивает авторитетное закрытие допуска конкретного периода, затем фиксирует прекращение договора и периода участия и публикует participation.terminated.v1 с previousState. При прекращении ACTIVE Access Management отзывает выданные этой организацией ClientGrant, сохраняя полученные ею grants. Прекращение PENDING не отзывает действующие права другого периода. Tenant Lifecycle независимо оценивает оставшиеся клиентские основания и определяет тип/состояние тенанта. Participation не изменяет ClientGrant или Tenant напрямую. Событие означает факт прекращения участия, но не подтверждение завершения downstream-операций; результаты обрабатываются и подтверждаются владельцами соответствующих данных.
 
 
 ### Access Management: назначение ролей, ClientGrant и permit
