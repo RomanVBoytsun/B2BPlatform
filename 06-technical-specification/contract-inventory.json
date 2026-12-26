@@ -14,9 +14,7 @@
       "workforce-identity-link-service.v1.yaml",
       "workspace-service.v1.yaml"
     ],
-    "proposal": [
-      "counterparty-z02-proposal.yaml"
-    ]
+    "proposal": []
   },
   "schemas": {
     "baseline": [
@@ -90,7 +88,6 @@
       "workspace-service-draft.sql"
     ],
     "proposal": [
-      "counterparty-z02-candidate-proposal.sql",
       "z02-b02-activation-proposal.sql",
       "z02-b02-atomic-proposal.sql",
       "z02-coordination-proposal.sql",

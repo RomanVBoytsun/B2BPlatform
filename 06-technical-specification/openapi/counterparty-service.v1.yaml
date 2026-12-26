@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: B2BPlatform Counterparty Service API
-  version: 1.0.0-draft
+  version: 1.0.0
   description: 'Контракт локальной карточки по FR-033/034: локальные реквизиты, хозяйственное
     описание, контакты, ответственный и внутренний комментарий. Локальные поля доступны
     только владельцу карточки; ClientGrant не раскрывает их другой организации. Одна
@@ -22,7 +22,7 @@ paths:
         по подтверждённому Organization.subjectType и не сохраняется в LocalCounterparty.
         При subjectType несвязанные карточки не возвращаются. FR-062: без этого фильтра
         поиск включает несвязанные карточки; scope и permission проверяются до поиска
-        и выдачи. Точное совпадение чужой карточки не раскрывает её существование.'
+        и выдачи. Точное совпадение чужой карточки не раскрывает её существование. При недоступности Organization фильтр subjectType возвращает 503.'
       parameters:
       - name: search
         in: query
@@ -102,9 +102,7 @@ paths:
     get:
       operationId: getLocalCounterparty
       summary: Получить локальную карточку в scope её владельца
-      description: Повторная проверка актуального permission и scope при каждом открытии,
-        включая сохранённую ссылку. ClientGrant не предоставляет доступ к локальным
-        контактам и комментариям другого владельца.
+      description: Повторная проверка permission и scope при каждом открытии. ClientGrant не предоставляет доступ к локальным контактам другого владельца. При недоступности Organization/Grant Authority собственные локальные поля доступны, зависимые поля null и availability UNKNOWN.
       responses:
         '200':
           description: Локальная карточка и доступные подтверждённые глобальные сведения
@@ -121,12 +119,7 @@ paths:
     patch:
       operationId: updateLocalCounterparty
       summary: Изменить локальные сведения карточки владельцем
-      description: Владелец карточки может изменять локальные реквизиты и сведения
-        до и после сопоставления. Глобальные реквизиты после сопоставления read-only
-        из Organization Service. contacts, если передан, атомарно заменяет весь список;
-        если поле отсутствует, список не меняется. Локальные сведения не раскрываются
-        Клиенту после ClientGrant. Повтор команды обрабатывается по Idempotency-Key
-        согласно 06.07.
+      description: Изменение локальных сведений. contacts при наличии атомарно заменяет список; contactPersonId обновляет контакт этой карточки, отсутствие создаёт новый. Неупомянутые прежние контакты удаляются только после проверки зависимых приглашений. Кандидат меняется отдельной командой с client_access.grant. Глобальные поля read-only. Повтор по Idempotency-Key стандарта 06.04.00.
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
       - $ref: '#/components/parameters/IfMatch'
@@ -251,6 +244,7 @@ paths:
       operationId: linkCounterpartyToOrganization
       parameters:
       - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
       summary: Связать локальную карточку с подтверждённой глобальной идентичностью
       description: Только уполномоченный сотрудник Исполнителя в собственном scope.
         Перед первой связью получить getOrganizationLinkEvidence с decisionId, ownerOrganizationId,
@@ -294,6 +288,80 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+  /api/v1/counterparties/{counterpartyId}/admin-candidate:
+    put:
+      operationId: setCounterpartyAdminCandidate
+      summary: Выбрать или снять кандидата на первоначальное администрирование
+      description: Только client_access.grant. При действующем приглашении заморозить операции точной пары, проверить у владельцев исход отмены или назначения, затем CAS версии карточки и поколения; UNKNOWN блокирует смену.
+      parameters:
+      - {name: counterpartyId, in: path, required: true, schema: {type: string, format: uuid}}
+      - {$ref: '#/components/parameters/IdempotencyKey'}
+      - {$ref: '#/components/parameters/IfMatch'}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [contactPersonId]
+              properties:
+                contactPersonId: {type: [string, 'null'], format: uuid}
+      responses:
+        '200': {description: Выбор сохранён, content: {application/json: {schema: {$ref: '#/components/schemas/AdminCandidateSelection'}}}}
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '412': {$ref: '#/components/responses/PreconditionFailed'}
+        '428': {$ref: '#/components/responses/PreconditionRequired'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /internal/api/v1/counterparties/{counterpartyId}/link-evidence:
+    get:
+      operationId: getCounterpartyLinkEvidence
+      security: [{serviceAuth: []}]
+      summary: Подтверждение глобальной связи конкретной локальной карточки
+      description: Проверить service identity, Actor Context, owner/card/organization. Связь не даёт Grant или permit.
+      parameters:
+      - {name: counterpartyId, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: ownerOrganizationId, in: query, required: true, schema: {type: string, format: uuid}}
+      - {name: organizationId, in: query, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {description: Связь подтверждена, content: {application/json: {schema: {$ref: '#/components/schemas/CounterpartyLinkEvidence'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /internal/api/v1/counterparties/{counterpartyId}/admin-candidate:
+    get:
+      operationId: getCounterpartyAdminCandidate
+      security: [{serviceAuth: []}]
+      summary: Подтверждённый контакт-кандидат для конкретного подключения
+      description: Только Tenant Lifecycle с разрешённой областью пары. Не является доказательством Employment.
+      parameters:
+      - {name: counterpartyId, in: path, required: true, schema: {type: string, format: uuid}}
+      - {name: ownerOrganizationId, in: query, required: true, schema: {type: string, format: uuid}}
+      responses:
+        '200': {description: Контакт-кандидат, content: {application/json: {schema: {$ref: '#/components/schemas/AdminCandidateEvidence'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /internal/api/v1/protected-operation-outcomes/{operationId}/query:
+    post:
+      operationId: getCounterpartyProtectedOperationOutcome
+      security: [{serviceAuth: []}]
+      summary: Авторитетный исход защищённой операции для сверки permit
+      parameters:
+      - {name: operationId, in: path, required: true, schema: {type: string, format: uuid}}
+      requestBody: {required: true, content: {application/json: {schema: {$ref: '#/components/schemas/ProtectedOperationOutcomeQuery'}}}}
+      responses:
+        '200': {description: Исход операции, content: {application/json: {schema: {$ref: '#/components/schemas/ProtectedOperationOutcome'}}}}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '409': {$ref: '#/components/responses/Conflict'}
+        '503': {$ref: '#/components/responses/Unavailable'}
   /internal/api/v1/counterparties/{counterpartyId}/validate-identity-source:
     post:
       operationId: validateIdentitySource
@@ -490,7 +558,18 @@ components:
           description: If supplied, atomically replaces the complete private contact
             list; [] clears it.
           items:
-            $ref: '#/components/schemas/ContactPersonInput'
+            $ref: '#/components/schemas/ContactPersonUpdateInput'
+    ContactPersonUpdateInput:
+      type: object
+      additionalProperties: false
+      required: [fullName]
+      properties:
+        contactPersonId: {type: string, format: uuid}
+        fullName: {type: string, minLength: 1, pattern: '.*\\S.*'}
+        positionTitle: {type: [string, 'null']}
+        phone: {type: [string, 'null']}
+        email: {type: [string, 'null'], format: email}
+        comment: {type: [string, 'null']}
     ContactPersonInput:
       type: object
       additionalProperties: false
@@ -557,6 +636,9 @@ components:
       - countryCode
       - contacts
       - clientFlag
+      - version
+      - globalDetailsAvailability
+      - clientGrantAvailability
       properties:
         counterpartyId:
           type: string
@@ -606,13 +688,16 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ContactPerson'
+        version: {type: integer, format: int64, minimum: 1, readOnly: true}
+        createdAt: {type: string, format: date-time, readOnly: true}
+        updatedAt: {type: string, format: date-time, readOnly: true}
+        adminCandidateContactPersonId: {type: [string, 'null'], format: uuid, readOnly: true}
+        globalDetailsAvailability: {type: string, enum: [CONFIRMED, UNKNOWN], readOnly: true}
+        clientGrantAvailability: {type: string, enum: [CONFIRMED, UNKNOWN], readOnly: true}
         clientFlag:
-          type: boolean
+          type: [boolean, 'null']
           readOnly: true
-          description: Read-only проекция ACTIVE ClientGrant
-          ? не источник авторизации; REVOKING применяется даже при неизменном accessVersion
-            по aggregateVersion. Привязка organizationId сама по себе не даёт доступ.
-          : null
+          description: true только при подтверждённом ACTIVE, null при UNKNOWN. Не является источником авторизации.
         clientGrantId:
           type:
           - string
@@ -639,6 +724,58 @@ components:
               type: string
             registrationKey:
               type: string
+    AdminCandidateSelection:
+      type: object
+      additionalProperties: false
+      required: [counterpartyId, contactPersonId, cardVersion]
+      properties:
+        counterpartyId: {type: string, format: uuid}
+        contactPersonId: {type: [string, 'null'], format: uuid}
+        cardVersion: {type: integer, format: int64, minimum: 1}
+    CounterpartyLinkEvidence:
+      type: object
+      additionalProperties: false
+      required: [counterpartyId, ownerOrganizationId, organizationId, cardVersion, linkConfirmed]
+      properties:
+        counterpartyId: {type: string, format: uuid}
+        ownerOrganizationId: {type: string, format: uuid}
+        organizationId: {type: string, format: uuid}
+        cardVersion: {type: integer, format: int64, minimum: 1}
+        linkConfirmed: {type: boolean}
+    AdminCandidateEvidence:
+      type: object
+      additionalProperties: false
+      required: [counterpartyId, contactPersonId, fullName, email, cardVersion]
+      properties:
+        counterpartyId: {type: string, format: uuid}
+        contactPersonId: {type: string, format: uuid}
+        fullName: {type: string, minLength: 1}
+        positionTitle: {type: [string, 'null']}
+        email: {type: string, format: email}
+        cardVersion: {type: integer, format: int64, minimum: 1}
+    ProtectedOperationOutcomeQuery:
+      type: object
+      additionalProperties: false
+      required: [grantId, accessVersion, callerServiceId, resourceScope, recoveryGeneration]
+      properties:
+        grantId: {type: string, format: uuid}
+        accessVersion: {type: integer, format: int64, minimum: 1}
+        callerServiceId: {type: string, minLength: 1}
+        resourceScope: {type: string, minLength: 1}
+        recoveryGeneration: {type: integer, format: int64, minimum: 1}
+    ProtectedOperationOutcome:
+      type: object
+      additionalProperties: false
+      required: [operationId, grantId, accessVersion, callerServiceId, resourceScope, recoveryGeneration, outcome, evidenceId]
+      properties:
+        operationId: {type: string, format: uuid}
+        grantId: {type: string, format: uuid}
+        accessVersion: {type: integer, format: int64, minimum: 1}
+        callerServiceId: {type: string, minLength: 1}
+        resourceScope: {type: string, minLength: 1}
+        recoveryGeneration: {type: integer, format: int64, minimum: 1}
+        outcome: {type: string, enum: [CONFIRMED_COMPLETED, CONFIRMED_CANCELLED, UNKNOWN]}
+        evidenceId: {type: [string, 'null'], format: uuid}
     ApiError:
       type: object
       required:
@@ -684,6 +821,12 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ApiError'
+    PreconditionFailed:
+      description: Устаревший If-Match
+      content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}
+    PreconditionRequired:
+      description: Требуется If-Match
+      content: {application/json: {schema: {$ref: '#/components/schemas/ApiError'}}}
     Unavailable:
       description: Обязательная зависимость недоступна; операция не считается успешно
         завершённой.
