@@ -79,7 +79,6 @@
 ## Связанные материалы
 
 - [Этапы развития проекта](../../docs/02-task-statement/02.03-development-stages.md)
-- [Контрольный итог на дату фиксации](https://github.com/RomanVBoytsun/B2BPlatform/blob/0b03ed5a64d99df52b88e7574c58a7032e222144/project-management/07-chat-handover/README.md)
 - [ADR-051. Глобальный реестр содержит только организации — участники платформы](ADR-051-registry-platform-participants-only.md)
 - [ADR-052. Одна глобальная запись на организацию — участника платформы](ADR-052-single-organization-identity.md)
 - [ADR-054–ADR-073. Согласованные решения по составу прототипа](README.md)
