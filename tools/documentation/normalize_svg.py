@@ -2,8 +2,9 @@
 """Convert legacy Mermaid HTML-label SVG to portable native SVG.
 
 Preserves all geometry/transforms and all label words. The byte-exact legacy
-SVG remains in images/originals. This is a presentation conversion, not a
-Mermaid layout engine. The recorded pair must be re-reviewed if its MMD changes.
+SVG is identified by its immutable Git blob in diagram-pairs.json, not a
+working-tree backup. This is a presentation conversion, not a Mermaid layout
+engine. The recorded pair must be re-reviewed if its MMD changes.
 """
 from pathlib import Path
 from xml.etree import ElementTree as ET

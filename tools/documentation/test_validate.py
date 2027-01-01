@@ -26,7 +26,7 @@ class StructuralValidationTests(unittest.TestCase):
         self.write(self.card, self.original)
         self.write("project-management/README.md", "# Управление проектом\n\n[← На главную](../README.md)\n")
         self.workflow = ".github/workflows/documentation-validation.yml"
-        self.write(self.workflow, 'on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\njobs:\n  validate:\n    steps:\n      - run: python tools/documentation/run_checks.py offline\n  technical-sql-regressions:\n    steps:\n      - run: python tools/documentation/run_checks.py sql\n')
+        self.write(self.workflow, 'on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\njobs:\n  validate:\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - run: python tools/documentation/run_checks.py offline\n  technical-sql-regressions:\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          fetch-depth: 0\n      - run: python tools/documentation/run_checks.py sql\n')
         self.write("docs/01-model/images/diagram.mmd", "flowchart LR\nA --> B\n")
         self.write("docs/01-model/images/diagram.svg", "<svg/>\n")
 

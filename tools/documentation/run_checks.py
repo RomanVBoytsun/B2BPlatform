@@ -111,23 +111,54 @@ def validate_graphics(root=ROOT):
             for name, key in ((source, "source_sha256"), (render, "render_sha256")):
                 if hashlib.sha256((root / name).read_bytes()).hexdigest() != pair[key]:
                     errors.append(f"Graphic pair hash mismatch: {name}")
-            if ET.parse(root / render).find(f".//{{{SVG}}}foreignObject") is not None:
+            svg_tree = ET.parse(root / render)
+            if svg_tree.find(f".//{{{SVG}}}foreignObject") is not None:
                 errors.append(f"Nonportable HTML label in active SVG: {render}")
+            legacy_fields = {"legacy_blob", "legacy_sha256", "portable_labels"}
+            converted = any("portable-svg-label" in n.get("class", "").split()
+                            for n in svg_tree.getroot().iter())
+            if converted and not legacy_fields <= pair.keys():
+                errors.append(f"Converted SVG requires historical Git provenance: {render}")
             if "legacy_render" in pair:
-                legacy = norm(root, pair["legacy_render"])
-                raw = (root / legacy).read_bytes()
-                if "originals" not in Path(legacy).parts or hashlib.sha256(raw).hexdigest() != pair["legacy_sha256"]:
-                    errors.append(f"Historical SVG changed: {legacy}")
+                errors.append(f"Working-tree SVG backup registration is forbidden: {render}")
+            if legacy_fields.intersection(pair):
+                if not legacy_fields <= pair.keys():
+                    errors.append(f"Incomplete historical Git SVG provenance: {render}")
+                    continue
+                blob = pair["legacy_blob"]
+                if not isinstance(blob, str) or not re.fullmatch(r"[0-9a-f]{40}", blob):
+                    errors.append(f"Invalid historical Git SVG blob: {render}")
+                    continue
+                try:
+                    raw = subprocess.check_output(
+                        ["git", "-C", str(root), "cat-file", "blob", blob],
+                        stderr=subprocess.PIPE)
+                except (OSError, subprocess.CalledProcessError):
+                    errors.append(f"Historical Git SVG blob unavailable (full Git history required): {blob} -> {render}")
+                    continue
+                if hashlib.sha256(raw).hexdigest() != pair["legacy_sha256"]:
+                    errors.append(f"Historical Git SVG checksum mismatch: {blob} -> {render}")
+                    continue
                 regenerated, count = convert(raw)
                 if regenerated != (root / render).read_bytes() or count != pair["portable_labels"]:
-                    errors.append(f"Portable rendering is not reproducible from archived SVG: {render}")
+                    errors.append(f"Portable rendering is not reproducible from historical Git SVG: {render}")
         if seen != actual:
             for name in sorted(seen ^ actual):
                 errors.append(f"Missing/unregistered diagram pair: {name}")
+        historical = set()
         for item in load_json(root / "tools/documentation/historical-diagrams.json"):
             name = norm(root, item["path"])
-            if "originals" not in Path(name).parts or hashlib.sha256((root / name).read_bytes()).hexdigest() != item["sha256"]:
-                errors.append(f"Historical source missing or changed: {name}")
+            if name in historical:
+                errors.append(f"Duplicate historical material registration: {name}")
+            historical.add(name)
+            if ("originals" not in Path(name).parts
+                    or Path(name).name.endswith("-html-labels-original.svg")
+                    or hashlib.sha256((root / name).read_bytes()).hexdigest() != item["sha256"]):
+                errors.append(f"Historical material invalid or changed: {name}")
+        actual_historical = {p.relative_to(root).as_posix() for p in (root / "docs").rglob("*")
+                             if p.is_file() and "originals" in p.parts}
+        for name in sorted(actual_historical - historical):
+            errors.append(f"Unregistered historical material or redundant SVG backup: {name}")
         usages = {}
         ext = {".mmd", ".puml", ".drawio", ".svg", ".png", ".jpg", ".jpeg", ".webp"}
         for doc in (root / "docs").rglob("*.md"):
@@ -250,6 +281,9 @@ def validate_workflow(root):
             j = jobs[job]
             if j.get("if") or j.get("continue-on-error", "false") != "false":
                 errors.append(f"Mandatory job can be bypassed: {job}")
+            checkouts = [x for x in j["steps"] if x.get("uses", "").startswith("actions/checkout@")]
+            if len(checkouts) != 1 or checkouts[0].get("with", {}).get("fetch-depth") != "0":
+                errors.append(f"Full Git history checkout required: {job}")
             runs = [x for x in j["steps"] if x.get("run") == f"python tools/documentation/run_checks.py {phase}"]
             if len(runs) != 1 or any(x.get("if") or x.get("continue-on-error", "false") != "false" for x in runs):
                 errors.append(f"Mandatory CI runner missing or bypassable: {job}")

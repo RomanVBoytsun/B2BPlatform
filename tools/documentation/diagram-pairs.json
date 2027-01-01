@@ -3,10 +3,10 @@
     "source": "docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.07-tenant-management/images/tenant-lifecycle-flowchart-01.mmd",
     "source_sha256": "3e5247a234fd12d2887d7863e5f8367fa78aa35f7a00a7baac5370deb3bf019c",
     "render": "docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.07-tenant-management/images/tenant-lifecycle-flowchart-01.svg",
-    "legacy_render": "docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.07-tenant-management/images/originals/tenant-lifecycle-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "db0df3e96cd7c08bee028b3c09a71124f3307750ec28e15d169ed7f40924bfad",
     "portable_labels": 9,
-    "render_sha256": "52eebcd11a2e0fd79d06d6ba981ec62cae683ef313b6b7b1c03fd03a66e0547d"
+    "render_sha256": "52eebcd11a2e0fd79d06d6ba981ec62cae683ef313b6b7b1c03fd03a66e0547d",
+    "legacy_blob": "aa51fb172003ddad8f064bb367e04d9f67fb0302"
   },
   {
     "source": "docs/02-task-statement/02.04-functionality/02.04.09-specialized-activities/02.04.09.01-transportation-organization/images/prototype-transportation-contracts.mmd",
@@ -456,28 +456,28 @@
     "source": "docs/04-architecture/images/architecture-evolution-flowchart-01.mmd",
     "source_sha256": "cb749e207d040ace212d2eb6bdb628c29ded746de0ed7b720965a2c1f9380ae9",
     "render": "docs/04-architecture/images/architecture-evolution-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/architecture-evolution-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "d3dd91c096e942abbbebfda6d1cf74499b4e6ecf5a55902b8b0d7959ac382177",
     "portable_labels": 7,
-    "render_sha256": "6468fd4fa57cc400554a2f6c9b6d0eaafab529ebc5a39ae22c8079ea3dcc593b"
+    "render_sha256": "6468fd4fa57cc400554a2f6c9b6d0eaafab529ebc5a39ae22c8079ea3dcc593b",
+    "legacy_blob": "5993f2ced66170d6d232cbe1e57635044ee77192"
   },
   {
     "source": "docs/04-architecture/images/architecture-verification-flowchart-01.mmd",
     "source_sha256": "80db9680056a3b258b6ec8e108ba951a8be61193efa402978361fc445a6f77bb",
     "render": "docs/04-architecture/images/architecture-verification-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/architecture-verification-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "22649b921f5a1c3ab70be47b5cf31cdb35411853ff33760bc161d79490d68d43",
     "portable_labels": 5,
-    "render_sha256": "8840b3e3668cfe8dd6206c24252695f842b481288f654048df96a8db9c43aa40"
+    "render_sha256": "8840b3e3668cfe8dd6206c24252695f842b481288f654048df96a8db9c43aa40",
+    "legacy_blob": "d91c4e29d249428764017bdf62f934c0ac716a99"
   },
   {
     "source": "docs/04-architecture/images/architecture-verification-flowchart-02.mmd",
     "source_sha256": "09becbc69fbfd9ae4397e4fbd2c8cd33417aff55c7cedb059b66aa091326ff4e",
     "render": "docs/04-architecture/images/architecture-verification-flowchart-02.svg",
-    "legacy_render": "docs/04-architecture/images/originals/architecture-verification-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "fac0722899a9c08e8a4ffa8f1ab5651924ac09dc80d0634b8cd4e9a4dad441a6",
     "portable_labels": 6,
-    "render_sha256": "c6a87b4fd4dcd898b08445050f7a0d06e0e6af04a64d88f657d5b2e03ddf0c63"
+    "render_sha256": "c6a87b4fd4dcd898b08445050f7a0d06e0e6af04a64d88f657d5b2e03ddf0c63",
+    "legacy_blob": "15b7c9a079e3f41194c51f3ebf6dc1064c4117de"
   },
   {
     "source": "docs/04-architecture/images/business-process-architecture-sequence-01.mmd",
@@ -543,19 +543,19 @@
     "source": "docs/04-architecture/images/logical-architecture-flowchart-01.mmd",
     "source_sha256": "5b9fee6420d0bcc7a255bb55229fffd91b970b2b3b49e146b9d16962772989fd",
     "render": "docs/04-architecture/images/logical-architecture-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/logical-architecture-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "9a031a594a06ce0be3f24b2c79abccfead5bbd7ca8a482ddcd7a441e98a91666",
     "portable_labels": 5,
-    "render_sha256": "99ee2df960820b690a7f55f4c97973504bf2a103226df17c91c2a23dce5f91f0"
+    "render_sha256": "99ee2df960820b690a7f55f4c97973504bf2a103226df17c91c2a23dce5f91f0",
+    "legacy_blob": "55b50404fa2cfd622239b8aed86d144bd79a8064"
   },
   {
     "source": "docs/04-architecture/images/logical-architecture-flowchart-02.mmd",
     "source_sha256": "59f2a839253ddbe1ffc8a52910bc184a65015119f245aa37cd8debc9340640b6",
     "render": "docs/04-architecture/images/logical-architecture-flowchart-02.svg",
-    "legacy_render": "docs/04-architecture/images/originals/logical-architecture-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "c576c05dee8f8eec73d5daf672fbe530de0d217d3fb08bd37fd4fcfe792fcc76",
     "portable_labels": 11,
-    "render_sha256": "483c9b4716655c14ad531482bb7d9bd71cf037539e4543b3297d25b177e08858"
+    "render_sha256": "483c9b4716655c14ad531482bb7d9bd71cf037539e4543b3297d25b177e08858",
+    "legacy_blob": "1cd0c14ef08fb631729b58d160a477fa39d0d4c6"
   },
   {
     "source": "docs/04-architecture/images/logical-architecture-sequence-03.mmd",
@@ -567,28 +567,28 @@
     "source": "docs/04-architecture/images/multitenancy-architecture-flowchart-01.mmd",
     "source_sha256": "d02175939b37292c0608b6f57d85636dde3d70e1a99bbd81d4a676a79c6be344",
     "render": "docs/04-architecture/images/multitenancy-architecture-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/multitenancy-architecture-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "91501b8515e62af5d9df18d0721c9d2e7e2d17b8e4818f2c1b0599691633e5db",
     "portable_labels": 7,
-    "render_sha256": "b48c8155a49e0a4dc18cfa6742ac0678cf08c9436d53635dae303468b0d43335"
+    "render_sha256": "b48c8155a49e0a4dc18cfa6742ac0678cf08c9436d53635dae303468b0d43335",
+    "legacy_blob": "c7b4fd384d713015cc742cd6a20f7b03338ec327"
   },
   {
     "source": "docs/04-architecture/images/multitenancy-architecture-flowchart-02.mmd",
     "source_sha256": "ccbf71b9d31018cb85c339b8c38b2e2fb7baa36480b30c14c7f83526c2bc70cf",
     "render": "docs/04-architecture/images/multitenancy-architecture-flowchart-02.svg",
-    "legacy_render": "docs/04-architecture/images/originals/multitenancy-architecture-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "7bc9cdb9475748e68ffb50996babf13f8509b7b1b6be849e7b46e6b641199f60",
     "portable_labels": 7,
-    "render_sha256": "e9db829966d1e042fbd09279510514ffa8a0e31a35c0a42a8cce0955fcba52f9"
+    "render_sha256": "e9db829966d1e042fbd09279510514ffa8a0e31a35c0a42a8cce0955fcba52f9",
+    "legacy_blob": "eaa89ec59587295630e7de2808822d0efa1a4fdc"
   },
   {
     "source": "docs/04-architecture/images/multitenancy-architecture-flowchart-04.mmd",
     "source_sha256": "37f64834c9b95bcec98bc27b563d7af71061b2bca3a775f9c031d52325835ff4",
     "render": "docs/04-architecture/images/multitenancy-architecture-flowchart-04.svg",
-    "legacy_render": "docs/04-architecture/images/originals/multitenancy-architecture-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "e0d777ceee156cf36feb35ff0a548c7b811630026dd55850a37e530cd0d93185",
     "portable_labels": 10,
-    "render_sha256": "0973e6c124e65b94c91c2a1e8ae53af543d4431ac40a44ee71fe3082618ff03a"
+    "render_sha256": "0973e6c124e65b94c91c2a1e8ae53af543d4431ac40a44ee71fe3082618ff03a",
+    "legacy_blob": "e94313514039f368afa4c2ac282fc0a2539f123a"
   },
   {
     "source": "docs/04-architecture/images/multitenancy-architecture-sequence-05.mmd",
@@ -606,28 +606,28 @@
     "source": "docs/04-architecture/images/multitenancy-architecture-state-03.mmd",
     "source_sha256": "a4d19add64975fcd1ff1c24ed8e0f10eac4f3b742fd37a0ff8971e0fc14fce25",
     "render": "docs/04-architecture/images/multitenancy-architecture-state-03.svg",
-    "legacy_render": "docs/04-architecture/images/originals/multitenancy-architecture-state-03-html-labels-original.svg",
     "legacy_sha256": "729ffd3ca5059c73c9ceae72efc4c6b1caf65f9462914908e85bfd86d1b36bfa",
     "portable_labels": 5,
-    "render_sha256": "7f63f8469b47099604fab78d9efc83b0b545aba60601f888c1212d98514158f3"
+    "render_sha256": "7f63f8469b47099604fab78d9efc83b0b545aba60601f888c1212d98514158f3",
+    "legacy_blob": "20883796bc01289819660555a5b51a68f652425e"
   },
   {
     "source": "docs/04-architecture/images/operational-architecture-flowchart-01.mmd",
     "source_sha256": "872f3f7626fc548b49f51a47971903d78640aa990d053442e535f8a268f6de6f",
     "render": "docs/04-architecture/images/operational-architecture-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/operational-architecture-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "cd6c0ac15737d4eb0b57efcfbb19f3bf4ae760ebe8562d9d8b082b0a7720efc5",
     "portable_labels": 5,
-    "render_sha256": "f393c29de84ac55734595b25ad5a6137be896264aaab6a8562d677e8689f71b0"
+    "render_sha256": "f393c29de84ac55734595b25ad5a6137be896264aaab6a8562d677e8689f71b0",
+    "legacy_blob": "8de3956931c4d47f2fac6b91156ce80404ddb80a"
   },
   {
     "source": "docs/04-architecture/images/performance-scalability-flowchart-01.mmd",
     "source_sha256": "4009f5e2b54d82856afa9c2f4ac0cd95db05a3350b2c683c49c4cc006bf44648",
     "render": "docs/04-architecture/images/performance-scalability-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/performance-scalability-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "3da993263643f35fd16743ad54f360ba2bcca08841b8f10855525fa19a9fff17",
     "portable_labels": 6,
-    "render_sha256": "e3c72b4e2e737f55877896c5531441933dd2979d23f8822805a48c97d7cf3ff5"
+    "render_sha256": "e3c72b4e2e737f55877896c5531441933dd2979d23f8822805a48c97d7cf3ff5",
+    "legacy_blob": "a6322616d7ac41bde82cb0cdec0be05aa98354ee"
   },
   {
     "source": "docs/04-architecture/images/reliability-recovery-sequence-01.mmd",
@@ -645,10 +645,10 @@
     "source": "docs/04-architecture/images/security-architecture-flowchart-04.mmd",
     "source_sha256": "8097a99b33a540ed59b7d6d78e5901d21d076453284ef84273d0f0d0f9ababac",
     "render": "docs/04-architecture/images/security-architecture-flowchart-04.svg",
-    "legacy_render": "docs/04-architecture/images/originals/security-architecture-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "018579d9eae6510d2dceba0032266b2489d902200303e2768e3cc2f2efa7062c",
     "portable_labels": 11,
-    "render_sha256": "604f4656b06c6508fa640ad216af644115ef147cc7bc62c4ba2e2be0cc89e704"
+    "render_sha256": "604f4656b06c6508fa640ad216af644115ef147cc7bc62c4ba2e2be0cc89e704",
+    "legacy_blob": "9ba003ba5f3c783712d723547b4bd4354b08a33f"
   },
   {
     "source": "docs/04-architecture/images/security-architecture-sequence-01.mmd",
@@ -714,28 +714,28 @@
     "source": "docs/04-architecture/images/strategic-ddd-flowchart-01.mmd",
     "source_sha256": "d6b6f96c1f00bdd5a0baa637e7af6bfaa7c2225ae1385fd989aa519f907f8711",
     "render": "docs/04-architecture/images/strategic-ddd-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/strategic-ddd-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "663175f0c1885a1dd8dd636c43da148db910dea87b43cb3c8f08818454908f2a",
     "portable_labels": 12,
-    "render_sha256": "6f8e1cb7fe9704bc63634522b3336a8362e1b2f6f3134997f7630b1dd11350b4"
+    "render_sha256": "6f8e1cb7fe9704bc63634522b3336a8362e1b2f6f3134997f7630b1dd11350b4",
+    "legacy_blob": "00f86432a31fb197da51f72af97bceeadc8487b6"
   },
   {
     "source": "docs/04-architecture/images/tactical-ddd-flowchart-01.mmd",
     "source_sha256": "2f6561f5fc382d631d00b830e69cf023afe7c238b9606404b43852a8dad2f0fe",
     "render": "docs/04-architecture/images/tactical-ddd-flowchart-01.svg",
-    "legacy_render": "docs/04-architecture/images/originals/tactical-ddd-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "2622e76ef4823efaf6f10dd3dd4b87a1bb502be705204b379548c5996eec3880",
     "portable_labels": 12,
-    "render_sha256": "4fd9fbd600688f9ef9bdba0cbbb8c00f6e8b7b3df71e5476b14b8238fde47209"
+    "render_sha256": "4fd9fbd600688f9ef9bdba0cbbb8c00f6e8b7b3df71e5476b14b8238fde47209",
+    "legacy_blob": "e85a33e8595ba902a5c3bfc6cb9e66a795b27065"
   },
   {
     "source": "docs/04-architecture/images/tactical-ddd-flowchart-02.mmd",
     "source_sha256": "43b60dcf4cc93b49cb39d390019ade55cd7253196d8328ac42476ebdf31940bb",
     "render": "docs/04-architecture/images/tactical-ddd-flowchart-02.svg",
-    "legacy_render": "docs/04-architecture/images/originals/tactical-ddd-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "02c6e083f098a2e5953f43c34c3d30059d6dbd5a381b6cc5d373ad67e6901471",
     "portable_labels": 8,
-    "render_sha256": "a55b98af0d2aa1990e140f09687bc941471f029a04b8df2a5a4958b133e7c275"
+    "render_sha256": "a55b98af0d2aa1990e140f09687bc941471f029a04b8df2a5a4958b133e7c275",
+    "legacy_blob": "28ee342b95f96ed60542aed7e9d1698a5e3552d9"
   },
   {
     "source": "docs/05-technology-stack/05.13-verification/images/verification-sequence-01.mmd",
@@ -771,10 +771,10 @@
     "source": "docs/06-deployment-model/images/backup-and-recovery-flowchart-02.mmd",
     "source_sha256": "42d403428bac4a319b66eea2c87d950d95f4d79dc5a8fdcf33cf387df93cdef9",
     "render": "docs/06-deployment-model/images/backup-and-recovery-flowchart-02.svg",
-    "legacy_render": "docs/06-deployment-model/images/originals/backup-and-recovery-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "4500125da50d7aa7155c4add3f5d3b2dcbb46021a25f2a7f98852b4629e328dd",
     "portable_labels": 21,
-    "render_sha256": "dc449ae23cc71a84ddb39fc33ce6abb1e76c47d3611960eb0652b86cbbfdbfa7"
+    "render_sha256": "dc449ae23cc71a84ddb39fc33ce6abb1e76c47d3611960eb0652b86cbbfdbfa7",
+    "legacy_blob": "52b31f9d4d140ca55036adc5b0257f007ba1aa00"
   },
   {
     "source": "docs/06-deployment-model/images/backup-and-recovery-sequence-01.mmd",
@@ -792,55 +792,55 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-01.mmd",
     "source_sha256": "61033b434045de08677a505b32a529cfb3f3ba5e79f03da74bdc138ac5fc0f0e",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "247dafe9057445c6d637925b078ea9fddbbb4a724c592a7f1fd8ce0ad1ae7c64",
     "portable_labels": 5,
-    "render_sha256": "0115f20f22b7ec20760cc26ee116c480f9f5bc879b3ced29c54cdb62573f2242"
+    "render_sha256": "0115f20f22b7ec20760cc26ee116c480f9f5bc879b3ced29c54cdb62573f2242",
+    "legacy_blob": "8e044d0fa6291cd007c42f605e9e40795970a80f"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-02.mmd",
     "source_sha256": "f3916a6a5629643792f670a38cfdecd520247fc8e8bc5886442f0a7d29966944",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "bf463b1db3087bd83e8eab66991386ec744e677561795612d404aa6b5b848bf4",
     "portable_labels": 4,
-    "render_sha256": "d4b5624502581e1683619f12ab137111f854e955da60de7537a7593c90f2860f"
+    "render_sha256": "d4b5624502581e1683619f12ab137111f854e955da60de7537a7593c90f2860f",
+    "legacy_blob": "0083b0f2e0eb05431b258e3651cedd5aee50f8ef"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-06.mmd",
     "source_sha256": "311343ea68a18af771abd6fb27dd51647b5cc8ef1ffc8519636684fc734d85d6",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-flowchart-06-html-labels-original.svg",
     "legacy_sha256": "e652ed58eedfd6a955058dca98e4b6d01cd90d8e60b5e743e13ab91bf0ae86ac",
     "portable_labels": 5,
-    "render_sha256": "432f99146a9b1b1ed29976db5b13f6c8b10975fd2710d093de4ac76319ac38b9"
+    "render_sha256": "432f99146a9b1b1ed29976db5b13f6c8b10975fd2710d093de4ac76319ac38b9",
+    "legacy_blob": "9930b779300b1e6056c54a9f1df0a22011e0d17b"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-10.mmd",
     "source_sha256": "1ae300f5858f0e2d7f916746b8f42a80210af87a540f24fc3b8bb5d1301ef138",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-flowchart-10-html-labels-original.svg",
     "legacy_sha256": "107a2174595ea0b156f04300a1e40895f7d3ea4e0254b0db0ba3109408354378",
     "portable_labels": 5,
-    "render_sha256": "ef5a099d046395ce5e285a32a42f7d53d704fe8f29a14be9ee757d9acdac2fde"
+    "render_sha256": "ef5a099d046395ce5e285a32a42f7d53d704fe8f29a14be9ee757d9acdac2fde",
+    "legacy_blob": "229a3a1e85f2fc893e8e5b978ae920a091a847b4"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-14.mmd",
     "source_sha256": "a6d12737ca26f503315650793c573c565c3f3eb3ba15c7d50a5071e6f3666213",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-14.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-flowchart-14-html-labels-original.svg",
     "legacy_sha256": "21a68ae1fba5f8eb9731f329ebfa5dbd2062d289b7f1bd76fc8d3610e4107672",
     "portable_labels": 4,
-    "render_sha256": "6be2078ae410ddbb90570a923db72cad32ca09101a14ba023a30ae53d93c25b1"
+    "render_sha256": "6be2078ae410ddbb90570a923db72cad32ca09101a14ba023a30ae53d93c25b1",
+    "legacy_blob": "a2f8de86583caa349a952d6b0b1df11393aa3ece"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-18.mmd",
     "source_sha256": "21796943a25ae7c0bee7084fb997be21230bb0f35eadd736518a1fe8699eb7af",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-flowchart-18.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-flowchart-18-html-labels-original.svg",
     "legacy_sha256": "4f6d2c0a0e0b9ecb2471b9e2b31651d195ef01dc2eabab9f1fa1d8c1a844909f",
     "portable_labels": 3,
-    "render_sha256": "dbe13c9da4e75e6cd79de0e2afb54f7a1a5e2e3f212cba41e654bb07d2c35c92"
+    "render_sha256": "dbe13c9da4e75e6cd79de0e2afb54f7a1a5e2e3f212cba41e654bb07d2c35c92",
+    "legacy_blob": "e941f758b435abcff147c0b141c58896dabe472b"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-sequence-03.mmd",
@@ -900,100 +900,100 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-state-15.mmd",
     "source_sha256": "6a95fe3496f473b045bba8ccb30903e4378cac3baff723247d261176fc82a52e",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-state-15.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-state-15-html-labels-original.svg",
     "legacy_sha256": "820eef856441df268ddf584b82e9c0b20a3037b16cc3629a72ffbdcc9d356dab",
     "portable_labels": 9,
-    "render_sha256": "9d97712e852a178332c842857d964f45456039744dee4ee80d889949f45b4b5b"
+    "render_sha256": "9d97712e852a178332c842857d964f45456039744dee4ee80d889949f45b4b5b",
+    "legacy_blob": "6584951eea9577caa497482c29b05d4eaac3eb7d"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-state-16.mmd",
     "source_sha256": "7349f61e5de8f9b7b7385871059edccab615068af7028ab72d4a5a4ac30df0a0",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-state-16.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-state-16-html-labels-original.svg",
     "legacy_sha256": "f799168b942d4150c7cc42031988ad7e2d9955d18d29ec31fc4e441a59957563",
     "portable_labels": 6,
-    "render_sha256": "8c087e07f6bdd614a3fc4628eeb1fb98450e735e647413542aa742cc8c4d7aa3"
+    "render_sha256": "8c087e07f6bdd614a3fc4628eeb1fb98450e735e647413542aa742cc8c4d7aa3",
+    "legacy_blob": "f4dc9abb6242bfe6912d3118fab1ab4dd1efe6d1"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-state-17.mmd",
     "source_sha256": "9bc19ea8f1665857d47bdcaf3704ca9e791c6a9b031c943b963a3b64776c4edc",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/access-management-service-state-17.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/access-management-service-state-17-html-labels-original.svg",
     "legacy_sha256": "b1ab04e8d3bc75993db473df550860bff41ac336db46f10e647ffda2aaeb5f79",
     "portable_labels": 6,
-    "render_sha256": "98d65cce9d9ff31cae7a261ab8111290b6fbe8aac772b819cbdb0b6f873baa06"
+    "render_sha256": "98d65cce9d9ff31cae7a261ab8111290b6fbe8aac772b819cbdb0b6f873baa06",
+    "legacy_blob": "8426b11c7853233a4f5e7094661f4f0f8a920b46"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-01.mmd",
     "source_sha256": "fa2f89fedcde91a385fdae808f6d5a2990c6b2df0a8538bfafa601d27aea96d2",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "03bcfd393aa0ea25ce72bb9bcca900a46906331bdcc447f82ba8b5fd6775286f",
     "portable_labels": 5,
-    "render_sha256": "f52bca389547107267887189b7a1427b4c312aaf53d5bd1f9b855a12782f5b6f"
+    "render_sha256": "f52bca389547107267887189b7a1427b4c312aaf53d5bd1f9b855a12782f5b6f",
+    "legacy_blob": "c73ad768ac2fe579e847fabc34a3d03eb7a2c809"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-02.mmd",
     "source_sha256": "0d7ce7fdca53b2b4f815b53e63073a471066a9e4ebb4d6c57f774fb84d4cc378",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "a9fe744b27e1c03f0c3e70258bb031c454e758b86066e260c86b772702cd6c33",
     "portable_labels": 11,
-    "render_sha256": "6498530ca5c9b5247e5cb169bc95fb9edc31e2311247bb7a1e3ce0673ddd340a"
+    "render_sha256": "6498530ca5c9b5247e5cb169bc95fb9edc31e2311247bb7a1e3ce0673ddd340a",
+    "legacy_blob": "80174d569382942e725225a7840ae48e6e0bac2a"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-03.mmd",
     "source_sha256": "4b5fad2567b1c67ceda2b8b72a34945acd1e727c4ee4889423167eac5934ee39",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-03-html-labels-original.svg",
     "legacy_sha256": "d0927d7653bd8744c11ca1aab62a76dd01ccddf567b1bdc34efc22ceab555359",
     "portable_labels": 4,
-    "render_sha256": "0543ef4af8927af792fcff8952d87d9f84d7b5b5a9e795359597519380d5f34a"
+    "render_sha256": "0543ef4af8927af792fcff8952d87d9f84d7b5b5a9e795359597519380d5f34a",
+    "legacy_blob": "2e6ae0f664d60b18d9f977478f6a86226a1f35af"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-04.mmd",
     "source_sha256": "7caecee05a8e5667f821b4f4276284a17da5ede468fa1f5dd0e6735ef524f069",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "6346bc0fb13c06828618b43d5260766af70a1b2c113fe5f0e4b9e89ff1393e85",
     "portable_labels": 6,
-    "render_sha256": "d19833cef6c10b3b20885084ddaaae65d1e11292742da741d77af8c2ec89b7f5"
+    "render_sha256": "d19833cef6c10b3b20885084ddaaae65d1e11292742da741d77af8c2ec89b7f5",
+    "legacy_blob": "50db0b1e2d380ec781ffc32abd88996c14e374b1"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-06.mmd",
     "source_sha256": "7c22c9968ac224ffc165f1d1cf4058a05751020350bc72e085792aabc20c521f",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-06-html-labels-original.svg",
     "legacy_sha256": "b55d5c58feb6d063643eb0b095639e010121e27770c506756c87fb6d3a3164d0",
     "portable_labels": 4,
-    "render_sha256": "87c8fd51b127329680241a6061caefe2496390c3290804ecd067605fcc3a6838"
+    "render_sha256": "87c8fd51b127329680241a6061caefe2496390c3290804ecd067605fcc3a6838",
+    "legacy_blob": "444f360bbef35598fd60a30c34be027d9c56a356"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-14.mmd",
     "source_sha256": "1e7ae29af5289d62cc20b8a3b918c4472d2a27ae93f45ad6d9b13e3fca57c9ca",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-14.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-14-html-labels-original.svg",
     "legacy_sha256": "03b17a6d7b19eed3593347b8d8358d07766808790487f1eefca4bbe9bce1e531",
     "portable_labels": 5,
-    "render_sha256": "2094d7f6d430b0b722251c25c22840bb89dd934ce17fe834557dc2fdea664a9a"
+    "render_sha256": "2094d7f6d430b0b722251c25c22840bb89dd934ce17fe834557dc2fdea664a9a",
+    "legacy_blob": "a4554b122d2c1500cd1eedff1d4d989adeaa2ec0"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-15.mmd",
     "source_sha256": "d650cb86207992bdecb2599fed19d0bf49d8398821c01eb967ed13daac529f1a",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-15.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-15-html-labels-original.svg",
     "legacy_sha256": "ad9a383ee6cc98c3d9be56ff9b8ac687299a446bc5b2eb6ddc6367e4d4d80615",
     "portable_labels": 12,
-    "render_sha256": "66b1471e545c3de4df6f646c58fb751acbcb375614427a2180ab07d615e99df2"
+    "render_sha256": "66b1471e545c3de4df6f646c58fb751acbcb375614427a2180ab07d615e99df2",
+    "legacy_blob": "b7d128f182ccdfa9ec6ededafe170fbeb0800ad8"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-16.mmd",
     "source_sha256": "6bf6c892340cd9f1959a1f7cc71445805584bb088098f05e78a1d8c06832f829",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-flowchart-16.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-flowchart-16-html-labels-original.svg",
     "legacy_sha256": "6ecd2399efa4af876aab497f60729a28895c213cc99caf977c5d4e66fe22a9c1",
     "portable_labels": 13,
-    "render_sha256": "d80834dd8b54058e0fc35ede0601afd030f53d1b7ff9aac8eb0d21d7f123f28f"
+    "render_sha256": "d80834dd8b54058e0fc35ede0601afd030f53d1b7ff9aac8eb0d21d7f123f28f",
+    "legacy_blob": "749acbe16e7496bc241983b19d215b234e6c5bbc"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-sequence-05.mmd",
@@ -1041,19 +1041,19 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-state-13.mmd",
     "source_sha256": "42edb02f528101d3059d78fe0fde28ce92207167cca3faa3bf8cdc67758dffcf",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/communication-service-state-13.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/communication-service-state-13-html-labels-original.svg",
     "legacy_sha256": "f96c499c1e224c7fa32f6042ce602df242c63ec73b22ba773aa47f79357676cb",
     "portable_labels": 4,
-    "render_sha256": "0ba77c5cd4e333ef5c360388196e90faa49d360a6adff8d1dbbbbfb37c738f54"
+    "render_sha256": "0ba77c5cd4e333ef5c360388196e90faa49d360a6adff8d1dbbbbfb37c738f54",
+    "legacy_blob": "5384889ed25b237374b994f0fb4910a6b0af3221"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/contract-service-flowchart-04.mmd",
     "source_sha256": "ca32b0207a840ba962a0994817c2ab73fbe5edee41351c778ba0887ab2f8cf9b",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/contract-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/contract-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "e0d43d7a3f4a0f694fe16beada6bf1209f3c7043ff1a925849ec90dd414024f9",
     "portable_labels": 13,
-    "render_sha256": "dbd32d5100ee26c12828e35653c4c784a92fbd31237353ea6ad62277ee396020"
+    "render_sha256": "dbd32d5100ee26c12828e35653c4c784a92fbd31237353ea6ad62277ee396020",
+    "legacy_blob": "a69234951fe94e202df0d384b762df3ca628f448"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/contract-service-sequence-01.mmd",
@@ -1077,37 +1077,37 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-01.mmd",
     "source_sha256": "9b34189b5506b23a5867e9609aad3f918da2ffd94074515a65c1154834cdee7e",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/counterparty-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "95fae11e857d5e26dc78d5866db4b3b58aa94e948615ca79c1f4b55f24f1949a",
     "portable_labels": 5,
-    "render_sha256": "214c852319365c77899f4a5a1dcae2fb9c5a807c998507e9eebb69575839e59a"
+    "render_sha256": "214c852319365c77899f4a5a1dcae2fb9c5a807c998507e9eebb69575839e59a",
+    "legacy_blob": "18f9cf79c32c306c62258de2a46581278abcc32e"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-05.mmd",
     "source_sha256": "62a055183ed1e7a38d59246638d6fc1327e12069aa137ca5e384652101cc72ea",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/counterparty-service-flowchart-05-html-labels-original.svg",
     "legacy_sha256": "d0a99eef099c2aa657493c23f84a994d238458d4b9053b1fec84cb43f388eb08",
     "portable_labels": 5,
-    "render_sha256": "cdd95633428896352f285d36de8b8fc169924d21e0dff0d1c196d3bebbcd640d"
+    "render_sha256": "cdd95633428896352f285d36de8b8fc169924d21e0dff0d1c196d3bebbcd640d",
+    "legacy_blob": "cf01ad8670d52aef4814d3fb81a0e45176807f1f"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-08.mmd",
     "source_sha256": "f28ff20cfa4f8c59f417edd90e3bfb03567874435cf24c18766a4260776778f9",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-08.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/counterparty-service-flowchart-08-html-labels-original.svg",
     "legacy_sha256": "62f54a07d30b483dfd87476223ee8ee791e961b4d3f1fdea3e5e2339f1cb1723",
     "portable_labels": 5,
-    "render_sha256": "cabe97b814094118b172b3bcf84975d4699b9a2844f46b393582826f2e0b2e7f"
+    "render_sha256": "cabe97b814094118b172b3bcf84975d4699b9a2844f46b393582826f2e0b2e7f",
+    "legacy_blob": "d59f1bc62cc7ce9bd3f19db23e4b752fc5a9d9b7"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-12.mmd",
     "source_sha256": "97e6758c7a83700ac79d738e543b5f8f2d814ffe9f28874fc923a1aa7b8ae92c",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-flowchart-12.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/counterparty-service-flowchart-12-html-labels-original.svg",
     "legacy_sha256": "4e41469211ac46eed39c297588a49e7948cb4c3922b4132ebf4b421617903296",
     "portable_labels": 7,
-    "render_sha256": "bac1bc4b074b64dea91b673e7c2829397e15878625bd10b02e0bbb18780f7dc1"
+    "render_sha256": "bac1bc4b074b64dea91b673e7c2829397e15878625bd10b02e0bbb18780f7dc1",
+    "legacy_blob": "ff96b3a6d3b288cd2ade6b22a7c289a76b694432"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-sequence-02.mmd",
@@ -1155,37 +1155,37 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-state-11.mmd",
     "source_sha256": "fd0471158df1307c5a75f8df5b8c42a7863149f703ff6c22c5e2fa042aa9e274",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/counterparty-service-state-11.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/counterparty-service-state-11-html-labels-original.svg",
     "legacy_sha256": "653346d570322128d1f99eabe8bafd69b82be22cca461140405d048eb045a892",
     "portable_labels": 4,
-    "render_sha256": "73122ac5814b9f6b327e719baae5beb42a69ca2138459043362e95f40191aca7"
+    "render_sha256": "73122ac5814b9f6b327e719baae5beb42a69ca2138459043362e95f40191aca7",
+    "legacy_blob": "bd295526f4d92d7dab109ce6a093a76106d9414d"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-flowchart-01.mmd",
     "source_sha256": "f8dec70740fe2a823b0747a814fc3d03b239feea487606967282a01fb90db3ed",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/document-registry-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "f5404951cb0e3079b777b1bb80bea71e01ca813eb7ad270b0a0ed5cd4f98495c",
     "portable_labels": 8,
-    "render_sha256": "f91a97be286f8727e41e2a599cfe2207d0db7e769edf5c83140c28d98a5de818"
+    "render_sha256": "f91a97be286f8727e41e2a599cfe2207d0db7e769edf5c83140c28d98a5de818",
+    "legacy_blob": "87db692f0cb85fc1d1ddb9dbbcc13fa613b3ce09"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-flowchart-03.mmd",
     "source_sha256": "a97c959066b6b3d79a4130e928217f342c1852e503748cc2201715c3d183108a",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-flowchart-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/document-registry-service-flowchart-03-html-labels-original.svg",
     "legacy_sha256": "11d3caf1c6899a0b045c226c80d793b69f7dbd74e25fb1a7fd5ba20f2362f22b",
     "portable_labels": 7,
-    "render_sha256": "b431da830fc53dae7dafbd4cf799e4483ea70ab4475d7f5453a930412e824fbe"
+    "render_sha256": "b431da830fc53dae7dafbd4cf799e4483ea70ab4475d7f5453a930412e824fbe",
+    "legacy_blob": "ea66c990f2812f0aa76f11d09d4103087138b901"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-flowchart-06.mmd",
     "source_sha256": "99ee341849bf708dc03a810543c21c444570f3f9e83d3578e52d8f0945d0b25f",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-flowchart-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/document-registry-service-flowchart-06-html-labels-original.svg",
     "legacy_sha256": "8e8e048c33c025bd72e05fc761bc985133682f547dc170a7212c2ad9b4d05f68",
     "portable_labels": 8,
-    "render_sha256": "33134b5e9d296468644cb3eb676071647fde9b1015c1f0ff21fced917799d11f"
+    "render_sha256": "33134b5e9d296468644cb3eb676071647fde9b1015c1f0ff21fced917799d11f",
+    "legacy_blob": "2d115cc2004ada9915a8539dffc5354daca16a1c"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/document-registry-service-sequence-02.mmd",
@@ -1209,46 +1209,46 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-01.mmd",
     "source_sha256": "50accce8d95c91f709eef64d558f8b803ac339db9b64714a4d1f9a35685472eb",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "6974fa4c7a89ecfea32653108b21b316f9f96d2c0834cbb0efdd14fa8e09f46c",
     "portable_labels": 5,
-    "render_sha256": "a7a312cf16b236aab5963550697b84b6b62a1308e0049b4eac9c20960cf6e9b9"
+    "render_sha256": "a7a312cf16b236aab5963550697b84b6b62a1308e0049b4eac9c20960cf6e9b9",
+    "legacy_blob": "089c1d83f00b771658dff2eae53f921da9b33e94"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-02.mmd",
     "source_sha256": "54a54a97c800de5b272c1e2a26c21d56ee333aecb565b1fed9f96e740598ca2b",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "76bbfbe33368dfd8836f6a2e7ced13d10a0f2ff39c6d7e29efb027c75c08ab19",
     "portable_labels": 6,
-    "render_sha256": "f6da3c5cdfffda6170a74e5ede171d49271c953946ac07f517583e09f0947eff"
+    "render_sha256": "f6da3c5cdfffda6170a74e5ede171d49271c953946ac07f517583e09f0947eff",
+    "legacy_blob": "be25a7b4ccc0a75fc756acdaee3311b33f43eac6"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-09.mmd",
     "source_sha256": "7dc921cb26ac469313af0c30ef66b46236cc629ea7b8e1ae43d266781b90ca70",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-09.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-flowchart-09-html-labels-original.svg",
     "legacy_sha256": "881b2fec33f519324a48fe09f46ab7818f56ea5801e4450ce2a52ed439076eb2",
     "portable_labels": 13,
-    "render_sha256": "a2af6f29bc34d0fb3a2b20a762875de10d1b6cf3a516b94bc8b736569f109c1b"
+    "render_sha256": "a2af6f29bc34d0fb3a2b20a762875de10d1b6cf3a516b94bc8b736569f109c1b",
+    "legacy_blob": "1d6aa88cf43b9941ce0f653705a672c25b11eba9"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-10.mmd",
     "source_sha256": "3d9481441873c4f1695d62be55343f4a47c8805868b548674aeaf5ac8c43e971",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-flowchart-10-html-labels-original.svg",
     "legacy_sha256": "7c008d29d80cb86481c8caccad1a85c4cf874eddb068912382112b1174ac7dc0",
     "portable_labels": 3,
-    "render_sha256": "30dfc56c90dce8cc313161c4a2e0044ce1af3f271c1442c3afa95accd2455c67"
+    "render_sha256": "30dfc56c90dce8cc313161c4a2e0044ce1af3f271c1442c3afa95accd2455c67",
+    "legacy_blob": "0e81cc49369468cd578338342af3ece7d919e5c5"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-15.mmd",
     "source_sha256": "e688f113044e70a75b078581e2c10dc78f7ae3cbf001f1b19940a0e47a20058e",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-flowchart-15.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-flowchart-15-html-labels-original.svg",
     "legacy_sha256": "a2704a3ee549c20efa2dd5cd73b932ec8fbedeffcb576a6006f2585ef59ac71e",
     "portable_labels": 14,
-    "render_sha256": "1bde48879e53e0565c6b90cda76d3714373793acd22910bed5dabf609c9668eb"
+    "render_sha256": "1bde48879e53e0565c6b90cda76d3714373793acd22910bed5dabf609c9668eb",
+    "legacy_blob": "e99b45930b424a63b0793b45c881a483785eefb3"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-sequence-03.mmd",
@@ -1302,19 +1302,19 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-state-13.mmd",
     "source_sha256": "627a7ac9c26dd242ab846b62c6527168163bb4c34147ca715689263dd4b8951f",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-state-13.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-state-13-html-labels-original.svg",
     "legacy_sha256": "3ee66399161a967a1ef2e9ec87950cb4fb2713ea276aad092620065139251d72",
     "portable_labels": 9,
-    "render_sha256": "df6aa2bcd53c39c5b56862a6b9d122d8d2d8f4a22382cc6c5209f7d3dac8927f"
+    "render_sha256": "df6aa2bcd53c39c5b56862a6b9d122d8d2d8f4a22382cc6c5209f7d3dac8927f",
+    "legacy_blob": "fc540cb08d3a41d779a396577cfd55f6bb3581bd"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-state-14.mmd",
     "source_sha256": "7e361bdf1a9626de6a92e9cf18ca5ad7a3b8d3970de73eb934a953c7bd9b804b",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/independent-audit-service-state-14.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/independent-audit-service-state-14-html-labels-original.svg",
     "legacy_sha256": "3b71a6b02dfab0ce1efe05023a985cc4f4a4cf79726213cbacd8d74aeadaa28e",
     "portable_labels": 8,
-    "render_sha256": "90eeca88c410063247ea736bec92595ac679731f83a9051ee34dd6f469333626"
+    "render_sha256": "90eeca88c410063247ea736bec92595ac679731f83a9051ee34dd6f469333626",
+    "legacy_blob": "ae86bd0a92d40c378f230d223335c89b89a6de76"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/organization-service-sequence-01.mmd",
@@ -1380,19 +1380,19 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/participation-accession-service-state-07.mmd",
     "source_sha256": "d3ed86bd3d60c868102b1b0e0e19bba686fabb842f5f4e1a25ac612187fdf864",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/participation-accession-service-state-07.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/participation-accession-service-state-07-html-labels-original.svg",
     "legacy_sha256": "0705bed0186503e88bd1e341b6ccc3f78c29f21c703becd6f8512abc7355c2c5",
     "portable_labels": 6,
-    "render_sha256": "c40da404ba885209df6ae793cc175a2c5a44c650c9a77f751148a9a8d343d348"
+    "render_sha256": "c40da404ba885209df6ae793cc175a2c5a44c650c9a77f751148a9a8d343d348",
+    "legacy_blob": "437caeff385bd0e8ae110c7a5282dae0b95cdb22"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-flowchart-04.mmd",
     "source_sha256": "e5d1b05a794aa6f81ed63e0a7ad4c5e80979ef75bc52e343cb00551546a563d4",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/tenant-lifecycle-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "c8d3553f72483db908a0e0d18c4bb9d7cec579285862c46397887172bf0b0a05",
     "portable_labels": 6,
-    "render_sha256": "99735ecb343bb18d456726905b70dd2fbc3e1e28a0616f0ea9d8704a11b62c96"
+    "render_sha256": "99735ecb343bb18d456726905b70dd2fbc3e1e28a0616f0ea9d8704a11b62c96",
+    "legacy_blob": "09e36dcfce9e348e403d0ef5887a46fd2854253b"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-sequence-01.mmd",
@@ -1434,64 +1434,64 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-state-08.mmd",
     "source_sha256": "7413ddb4128c0b79af2bf11aaef5173e4760e5b80e81a14724ad3c6c90ea2846",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-state-08.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/tenant-lifecycle-service-state-08-html-labels-original.svg",
     "legacy_sha256": "5361da60db4db0eb1cf30139bed7defe3740f86ca71bf14738773a899290c8d3",
     "portable_labels": 8,
-    "render_sha256": "bac257d813bc4140c50d650714814d56c99a24e6f82cf2506e362486d559c82b"
+    "render_sha256": "bac257d813bc4140c50d650714814d56c99a24e6f82cf2506e362486d559c82b",
+    "legacy_blob": "8d56d4d3ae9302e437956943f9678692ea10a40b"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-state-09.mmd",
     "source_sha256": "4b5dbdd50d2a82c8426de39f77ce2b570d65e255ea99a68a853ac604c830ffbd",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-state-09.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/tenant-lifecycle-service-state-09-html-labels-original.svg",
     "legacy_sha256": "33bf4baf21c28c9de99613a5d0cf043eecb8848d9a1179ae9d44a733dece3f53",
     "portable_labels": 6,
-    "render_sha256": "09ed145f50de045846e14fbe8fb308cc96cf6e01e94ec68a5e803d13f3449885"
+    "render_sha256": "09ed145f50de045846e14fbe8fb308cc96cf6e01e94ec68a5e803d13f3449885",
+    "legacy_blob": "528a93a75b091d7bdf4da81afcb09ea44e3b179b"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-state-10.mmd",
     "source_sha256": "c22d11d3b8b1cd9d59a3fd280064644ac4279a56c926cb3f4ada045b1e3d881a",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/tenant-lifecycle-service-state-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/tenant-lifecycle-service-state-10-html-labels-original.svg",
     "legacy_sha256": "e96bb0b129f3aaf7abc866a2cd443536228feb4d8570cb149a230bc839d44035",
     "portable_labels": 4,
-    "render_sha256": "4c02df52ab8f23205fab693ccabfd23ae602c22adf8b04f5af15f9903ac452c5"
+    "render_sha256": "4c02df52ab8f23205fab693ccabfd23ae602c22adf8b04f5af15f9903ac452c5",
+    "legacy_blob": "38ba2f8cabb40a698dc4a2a4625ef6c84dc6e7af"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-01.mmd",
     "source_sha256": "b97771d3fa472ff73299952a16009a85c2f93d37124c0bd9a2176fc0e78e5c5f",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workflow-approval-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "d5708d9a8920064ca5b2fb9812def92c8d4145914f8c3826dc0ac5a45701104e",
     "portable_labels": 8,
-    "render_sha256": "d95614a25b1c4324dc9b2929fc029e8baa7404cc24b356abfab431bffdfa60f4"
+    "render_sha256": "d95614a25b1c4324dc9b2929fc029e8baa7404cc24b356abfab431bffdfa60f4",
+    "legacy_blob": "9f72d56cd04332aeb39b7a4ed8ac2b2da21d4732"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-02.mmd",
     "source_sha256": "36b770637cf0d74973d6a6af548dcc12962a0e0cc2e96b3fb4fea979b696e756",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workflow-approval-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "91fb9212bd46343dba24c6993daaf1370a987af549b51b677c5237d90219e4d3",
     "portable_labels": 22,
-    "render_sha256": "5095b8f32c965694d61741f3cfb8f520888c4d6178afee6714441c2acf7bda8f"
+    "render_sha256": "5095b8f32c965694d61741f3cfb8f520888c4d6178afee6714441c2acf7bda8f",
+    "legacy_blob": "09da6cea0e648bd863e0906c10909afd2dc51239"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-06.mmd",
     "source_sha256": "91fb5620c1c8e33c2c073834ca1af04e3f763633932d222dab5006553da0bcd8",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workflow-approval-service-flowchart-06-html-labels-original.svg",
     "legacy_sha256": "d51a21ae79aeb8513a8944a92a75294447d8a9765da50d8bd06554b3c902f8a4",
     "portable_labels": 10,
-    "render_sha256": "06b46a39746164866f303fe69f9ca83ed10ec7d1b1abbf34add4b73efebaf7b4"
+    "render_sha256": "06b46a39746164866f303fe69f9ca83ed10ec7d1b1abbf34add4b73efebaf7b4",
+    "legacy_blob": "fa339a824fb9277c9464102a7717aeac9935d4b1"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-11.mmd",
     "source_sha256": "58430faea9bd8e77d330e81c96ef4cc2bc2f7d7b24104e51c44bc91bbc4f1dc2",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-flowchart-11.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workflow-approval-service-flowchart-11-html-labels-original.svg",
     "legacy_sha256": "8f4b62023e3c10c968075b708e5e96fb5984527df77f7e3c3010bcf0cf0e28a4",
     "portable_labels": 7,
-    "render_sha256": "ce4db482e7928c4ff8dfbe642ef89a237cd49aef5d7342b968dde9a5d05c1dfa"
+    "render_sha256": "ce4db482e7928c4ff8dfbe642ef89a237cd49aef5d7342b968dde9a5d05c1dfa",
+    "legacy_blob": "9b62a1900451808ef0c6fdc1147c73e184b6c8c4"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-sequence-03.mmd",
@@ -1521,46 +1521,46 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-state-08.mmd",
     "source_sha256": "b31d73b835575d6193df3fe4000af768e07d3d3819740f505a275b4b3145b701",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-state-08.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workflow-approval-service-state-08-html-labels-original.svg",
     "legacy_sha256": "74ffa6919d3fe85045b59e34f1904e3c2bdec03e78eb08e7ea6afe845cd32dce",
     "portable_labels": 11,
-    "render_sha256": "0acb01576dc00e27af009bf1b6f1d203e58531ac9c7dabf5f634268978779d37"
+    "render_sha256": "0acb01576dc00e27af009bf1b6f1d203e58531ac9c7dabf5f634268978779d37",
+    "legacy_blob": "2fc91d7a1ba6ea84820de9d1d987f92959957215"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-state-09.mmd",
     "source_sha256": "613469dc521c27a44a79b92a50396ffd57bf85316ab39431bcf3ffc92a141c99",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workflow-approval-service-state-09.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workflow-approval-service-state-09-html-labels-original.svg",
     "legacy_sha256": "718cd78a6c3e147ae874c8acac2d8a7b5851d9fc090c4fe20fa8c27cde296bb2",
     "portable_labels": 8,
-    "render_sha256": "bacb786ee34c4b153d4ee62168827b373ef8f56095ba4990cab0b08d393e89b7"
+    "render_sha256": "bacb786ee34c4b153d4ee62168827b373ef8f56095ba4990cab0b08d393e89b7",
+    "legacy_blob": "0118b4a08a4894b41d3f28e9855a0d3397b44999"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-flowchart-01.mmd",
     "source_sha256": "572639a00e98bed78cb34ec8b846784f3d2110731b0c4dc1bb8a91b7ad043c20",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workforce-identity-link-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "dac1a26b6b28be5bf7fdfa333c5968ac693f3158e9cbe67ce7b9b5dd9b9bd7f3",
     "portable_labels": 6,
-    "render_sha256": "b80fe2464c614daebbb346f34d703670b0565e6a383b3b23ecf6182689b6e2f2"
+    "render_sha256": "b80fe2464c614daebbb346f34d703670b0565e6a383b3b23ecf6182689b6e2f2",
+    "legacy_blob": "466d53d92fc4adffc416f4b2a7caa5abe7d8b324"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-flowchart-04.mmd",
     "source_sha256": "231ef8235db371e69127257beb6501f8e839411abac4e672e03deae44ac68d7f",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workforce-identity-link-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "aa5273fe286fd86197380eb735f82df0618744e3de62ea78d935a6d8cf9dd567",
     "portable_labels": 6,
-    "render_sha256": "b149ef6ccd3cdd11caf2dbcc73f34ad9b7372faaae4dd9f7bbe11abd610a252e"
+    "render_sha256": "b149ef6ccd3cdd11caf2dbcc73f34ad9b7372faaae4dd9f7bbe11abd610a252e",
+    "legacy_blob": "4845242c87a837869af523ab7466df6c2ee851dd"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-flowchart-10.mmd",
     "source_sha256": "2f79851cd270156ad38fe0f48fc37612c9b79b289ab357dad7d17c471bf4aa25",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-flowchart-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workforce-identity-link-service-flowchart-10-html-labels-original.svg",
     "legacy_sha256": "1064dd4c8f963d8c975782e791e71672306a4c5eccbc71dd8253edbae1c42d01",
     "portable_labels": 5,
-    "render_sha256": "1d150ebbf93fc85a3f6a4601a11b6f47eab4c9900e217b76b3e3de82a982b64d"
+    "render_sha256": "1d150ebbf93fc85a3f6a4601a11b6f47eab4c9900e217b76b3e3de82a982b64d",
+    "legacy_blob": "ac7d125cf9e27e8b4776550f01e0871043da9e14"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-sequence-02.mmd",
@@ -1602,55 +1602,55 @@
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-state-09.mmd",
     "source_sha256": "1411f295444566a6c90a38c7c3cc0bd3e86f12a2cf73cbd4798a2b68d5e3ec96",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workforce-identity-link-service-state-09.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workforce-identity-link-service-state-09-html-labels-original.svg",
     "legacy_sha256": "fac045c7db4a275ce1c038f61f839b7712085da4c7a7b439f3936baf931462d0",
     "portable_labels": 11,
-    "render_sha256": "76b0982cc488c9c2ba1d1f454e13e89304cd9476a28ce008af331f84b81a6321"
+    "render_sha256": "76b0982cc488c9c2ba1d1f454e13e89304cd9476a28ce008af331f84b81a6321",
+    "legacy_blob": "384b8455418075a0d70138955ec8ef4e46fba4ac"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-01.mmd",
     "source_sha256": "c2fc20575ffcf949146e5e12218305211ecc91a82311e6b831a699de8fcf033f",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workspace-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "cf8203570e6261a79281c0787ce75f6d4b1ac1c93c379a83acc9f2d7808fd30e",
     "portable_labels": 6,
-    "render_sha256": "3f84b43f2ff9c6e73e01e65b444c1f186df4a0074b4e3a0bffe9dc8fe9af92c0"
+    "render_sha256": "3f84b43f2ff9c6e73e01e65b444c1f186df4a0074b4e3a0bffe9dc8fe9af92c0",
+    "legacy_blob": "0c76480a2d88a5e4f276c4d0cd42ed5fb7ac0236"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-02.mmd",
     "source_sha256": "1de70470c0a1fbd3ac2c1c9b4d64f5688d629193b7f370d5dca72b36827a42fd",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workspace-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "3080cfa5f6bf5ac0d617ab62b4e9204ab6b0304023af3f02ca1b374b7b7f5021",
     "portable_labels": 10,
-    "render_sha256": "058611260cb4f5d0b063b8fcbe8570392f432ac927ab5f1335ed9bc2839a8c54"
+    "render_sha256": "058611260cb4f5d0b063b8fcbe8570392f432ac927ab5f1335ed9bc2839a8c54",
+    "legacy_blob": "1eb87f78fec0b193cb1aa4e452a347a240c9ba28"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-03.mmd",
     "source_sha256": "bab30b210a68dee74725a8033cb93cfc1eeb17329a567ef145eec768bdd082a2",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workspace-service-flowchart-03-html-labels-original.svg",
     "legacy_sha256": "3356ac08d21674a100f2b06d6b58efad9b27cae59dcd891194d6aa37673d4af3",
     "portable_labels": 5,
-    "render_sha256": "a7a3b1c5fa0fc9a7ae4bda6e9d0157b0581abfe439df029b3e7eece8e199920d"
+    "render_sha256": "a7a3b1c5fa0fc9a7ae4bda6e9d0157b0581abfe439df029b3e7eece8e199920d",
+    "legacy_blob": "a8628217615bef27266fe9f7de5b6b305eaea4db"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-10.mmd",
     "source_sha256": "574c01b50e934d3fed458b7daf3c5b23be50939cb22ca7ac98b4f4479522bb9a",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workspace-service-flowchart-10-html-labels-original.svg",
     "legacy_sha256": "b973b0a8628a5b0fb5f9a88d7fb373194e179a71bd00162971e2252b0e22c81a",
     "portable_labels": 14,
-    "render_sha256": "ef26083598dd3da2bdca069b1be8da03c9ffa8a896b331b0a0c0ccfb0637c965"
+    "render_sha256": "ef26083598dd3da2bdca069b1be8da03c9ffa8a896b331b0a0c0ccfb0637c965",
+    "legacy_blob": "e6c46fc3203dd9eb6140a042e210dd0fbeb9d7df"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-11.mmd",
     "source_sha256": "592de5d56847b5fa296a40d18f42ed8a75cc2ce32736277c2f2eea7b7d0b7078",
     "render": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-flowchart-11.svg",
-    "legacy_render": "docs/07-technical-specification/07.02-microservice-specifications/images/originals/workspace-service-flowchart-11-html-labels-original.svg",
     "legacy_sha256": "97f4f355c89459f774bd81de0f0a1dd893e34641222bbed6975bd0cd886f1bd4",
     "portable_labels": 12,
-    "render_sha256": "21350400115097de9565854345cb3b5739529a489078fcd44422b731d5b960c7"
+    "render_sha256": "21350400115097de9565854345cb3b5739529a489078fcd44422b731d5b960c7",
+    "legacy_blob": "97ee907b4fb373984c80a4f243ded48454574dd6"
   },
   {
     "source": "docs/07-technical-specification/07.02-microservice-specifications/images/workspace-service-sequence-04.mmd",
@@ -1692,28 +1692,28 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-entity-relationship-01.mmd",
     "source_sha256": "2528ae566acbb670ed4433028b34445a06470da4d3f2f9d401342fc62a4a498a",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-entity-relationship-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-entity-relationship-01-html-labels-original.svg",
     "legacy_sha256": "2ddac908ef8a241c0ec53e5165629500c16479ab9fa6c7facc7f9c9e7e46c28a",
     "portable_labels": 7,
-    "render_sha256": "563c504cb8ad7b6342abed33c52c3060223c85c9e5b5a79b295ffab57c750394"
+    "render_sha256": "563c504cb8ad7b6342abed33c52c3060223c85c9e5b5a79b295ffab57c750394",
+    "legacy_blob": "c34982543f0f718f986488682a44eb26acf3b2de"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-entity-relationship-02.mmd",
     "source_sha256": "29555e4ed16e075fa507651a72afc9ec49dd2f2738731addc7b12331aabff5ea",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-entity-relationship-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-entity-relationship-02-html-labels-original.svg",
     "legacy_sha256": "efb53546d4152b6c053d9aec7021bf135a3f4665b184e1258fe351e92b3d72de",
     "portable_labels": 8,
-    "render_sha256": "5e580056f61c6c7b4fde5758e2405e5c13952d85b268cb9c68ec95c9bc021868"
+    "render_sha256": "5e580056f61c6c7b4fde5758e2405e5c13952d85b268cb9c68ec95c9bc021868",
+    "legacy_blob": "b2e9b7d8c16caa472c1ed7012b1b9047f9bb1202"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-flowchart-04.mmd",
     "source_sha256": "2effd6a0dccc45472651571c49e635bea1d73587e6a3e6c77fa88cb03318600a",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "ae9a3789cff9cbd56417e88a5c7aff07de29b1049e9057d6465ca383877ee4bb",
     "portable_labels": 5,
-    "render_sha256": "050d5e3841e66a1c885dd0a39a89eeb1771810881cfb6990857a6f88d424d366"
+    "render_sha256": "050d5e3841e66a1c885dd0a39a89eeb1771810881cfb6990857a6f88d424d366",
+    "legacy_blob": "e6ba9b658b91350d45c6c6572c0d00c932541ab5"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-sequence-08.mmd",
@@ -1767,82 +1767,82 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-03.mmd",
     "source_sha256": "f672f7e8a71f0817e11d3722dea013dd886d1935f11932dd384d2c846e312505",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-state-03-html-labels-original.svg",
     "legacy_sha256": "9859694e4a5fb30a0497ad98993bac3103893e666c14430d0ae09a7715eeb6b3",
     "portable_labels": 9,
-    "render_sha256": "c0b5cac2bab740bdc4aa11f43e54618b49bdb779dabd9b63e7cfa5565ea35403"
+    "render_sha256": "c0b5cac2bab740bdc4aa11f43e54618b49bdb779dabd9b63e7cfa5565ea35403",
+    "legacy_blob": "56ad2c56c5a90c2b50b61f1f9fee16bb06cf0b3e"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-05.mmd",
     "source_sha256": "6363bd294a9e954fa21a3c96d80ba8785e8ee8fdd426b0a39ab9ca7015bca30b",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-state-05-html-labels-original.svg",
     "legacy_sha256": "cbb282c569a0a239f12e8d44d0dccb29b06c07b1fe58b76c0554b791b6b59c53",
     "portable_labels": 5,
-    "render_sha256": "856dc7ec1284ca9eb3ac20e9f1ceae1ef1a51c8a4a7776da703b1fe9cd8423f9"
+    "render_sha256": "856dc7ec1284ca9eb3ac20e9f1ceae1ef1a51c8a4a7776da703b1fe9cd8423f9",
+    "legacy_blob": "230f9302d0071e6c4176cb513febe45dd36b2b52"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-06.mmd",
     "source_sha256": "844a9388172d897f025396543777da212acae8227ca883f6a5a0ab574bc0f323",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-state-06-html-labels-original.svg",
     "legacy_sha256": "84ee8177fe4b94fe7a0586cd653d64ee45e0211dfa7fe05cb10568396b73bb8d",
     "portable_labels": 3,
-    "render_sha256": "bc4befb88ef8883ffb609a59b51e8cdbda726d4c7380ef5e20f3aaf0eb447363"
+    "render_sha256": "bc4befb88ef8883ffb609a59b51e8cdbda726d4c7380ef5e20f3aaf0eb447363",
+    "legacy_blob": "57b7b6f927d5ffe109b49584a39528c3af2e2c69"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-07.mmd",
     "source_sha256": "ab41b363ddf81ad0d0d59fa2d6b6aa6fd1689d0415f61344b014fde0a2b342d5",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/access-management-service-state-07.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/access-management-service-state-07-html-labels-original.svg",
     "legacy_sha256": "b2c67e0f2a0df5c2ba880714ba21c73f8ebf08b7e7b8b3d4e8248d1564c382d3",
     "portable_labels": 4,
-    "render_sha256": "4d6ed2a76452def90ab2addfe5eeb3bff0250f93daa33a2dc027671fd41096ff"
+    "render_sha256": "4d6ed2a76452def90ab2addfe5eeb3bff0250f93daa33a2dc027671fd41096ff",
+    "legacy_blob": "21d74786e9d6ef46357d818d038f8ff5662dccdc"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/communication-service-entity-relationship-01.mmd",
     "source_sha256": "d15b30f7f847c087e273a7534848dcfdf25684ef5de03f3c11be4c2bb3f2ee0c",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/communication-service-entity-relationship-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/communication-service-entity-relationship-01-html-labels-original.svg",
     "legacy_sha256": "fc009712c78aa49cee4ea6dc6c8e1988b5683f56bfa5e99807790c8ea5fb3336",
     "portable_labels": 10,
-    "render_sha256": "77b24094dede2516291a73365df132bb279f8a6a9d3da8b74d4d5fe1afca75cd"
+    "render_sha256": "77b24094dede2516291a73365df132bb279f8a6a9d3da8b74d4d5fe1afca75cd",
+    "legacy_blob": "26857a3bec8ece64980508c764cae80760f13577"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-entity-relationship-02.mmd",
     "source_sha256": "6ece0ecf000f25a809a2f61bcc8c1cb7922dc9ba05a67c4f0113b26ffea03d5f",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-entity-relationship-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/contract-service-entity-relationship-02-html-labels-original.svg",
     "legacy_sha256": "330f09be9c49e862ee7bbec91ae0d1d06ae8ba5aaaa96fbd563d9a8ea309689c",
     "portable_labels": 127,
-    "render_sha256": "864258f97698c308e166ec6fdd5c2d663e30165d5d9aa9e3a59a21e9f18a9d2d"
+    "render_sha256": "864258f97698c308e166ec6fdd5c2d663e30165d5d9aa9e3a59a21e9f18a9d2d",
+    "legacy_blob": "a49d569670e81895145fdc17bf41c986663cb03d"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-entity-relationship-03.mmd",
     "source_sha256": "a0b8b5e04f45ae663e289a769ac9e65c533654e8c8917ebd69346cfdbafac279",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-entity-relationship-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/contract-service-entity-relationship-03-html-labels-original.svg",
     "legacy_sha256": "724411554a696f24ee6d5d7422f4f685d0865e9b34a947ed105402c865f5e075",
     "portable_labels": 60,
-    "render_sha256": "7844128c840cf0e0955a682b1879654199d5bcac74ac94ead189380c70cca29b"
+    "render_sha256": "7844128c840cf0e0955a682b1879654199d5bcac74ac94ead189380c70cca29b",
+    "legacy_blob": "908bb1ad203b6569f39ed7009c5f4391d116abab"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-flowchart-01.mmd",
     "source_sha256": "b19b408a458e4f1c18db9c688eed23a6b796c43acefb2fab7add024969c78470",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/contract-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "cff25fbf7154141345b4e24e09b065e6d4dce4cc1758d294ea0e05405492ca72",
     "portable_labels": 6,
-    "render_sha256": "5c6953d773513647b771de04341bb9a85d25b1d04237b4079451ace325b2352c"
+    "render_sha256": "5c6953d773513647b771de04341bb9a85d25b1d04237b4079451ace325b2352c",
+    "legacy_blob": "abc5a1280c75cb38f0394df683c0a5575db1eb84"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-flowchart-05.mmd",
     "source_sha256": "7979970d566259f16c4caf62900ef5129c56466bd73b022236a87157784ba8b2",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-flowchart-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/contract-service-flowchart-05-html-labels-original.svg",
     "legacy_sha256": "7143a57d160c00cf4cc0df03a50ba96ac3ed588fc230540caa4dbb86ed9fc483",
     "portable_labels": 5,
-    "render_sha256": "477086db05596c46633f4e9bfd49e03be1ee320e97c83a07bb6a0f0ed3134f20"
+    "render_sha256": "477086db05596c46633f4e9bfd49e03be1ee320e97c83a07bb6a0f0ed3134f20",
+    "legacy_blob": "0e63ff2ba2776dd4d3805ec2dec2dc77f72ed3a7"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-sequence-07.mmd",
@@ -1896,46 +1896,46 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-state-04.mmd",
     "source_sha256": "a8a4ff162ff4f1100c45c6a6b99d87e38a27f7fa196e338815196fecdca3ab27",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-state-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/contract-service-state-04-html-labels-original.svg",
     "legacy_sha256": "749b52bb89262ffc4a65397802448292e4a5afc18ba508e834aef605d1f44367",
     "portable_labels": 10,
-    "render_sha256": "1d7496bfdd3865a14a276e4761b7ef1795af4bc511a8b497203a196973db7377"
+    "render_sha256": "1d7496bfdd3865a14a276e4761b7ef1795af4bc511a8b497203a196973db7377",
+    "legacy_blob": "c0e015a372800863ba7d3e14a2ac766cf6820a18"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-state-06.mmd",
     "source_sha256": "2cab0ea3a7e32f29a5d7db897a1c2481bb7f6b7c8e40b83c7e1f47ffec8f8b7a",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/contract-service-state-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/contract-service-state-06-html-labels-original.svg",
     "legacy_sha256": "88103eeec35b97affe2a021a3e4e50ba3098b320efb2d840ed3cadd22105e5a6",
     "portable_labels": 9,
-    "render_sha256": "104cbbe893a798b70a83344632c48a0a9608ea9cb0dd1ba943ac77a260bfafa5"
+    "render_sha256": "104cbbe893a798b70a83344632c48a0a9608ea9cb0dd1ba943ac77a260bfafa5",
+    "legacy_blob": "16768d4f93243f218bbd1503f86a0a47503a445c"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-entity-relationship-02.mmd",
     "source_sha256": "7e7e8a645e72056ebc9e82fd4a3170af3003ed802cc21124319574032cf3c586",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-entity-relationship-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/counterparty-service-entity-relationship-02-html-labels-original.svg",
     "legacy_sha256": "d2be9fe299eb251ee0b0f87ece128f7a187c1041abaa0212924527d0bfe80f53",
     "portable_labels": 73,
-    "render_sha256": "ccdd14a3345239b4d2437f1004787d72aabe60e251e8c09e7788a073f1ce7098"
+    "render_sha256": "ccdd14a3345239b4d2437f1004787d72aabe60e251e8c09e7788a073f1ce7098",
+    "legacy_blob": "a1bda0c2eb854625a13e79a29fa5d14fd718a591"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-entity-relationship-03.mmd",
     "source_sha256": "7f6fb5dafafbb96044873d53abfc30ceab3475b510ed7d76471b8b8b2bd7206a",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-entity-relationship-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/counterparty-service-entity-relationship-03-html-labels-original.svg",
     "legacy_sha256": "755a79d1da587e147cba3aa6b977a0855060ae2fb103e30a4c017eb59fbb9df5",
     "portable_labels": 17,
-    "render_sha256": "df8f2c380ed66e130bd06ade19bdba7ce683186baf2f627a0e671a3608d1d3d0"
+    "render_sha256": "df8f2c380ed66e130bd06ade19bdba7ce683186baf2f627a0e671a3608d1d3d0",
+    "legacy_blob": "1f3a56f88ef8bbc769541e06f2ec5fadb333e120"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-flowchart-01.mmd",
     "source_sha256": "ff6788cc3000cfb4960ff7ce52e78f4b040f36e69b437ed31f1abbee37eb111e",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/counterparty-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "70d0ae566e2990b0ad8664eabb9cef4b5dce79c9f5e94cbd26869658a50fb880",
     "portable_labels": 5,
-    "render_sha256": "70e696f3dafcd7c073a0ac457e02b9564c1a457cd6edb7546589e9baf5aa2e1f"
+    "render_sha256": "70e696f3dafcd7c073a0ac457e02b9564c1a457cd6edb7546589e9baf5aa2e1f",
+    "legacy_blob": "854f3e651b0093b63630c56e0e71793ff74f872f"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-sequence-05.mmd",
@@ -1977,19 +1977,19 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-state-04.mmd",
     "source_sha256": "1f5949dbca166037a6f02e70e7d9d8d9345b93f27bad2edb61c6d4f48472b0b3",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/counterparty-service-state-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/counterparty-service-state-04-html-labels-original.svg",
     "legacy_sha256": "1c67e7bc9c688ce2275abaedbfecf138fca48ded49705f2f89347b51e41a54f8",
     "portable_labels": 4,
-    "render_sha256": "35442aef653b79289dc02090b71fe2829454448c8712eb9a26fa8d9ecf30f186"
+    "render_sha256": "35442aef653b79289dc02090b71fe2829454448c8712eb9a26fa8d9ecf30f186",
+    "legacy_blob": "ac053ca8640393025019430bceb2be9fddcf0323"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/data-and-storage-entity-relationship-01.mmd",
     "source_sha256": "745c789afad25685c1ebb31a53c088c15151e5c8d802ac0dd078359bc5038223",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/data-and-storage-entity-relationship-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/data-and-storage-entity-relationship-01-html-labels-original.svg",
     "legacy_sha256": "7144f7aa1afcbf8f684be5c350e1a4166c70e8c621a080eaaf577377ef97ca7b",
     "portable_labels": 21,
-    "render_sha256": "9ca77c7d3b3b563c52ea3b9321fcc8987272b189de55fa2b3447eaeeb585c611"
+    "render_sha256": "9ca77c7d3b3b563c52ea3b9321fcc8987272b189de55fa2b3447eaeeb585c611",
+    "legacy_blob": "947949379f8b46366848fd8f68fba618ea67e232"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/data-and-storage-sequence-02.mmd",
@@ -2007,37 +2007,37 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-entity-relationship-02.mmd",
     "source_sha256": "6a8e760570920f658b2e53d529bdc94ea6e6406ac491a606d3fde64cb630eca7",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-entity-relationship-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/document-registry-service-entity-relationship-02-html-labels-original.svg",
     "legacy_sha256": "430e3afcbf2654d3e681c50cc60ab0f574ff80cf8ae8c6f0b5f276a14f16ce9b",
     "portable_labels": 78,
-    "render_sha256": "bc015ed036ad380946c6fd7c29f47656eeac925515409044576e56097bc23e71"
+    "render_sha256": "bc015ed036ad380946c6fd7c29f47656eeac925515409044576e56097bc23e71",
+    "legacy_blob": "970fd710b677998ce16b316e350dc55a2be6948c"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-flowchart-01.mmd",
     "source_sha256": "ee47ab87b5af510e464fb77d85ab07464c21c10a107a2f0c34c62e32c02f6da7",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/document-registry-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "0416dea6dfb06a604b27596f9f269b7de9ed84d3d71b6697256a038a232ba0f2",
     "portable_labels": 7,
-    "render_sha256": "99e6fbd34fda27ea0c69ad899c438eae5592ac53027859d3cb66a1b8c013306f"
+    "render_sha256": "99e6fbd34fda27ea0c69ad899c438eae5592ac53027859d3cb66a1b8c013306f",
+    "legacy_blob": "6ef57a94537d3fd29d064900127afce4d5c4e509"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-flowchart-03.mmd",
     "source_sha256": "9ef3bb5956a32601395e1b9c6ddb46ca372cff40eb5bc310670d162d09151e33",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-flowchart-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/document-registry-service-flowchart-03-html-labels-original.svg",
     "legacy_sha256": "ad3f885ee124b867579ae283ba7786fc9da7bb0a17b97d218d4c654e1048fa41",
     "portable_labels": 3,
-    "render_sha256": "7b8bc0846840372bfd0dfd762a9761daa75e2b47b8d9365182c0c0ad2980ec74"
+    "render_sha256": "7b8bc0846840372bfd0dfd762a9761daa75e2b47b8d9365182c0c0ad2980ec74",
+    "legacy_blob": "19fb562466bfa92953757db95b70734cf70abe56"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-flowchart-05.mmd",
     "source_sha256": "7a21e657d2544db72f33dfd0af44b524125c5e183407f3eb0f186b43a0985e21",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-flowchart-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/document-registry-service-flowchart-05-html-labels-original.svg",
     "legacy_sha256": "193d3f245821ccd4b1037e174d2dfa39f82f6f2c6a73ea959d888178a583e2c2",
     "portable_labels": 9,
-    "render_sha256": "7b1da19b9933d8f0e763e972da74f58928b7699aaadb16d31899a8afcff05b37"
+    "render_sha256": "7b1da19b9933d8f0e763e972da74f58928b7699aaadb16d31899a8afcff05b37",
+    "legacy_blob": "312a4d6e3d14c59a26b001493934c252b65d9e01"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-sequence-06.mmd",
@@ -2097,10 +2097,10 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-state-04.mmd",
     "source_sha256": "ccaad8935ec11c0647ecdb1258f0d6c06f08b92f65e2a33183b8a42c5578d427",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/document-registry-service-state-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/document-registry-service-state-04-html-labels-original.svg",
     "legacy_sha256": "ec8c6a26b1c732ec78858409004fc566c04ab0034f6c9457434d7880d1dd2087",
     "portable_labels": 8,
-    "render_sha256": "c645eda15d8306fa8845a2e066bf1204ed523e3b7d73f1ad722788d871a3e093"
+    "render_sha256": "c645eda15d8306fa8845a2e066bf1204ed523e3b7d73f1ad722788d871a3e093",
+    "legacy_blob": "c0efd0998ad647dccaff317ddbac06f0e2ab6210"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/independent-audit-service-sequence-01.mmd",
@@ -2112,10 +2112,10 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/organization-service-entity-relationship-01.mmd",
     "source_sha256": "dab02f16c10f9b5875bc56c6c176def4c08910c220726aedce6642137045465a",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/organization-service-entity-relationship-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/organization-service-entity-relationship-01-html-labels-original.svg",
     "legacy_sha256": "e0a022eb04c976ca60e2ce91a0a83ea61b7418812ac9bf855c70f5fe2b5da213",
     "portable_labels": 44,
-    "render_sha256": "093999f6839e18980fdf1c43d57e7dc913154becfe801c3ffbb43a5268969dc9"
+    "render_sha256": "093999f6839e18980fdf1c43d57e7dc913154becfe801c3ffbb43a5268969dc9",
+    "legacy_blob": "df06ba3fb38e361690e31cf328f196fab667cf35"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/organization-service-sequence-02.mmd",
@@ -2139,19 +2139,19 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-entity-relationship-01.mmd",
     "source_sha256": "28e62c47d10aac925646cc9879917f3bc6243d8fec0ea25a2f401196e3e031c6",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-entity-relationship-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/participation-accession-service-entity-relationship-01-html-labels-original.svg",
     "legacy_sha256": "2a2d5c4ab5e74645c9d7e974536dcd5e40f33e155415139c42c68133f7c19fb8",
     "portable_labels": 56,
-    "render_sha256": "ed3bb57705f9edd894aff3b30930583ba8d354d5631aecd1c43a72a7f7c592b5"
+    "render_sha256": "ed3bb57705f9edd894aff3b30930583ba8d354d5631aecd1c43a72a7f7c592b5",
+    "legacy_blob": "46731bcb689bbabdd28370a040c64588302189c1"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-flowchart-04.mmd",
     "source_sha256": "8f690f530e5d872de9d672584316b8bca450e91c1b24f5ee070578aefddd5f80",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/participation-accession-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "48953f5e609183a789ae121a1fa919b512da74416e1e32df08bc8ab490f25f0e",
     "portable_labels": 5,
-    "render_sha256": "87cd39bb4247040174be9747b0446f112113b187e8d857fc127830a644ffb477"
+    "render_sha256": "87cd39bb4247040174be9747b0446f112113b187e8d857fc127830a644ffb477",
+    "legacy_blob": "9146bfad968c70c3b989102a318d7cc07bb3b780"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-sequence-05.mmd",
@@ -2181,46 +2181,46 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-state-03.mmd",
     "source_sha256": "2f8b7011dae53fef48f4c762776ee5af19220de3fa836ae17862a4ce746d7191",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/participation-accession-service-state-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/participation-accession-service-state-03-html-labels-original.svg",
     "legacy_sha256": "e865bed9fac8ca85c2ab407e1c85da86800358c7561ccefca94c66038ed9958e",
     "portable_labels": 4,
-    "render_sha256": "4f9bc706fe5daafde55ea92be7245ff8b1b6a5596f66a5669c43b51239d4f436"
+    "render_sha256": "4f9bc706fe5daafde55ea92be7245ff8b1b6a5596f66a5669c43b51239d4f436",
+    "legacy_blob": "716e3394653d3d3faa219dfb97a039542ebc7566"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-01.mmd",
     "source_sha256": "0e6efef39586b8f1f365c3f6a31405caeebcdb11de0af74476d90392e6af34c7",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/storage-organization-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "0064e9f0a0e4910a4ad5d4f09c054f90053f95ebd4d73d101421340b008a218c",
     "portable_labels": 12,
-    "render_sha256": "61d984cf16bbf07819e953f868bc7b60b029a1088ff324a8b577a474b12cdfe6"
+    "render_sha256": "61d984cf16bbf07819e953f868bc7b60b029a1088ff324a8b577a474b12cdfe6",
+    "legacy_blob": "01a472a414f87ae53a82a66b07bc7bfa4ae3137c"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-02.mmd",
     "source_sha256": "75b689c7f2b428bf1e89ce96948ea72cca106145718dc645cea284a1d472bec1",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/storage-organization-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "bf1d0fb795fa16fd6c55a03893e191c456bb2477646eae8b3e909146120fe5b3",
     "portable_labels": 6,
-    "render_sha256": "f2f2d8ae00cb2f200427f6c31016e9b1c796c8e7eefc6e1f5abc37f24bc509f4"
+    "render_sha256": "f2f2d8ae00cb2f200427f6c31016e9b1c796c8e7eefc6e1f5abc37f24bc509f4",
+    "legacy_blob": "a1bb269bac5fbd3b0247152e95e944cd8486d2f6"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-03.mmd",
     "source_sha256": "d56952516435b78f6933c0c5cc74e22ffc3d9794ad0645999a2b2fcae58edabd",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/storage-organization-flowchart-03-html-labels-original.svg",
     "legacy_sha256": "96f145b80a460c40d2686dd4710b1c788892486a1f978e7571645361423d9e7c",
     "portable_labels": 3,
-    "render_sha256": "90833f92943f5b55032822f84c9549e39b2c12156865ccf517eda599039e1bcc"
+    "render_sha256": "90833f92943f5b55032822f84c9549e39b2c12156865ccf517eda599039e1bcc",
+    "legacy_blob": "30fd01d513e6ac17daf3accdcfe4826fdb5dfee9"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-10.mmd",
     "source_sha256": "9063e0fca7873832781ff8f6e07325de0b59deeee912e95e1ad883a11adb45b1",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-flowchart-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/storage-organization-flowchart-10-html-labels-original.svg",
     "legacy_sha256": "9effc7381a6a888f4c2445540686d2c06068c60095b53144ae2503a8a661489a",
     "portable_labels": 12,
-    "render_sha256": "c1c3f7168ae9abc2e261d7b9891b0c74ddcd410ceb492618621bc75823a7bacd"
+    "render_sha256": "c1c3f7168ae9abc2e261d7b9891b0c74ddcd410ceb492618621bc75823a7bacd",
+    "legacy_blob": "0cbcf6d0233d07c6c284d9d19e05b71b11a6e41e"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-sequence-04.mmd",
@@ -2256,37 +2256,37 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-state-05.mmd",
     "source_sha256": "0025ae1128afb97d5396217569f8ef5d38a60a36ac2de12c00e9e11ee00254d5",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/storage-organization-state-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/storage-organization-state-05-html-labels-original.svg",
     "legacy_sha256": "4ed770ec43b7a7647d5f35023d6c8afd746cb96af8286fde9f1592645ac818f5",
     "portable_labels": 9,
-    "render_sha256": "2798303a0a67c49589a9aa359df6f4de3b67862f0c194c3c64f79d9309aca76c"
+    "render_sha256": "2798303a0a67c49589a9aa359df6f4de3b67862f0c194c3c64f79d9309aca76c",
+    "legacy_blob": "511d859c76ba310f6c42c912f368efaf27af85b1"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-entity-relationship-02.mmd",
     "source_sha256": "5e46cf58f16aff10dbc2751dd5bd4486a35c389948052253fa6cc7fc24262276",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-entity-relationship-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/tenant-lifecycle-service-entity-relationship-02-html-labels-original.svg",
     "legacy_sha256": "16c2014b5a40607e8fe0dc8b091f053c245850591a1dc42ec74c76b5b05a4d36",
     "portable_labels": 60,
-    "render_sha256": "b4d9278920ae4b9097e9b35fa1219fdd04233de5df340d67a4a881cd940c4760"
+    "render_sha256": "b4d9278920ae4b9097e9b35fa1219fdd04233de5df340d67a4a881cd940c4760",
+    "legacy_blob": "5ab31aeeae19d28b8c1703e6ccd88324491b9a96"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-flowchart-01.mmd",
     "source_sha256": "8bada30c18ebcf05e03a9a3407bce3978de170e0017dad7fd8fd699f5a7a7167",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/tenant-lifecycle-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "b7e98d1e038b837a9896ae889155aa2ce3064612c317d03ac35a90b908b84882",
     "portable_labels": 4,
-    "render_sha256": "f626260e84256d44b91440fdb8ced8b7005e84703086b6c31f9463a4ed5e06c3"
+    "render_sha256": "f626260e84256d44b91440fdb8ced8b7005e84703086b6c31f9463a4ed5e06c3",
+    "legacy_blob": "b2dbc454b0d705925e4acd73a51cb475c7e4b345"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-flowchart-06.mmd",
     "source_sha256": "68be7f8e104be9d7c9bed48754b1d51ec7ae519a18ced865ceb453bed86e1359",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-flowchart-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/tenant-lifecycle-service-flowchart-06-html-labels-original.svg",
     "legacy_sha256": "a8d84b819061f6a5b7af3832aa0e73af57646dfac51aaa3fe047468b402d3528",
     "portable_labels": 10,
-    "render_sha256": "fcd2019249580701778086964fe20094fed9b60751d4af15b3e4ffd0671e7fce"
+    "render_sha256": "fcd2019249580701778086964fe20094fed9b60751d4af15b3e4ffd0671e7fce",
+    "legacy_blob": "e2c4c5e865342bb859e4f592ae835ad5d2da3ec8"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-sequence-07.mmd",
@@ -2328,91 +2328,91 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-state-03.mmd",
     "source_sha256": "f3698a083ee4e98a114865da87d02651b7c44586543b11e0a0d1b26db045cfb4",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-state-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/tenant-lifecycle-service-state-03-html-labels-original.svg",
     "legacy_sha256": "97e39b8b292c3771b52706e6991fad5b0144fe1edbaf2fcb48adee36accdf53d",
     "portable_labels": 8,
-    "render_sha256": "59646fd99c4b3c3a5ff93eeaa29bff0abc08b2259f62de9e5846aa11770625c3"
+    "render_sha256": "59646fd99c4b3c3a5ff93eeaa29bff0abc08b2259f62de9e5846aa11770625c3",
+    "legacy_blob": "6d6f06576136958c88ac639386b920cb87823e01"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-state-04.mmd",
     "source_sha256": "23d07f970bacba4d4d18aa4c993775075d3efac3bd14ff604db536e2a874196f",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-state-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/tenant-lifecycle-service-state-04-html-labels-original.svg",
     "legacy_sha256": "5d47806cc8fc482fb271941a0294a13164b4e1d9b9f8808f9c0718ca7f8af050",
     "portable_labels": 5,
-    "render_sha256": "eb5ff7a5fa9c83773b5b8a393e19235ebe88c62110d952a0f513eb0f315f1bd1"
+    "render_sha256": "eb5ff7a5fa9c83773b5b8a393e19235ebe88c62110d952a0f513eb0f315f1bd1",
+    "legacy_blob": "ebdbb7bddc025c8f733fb3aa8b21faf184309325"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-state-05.mmd",
     "source_sha256": "0b8581d21d0a060077af7ae8a9b18eb36bd0a9a7433cf96504ab9866f9fddcd3",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/tenant-lifecycle-service-state-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/tenant-lifecycle-service-state-05-html-labels-original.svg",
     "legacy_sha256": "311cec6474a8eea291bd845257f27bf2c1ed8e370b3934812dc95f421c9ced13",
     "portable_labels": 4,
-    "render_sha256": "dac0486ea1f0e5a95a369a0a3fe0d1102e76ef254e3f553eb7db454deee6e86a"
+    "render_sha256": "dac0486ea1f0e5a95a369a0a3fe0d1102e76ef254e3f553eb7db454deee6e86a",
+    "legacy_blob": "42bbe094d082f0324e086ea6b0a0c6b7e90f5b47"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-entity-relationship-03.mmd",
     "source_sha256": "7e00134cb47abfd55ea3ff696da07a38c056a1e6cd87f426a1ee7626bc74ca34",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-entity-relationship-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-entity-relationship-03-html-labels-original.svg",
     "legacy_sha256": "da63c0aba721fa9708d6b4994cd11d9b4d5b784233d42dcd0b3418cddb310a79",
     "portable_labels": 51,
-    "render_sha256": "c3d292aac3712af9d6177c1a3c96f5fa014c0b2bc79f5ee3e2f978c81e359281"
+    "render_sha256": "c3d292aac3712af9d6177c1a3c96f5fa014c0b2bc79f5ee3e2f978c81e359281",
+    "legacy_blob": "e53dd2adeb3c0d1e5ced42ad974162a2c5a5f9cb"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-entity-relationship-04.mmd",
     "source_sha256": "eb473872217e700b3ff559a004a280b3ff71a849c32e40ed4f14f97e99f9bb91",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-entity-relationship-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-entity-relationship-04-html-labels-original.svg",
     "legacy_sha256": "ef28f6ea79bd3399ec69cc022a2c5dded3876b646736c329c10c3631c845866b",
     "portable_labels": 126,
-    "render_sha256": "306b93679f203dc0a544383db752e902c1148a4962966b7387bfdcedd7124053"
+    "render_sha256": "306b93679f203dc0a544383db752e902c1148a4962966b7387bfdcedd7124053",
+    "legacy_blob": "ee6d97a12734c50f250b5e14024a60fc9cbef661"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-01.mmd",
     "source_sha256": "465bc35d941db8f5d987ec87a87c113edfd216789786bd71c6e61b642fb83824",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "741fd558c20466f80b9ca102e40b848689274d92b05719dc9972b8438b19dfc9",
     "portable_labels": 7,
-    "render_sha256": "6aa17b82e8064035a8d30af1b04c58753337fc4b129d64b54fbf171d5fe6e3a2"
+    "render_sha256": "6aa17b82e8064035a8d30af1b04c58753337fc4b129d64b54fbf171d5fe6e3a2",
+    "legacy_blob": "56e9ca2bb886ae8094107a43f6686cd0f61816dd"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-02.mmd",
     "source_sha256": "88e19103f9baf77e2da64ac4ac848e00a573bc1886edb32689d260acec4b67d4",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "73e719cbdc6d47b9c0698ccba5a4dbb987c3b95cd30600a49bae006ae4e4f28c",
     "portable_labels": 7,
-    "render_sha256": "64564f4b58aed06f0e68d57146ae3a0b643d9f69b08283506bfe7d54ada879f1"
+    "render_sha256": "64564f4b58aed06f0e68d57146ae3a0b643d9f69b08283506bfe7d54ada879f1",
+    "legacy_blob": "5488e3ac611d474f497c286c7aae153efe8296e3"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-09.mmd",
     "source_sha256": "6a3255e0598b3d31a2700dd6aa774174a10df4f449c56a05eb536488572e9024",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-09.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-flowchart-09-html-labels-original.svg",
     "legacy_sha256": "22cae2d018ea2ece55d8b37b97a3576683149c8bacffe69d864be04095ce85ba",
     "portable_labels": 12,
-    "render_sha256": "20fbc4136f3433dae84c4b91070e0034575eb109223c40bb92685bb352327a98"
+    "render_sha256": "20fbc4136f3433dae84c4b91070e0034575eb109223c40bb92685bb352327a98",
+    "legacy_blob": "4522b0ad41a0152b52905a1790fc310f2d6ee279"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-10.mmd",
     "source_sha256": "724ef35594e7d5d28dde1a4be0ebe7a8d1d5181dc0f64835213fe09b890d49c5",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-10.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-flowchart-10-html-labels-original.svg",
     "legacy_sha256": "4a31775c137925fbf3841057422e4b4adb116ac4323c4de5fde6931866b0c455",
     "portable_labels": 4,
-    "render_sha256": "c6bc605943b82d3c6c36d598058ddb24e44ba1e58434d58bd27ba16af9e5e8ea"
+    "render_sha256": "c6bc605943b82d3c6c36d598058ddb24e44ba1e58434d58bd27ba16af9e5e8ea",
+    "legacy_blob": "48361d90c23d34a7a8586b5ed9840eca26e57199"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-21.mmd",
     "source_sha256": "3b9a7eeb169af66a627d4c0246ae76496f223ee993723e8c632be690aee82ba2",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-flowchart-21.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-flowchart-21-html-labels-original.svg",
     "legacy_sha256": "ca33014e969a602b8d579735a7bcc58d5146e24499a6520d2cfca5b0f9d97e47",
     "portable_labels": 3,
-    "render_sha256": "12ee0bdd709863de1187fa3d542bc414d76c2542ff5436ef3778f98f4c3e294c"
+    "render_sha256": "12ee0bdd709863de1187fa3d542bc414d76c2542ff5436ef3778f98f4c3e294c",
+    "legacy_blob": "7cb83ee1aa726a3447b71188fb2364b76aafcb17"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-sequence-11.mmd",
@@ -2478,73 +2478,73 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-state-05.mmd",
     "source_sha256": "0852d9caf3e588a4d142a6549c87332df838af8a57f9d21ae53ccb0a7261f6d5",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-state-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-state-05-html-labels-original.svg",
     "legacy_sha256": "371ed932a31e6d6517c20d1b53af76b9e18325279cd1c3e4954744023e360ab1",
     "portable_labels": 4,
-    "render_sha256": "d1ab33508fb923d9e0d3a549a9b0e7ea3d44ae84500ea31a05af7240fa587778"
+    "render_sha256": "d1ab33508fb923d9e0d3a549a9b0e7ea3d44ae84500ea31a05af7240fa587778",
+    "legacy_blob": "2ea7333e6c2bf3b2325653137f1dc948b1035cff"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-state-06.mmd",
     "source_sha256": "c28330354f89ec95684bcf32ea6419ea2a664d18ceeaf4cd0787216d8d74fc47",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-state-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-state-06-html-labels-original.svg",
     "legacy_sha256": "82fe46a253d9e00378288739cc0a4cd06ef7910d521475f80e5f6f433213503a",
     "portable_labels": 7,
-    "render_sha256": "083a6a1433fc7bffb4d48fbdbc3ba00118d3d5418a8de890fc41a0fd0f31d6b6"
+    "render_sha256": "083a6a1433fc7bffb4d48fbdbc3ba00118d3d5418a8de890fc41a0fd0f31d6b6",
+    "legacy_blob": "ee436abc4fb0cb36a94e28f57c47dc3ad740a53a"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-state-07.mmd",
     "source_sha256": "99e4d6d158f9807e017551f90b34b4620f507bceb3ecf0c79748aaaa22348d4a",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workflow-approval-service-state-07.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workflow-approval-service-state-07-html-labels-original.svg",
     "legacy_sha256": "b2125b520bb4a5b55d2bd12ef58a619552abf1a96aa68ca9c60a04254480e6be",
     "portable_labels": 5,
-    "render_sha256": "6da13e8784a661a04c64a58a016a2987482187d6e85e804100f0ff0b75a30b09"
+    "render_sha256": "6da13e8784a661a04c64a58a016a2987482187d6e85e804100f0ff0b75a30b09",
+    "legacy_blob": "44d2d06f9052c00a473f24bc0e8bc134fb8f8c09"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-entity-relationship-02.mmd",
     "source_sha256": "2a7d2f1896fa6417347c7c97e62a5d8981c7361eec561d10536b562a6bcf235b",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-entity-relationship-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-entity-relationship-02-html-labels-original.svg",
     "legacy_sha256": "c0dbd7d13da3e84199d56d1eb4237b26e67d517431a35d64a9fb1020bfd1b057",
     "portable_labels": 97,
-    "render_sha256": "c02e7652056acd665db5d717fe17286e4b122e6daef5968b2d7ef895825d3e6c"
+    "render_sha256": "c02e7652056acd665db5d717fe17286e4b122e6daef5968b2d7ef895825d3e6c",
+    "legacy_blob": "f50bf8215e051706c6bd7af01c2c5f8fed0929f4"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-entity-relationship-03.mmd",
     "source_sha256": "c0bb126bc6e081d999b68745db368c879f74a0a870f2c0b917363acd18462cae",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-entity-relationship-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-entity-relationship-03-html-labels-original.svg",
     "legacy_sha256": "b0b2f3301813d66e1c5410e93becb69bf6ef8efe757a05b621b23212d64c70cf",
     "portable_labels": 60,
-    "render_sha256": "58f1ff3fe55472fb680ea7b4aa0cf4d6c232d9d5e84e0df14c26ec96b0b04b33"
+    "render_sha256": "58f1ff3fe55472fb680ea7b4aa0cf4d6c232d9d5e84e0df14c26ec96b0b04b33",
+    "legacy_blob": "5c19727bf65680e92e07cf84b265478574dfa061"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-flowchart-01.mmd",
     "source_sha256": "ed569abb7e32b8c759ea0a4e2fddbaf37b25ce36547639e2b38464de28248801",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "d26515300aad284f82690184a418198d46aedf98ff4afa5b2ca5d2c50bdd7af3",
     "portable_labels": 5,
-    "render_sha256": "5fe16a8d4feee8bb97dff4bd364b7077ae772805b3f0032989390624bbea6e8a"
+    "render_sha256": "5fe16a8d4feee8bb97dff4bd364b7077ae772805b3f0032989390624bbea6e8a",
+    "legacy_blob": "574dff52283fe40e3b26e95ea23a5f4cdc440c25"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-flowchart-04.mmd",
     "source_sha256": "05df56a55fdb7a7075f9e7eb7a397edc660f17ac9bdbdbc178a4925460fc7dc0",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-flowchart-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-flowchart-04-html-labels-original.svg",
     "legacy_sha256": "00de26b2deb6de0fd2ca8cff2010c2e67f07058ea4af28e05f71d5ec86d55b6d",
     "portable_labels": 4,
-    "render_sha256": "2c36a6cae56d318b30f9812beb7c2e9c23bb29d43470e2ec7d8520d03ed74b62"
+    "render_sha256": "2c36a6cae56d318b30f9812beb7c2e9c23bb29d43470e2ec7d8520d03ed74b62",
+    "legacy_blob": "2651bc4ec018779f4ee00b40bde61c826e4fffe8"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-flowchart-07.mmd",
     "source_sha256": "d362e641601a2a9eec35377f848e91222e3c3f2c6b149578f7cbe8b0ec6ef064",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-flowchart-07.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-flowchart-07-html-labels-original.svg",
     "legacy_sha256": "b1f8770b72879eb8e6791d7ed0392169f8aa268f12620bbdede92d7cff3f0b8b",
     "portable_labels": 10,
-    "render_sha256": "3574ba6c2d05ce4798a1e360eaf0cfd3ad96daefbbfab5ceb5a0140086c55e56"
+    "render_sha256": "3574ba6c2d05ce4798a1e360eaf0cfd3ad96daefbbfab5ceb5a0140086c55e56",
+    "legacy_blob": "edbdf1ee875a6e2a6547bea0114c3c47b38bc8db"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-sequence-08.mmd",
@@ -2586,64 +2586,64 @@
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-state-05.mmd",
     "source_sha256": "d9be2007e4c12c87414a6903734efd8b5a9fe00ae9f5e8faabbf6265718d5dc5",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-state-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-state-05-html-labels-original.svg",
     "legacy_sha256": "d0b21ac0e79ce3a7c6173c93b0368d46b7dcfe2527bad9f53e437b423b8730c9",
     "portable_labels": 4,
-    "render_sha256": "ea660feab83b1d8e8262a5437fd0dcab25062cfd6b30f5086a2b17626c223ab9"
+    "render_sha256": "ea660feab83b1d8e8262a5437fd0dcab25062cfd6b30f5086a2b17626c223ab9",
+    "legacy_blob": "7ed2df73fb265bad48c00fed90c37f20944b1f8f"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-state-06.mmd",
     "source_sha256": "6f801fb7bc52b59e55f64af40708e07b45c7a0bfc3850d0e16db91c2d5397495",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workforce-identity-link-service-state-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workforce-identity-link-service-state-06-html-labels-original.svg",
     "legacy_sha256": "df87024488a5c1d443de5147a2133b8ac9df710ad1047e49d965a1f232d4ddb7",
     "portable_labels": 5,
-    "render_sha256": "41e63eb4b14825fd6072d57394196631851604ab259c16a6d3f45794f550f9bb"
+    "render_sha256": "41e63eb4b14825fd6072d57394196631851604ab259c16a6d3f45794f550f9bb",
+    "legacy_blob": "feaa268d10b76e5b0f96993a179c9e7cbf4f0fef"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-entity-relationship-03.mmd",
     "source_sha256": "e8670a6053e987559df77ca7f4eb40a864faedf8dc1ce7c9b42447e8b5e9e966",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-entity-relationship-03.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workspace-service-entity-relationship-03-html-labels-original.svg",
     "legacy_sha256": "d8f1c6024f52e6c85ed94036c8c3897c0abe63f73f7e0b761831f9e346f7debd",
     "portable_labels": 30,
-    "render_sha256": "17b821b012df3b0d1b524f1832d1e28949337c7be9849e3947107fdea2b21267"
+    "render_sha256": "17b821b012df3b0d1b524f1832d1e28949337c7be9849e3947107fdea2b21267",
+    "legacy_blob": "3d6cfc5c907b192d5d89e929c560230375cb5226"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-entity-relationship-04.mmd",
     "source_sha256": "03b158e04602843b389c9dc07deec97435f90155d1131ed9538ec00cc84b839c",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-entity-relationship-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workspace-service-entity-relationship-04-html-labels-original.svg",
     "legacy_sha256": "957aeb5a615680f3055069d1afa64d8dea70a5bfbd1c43e214a00813c217bd68",
     "portable_labels": 11,
-    "render_sha256": "28b2c0d9ffddb2ea886ed43398a3e0edc46f8556a9c2156a3536b28928eb7a3c"
+    "render_sha256": "28b2c0d9ffddb2ea886ed43398a3e0edc46f8556a9c2156a3536b28928eb7a3c",
+    "legacy_blob": "6f05323615ad10c7811b676dc2f9421b81936f14"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-flowchart-01.mmd",
     "source_sha256": "d443842200fb69c63ce9492536567b6a631ea41c66fbb0dffb5cd4a64686c644",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workspace-service-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "719fbe1b0d9510387ebfa104a3d373063ffaffe6c12a53821c11376a9fc61be4",
     "portable_labels": 7,
-    "render_sha256": "1e412fcd79072197075be30f04ddae4b239ba8656b5bd57b7ef557c7cd8f2b67"
+    "render_sha256": "1e412fcd79072197075be30f04ddae4b239ba8656b5bd57b7ef557c7cd8f2b67",
+    "legacy_blob": "4c6bcb334ff5fbfce15e501fc6d808ca747ff791"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-flowchart-02.mmd",
     "source_sha256": "b9ca00ea5347125fb3bbe6bdeb5df75b74bf89db57f54c56f0f2598e52f762fd",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workspace-service-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "84606a53174f10157efeaf8b9eab475238475e89214765f63d5ef0267fa64e88",
     "portable_labels": 13,
-    "render_sha256": "bd8c6307b29fd9ed06c614171158e5cd516fd1271286db3dfb43f3677b389721"
+    "render_sha256": "bd8c6307b29fd9ed06c614171158e5cd516fd1271286db3dfb43f3677b389721",
+    "legacy_blob": "accde2fd0ffbca3285b6d9a574b474e2e1a63bf8"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-flowchart-05.mmd",
     "source_sha256": "8d2b2688a8cf8f270d6556d16bf6517d282fea8e52ea2da614c9e714e4cef573",
     "render": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-flowchart-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.03-data-and-storage/images/originals/workspace-service-flowchart-05-html-labels-original.svg",
     "legacy_sha256": "43a20cb3822eed73de52b847d2fcc6f8a4468aebf01dba76c82775891b64451e",
     "portable_labels": 11,
-    "render_sha256": "28ef4b39b7bb8c0edf7e744422bc412585e72f51d7f4444cb7bb6708eecc4fbf"
+    "render_sha256": "28ef4b39b7bb8c0edf7e744422bc412585e72f51d7f4444cb7bb6708eecc4fbf",
+    "legacy_blob": "5cc6dce6d7569444586ba3d9ca842bfa3071fc2c"
   },
   {
     "source": "docs/07-technical-specification/07.03-data-and-storage/images/workspace-service-sequence-06.mmd",
@@ -2919,28 +2919,28 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-flowchart-01.mmd",
     "source_sha256": "a82e91a7d5303f3cdf2788e57cc8929ecc99564912012d078c6c135f13a55417",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/authorization-and-access-revocation-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "587d9b9b8167971519368e73ed65a7ad1a7797770e3a60942f37390f726fa35a",
     "portable_labels": 7,
-    "render_sha256": "f1e3af31ef69089338bbc7c72b9b159161b5bb742d200b8c75106079bda37de6"
+    "render_sha256": "f1e3af31ef69089338bbc7c72b9b159161b5bb742d200b8c75106079bda37de6",
+    "legacy_blob": "7f191c704df2e04f0f8b5716398038fc433430c8"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-flowchart-02.mmd",
     "source_sha256": "1fd693ff6f7293158ec787c53513fcf5fa066a0241f0d172decb6c50a284378b",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/authorization-and-access-revocation-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "10022c5c26eb202b502e4dd600352d201d69b7d4f3df6876211452d81c96c77e",
     "portable_labels": 5,
-    "render_sha256": "493ac6630ee72b3f02d081282813296e0f270cb188b62c0a5817f749d49bc122"
+    "render_sha256": "493ac6630ee72b3f02d081282813296e0f270cb188b62c0a5817f749d49bc122",
+    "legacy_blob": "d6a181e27780e3a5e399fa416e76034b3bac1577"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-flowchart-06.mmd",
     "source_sha256": "f3c19b795977a9efdcf5cd244b436d0d44587333b20f78bd1be20a2645418062",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-flowchart-06.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/authorization-and-access-revocation-flowchart-06-html-labels-original.svg",
     "legacy_sha256": "9c45dd596f8722406d96c537b39eee6978de75770571d58bdc1089156fd89ded",
     "portable_labels": 7,
-    "render_sha256": "1917443d2db837e2e8c52bdb94bdb2859724b24d50ec02146f7842937d39173c"
+    "render_sha256": "1917443d2db837e2e8c52bdb94bdb2859724b24d50ec02146f7842937d39173c",
+    "legacy_blob": "8a06919fb76764d4cc62f8837c90d0b49484abd3"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-sequence-03.mmd",
@@ -2958,19 +2958,19 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-state-04.mmd",
     "source_sha256": "f172482864caf77be9a5c237e660bf37c07c123de5591eb87b31d263a4a8a3cf",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/authorization-and-access-revocation-state-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/authorization-and-access-revocation-state-04-html-labels-original.svg",
     "legacy_sha256": "03a93f3aeb3855254f7478e0ec23c3809bba294e11070ba077d2a3847660dbfd",
     "portable_labels": 5,
-    "render_sha256": "f332115db90126524ab48fdefc258d0baf4c28c20e1fe0bfe92f0f2f81999ca9"
+    "render_sha256": "f332115db90126524ab48fdefc258d0baf4c28c20e1fe0bfe92f0f2f81999ca9",
+    "legacy_blob": "3a821173867a82e096e5f10c2f310bbfdda58b89"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/client-access-grant-flowchart-01.mmd",
     "source_sha256": "ba40281f02bbfa520afa3002ee7d6d1807cf3d3954df5a75fb31f03a28ee249a",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/client-access-grant-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/client-access-grant-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "6aa942ac741d5f7ecc4f8ad0a0ab5e1d68c29ed51c7290c5a586d1f794e9f181",
     "portable_labels": 5,
-    "render_sha256": "36eab25d64e26d73616fdaba3ed704f462aae32c6ec30ffdbfad306e66a0c3a8"
+    "render_sha256": "36eab25d64e26d73616fdaba3ed704f462aae32c6ec30ffdbfad306e66a0c3a8",
+    "legacy_blob": "848638205e80061b37368b0d253cbb545a6aa7a9"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/client-access-grant-sequence-02.mmd",
@@ -2982,19 +2982,19 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-flowchart-01.mmd",
     "source_sha256": "68ce1941ae891d268eb93e5e6fa600ae04390ece6b44a33f82cc4a9f958bc183",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/communications-and-notifications-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "306792c0e79efa2edeb0b3b064e830c376a9a2620302537ca31b82a9d9705784",
     "portable_labels": 8,
-    "render_sha256": "0cde5775f73377edb738059098cf567ec9e8450c81a14dbd6f6a2753a1ddeefc"
+    "render_sha256": "0cde5775f73377edb738059098cf567ec9e8450c81a14dbd6f6a2753a1ddeefc",
+    "legacy_blob": "5cf931ce85687bda2e21267d1810354cd13931d3"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-flowchart-02.mmd",
     "source_sha256": "3039ce85f561cfad8ed042dbb48c9f8f26511e4e8001abdb1a030cfd8446ae4f",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/communications-and-notifications-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "e879cc847d1dfdfb3bb2a328a93ef44bf246176074b0bfc087231e05e4707af9",
     "portable_labels": 4,
-    "render_sha256": "3461f76fb20adaa3dd385104ed46211c9c4e3bd2ae2f33bac9bf58aace7b8c46"
+    "render_sha256": "3461f76fb20adaa3dd385104ed46211c9c4e3bd2ae2f33bac9bf58aace7b8c46",
+    "legacy_blob": "8c88b1ce137abff2b4fc7370be6be9bd933ca1f9"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-sequence-03.mmd",
@@ -3018,19 +3018,19 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-state-05.mmd",
     "source_sha256": "c245ac14f1e372c26c922e833623a3d728bae1c0cc62012911fd1c2e04fb60ce",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/communications-and-notifications-state-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/communications-and-notifications-state-05-html-labels-original.svg",
     "legacy_sha256": "f5052bf21a46492845fd186cf440741d5b84f0b54297a1b5e887527e62eec441",
     "portable_labels": 7,
-    "render_sha256": "bc0c0e62dd8289f56c0e82a8ca4643d80fb79b0c1a2c5265287ed46fa86a8190"
+    "render_sha256": "bc0c0e62dd8289f56c0e82a8ca4643d80fb79b0c1a2c5265287ed46fa86a8190",
+    "legacy_blob": "4c4422b641a1eda03608631bb4c20d2bb6ea8320"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/consistency-and-recovery-flowchart-02.mmd",
     "source_sha256": "e189b2688a050741c378eb67356f446656e49dcb3c41e89a1907109454de8e77",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/consistency-and-recovery-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/consistency-and-recovery-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "a7852dee17e935a80d6d1c58c99a2095c46e4bb22a34be6bd220c88fea2bbfa9",
     "portable_labels": 5,
-    "render_sha256": "28f23f3d7bf1fb066be55ad845b7f177fff11b4681c5291b449723a58c954206"
+    "render_sha256": "28f23f3d7bf1fb066be55ad845b7f177fff11b4681c5291b449723a58c954206",
+    "legacy_blob": "798301c25c341e98929d5345f23f463df82ee04e"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/consistency-and-recovery-sequence-01.mmd",
@@ -3048,19 +3048,19 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/consistency-and-recovery-state-04.mmd",
     "source_sha256": "22f8fd9c390243fcca7f22ffe482603bec9b0d0bc7f777613abd4ff19b106306",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/consistency-and-recovery-state-04.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/consistency-and-recovery-state-04-html-labels-original.svg",
     "legacy_sha256": "23acd008bb9e334f2b9bbd2f7a9424e9aeddf9ab7098cf71e2ae6affaa2a1515",
     "portable_labels": 7,
-    "render_sha256": "6c33376e17dcd8e0a533fd471bad379e5620f3193a6d101bdab313aab6c0ebbe"
+    "render_sha256": "6c33376e17dcd8e0a533fd471bad379e5620f3193a6d101bdab313aab6c0ebbe",
+    "legacy_blob": "fd6d551d0b8fdb61d8f8d8461097ad4dfabc5540"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-and-document-lifecycle-flowchart-01.mmd",
     "source_sha256": "b7f867ca09da742fb8f805c853f70d8382e0a994859928ae3364e479eef3d186",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-and-document-lifecycle-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/contract-and-document-lifecycle-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "0de8ab3629cf05dd58cd3224c8176d1ca6bebc9417a12892034cbd56d0ce4c49",
     "portable_labels": 7,
-    "render_sha256": "888df5a440859c0d174eb73e1961a568f7edce34afe8f31b0744b9c338c87a29"
+    "render_sha256": "888df5a440859c0d174eb73e1961a568f7edce34afe8f31b0744b9c338c87a29",
+    "legacy_blob": "5dac671363eb5593aef5122337c8f68978c07e33"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-and-document-lifecycle-sequence-03.mmd",
@@ -3078,28 +3078,28 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-and-document-lifecycle-state-02.mmd",
     "source_sha256": "9cdd6e7d378cbd9772fd8c10cd1393bce45ebc0dd073588d20bf322b340d7e81",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-and-document-lifecycle-state-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/contract-and-document-lifecycle-state-02-html-labels-original.svg",
     "legacy_sha256": "b6685c25edb38d38188cbf436e615fefa215bd30f4be1bc2bc83a1f3de91eba1",
     "portable_labels": 12,
-    "render_sha256": "2ceaa4ebd7b890717929d08f45bce4b29266daf78001c11f9d2ac042048ca827"
+    "render_sha256": "2ceaa4ebd7b890717929d08f45bce4b29266daf78001c11f9d2ac042048ca827",
+    "legacy_blob": "0e9f337e6800a3f7450a39e196a8d59dc27909d5"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-flowchart-01.mmd",
     "source_sha256": "fb6ff437f72b3bcbaf778d328d632c2c4f3352cf94f51aa24069746c83d106a5",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/contract-approval-and-tasks-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "f0ff2d39f57fad83b0d0a338b4f16a97a8e23259cfb1c96f533a5c741e622b49",
     "portable_labels": 14,
-    "render_sha256": "8f17bc27fa7abfe579720c29be0b42af185596fcbf190214f17e6cad99964313"
+    "render_sha256": "8f17bc27fa7abfe579720c29be0b42af185596fcbf190214f17e6cad99964313",
+    "legacy_blob": "510b91a0b760c072df5d55caaa240161d95cb694"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-flowchart-05.mmd",
     "source_sha256": "3f6fb5023082049840f3d3ed2c002a162baad8e683c523f64dc986e8ec4e197e",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-flowchart-05.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/contract-approval-and-tasks-flowchart-05-html-labels-original.svg",
     "legacy_sha256": "85267ebf1a311dfb0935ce9e585e0489a0b3117c11554665a931e4e49d72c1f4",
     "portable_labels": 7,
-    "render_sha256": "24a8b03227a32b9d54bd2a6ded834b0bfd7e31e3a2b16950d5c3635459f34964"
+    "render_sha256": "24a8b03227a32b9d54bd2a6ded834b0bfd7e31e3a2b16950d5c3635459f34964",
+    "legacy_blob": "37539672f72d9b6551d579c5582e5cf950b0e250"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-sequence-03.mmd",
@@ -3117,19 +3117,19 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-state-02.mmd",
     "source_sha256": "884de4348d5406d9a7bf0e9ca4e571e8a4f986fbacbd6ffb5bca2a65d2de4a66",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/contract-approval-and-tasks-state-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/contract-approval-and-tasks-state-02-html-labels-original.svg",
     "legacy_sha256": "495a9330d00322cfed972b81ac25b785a960d0b526e26a7a030a985fe6811b61",
     "portable_labels": 9,
-    "render_sha256": "84233f01e499e1a08dffd615350dc3119029d3f5c4c2cab3a4d262b8a0210038"
+    "render_sha256": "84233f01e499e1a08dffd615350dc3119029d3f5c4c2cab3a4d262b8a0210038",
+    "legacy_blob": "551e69bcf5805c80011000d6803fabbfccfcc3e4"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/global-organization-identity-flowchart-02.mmd",
     "source_sha256": "942dcffe745763eb338fc037f8b36d6679b9a9a2d353788940c255cf32a8368a",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/global-organization-identity-flowchart-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/global-organization-identity-flowchart-02-html-labels-original.svg",
     "legacy_sha256": "296f1ac226d47e7a645b7abcc7a5490db015195e6750fbed34edd84115da6c5b",
     "portable_labels": 3,
-    "render_sha256": "d012cb4c47e911d1fb6f52cd135ed74c35148caebf62420ce2de06031fcadd7b"
+    "render_sha256": "d012cb4c47e911d1fb6f52cd135ed74c35148caebf62420ce2de06031fcadd7b",
+    "legacy_blob": "bc32aa20bd983e3388c25232b17c6f2378cf9b41"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/global-organization-identity-sequence-01.mmd",
@@ -3159,10 +3159,10 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/initial-administration-and-invitations-state-02.mmd",
     "source_sha256": "f6faf8c10a7459ccc4a55660d7d22fa66cb8d388424592c12868f5b8cb66275b",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/initial-administration-and-invitations-state-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/initial-administration-and-invitations-state-02-html-labels-original.svg",
     "legacy_sha256": "29086de036c1479db2126c66edaf6f973419bc758a558551c34fb3f3d2ab3755",
     "portable_labels": 10,
-    "render_sha256": "013ee7084dd5730ba707aaa2f082dd698aeef40124ac72206eabd64286bb7d1a"
+    "render_sha256": "013ee7084dd5730ba707aaa2f082dd698aeef40124ac72206eabd64286bb7d1a",
+    "legacy_blob": "bbb36449d8ff4702527bb79021d474a103c0aa01"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/participation-and-tenant-lifecycle-sequence-01.mmd",
@@ -3180,19 +3180,19 @@
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/participation-and-tenant-lifecycle-state-02.mmd",
     "source_sha256": "35a8690aef545ac4e89dbb365182ccb73efec6262db32e6f8711b6f872ac92c0",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/participation-and-tenant-lifecycle-state-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/participation-and-tenant-lifecycle-state-02-html-labels-original.svg",
     "legacy_sha256": "94197bb5c5e21660c0bd7f551a2ad8714a06ea8dd106326074a52c5265dd59bb",
     "portable_labels": 6,
-    "render_sha256": "2facb8f24f2e426ece951129e28bccb6867ace979dd285d38ac244bf056c3388"
+    "render_sha256": "2facb8f24f2e426ece951129e28bccb6867ace979dd285d38ac244bf056c3388",
+    "legacy_blob": "9f452253036400bc425b449844b6e545e56300db"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/user-lifecycle-flowchart-01.mmd",
     "source_sha256": "12f3dda1970b1dc5243e2931edbe97defa2e3d620d2ffd2fcaae9ddf939e0c12",
     "render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/user-lifecycle-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.05-cross-cutting-processes/images/originals/user-lifecycle-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "c29b119014c3405e5e37eb28df39589475b113294b340756e57d42d71b03b0ab",
     "portable_labels": 13,
-    "render_sha256": "bdc168a256e7f1887aea8151a2c63fef9145d7584ff6418db6f5607047b288c7"
+    "render_sha256": "bdc168a256e7f1887aea8151a2c63fef9145d7584ff6418db6f5607047b288c7",
+    "legacy_blob": "30d99f5a9f092cd204f7fe25b28ac93b8e9e7888"
   },
   {
     "source": "docs/07-technical-specification/07.05-cross-cutting-processes/images/user-lifecycle-sequence-02.mmd",
@@ -3210,10 +3210,10 @@
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/backup-and-recovery-implementation-flowchart-01.mmd",
     "source_sha256": "d3c094f81868fbc502d148cde67b26d0769353d439cd3c464c3fa41948be7b1b",
     "render": "docs/07-technical-specification/07.06-implementation-requirements/images/backup-and-recovery-implementation-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.06-implementation-requirements/images/originals/backup-and-recovery-implementation-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "222be8d80da0e6939624164612084e4903ad9c3fc317b9ee378f3ccdc2fcfcac",
     "portable_labels": 7,
-    "render_sha256": "992ddb42c0349fb38b375a42555633411e68975eb31d2705241a5201c22048b5"
+    "render_sha256": "992ddb42c0349fb38b375a42555633411e68975eb31d2705241a5201c22048b5",
+    "legacy_blob": "6cb8eff0389d305d9434cdbf26f3fabb992ab9e7"
   },
   {
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/backup-and-recovery-implementation-sequence-02.mmd",
@@ -3249,10 +3249,10 @@
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/consistency-and-access-control-implementation-state-02.mmd",
     "source_sha256": "5dc226797832ad5f2ffa70cb35f2aefe1e45b202d8721a6ecb6cacced4861e6f",
     "render": "docs/07-technical-specification/07.06-implementation-requirements/images/consistency-and-access-control-implementation-state-02.svg",
-    "legacy_render": "docs/07-technical-specification/07.06-implementation-requirements/images/originals/consistency-and-access-control-implementation-state-02-html-labels-original.svg",
     "legacy_sha256": "b7ae9b1447d31d24cf12658804e275a7f4af078a7ca3173a02cfeb6e30249a0c",
     "portable_labels": 10,
-    "render_sha256": "98b969111cbcb672a0eed1f488e2992a899fe7baabb5ee7136298b05144c5ffb"
+    "render_sha256": "98b969111cbcb672a0eed1f488e2992a899fe7baabb5ee7136298b05144c5ffb",
+    "legacy_blob": "394cac07f15f654971f4ead3c0068fdbddf76edd"
   },
   {
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/database-migrations-and-ef-core-bundle-sequence-01.mmd",
@@ -3270,10 +3270,10 @@
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/database-provisioning-and-catalog-state-01.mmd",
     "source_sha256": "ac56ba4c9bff7384677569952257f30951d10e66f9faafd091eb96356f2df35d",
     "render": "docs/07-technical-specification/07.06-implementation-requirements/images/database-provisioning-and-catalog-state-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.06-implementation-requirements/images/originals/database-provisioning-and-catalog-state-01-html-labels-original.svg",
     "legacy_sha256": "a21de1f94f92b076bde9510649fefe75d72ab3fd719cb7e1ac4d9c91486bda62",
     "portable_labels": 10,
-    "render_sha256": "6f239cca898f5e285ef6e374585020e3a36b029aa8fa80a17826dfc6aded2d3d"
+    "render_sha256": "6f239cca898f5e285ef6e374585020e3a36b029aa8fa80a17826dfc6aded2d3d",
+    "legacy_blob": "9d73f25e98112a20ad618fc964a57ef51c28c9c0"
   },
   {
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/pgbouncer-service-connections-sequence-01.mmd",
@@ -3285,10 +3285,10 @@
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/postgresql-roles-and-isolation-flowchart-01.mmd",
     "source_sha256": "6491bf4110e9974ae58350a48d33724db1937ed0bb79348da73083faff414239",
     "render": "docs/07-technical-specification/07.06-implementation-requirements/images/postgresql-roles-and-isolation-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.06-implementation-requirements/images/originals/postgresql-roles-and-isolation-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "631e9aa2614c11a74fa908e39d5534dab00d64c7cb888f5ebb1c6b4e3ca5e56b",
     "portable_labels": 10,
-    "render_sha256": "8f0a389503de794cb641e0589676a9d4a1a96039080aa2c5f2d33b7bebcaa39c"
+    "render_sha256": "8f0a389503de794cb641e0589676a9d4a1a96039080aa2c5f2d33b7bebcaa39c",
+    "legacy_blob": "3bf3361be5418ec628a8f5e144999a1060d90618"
   },
   {
     "source": "docs/07-technical-specification/07.06-implementation-requirements/images/service-to-service-authentication-sequence-01.mmd",
@@ -3306,10 +3306,10 @@
     "source": "docs/07-technical-specification/07.07-user-interface/images/approval-flowchart-01.mmd",
     "source_sha256": "b3929f4afa4f93c0dc8afab50d03a9b1cbad46d29f19a75ec81773bd93e0dbd7",
     "render": "docs/07-technical-specification/07.07-user-interface/images/approval-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.07-user-interface/images/originals/approval-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "a1678b8542ca684c8bbc8c2bfd29978dae95dc2fa2629bfbfae3e1682b86f551",
     "portable_labels": 11,
-    "render_sha256": "0ee50e9df14969a6c63f660245d8e0a47066e2e0f76ec89a2eed88728c5a70ad"
+    "render_sha256": "0ee50e9df14969a6c63f660245d8e0a47066e2e0f76ec89a2eed88728c5a70ad",
+    "legacy_blob": "38bac654e5b4965c7732206395c2261c039aa2d5"
   },
   {
     "source": "docs/07-technical-specification/07.07-user-interface/images/business-relationships-sequence-01.mmd",
@@ -3339,10 +3339,10 @@
     "source": "docs/07-technical-specification/07.07-user-interface/images/ui-mockups-and-verification-flowchart-01.mmd",
     "source_sha256": "68694b859c39fe2d8f6a3cbf418832f524fd732a9273349bbcd79dc40374b6fa",
     "render": "docs/07-technical-specification/07.07-user-interface/images/ui-mockups-and-verification-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.07-user-interface/images/originals/ui-mockups-and-verification-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "67fb02a7c45b610760a22d4a472c45d9ce3c4f958d7df3955e48c0cd75812e08",
     "portable_labels": 17,
-    "render_sha256": "c571b235df03dd8ff39a49bfb26c9f82671936df71c75f35cec5fc2cb5c6fae1"
+    "render_sha256": "c571b235df03dd8ff39a49bfb26c9f82671936df71c75f35cec5fc2cb5c6fae1",
+    "legacy_blob": "639f59a2479b76e238fed6625cdf112708b883ec"
   },
   {
     "source": "docs/07-technical-specification/07.07-user-interface/images/user-interface-sequence-01.mmd",
@@ -3372,36 +3372,36 @@
     "source": "docs/07-technical-specification/07.08-control-and-acceptance/images/requirements-traceability-flowchart-01.mmd",
     "source_sha256": "783b0b0d0473e2ddd48cd071d8bc849d8534fed61473e1d349e7fe56724157eb",
     "render": "docs/07-technical-specification/07.08-control-and-acceptance/images/requirements-traceability-flowchart-01.svg",
-    "legacy_render": "docs/07-technical-specification/07.08-control-and-acceptance/images/originals/requirements-traceability-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "a2438827b0d6dc2b945258de20201583ef60bbd5be965a92bf6644a3c91b33be",
     "portable_labels": 7,
-    "render_sha256": "5f26844a2c8c7d53fd3e6b69bd0cc159981698532fd61d54b696f6bbc66d5159"
+    "render_sha256": "5f26844a2c8c7d53fd3e6b69bd0cc159981698532fd61d54b696f6bbc66d5159",
+    "legacy_blob": "7bdcde804ddd442094b8b2821ee442a764bbf3ca"
   },
   {
     "source": "docs/07-technical-specification/images/participation-accession-service-state-02.mmd",
     "source_sha256": "fe56ca5e0245115d44d37f5a78b5a190d27a78bc7b6ebe4853e22e31dd8a3584",
     "render": "docs/07-technical-specification/images/participation-accession-service-state-02.svg",
-    "legacy_render": "docs/07-technical-specification/images/originals/participation-accession-service-state-02-html-labels-original.svg",
     "legacy_sha256": "f44407c6f9b1f05186ff5dc4ce4a4a2cc148a542cdda3ee44aaf92067874e8f1",
     "portable_labels": 4,
-    "render_sha256": "2f04891fb14aa5923f583f227e0bf80b71ec1dac1c62961ca01686a3b78779a6"
+    "render_sha256": "2f04891fb14aa5923f583f227e0bf80b71ec1dac1c62961ca01686a3b78779a6",
+    "legacy_blob": "93fcc778b05dfd9e5e294356fb63dca8e3cdfcd9"
   },
   {
     "source": "docs/07-technical-specification/images/workflow-approval-service-state-10.mmd",
     "source_sha256": "2452672a71203f1d8fb82a28ea7dbb179f55d62cbfa1feaf1e1ae250275142e5",
     "render": "docs/07-technical-specification/images/workflow-approval-service-state-10.svg",
-    "legacy_render": "docs/07-technical-specification/images/originals/workflow-approval-service-state-10-html-labels-original.svg",
     "legacy_sha256": "bf630f494b23bdc7d96d4ab8e927bb65e5ad5307e8b478b55dfb721c6398ff43",
     "portable_labels": 9,
-    "render_sha256": "2aec8103452a2eec833e9293ca202eb0bd4a06acd390a83ea365dcc607a95009"
+    "render_sha256": "2aec8103452a2eec833e9293ca202eb0bd4a06acd390a83ea365dcc607a95009",
+    "legacy_blob": "feef3abf978534fff5f9926b4ed3c0eb687af74f"
   },
   {
     "source": "docs/08-implementation-integration-and-deployment-sequence/images/distributed-acceptance-conditions-flowchart-01.mmd",
     "source_sha256": "8d46a3a88789c92e9908a451bc5bf0c3537efd6fbe70a0a10eac1be7cb2a9fab",
     "render": "docs/08-implementation-integration-and-deployment-sequence/images/distributed-acceptance-conditions-flowchart-01.svg",
-    "legacy_render": "docs/08-implementation-integration-and-deployment-sequence/images/originals/distributed-acceptance-conditions-flowchart-01-html-labels-original.svg",
     "legacy_sha256": "f9292cf9b666e6746ef1cc0b074edd8aa42f108c393882ba4b9951e9788779e7",
     "portable_labels": 7,
-    "render_sha256": "b2811ca01df255328919d69b5013ca55222f1bb7a6931aea41082506cb61ae8c"
+    "render_sha256": "b2811ca01df255328919d69b5013ca55222f1bb7a6931aea41082506cb61ae8c",
+    "legacy_blob": "41f1cc272385b0a2b71601418b277a69f0f44ca9"
   }
 ]

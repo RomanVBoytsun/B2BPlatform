@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -18,6 +19,11 @@ class IndependentCoverageTests(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.root = Path(cls.temp.name) / "repo"
         shutil.copytree(ROOT, cls.root, ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"))
+        # The independent fixture mutates working-tree files; historical Git
+        # objects are immutable and can be read from the same object database.
+        git_dir = subprocess.check_output(
+            ["git", "-C", str(ROOT), "rev-parse", "--absolute-git-dir"], text=True).strip()
+        (cls.root / ".git").write_text(f"gitdir: {git_dir}\n")
 
     def write(self, name, data):
         p = self.root / name
@@ -60,12 +66,55 @@ class IndependentCoverageTests(unittest.TestCase):
         self.assertIn("Baseline DDL not executed by plan:", self.errors())
 
     def test_m5_failed_execution_cannot_count_as_success(self):
+        real_run = subprocess.run
         def fake_run(args, **kw):
+            if args[0] == "git":
+                return real_run(args, **kw)
             bad = args[0] == "psql" and args[-1].endswith("organization-service-draft.sql")
             return SimpleNamespace(returncode=1 if bad else 0)
         with patch("run_checks.subprocess.run", side_effect=fake_run), contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()) as err:
             self.assertEqual(run_phase("sql", self.root), 1)
             self.assertIn("organization-service-draft.sql", err.getvalue())
+
+    def test_svg_backup_cannot_reappear(self):
+        manifest = json.loads((self.root / "tools/documentation/diagram-pairs.json").read_text())
+        pair = next(x for x in manifest if "legacy_blob" in x)
+        render = Path(pair["render"])
+        backup = render.parent / "originals" / (render.stem + "-html-labels-original.svg")
+        raw = subprocess.check_output(["git", "-C", str(self.root), "cat-file", "blob", pair["legacy_blob"]])
+        self.write(backup.as_posix(), raw)
+        self.assertIn("Unregistered historical material or redundant SVG backup:", "\n".join(validate_graphics(self.root)))
+
+    def test_converted_svg_cannot_omit_history(self):
+        name = "tools/documentation/diagram-pairs.json"
+        manifest = json.loads((self.root / name).read_text())
+        pair = next(x for x in manifest if "legacy_blob" in x)
+        for key in ("legacy_blob", "legacy_sha256", "portable_labels"):
+            del pair[key]
+        self.write(name, json.dumps(manifest).encode())
+        self.assertIn("Converted SVG requires historical Git provenance:", "\n".join(validate_graphics(self.root)))
+
+    def test_missing_historical_blob_fails_closed(self):
+        name = "tools/documentation/diagram-pairs.json"
+        manifest = json.loads((self.root / name).read_text())
+        pair = next(x for x in manifest if "legacy_blob" in x)
+        pair["legacy_blob"] = "0" * 40
+        self.write(name, json.dumps(manifest).encode())
+        self.assertIn("Historical Git SVG blob unavailable", "\n".join(validate_graphics(self.root)))
+
+    def test_historical_blob_checksum_mismatch(self):
+        name = "tools/documentation/diagram-pairs.json"
+        manifest = json.loads((self.root / name).read_text())
+        pair = next(x for x in manifest if "legacy_blob" in x)
+        pair["legacy_sha256"] = "0" * 64
+        self.write(name, json.dumps(manifest).encode())
+        self.assertIn("Historical Git SVG checksum mismatch", "\n".join(validate_graphics(self.root)))
+
+    def test_shallow_checkout_is_rejected(self):
+        name = ".github/workflows/documentation-validation.yml"
+        text = (self.root / name).read_text()
+        self.write(name, text.replace("fetch-depth: 0", "fetch-depth: 1", 1).encode())
+        self.assertIn("Full Git history checkout required: validate", validate_workflow(self.root))
 
     def test_m6_pr_filter(self):
         name = ".github/workflows/documentation-validation.yml"

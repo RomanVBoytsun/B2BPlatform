@@ -19,5 +19,17 @@
     "original_document": "docs/04-architecture/04.19-architecture-verification.md",
     "original_blob": "5875ccfd9c0eabd3feadd9ec6a050d43d8b78473",
     "commit": "194a22b772a2d77c3ebf95aef8a4081cd4f8baf0"
+  },
+  {
+    "path": "docs/07-technical-specification/images/originals/participation-accession-service-state-06.mmd",
+    "sha256": "02d18df282e263de0f286f45799cf92967fbb1e4425651b2617c6b26ffb1c4d6",
+    "original_blob": "1fef333ebb36e9524bdb2e5915d57c92f775e494",
+    "commit": "ebc2003b8d57a2de41470fb51d58ace6245a28d0"
+  },
+  {
+    "path": "docs/07-technical-specification/images/originals/participation-accession-service-state-06.svg",
+    "sha256": "f44407c6f9b1f05186ff5dc4ce4a4a2cc148a542cdda3ee44aaf92067874e8f1",
+    "original_blob": "93fcc778b05dfd9e5e294356fb63dca8e3cdfcd9",
+    "commit": "ebc2003b8d57a2de41470fb51d58ace6245a28d0"
   }
 ]
