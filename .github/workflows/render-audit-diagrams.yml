@@ -6,6 +6,10 @@ permissions:
   contents: read
 jobs:
   render:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -19,9 +23,9 @@ jobs:
       - name: Install Mermaid CLI
         run: npm install --no-save --no-audit --fund=false @mermaid-js/mermaid-cli@11.4.2
       - name: Render source files without changing them
-        run: python .github/render-audit-diagrams.py
+        run: python .github/render-audit-diagrams.py ${{ matrix.shard }}
       - uses: actions/upload-artifact@v4
         with:
-          name: rendered-diagrams
+          name: rendered-diagrams-${{ matrix.shard }}
           path: rendered/
           retention-days: 1
