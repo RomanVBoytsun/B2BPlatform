@@ -1,0 +1,339 @@
+{
+  "offline": [
+    {
+      "kind": "python",
+      "path": "docs/03-functional-requirements/scripts/test_validate_registry.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/03-functional-requirements/scripts/validate-functional-requirements.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/03-functional-requirements/scripts/validate_registry.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/audit/test-audit-canonical.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/initial-administration-acceptance-harness.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/recovery-cutover-model.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/initial-administration-evidence-controls.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/integration/integration-adapter-readiness-gate.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/recovery-evidence-binding.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/recovery-evidence-gate.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "tools/documentation/test_run_checks.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "tools/documentation/test_validate_inventory.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "tools/documentation/validate_inventory.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "tools/documentation/test_validate.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "tools/documentation/validate.py",
+      "args": []
+    }
+  ],
+  "sql": [
+    {
+      "kind": "setup",
+      "database": "b2b_infra",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql"
+      ]
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_workspace",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/workspace-service-draft.sql"
+      ]
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_workforce_reference",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/workforce-identity-link-draft.sql"
+      ]
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_organization",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/organization-service-draft.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_infra",
+      "path": "docs/10-testing-and-acceptance/scripts/audit/test-audit-ack-evidence.sql"
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_infra",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-protected-delivery.sql"
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_infra",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-shared-infrastructure-recovery.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_workflow",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/workflow-approval-draft.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/seeds/contract-party-approval-v1.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_workflow",
+      "path": "docs/10-testing-and-acceptance/scripts/workflow-approval/test-approval-execution.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_access_management",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/access-management-draft.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_access_management",
+      "path": "docs/10-testing-and-acceptance/scripts/client-access/test-client-grant-activation-basis.sql"
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_access_management",
+      "path": "docs/10-testing-and-acceptance/scripts/client-access/test-client-grant-revocation.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_communication",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/communication-draft.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_communication",
+      "path": "docs/10-testing-and-acceptance/scripts/communication/test-communication-lifecycle.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_contract",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/contract-service-draft.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_contract",
+      "path": "docs/10-testing-and-acceptance/scripts/contract/test-contract-operation-lifecycle.sql"
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_contract",
+      "path": "docs/10-testing-and-acceptance/scripts/contract/test-a03-conclusion-date.sql"
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_contract",
+      "path": "docs/10-testing-and-acceptance/scripts/contract/test-a04-contract.sql"
+    },
+    {
+      "kind": "sql",
+      "database": "postgres",
+      "path": "docs/07-technical-specification/07.03-data-and-storage/scripts/seeds/independent-audit-cluster-roles.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_audit",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/independent-audit-draft.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/seeds/independent-audit-roles.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_audit",
+      "path": "docs/10-testing-and-acceptance/scripts/audit/test-independent-audit.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_recovery",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/recovery-control-db-draft.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_recovery",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-recovery-control.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_participation",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/participation-accession-draft.sql"
+      ]
+    },
+    {
+      "kind": "sql",
+      "database": "b2b_participation",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/test-a02-participation.sql"
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_counterparty",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/counterparty-service-draft.sql"
+      ]
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_tenant_lifecycle",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql",
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/tenant-lifecycle-service-draft.sql"
+      ]
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/test-current-onboarding.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/test-current-onboarding-concurrency.py",
+      "args": []
+    },
+    {
+      "kind": "setup",
+      "database": "b2b_registry",
+      "paths": [
+        "docs/07-technical-specification/07.03-data-and-storage/scripts/bundle/document-registry-service-bundle.psql"
+      ]
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/document-registry/test-a04-registry.py",
+      "args": [
+        "b2b_registry"
+      ]
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-current-protected-delivery-concurrency.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-current-recovery-concurrency.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/client-access/test-client-access-atomic-concurrency.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/client-access/test-client-access-atomic.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/client-access/test-client-access-concurrency.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/client-access/test-client-access-proposal-ddl.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/test-initial-administration-concurrency.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/onboarding/test-initial-administration-proposal-ddl.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-recovery-authority-proposal.py",
+      "args": []
+    },
+    {
+      "kind": "python",
+      "path": "docs/10-testing-and-acceptance/scripts/recovery-and-delivery/test-recovery-authority-proposal-concurrency.py",
+      "args": []
+    }
+  ],
+  "other_technical_files": {
+    "docs/10-testing-and-acceptance/scripts/integration/integration-adapter-readiness.json": "configuration consumed by integration-adapter-readiness-gate.py",
+    "prototypes/ui/index.html": "UI prototype, not an automated test",
+    "tools/documentation/run_checks.py": "CI runner and independent coverage checks",
+    "tools/documentation/ci-plan.json": "machine plan for CI steps",
+    "tools/documentation/historical-diagrams.json": "SHA-256 inventory of recovered historical sources",
+    "tools/documentation/diagram-pairs.json": "source/render integrity registry",
+    "tools/documentation/normalize_svg.py": "deterministic native SVG label conversion",
+    ".github/workflows/documentation-validation.yml": "CI workflow configuration"
+  }
+}

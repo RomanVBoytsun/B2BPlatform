@@ -35,7 +35,7 @@ class InventoryTests(unittest.TestCase):
         self.write(DATA / "README.md", "\n\n".join(sections) + "\n")
         self.write(DATA / "07.03.02-shared-infrastructure-model.md",
                    "[DDL v1.0.4](scripts/baseline/shared-infrastructure-v1.0.4.sql)\n")
-        self.write(CONTRACTS / "contracts/openapi/service.v1.yaml", "openapi: 3.1.0\npaths:\n  /example:\n    get:\n      operationId: sampleOperation\n")
+        self.write(CONTRACTS / "contracts/openapi/service.v1.yaml", "openapi: 3.1.0\ninfo:\n  title: Example\n  version: 1.0.0\npaths:\n  /example:\n    get:\n      operationId: sampleOperation\n      responses:\n        '200':\n          description: OK\n")
         self.write(CONTRACTS / "contracts/schemas/event-v1.schema.json", json.dumps({
             "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object"}))
         self.save()
@@ -54,6 +54,11 @@ class InventoryTests(unittest.TestCase):
     def test_valid(self):
         errors, flat = validate_inventory(self.root)
         self.assertEqual(errors, [])
+        self.assertEqual(validate_contracts(self.root, flat, full=False), ([], 1))
+        try:
+            import openapi_spec_validator
+        except ImportError:
+            return  # full validation is mandatory in CI main()
         self.assertEqual(validate_contracts(self.root, flat), ([], 1))
 
     def test_unregistered_seed_bundle_and_schema(self):
@@ -84,6 +89,14 @@ class InventoryTests(unittest.TestCase):
         self.save()
         self.assertIn("expected seed", self.errors())
         self.assertIn("unsafe or invalid relative path", self.errors())
+
+    def test_invalid_openapi_structure(self):
+        file = CONTRACTS / "contracts/openapi/service.v1.yaml"
+        self.write(file, "openapi: 3.1.0\npaths: {}\n")
+        _, flat = validate_inventory(self.root)
+        self.assertIn("OpenAPI info.title", "\n".join(validate_contracts(self.root, flat, full=False)[0]))
+        self.write(file, "openapi: 3.1.0\ninfo: {title: test, version: '1'}\npaths:\n  /x:\n    get:\n      operationId: bad\n      responses: invalid\n")
+        self.assertIn("responses must be", "\n".join(validate_contracts(self.root, flat, full=False)[0]))
 
     def test_invalid_ref_and_duplicate_yaml_key(self):
         self.write(CONTRACTS / "contracts/openapi/service.v1.yaml", "openapi: 3.1.0\npaths: {}\npaths: {}\n")

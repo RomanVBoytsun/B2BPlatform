@@ -472,19 +472,14 @@ def check_canonical_technical_storage():
                 f"Closed Q-011 must reference ADR-147: {path.relative_to(root)}")
 
 def check_ci():
+    from run_checks import validate_workflow
     workflow = root / ".github/workflows/documentation-validation.yml"
     alternatives = list((root / ".github/workflows").glob("*.yaml")) + list((root / ".github/workflows").glob("*.yml"))
     require(bool(alternatives), "Missing CI: .github/workflows/")
     require(workflow.is_file(), "Missing required documentation validation workflow")
     if workflow.is_file():
-        content = workflow.read_text(encoding="utf-8")
-        require(bool(re.search(r"(?m)^  pull_request:\s*$", content)), "CI must run automatically on pull requests")
-        require(bool(re.search(r"(?m)^  push:\s*$", content)), "CI must run automatically on push")
-        require(bool(re.search(r"(?m)^    branches:\s*\[main\]\s*$", content)), "CI must cover main")
-        require(bool(re.search(r'(?m)^\s*run_check python ["\']?tools/documentation/validate\.py["\']?\s*$', content)),
-                "CI does not invoke structural validator")
-        for validator in ("validate_inventory.py", "test_validate_inventory.py", "test_validate.py"):
-            require(bool(re.search(r'(?m)^\s*run_check python ["\']?tools/documentation/' + re.escape(validator) + r'["\']?\s*$', content)), "CI must invoke " + validator)
+        for error in validate_workflow(root):
+            require(False, error)
 
 check_structure()
 for document in root.rglob("*.md"):
