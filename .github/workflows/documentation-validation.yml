@@ -13,10 +13,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python tools/documentation/validate.py
+      - name: Run all offline checks and validators
+        run: |
+          failures=0
+          run_check() {
+            echo "::group::$*"
+            if "$@"; then echo "CHECK PASS: $*"; else echo "CHECK FAIL: $*"; failures=1; fi
+            echo "::endgroup::"
+          }
+          run_check python "docs/03-functional-requirements/scripts/test_validate_registry.py"
+          run_check python "docs/03-functional-requirements/scripts/validate-functional-requirements.py"
+          run_check python "docs/03-functional-requirements/scripts/validate_registry.py"
+          run_check python "docs/07-technical-specification/07.08-control-and-acceptance/scripts/test-audit-canonical.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/z02-acceptance-harness.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/z02-cutover-model.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/z02-evidence-controls.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/z02-readiness-gate.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/z02-recovery-evidence-binding.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/z02-recovery-gate.py"
+          run_check python "tools/documentation/validate.py"
+          exit "$failures"
   technical-sql-regressions:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:18
@@ -41,15 +60,65 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install 'psycopg[binary]'
-      - name: Run migrated SQL regression tests
+      - name: Run all PostgreSQL checks
         run: |
-          python "docs/07-technical-specification/07.08-control-and-acceptance/scripts/test-current-protected-delivery-concurrency.py"
-          python "docs/07-technical-specification/07.08-control-and-acceptance/scripts/test-current-recovery-concurrency.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-b02-atomic-concurrency.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-b02-atomic.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-b02-concurrency.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-b02-ddl.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-concurrency.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-proposal-ddl.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-recovery-authority.py"
-          python "docs/10-testing-and-acceptance/scripts/test-z02-recovery-concurrency.py"
+          failures=0
+          ddl="docs/07-technical-specification/07.03-data-and-storage/scripts"
+          control="docs/07-technical-specification/07.08-control-and-acceptance/scripts"
+          acceptance="docs/10-testing-and-acceptance/scripts"
+          run_check() {
+            echo "::group::$*"
+            if "$@"; then echo "CHECK PASS: $*"; else echo "CHECK FAIL: $*"; failures=1; fi
+            echo "::endgroup::"
+          }
+          sql_test() {
+            psql -X -v ON_ERROR_STOP=1 --dbname="$1" --file="$2"
+          }
+          setup_db() {
+            local database="$1"
+            shift
+            createdb "$database" || return
+            local file
+            for file in "$@"; do
+              sql_test "$database" "$ddl/$file" || return
+            done
+          }
+          run_check setup_db b2b_infra shared-infrastructure-v1.0.4.sql
+          run_check sql_test b2b_infra "$control/test-audit-ack-evidence.sql"
+          run_check sql_test b2b_infra "$control/test-protected-delivery.sql"
+          run_check sql_test b2b_infra "$control/test-shared-infrastructure-recovery.sql"
+          run_check setup_db b2b_workflow shared-infrastructure-v1.0.4.sql workflow-approval-draft.sql seeds/contract-party-approval-v1.sql
+          run_check sql_test b2b_workflow "$control/test-approval-execution.sql"
+          run_check setup_db b2b_access_management shared-infrastructure-v1.0.4.sql access-management-draft.sql
+          run_check sql_test b2b_access_management "$control/test-client-grant-activation-basis.sql"
+          run_check sql_test b2b_access_management "$control/test-client-grant-revocation.sql"
+          run_check setup_db b2b_communication shared-infrastructure-v1.0.4.sql communication-draft.sql
+          run_check sql_test b2b_communication "$control/test-communication-lifecycle.sql"
+          run_check setup_db b2b_contract shared-infrastructure-v1.0.4.sql contract-service-draft.sql
+          run_check sql_test b2b_contract "$control/test-contract-operation-lifecycle.sql"
+          run_check sql_test b2b_contract "$acceptance/test-a03-conclusion-date.sql"
+          run_check sql_test b2b_contract "$acceptance/test-a04-contract.sql"
+          run_check sql_test postgres "$ddl/seeds/independent-audit-cluster-roles.sql"
+          run_check setup_db b2b_audit shared-infrastructure-v1.0.4.sql independent-audit-draft.sql seeds/independent-audit-roles.sql
+          run_check sql_test b2b_audit "$control/test-independent-audit.sql"
+          run_check setup_db b2b_recovery recovery-control-db-draft.sql
+          run_check sql_test b2b_recovery "$control/test-recovery-control.sql"
+          run_check setup_db b2b_participation shared-infrastructure-v1.0.4.sql participation-accession-draft.sql
+          run_check sql_test b2b_participation "$acceptance/test-a02-participation.sql"
+          run_check setup_db b2b_counterparty shared-infrastructure-v1.0.4.sql counterparty-service-draft.sql
+          run_check setup_db b2b_tenant_lifecycle shared-infrastructure-v1.0.4.sql tenant-lifecycle-service-draft.sql
+          run_check python "$control/test-current-onboarding.py"
+          run_check python "$control/test-current-onboarding-concurrency.py"
+          run_check setup_db b2b_registry document-registry-service-bundle.psql
+          run_check python "$acceptance/test-a04-registry.py" b2b_registry
+          run_check python "docs/07-technical-specification/07.08-control-and-acceptance/scripts/test-current-protected-delivery-concurrency.py"
+          run_check python "docs/07-technical-specification/07.08-control-and-acceptance/scripts/test-current-recovery-concurrency.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-b02-atomic-concurrency.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-b02-atomic.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-b02-concurrency.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-b02-ddl.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-concurrency.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-proposal-ddl.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-recovery-authority.py"
+          run_check python "docs/10-testing-and-acceptance/scripts/test-z02-recovery-concurrency.py"
+          exit "$failures"
