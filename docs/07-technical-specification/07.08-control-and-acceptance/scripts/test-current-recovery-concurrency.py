@@ -5,7 +5,7 @@ from psycopg import sql
 from pathlib import Path
 
 def u(): return uuid.uuid4()
-root=Path(__file__).resolve().parents[1]/"sql"
+root=Path(__file__).resolve().parents[2]/"07.03-data-and-storage/scripts"
 db_name="b2b_recovery_current_race"
 with psycopg.connect(dbname="postgres",autocommit=True) as admin:
     admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))

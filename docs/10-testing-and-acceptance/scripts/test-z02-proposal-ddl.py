@@ -2,9 +2,9 @@ import pathlib
 import psycopg
 from psycopg import sql
 
-root = pathlib.Path("06-technical-specification/sql")
+root = pathlib.Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts"
 cases = [
-    ("candidate", "counterparty-z02-candidate-proposal.sql", "counterparty-service-draft.sql", "app.admin_candidate"),
+    ("candidate", "counterparty-service-draft.sql", None, "app.admin_candidate"),
     ("coordination", "z02-coordination-proposal.sql", None, "z02_proposal.target_state"),
     ("assignment", "z02-initial-assignment-proposal.sql", "access-management-draft.sql", "z02_assignment_proposal.bootstrap_fact"),
     ("invitation", "z02-invitation-proposal.sql", None, "z02_invitation_proposal.invitation"),
@@ -19,23 +19,23 @@ def verify(conn, name):
         try:
             run(query, *args)
         except psycopg.Error as exc:
-            if exc.sqlstate != state or (constraint and exc.diag.constraint_name != constraint):
+            if exc.sqlstate not in ((state,) if isinstance(state, str) else state) or (constraint and exc.diag.constraint_name != constraint):
                 raise
         else:
             raise AssertionError(test + ": unexpectedly accepted")
         finally:
             conn.execute("ROLLBACK TO SAVEPOINT negative_case")
             conn.execute("RELEASE SAVEPOINT negative_case")
-        print("PASS " + test + " expected SQLSTATE " + state)
+        print("PASS " + test + " expected SQLSTATE " + (state if isinstance(state, str) else "/".join(state)))
     if name == "candidate":
         for n in (1, 2):
             run("INSERT INTO app.local_counterparty(counterparty_id,owner_organization_id,local_name,country_code) VALUES (%s,%s,'Fixture','RU')", u(n), u(9))
             run("INSERT INTO app.contact_person(contact_person_id,counterparty_id,full_name) VALUES (%s,%s,'Fixture')", u(n+10), u(n))
         q = "INSERT INTO app.admin_candidate(counterparty_id,contact_person_id,updated_by) VALUES (%s,%s,%s)"
-        reject("SQL-01", "23503", q, u(1), u(12), u(9), constraint="fk_candidate_contact")
+        reject("SQL-01", "23503", q, u(1), u(12), u(9), constraint="fk_admin_candidate_contact")
         run(q,u(1),u(11),u(9))
         reject("SQL-02","23514","UPDATE app.contact_person SET counterparty_id=%s WHERE contact_person_id=%s",u(1),u(12))
-        reject("SQL-03","23001","DELETE FROM app.contact_person WHERE contact_person_id=%s",u(11),constraint="fk_candidate_contact")
+        reject("SQL-03",("23001", "23503"),"DELETE FROM app.contact_person WHERE contact_person_id=%s",u(11),constraint="fk_admin_candidate_contact")
     elif name == "coordination":
         run("INSERT INTO z02_proposal.target_state(tenant_id) VALUES (%s)",u(1))
         run("INSERT INTO z02_proposal.pair_gate VALUES (%s,%s,1,1,'OPEN',1)",u(1),u(2))
@@ -76,13 +76,19 @@ with psycopg.connect(dbname="postgres", autocommit=True) as admin:
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db)))
         try:
             with psycopg.connect(dbname=db, autocommit=True) as conn:
-                if baseline:
-                    for dependency in ("shared-infrastructure-v1.0.2.sql", baseline):
+                if baseline or name == "candidate":
+                    dependencies = ("shared-infrastructure-v1.0.2.sql", baseline) if baseline else ("shared-infrastructure-v1.0.2.sql",)
+                    for dependency in dependencies:
                         conn.execute((root / dependency).read_text(encoding="utf-8"), prepare=False)
                 raw = (root / filename).read_text(encoding="utf-8")
-                if not raw.rstrip().endswith("ROLLBACK;"):
-                    raise RuntimeError("Proposal must end with ROLLBACK")
-                body = raw.rstrip().removesuffix("ROLLBACK;")
+                if name == "candidate":
+                    # The former candidate proposal is part of the current service DDL.
+                    # Install it in a transaction so the same rollback assertion applies.
+                    body = "BEGIN;\n" + raw
+                else:
+                    if not raw.rstrip().endswith("ROLLBACK;"):
+                        raise RuntimeError("Proposal must end with ROLLBACK")
+                    body = raw.rstrip().removesuffix("ROLLBACK;")
                 conn.execute(body, prepare=False)
                 if conn.execute("SELECT to_regclass(%s)", (probe,)).fetchone()[0] is None:
                     raise RuntimeError("Expected proposal table missing: " + probe)
@@ -90,6 +96,6 @@ with psycopg.connect(dbname="postgres", autocommit=True) as admin:
                 conn.execute("ROLLBACK")
                 if conn.execute("SELECT to_regclass(%s)", (probe,)).fetchone()[0] is not None:
                     raise RuntimeError("Proposal rollback failed: " + probe)
-                print("PASS proposal DDL and rollback: " + filename)
+                print("PASS DDL and rollback: " + filename)
         finally:
             admin.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(db)))

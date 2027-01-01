@@ -2,7 +2,7 @@
 from pathlib import Path
 import uuid
 import psycopg
-root=Path(__file__).resolve().parents[2]/"06-technical-specification/sql"
+root=Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts"
 S="z02_b02_proposal"
 u=uuid.uuid4
 with psycopg.connect() as c:

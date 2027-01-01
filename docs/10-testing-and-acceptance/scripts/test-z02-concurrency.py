@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import psycopg
 from psycopg import sql
 
-ROOT = pathlib.Path("06-technical-specification/sql")
+ROOT = pathlib.Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts"
 def u(n):
     return f"00000000-0000-0000-0000-{n:012d}"
 

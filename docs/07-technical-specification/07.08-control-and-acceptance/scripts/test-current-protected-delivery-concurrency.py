@@ -3,9 +3,9 @@ import uuid
 import psycopg
 from psycopg import errors
 
-root = Path("06-technical-specification")
-sql = root / "sql"
-test = root / "tests" / "test-protected-delivery.sql"
+root = Path(__file__).resolve().parents[2]
+sql = root / "07.03-data-and-storage" / "scripts"
+test = Path(__file__).resolve().with_name("test-protected-delivery.sql")
 db_name = "b2b_infra_upgrade_v104"
 with psycopg.connect(dbname="postgres", autocommit=True) as admin:
     admin.execute("CREATE DATABASE b2b_infra_upgrade_v104")

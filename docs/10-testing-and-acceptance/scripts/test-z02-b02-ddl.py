@@ -4,7 +4,7 @@ import uuid
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[2]
-DDL = ROOT / "06-technical-specification/sql/z02-b02-activation-proposal.sql"
+DDL = ROOT / "07-technical-specification/07.03-data-and-storage/scripts/z02-b02-activation-proposal.sql"
 T = "z02_b02_proposal.activation_operation"
 def uid():
     return uuid.uuid4()

@@ -5,7 +5,7 @@ import psycopg
 S="z02_recovery_proposal"
 u=uuid.uuid4
 with psycopg.connect() as c:
-    c.execute((Path(__file__).resolve().parents[2]/"06-technical-specification/sql/z02-recovery-authority-proposal.sql").read_text())
+    c.execute((Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts/z02-recovery-authority-proposal.sql").read_text())
     def allocate(session,g,target):
         return c.execute(f"SELECT {S}.allocate_fixture(%s,%s,%s)",(session,g,target)).fetchone()[0]
     def reject(code,fn):

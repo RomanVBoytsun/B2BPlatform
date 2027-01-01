@@ -6,7 +6,7 @@ import uuid
 import psycopg
 from psycopg import sql
 S="z02_b02_proposal"
-root=Path(__file__).resolve().parents[2]/"06-technical-specification/sql"
+root=Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts"
 u=uuid.uuid4
 db="b02_atomic_"+u().hex
 with psycopg.connect(dbname="postgres",autocommit=True) as admin:
