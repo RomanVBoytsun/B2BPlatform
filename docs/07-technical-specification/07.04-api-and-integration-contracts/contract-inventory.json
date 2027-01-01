@@ -74,35 +74,47 @@
     "baseline": [
       "access-management-draft.sql",
       "communication-draft.sql",
-      "contract-document-draft.sql",
       "contract-service-draft.sql",
-      "core-organization-tenant-draft.sql",
       "counterparty-service-draft.sql",
       "document-registry-service-draft.sql",
       "independent-audit-draft.sql",
       "organization-service-draft.sql",
       "participation-accession-draft.sql",
       "recovery-control-db-draft.sql",
-      "shared-infrastructure-v1.0.1.sql",
-      "shared-infrastructure-v1.0.2-upgrade.sql",
-      "shared-infrastructure-v1.0.2.sql",
-      "shared-infrastructure-v1.0.3-upgrade.sql",
-      "shared-infrastructure-v1.0.3.sql",
-      "shared-infrastructure-v1.0.4-upgrade.sql",
       "shared-infrastructure-v1.0.4.sql",
-      "shared-infrastructure-v1.sql",
       "tenant-lifecycle-service-draft.sql",
       "workflow-approval-draft.sql",
       "workforce-identity-link-draft.sql",
       "workspace-service-draft.sql"
     ],
     "proposal": [
+      "administration-invitation-proposal.sql",
       "client-access-activation-proposal.sql",
       "client-access-atomic-proposal.sql",
       "initial-administration-coordination-proposal.sql",
       "initial-administrator-assignment-proposal.sql",
-      "administration-invitation-proposal.sql",
       "recovery-authority-proposal.sql"
+    ],
+    "historical": [
+      "contract-document-draft.sql",
+      "core-organization-tenant-draft.sql",
+      "shared-infrastructure-v1.0.1.sql",
+      "shared-infrastructure-v1.0.2-upgrade.sql",
+      "shared-infrastructure-v1.0.2.sql",
+      "shared-infrastructure-v1.0.3-upgrade.sql",
+      "shared-infrastructure-v1.0.3.sql",
+      "shared-infrastructure-v1.sql"
+    ],
+    "upgrade": [
+      "shared-infrastructure-v1.0.4-upgrade.sql"
+    ],
+    "bundle": [
+      "document-registry-service-bundle.psql"
+    ],
+    "seed": [
+      "seeds/contract-party-approval-v1.sql",
+      "seeds/independent-audit-cluster-roles.sql",
+      "seeds/independent-audit-roles.sql"
     ]
   }
 }

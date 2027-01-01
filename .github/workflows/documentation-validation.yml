@@ -2,6 +2,8 @@ name: Documentation validation
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,6 +15,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install pinned contract validation dependencies
+        run: python -m pip install 'PyYAML==6.0.2' 'jsonschema==4.23.0'
       - name: Run all offline checks and validators
         run: |
           failures=0
@@ -31,6 +35,8 @@ jobs:
           run_check python "docs/10-testing-and-acceptance/scripts/integration-adapter-readiness-gate.py"
           run_check python "docs/10-testing-and-acceptance/scripts/recovery-evidence-binding.py"
           run_check python "docs/10-testing-and-acceptance/scripts/recovery-evidence-gate.py"
+          run_check python "tools/documentation/test_validate_inventory.py"
+          run_check python "tools/documentation/validate_inventory.py"
           run_check python "tools/documentation/test_validate.py"
           run_check python "tools/documentation/validate.py"
           exit "$failures"

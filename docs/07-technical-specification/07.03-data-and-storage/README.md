@@ -88,6 +88,19 @@ DDL-черновики не считаются проверенными мигр
 
 Физические модели сервисов — справочные DDL-черновики, не подтверждённые EF Core Migration Bundle. Общее инфраструктурное DDL применяется отдельно к соответствующей БД; порядок и актуальная версия определяются моделью инфраструктуры. [Композиция Document Registry](scripts/document-registry-service-bundle.psql) использует [shared-infrastructure-v1.0.4.sql](scripts/shared-infrastructure-v1.0.4.sql) и [document-registry-service-draft.sql](scripts/document-registry-service-draft.sql).
 
+Единая машинная классификация — [реестр контрактов и SQL-материалов](../07.04-api-and-integration-contracts/contract-inventory.json). Пути SQL в реестре относительны к каталогу `scripts/` этого подраздела. Каждый исполняемый SQL/PSQL-артефакт учитывается ровно в одной категории; текущие DDL-черновики (`baseline`) не считаются продуктивными миграциями.
+
+| Категория | Назначение |
+|---|---|
+| baseline | Текущие предметные DDL-черновики, Recovery Control и каноническая инфраструктурная DDL-модель. |
+| historical | Предшествующие версии и заменённые черновики, сохраняемые для истории и проверки совместимости; не включаются в текущий baseline. |
+| upgrade | Текущий переход между версиями инфраструктурной модели, применяемый только по предусмотренной последовательности. |
+| bundle | Исполняемая композиция SQL/PSQL с явным порядком зависимостей, не EF Core Migration Bundle. |
+| seed | Самостоятельные скрипты фиксированных данных или ролей, применяемые по назначению. |
+| proposal | Изолированные предварительные предложения, не входящие в штатную схему развёртывания. |
+
+### Исторические и заменённые материалы (historical)
+
 Исторические версии и заменённые объединённые черновики не являются действующей схемой развёртывания:
 
 - [contract-document-draft.sql](scripts/contract-document-draft.sql)
@@ -96,6 +109,24 @@ DDL-черновики не считаются проверенными мигр
 - [shared-infrastructure-v1.0.2-upgrade.sql](scripts/shared-infrastructure-v1.0.2-upgrade.sql)
 - [shared-infrastructure-v1.0.2.sql](scripts/shared-infrastructure-v1.0.2.sql)
 - [shared-infrastructure-v1.sql](scripts/shared-infrastructure-v1.sql)
+- [shared-infrastructure-v1.0.3.sql](scripts/shared-infrastructure-v1.0.3.sql)
+- [shared-infrastructure-v1.0.3-upgrade.sql](scripts/shared-infrastructure-v1.0.3-upgrade.sql)
+
+### Текущий переход (upgrade)
+
+- [shared-infrastructure-v1.0.4-upgrade.sql](scripts/shared-infrastructure-v1.0.4-upgrade.sql)
+
+### Композиция (bundle)
+
+- [document-registry-service-bundle.psql](scripts/document-registry-service-bundle.psql)
+
+### Скрипты фиксированных данных и ролей (seed)
+
+- [contract-party-approval-v1.sql](scripts/seeds/contract-party-approval-v1.sql) — фиксированный маршрут согласования.
+- [independent-audit-cluster-roles.sql](scripts/seeds/independent-audit-cluster-roles.sql) — роли уровня кластера.
+- [independent-audit-roles.sql](scripts/seeds/independent-audit-roles.sql) — роли и права в БД независимого аудита.
+
+### Предложения (proposal)
 
 Изолированные предложения по подключению, первоначальному администрированию и восстановлению имеют статус предварительных технических материалов, не миграций продуктивных БД:
 
