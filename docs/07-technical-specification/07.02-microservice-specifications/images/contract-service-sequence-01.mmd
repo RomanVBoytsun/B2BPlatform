@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract Service
+ participant W as Workflow & Approval
+ participant I as Independent Audit
+ U->>C: Передать NEW на согласование
+ C->>C: Проверить основания и зафиксировать ревизию
+ C->>W: Запустить обязательные маршруты
+ W->>W: Получить итог обеих сторон или отказ
+ W->>I: Обязательный аудит итога
+ alt ACK подтверждён
+ I-->>W: ACK
+ W->>C: Подтверждённый итог и ревизия
+ C->>C: Проверить актуальность ревизии
+ alt Положительный итог
+ C->>C: APPROVED
+ else Отрицательный итог
+ C->>C: DRAFT и новая ревизия
+ end
+ else ACK отсутствует
+ Note over C,W: ON_APPROVAL сохраняется
+ end

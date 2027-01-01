@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant F as Workflow
+ participant W as Workspace
+ participant D as Workspace DB
+ F-->>W: Событие изменения задачи
+ W->>D: Проверить Inbox и версию источника
+ alt Дубликат
+ W->>W: Не повторять эффект
+ else Устаревшее событие
+ W->>W: Не откатывать проекцию
+ else Актуальное событие
+ W->>D: Inbox и проекция атомарно
+ D-->>W: Commit
+ end
+ Note over F,W: Сбой проекции не отменяет решение Workflow

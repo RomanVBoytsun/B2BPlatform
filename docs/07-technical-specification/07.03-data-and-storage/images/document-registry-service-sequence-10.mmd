@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant A as Операция A
+ participant B as Операция B
+ participant D as Registry DB
+ A->>D: INSERT K
+ B->>D: INSERT K
+ A->>D: COMMIT
+ D-->>B: Конфликт UNIQUE
+ B->>D: Сверить победившую запись
+ B->>B: Повторно проверить доступ
+ alt Тот же объект
+ B->>D: Получить или создать регистрацию
+ else Другой объект
+ B->>B: EXTERNAL_NUMBER_CONFLICT
+ end

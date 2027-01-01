@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant F as Workflow
+ participant W as Workspace
+ participant D as Workspace DB
+ F-->>W: Версия 8 CANCELLED
+ W->>D: Сохранить версию 8
+ F-->>W: Версия 7 ACTIVE
+ W->>D: Проверить версию
+ D-->>W: 8
+ W->>W: Не применять

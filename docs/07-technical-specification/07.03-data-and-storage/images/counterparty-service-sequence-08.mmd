@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant A as Access Management
+ participant C as Counterparty Worker
+ participant D as Counterparty DB
+ A-->>C: Событие Grant
+ C->>D: Проверить Inbox
+ alt Уже обработано
+ C->>C: Без повторного эффекта
+ else Новое событие
+ C->>D: BEGIN и сериализация пары
+ C->>D: Получить проекцию
+ alt Тот же Grant ID
+ C->>C: Сравнить версии
+ opt Актуальное состояние
+ C->>D: Обновить проекцию
+ end
+ C->>D: Inbox и COMMIT
+ else Другой ID или нет проекции
+ C->>D: Завершить транзакцию
+ C->>C: Авторитетная сверка
+ end
+ end

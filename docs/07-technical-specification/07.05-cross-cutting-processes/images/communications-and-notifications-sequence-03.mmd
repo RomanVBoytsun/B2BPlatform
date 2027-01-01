@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as Участник
+    participant C as Communication
+    participant A as Access Management
+    participant D as Communication DB
+    U->>C: sendChatMessage
+    C->>A: Проверить права и основание
+    opt Защищенная операция
+        C->>A: Получить Operation Permit
+    end
+    alt Доступ подтвержден
+        C->>D: Блокировка чата и проверка членства
+        C->>D: Сообщение, Outbox и результат атомарно
+        D-->>C: Commit
+        C-->>U: Сообщение принято
+    else Доступ не подтвержден
+        C-->>U: Отказ без защищенных сведений
+    end
+    opt Permit получен
+        C->>A: Устойчивый исход и release после передачи ответа
+    end

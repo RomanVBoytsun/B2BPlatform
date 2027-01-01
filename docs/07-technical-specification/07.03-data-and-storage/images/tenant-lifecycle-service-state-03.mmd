@@ -1,0 +1,6 @@
+stateDiagram-v2
+ [*] --> CREATING
+ CREATING --> ACTIVE: Готовность и основание
+ ACTIVE --> TERMINATED: Все основания утрачены
+ CREATING --> TERMINATED: Все основания утрачены
+ TERMINATED --> DECOMMISSIONED: Последующие этапы

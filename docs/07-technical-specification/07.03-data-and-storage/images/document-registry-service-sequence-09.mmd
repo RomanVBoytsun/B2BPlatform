@@ -1,0 +1,14 @@
+sequenceDiagram
+ actor U as Заказчик
+ participant R as Document Registry
+ participant D as DB Исполнителя
+ U->>R: Зарегистрировать тот же номер
+ R->>R: Проверить объект, сторону и доступ
+ R->>D: Найти юридический ключ
+ alt Тот же объект
+ R->>D: Получить или создать регистрацию Заказчика
+ R-->>U: Собственная регистрация
+ else Другой объект
+ R-->>U: EXTERNAL_NUMBER_CONFLICT
+ end
+ Note over R,D: Регистрация Исполнителя не раскрывается

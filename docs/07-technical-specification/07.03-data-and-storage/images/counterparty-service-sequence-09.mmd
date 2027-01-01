@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant C as Counterparty Worker
+ participant A as Access Management
+ participant D as Counterparty DB
+ C->>A: Получить актуальный Grant пары
+ alt Grant подтверждён
+ A-->>C: Состояние
+ C->>D: BEGIN и сериализация пары
+ C->>C: Проверить актуальность результата
+ C->>D: Проекция и Inbox
+ C->>D: COMMIT
+ else Отсутствие подтверждено
+ A-->>C: Grant отсутствует
+ C->>D: Сериализовать пару
+ C->>D: Удалить проекцию и Inbox атомарно
+ else Неизвестный результат
+ C->>C: Повторная обработка
+ end

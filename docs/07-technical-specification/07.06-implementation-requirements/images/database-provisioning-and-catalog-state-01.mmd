@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> PROVISIONING
+    PROVISIONING --> READY: Проверки успешны
+    PROVISIONING --> FAILED: Подтвержденный отказ
+    FAILED --> PROVISIONING: Допустимый повтор
+    READY --> MAINTENANCE: Закрытие допуска
+    MAINTENANCE --> READY: Проверки и допуск
+    MAINTENANCE --> FAILED: Подтвержденный отказ

@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant W as Workforce
+ participant D as Global Workforce DB
+ participant K as Keycloak
+ W->>D: Сохранить operation_id и request_digest
+ W->>K: Создать Account
+ K--xW: Ответ потерян
+ W->>D: Сохранить резервирование
+ W->>K: Сверить исходную операцию
+ alt Создание подтверждено
+ K-->>W: Внешняя идентичность
+ W->>D: Зафиксировать AccountReference и связи
+ else Отсутствие эффекта подтверждено
+ W->>W: Продолжить по согласованному протоколу
+ else Результат неизвестен
+ W->>D: Сохранить резервирование
+ end

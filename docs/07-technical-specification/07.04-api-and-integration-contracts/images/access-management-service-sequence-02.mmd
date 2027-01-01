@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant S as Сервис-владелец
+ participant A as Access Management
+ participant I as Independent Audit
+ S->>A: acquireOperationPermit
+ A->>A: Проверка периода и Grant + ACQUIRED
+ A-->>S: 201
+ A->>A: REVOKING
+ S->>A: Новый acquire
+ A-->>S: Отказ
+ alt Нормальное завершение
+ S->>A: releaseOperationPermit
+ else Неопределённость
+ A->>S: ProtectedOperationOutcomeQuery
+ S-->>A: Подтверждённый исход / UNKNOWN
+ A->>A: RELEASED только при точном доказательстве
+ end
+ A->>I: Отдельный аудит отзыва
+ I-->>A: ACK
+ A->>A: REVOKED и accessVersion+1 только после drain

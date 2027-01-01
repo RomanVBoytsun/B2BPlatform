@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant W as Workspace
+ participant A as Access Management
+ participant D as Workspace DB
+ participant F as Workflow
+ U->>W: listMyTasks
+ W->>A: Проверить доступ
+ A-->>W: Результат
+ W->>D: Выборка по организации и пользователю
+ W->>F: Подтвердить назначения
+ alt Проверка выполнена
+ F-->>W: Актуальные сведения
+ W->>W: Фильтрация и счётчики
+ W-->>U: Разрешённая коллекция
+ else Проверка недоступна
+ W-->>U: Ошибка без защищённых сведений
+ end

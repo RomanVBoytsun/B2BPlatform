@@ -1,0 +1,33 @@
+sequenceDiagram
+    actor U as Сотрудник Владельца
+    participant P as Participation & Accession
+    participant O as Organization Service
+    participant C as Counterparty Service
+    participant T as Tenant Lifecycle
+    participant A as Independent Audit
+    U->>P: Активировать участие
+    P->>P: Проверить договорное основание и полномочия
+    P->>O: Проверить глобальную идентичность
+    O-->>P: Результат проверки
+    P->>C: Проверить связь локальной карточки
+    C-->>P: Результат проверки
+    P->>T: Проверить готовность тенанта
+    T-->>P: Результат проверки
+    alt Все предварительные условия выполнены
+        P->>P: Сохранить PENDING и обязательство аудита
+        P->>A: Передать факт для аудита
+        alt ACK получен
+            A-->>P: ACK
+            P->>P: Повторно проверить условия
+            alt Условия сохраняются
+                P->>P: Зафиксировать ACTIVE
+                P-->>U: Участие активировано
+            else Условия нарушены
+                P-->>U: Активация не выполнена
+            end
+        else ACK не подтверждён
+            P-->>U: Активация не завершена
+        end
+    else Условия не выполнены
+        P-->>U: Отказ в активации
+    end

@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant W as Workflow & Approval
+ participant I as Independent Audit
+ participant C as Contract Service
+ alt Оба маршрута завершены положительно
+ W->>W: Сохранить положительный итог и Outbox
+ else Отказ любого участника
+ W->>W: Немедленно закрыть решения и сохранить отрицательный итог с Outbox
+ end
+ W->>I: Обязательный аудиторский факт
+ alt ACK получен
+ I-->>W: ACK
+ W->>C: applyApprovalResult с approvalRevision
+ C->>C: Проверить актуальность ревизии
+ alt Положительный итог
+ C->>C: APPROVED
+ else Отрицательный итог
+ C->>C: DRAFT и новая ревизия
+ end
+ else ACK отсутствует
+ Note over W,C: Contract остаётся ON_APPROVAL
+ end

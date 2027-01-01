@@ -1,0 +1,17 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant O as Organization
+ participant D as Organization DB
+ U->>O: PATCH + Idempotency-Key
+ O->>O: Проверить полномочия и собственную организацию
+ alt Допустимая команда
+ O->>D: Проверить ключ и expectedVersion
+ alt Конфликт
+ O-->>U: 409
+ else Успех или повтор
+ O->>D: Атомарное изменение + Outbox + результат либо чтение результата
+ O-->>U: 200
+ end
+ else Нет полномочий
+ O-->>U: 403
+ end

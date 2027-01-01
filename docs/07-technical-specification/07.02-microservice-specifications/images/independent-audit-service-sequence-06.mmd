@@ -1,0 +1,11 @@
+sequenceDiagram
+ participant P as Producer
+ participant A as Independent Audit
+ participant D as Audit DB
+ P->>A: E1 с изменённым содержимым
+ A->>D: Получить исходный факт E1
+ D-->>A: Принятая запись
+ A->>A: Обнаружить несовпадение
+ A-->>P: 409 Conflict
+ Note over A,D: Исходная запись неизменна
+ P->>P: Диагностика и сверка

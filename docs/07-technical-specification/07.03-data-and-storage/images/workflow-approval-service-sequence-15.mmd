@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as Согласующий
+ participant W as Workflow
+ participant D as Workflow DB
+ participant S as Workspace
+ U->>W: CONFIRM
+ W->>W: Проверить полномочия и назначение
+ W->>D: BEGIN, проверка состояния, решение, CONFIRMED
+ alt Все подтвердили
+ W->>D: Исполнение перехода, PARTY_APPROVAL ACTIVE
+ else Ожидание
+ W->>D: Сохранить текущий этап
+ end
+ W->>D: Версии, Outbox, COMMIT
+ W-->>U: Решение принято
+ W-->>S: Асинхронная проекция

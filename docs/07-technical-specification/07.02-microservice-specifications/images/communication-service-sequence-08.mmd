@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Участник
+ participant C as Communication
+ participant A as Access Management
+ U->>C: listChatMessages с cursor
+ C->>C: Проверить членство и допустимый интервал
+ C->>A: Проверить актуальное основание
+ opt Применим ClientGrant или Participation
+ C->>A: Acquire Operation Permit
+ end
+ alt Доступ подтверждён
+ C->>C: Выбрать разрешённую страницу
+ C-->>U: Сообщения и nextCursor
+ opt Permit получен
+ C->>A: Release после передачи
+ end
+ else Доступ отсутствует
+ C-->>U: Отказ без истории и счётчиков
+ end

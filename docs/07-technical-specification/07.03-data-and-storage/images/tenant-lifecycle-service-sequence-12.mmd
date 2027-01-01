@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant P as Participation and Accession
+ participant T as Tenant Lifecycle
+ participant A as Access Management
+ participant D as Central Owner DB
+ P-->>T: Изменение участия
+ T->>P: Проверить основание
+ P-->>T: Состояние участия
+ T->>A: Проверить клиентские основания
+ A-->>T: Актуальные доступы
+ T->>D: Получить Tenant и version
+ alt CLIENT и активное участие
+ T->>D: USER
+ else USER, участие прекращено, отзыв подтверждён, входящий доступ сохранён
+ T->>D: CLIENT
+ else Все основания утрачены
+ T->>D: TERMINATED
+ else Условия не подтверждены
+ Note over T,D: Не расширять доступ
+ end
+ Note over T,D: tenant_id и размещения сохраняются

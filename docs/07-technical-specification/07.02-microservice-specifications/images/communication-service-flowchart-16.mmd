@@ -1,0 +1,11 @@
+flowchart TD
+ A[Access Management] -->|События прав| C[Communication]
+ W[Workforce] --> C
+ P[Participation] --> C
+ T[Tenant Lifecycle] --> C
+ K[Contract] --> C
+ F[Workflow] --> C
+ C -->|Проверка и permit| A
+ C -->|Аудиторские факты| I[Independent Audit]
+ UI[Frontend] --> C
+ UI --> WS[Workspace]

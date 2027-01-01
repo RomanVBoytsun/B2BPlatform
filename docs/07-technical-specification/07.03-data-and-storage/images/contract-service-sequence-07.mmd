@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract
+ participant P as Counterparty
+ participant D as Contract DB
+ U->>C: Создать договор
+ C->>C: Проверить полномочия и владельца
+ C->>P: Проверить карточку Заказчика
+ P-->>C: Результат
+ alt Основания допустимы
+ C->>D: BEGIN
+ C->>D: DRAFT и две стороны
+ C->>D: Содержание, история, Outbox
+ C->>D: COMMIT
+ C-->>U: Договор создан
+ else Не подтверждено
+ C-->>U: Отказ
+ end

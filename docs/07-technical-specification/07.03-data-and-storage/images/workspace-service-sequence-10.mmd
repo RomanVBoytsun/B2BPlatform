@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant O as Outbox Worker
+ participant W as Workspace
+ participant D as Workspace DB
+ O->>W: E1
+ W->>D: BEGIN, Inbox, проекция
+ D-->>W: Ошибка
+ W->>D: ROLLBACK
+ W-->>O: Не завершено
+ O->>W: Повтор E1
+ W->>D: BEGIN, Inbox и проекция, COMMIT
+ W-->>O: Подтверждение

@@ -1,0 +1,11 @@
+stateDiagram-v2
+ state "Получено для проверки" as Received
+ state "Проверка пройдена" as Validated
+ state "Устойчиво принято" as Accepted
+ state "Отклонено" as Rejected
+ [*] --> Received
+ Received --> Validated: Источник и схема допустимы
+ Received --> Rejected: Проверка не пройдена
+ Validated --> Accepted: Commit
+ Validated --> Rejected: Конфликт eventId
+ Accepted --> Accepted: Идентичный повтор, исходный ACK

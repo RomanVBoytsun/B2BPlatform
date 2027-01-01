@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor I as Исполнитель
+ participant A as Access Management
+ participant S as Владельцы оснований
+ participant U as Independent Audit
+ I->>A: Инициировать выдачу ClientGrant
+ A->>S: Проверить факт заключения договора, участие, полномочия и готовность
+ S-->>A: Основания подтверждены
+ A->>A: PENDING_AUDIT
+ A->>U: Обязательный факт через Outbox
+ alt Устойчивый ACK
+ U-->>A: ACK
+ A->>S: Повторно проверить основания
+ alt Все основания сохраняются
+ S-->>A: Подтверждение
+ A->>A: ACTIVE однократно
+ else Утрата основания или проверка недоступна
+ A->>A: Не активировать связь
+ end
+ else Нет ACK
+ A->>A: Доступ закрыт
+ end

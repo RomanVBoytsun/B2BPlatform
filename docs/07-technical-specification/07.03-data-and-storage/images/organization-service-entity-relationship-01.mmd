@@ -1,0 +1,27 @@
+erDiagram
+ IDENTITY_REGISTRATION_REQUEST ||--o| IDENTITY_VERIFICATION : checked
+ IDENTITY_REGISTRATION_REQUEST ||--o| IDENTITY_MATCH_DECISION : decided
+ ORGANIZATION o|--o{ IDENTITY_MATCH_DECISION : matched
+ ORGANIZATION o|--o{ IDENTITY_MATCH_DECISION : resulting
+ ORGANIZATION {
+ uuid organization_id PK
+ bigint version
+ text subject_type
+ char country_code
+ varchar registration_key
+ }
+ IDENTITY_REGISTRATION_REQUEST {
+ uuid registration_request_id PK
+ varchar registration_key
+ }
+ IDENTITY_VERIFICATION {
+ uuid verification_id PK
+ uuid registration_request_id FK
+ uuid responsible_user_id
+ }
+ IDENTITY_MATCH_DECISION {
+ uuid decision_id PK
+ uuid registration_request_id FK
+ uuid matched_organization_id FK
+ uuid resulting_organization_id FK
+ }

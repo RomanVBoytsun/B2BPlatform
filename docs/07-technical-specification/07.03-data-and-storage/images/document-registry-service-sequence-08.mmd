@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant R as Document Registry
+ participant C as Владелец договора
+ participant D as Registry DB
+ U->>R: Зарегистрировать номер
+ R->>C: registration-reference
+ C-->>R: Стороны, тип, дата, владелец
+ R->>R: Проверить доступ и канонизировать
+ R->>D: BEGIN и проверка ключа
+ alt Свободен
+ R->>D: Идентичность, регистрация, идемпотентность, Outbox
+ R->>D: COMMIT
+ R-->>U: Успех
+ else Другой объект
+ R->>D: ROLLBACK
+ R-->>U: EXTERNAL_NUMBER_CONFLICT
+ end

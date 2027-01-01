@@ -1,0 +1,31 @@
+erDiagram
+ ACCESSION_AGREEMENT ||--o{ PARTICIPATION : provides_basis
+ ACCESSION_AGREEMENT {
+ uuid accession_agreement_id PK
+ uuid owner_organization_id
+ uuid joining_counterparty_id
+ text joining_registration_key
+ uuid joining_organization_id
+ text internal_number
+ date conclusion_date
+ timestamptz signed_at
+ date effective_date
+ date termination_date
+ text state
+ timestamptz registered_at
+ integer version
+ timestamptz terminated_at
+ }
+ PARTICIPATION {
+ uuid participation_id PK
+ bigint version
+ uuid organization_id
+ uuid accession_agreement_id FK
+ text participation_type
+ text state
+ date effective_from
+ timestamptz created_at
+ date effective_to
+ timestamptz activated_at
+ timestamptz terminated_at
+ }

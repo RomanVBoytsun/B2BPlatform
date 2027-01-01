@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant P as Participation
+ participant A as Access Management / Eligibility Authority
+ participant S as Business Service
+ P->>A: Close outgoing admission (participation period)
+ A->>A: Durable restriction, serialized with permits
+ A-->>P: Confirm restriction
+ P->>P: Record TERMINATED
+ S->>A: Request new permit for affected Grant
+ A-->>S: Denied
+ A->>A: Revoke affected Grants, drain existing permits
+ Note over A: Final REVOKED only after audit ACK and drain

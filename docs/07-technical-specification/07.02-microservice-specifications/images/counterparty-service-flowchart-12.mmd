@@ -1,0 +1,8 @@
+flowchart TD
+ A[Локальная карточка] --> B[Подтверждённая глобальная связь]
+ B --> C[ClientGrant ACTIVE]
+ C --> D[ClientGrant REVOKING]
+ D --> E[ClientGrant REVOKED]
+ E --> F[Новый ClientGrant при новой выдаче]
+ B -.-> G[Глобальная связь сохраняется]
+ E -.-> G

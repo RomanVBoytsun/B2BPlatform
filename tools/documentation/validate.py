@@ -243,7 +243,21 @@ def check_link(path, lineno, label, target):
                     f"Cross-reference number mismatch: {where} -> {target}: {number[1]} (expected {expected[1]})")
 
 def check_markdown(path):
-    lines = list(markdown_lines(path.read_text(encoding="utf-8")))
+    content = path.read_text(encoding="utf-8")
+    if path.is_relative_to(docs):
+        fence = None
+        for lineno, line in enumerate(content.splitlines(), 1):
+            match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+            if not match:
+                continue
+            if fence:
+                if match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
+                    fence = None
+            else:
+                fence = match[1]
+                require(not re.match(r"^\s*(mermaid|plantuml)(?:\s|$)", match[2], re.I),
+                        "Embedded diagram must be stored as source and rendering: " + location(path, lineno))
+    lines = list(markdown_lines(content))
     definitions = {}
     for lineno, line in lines:
         match = reference_def.match(line)

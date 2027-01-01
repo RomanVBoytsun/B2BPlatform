@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant D as Разработчик / WSL 2
+    participant G as Git
+    participant L as Linux / Docker Engine
+    participant P as PostgreSQL / pgBackRest
+    D->>G: Dockerfile, Compose и исходники
+    L->>G: Получить закреплённую ревизию
+    L->>L: Проверить версии, конфигурацию и собрать образы
+    opt Перенос существующих данных
+        L->>P: Восстановление по ADR-138
+        P-->>L: Результат восстановления и проверки
+    end
+    L->>L: Запуск и проверка готовности сервисов
+    L-->>D: Протокол проверки T13

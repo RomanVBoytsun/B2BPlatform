@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant P as Предметный микросервис
+ participant D as Предметная БД
+ participant A as Independent Audit
+ U->>P: Обычная операция
+ P->>D: Изменение + Outbox
+ D-->>P: Commit
+ P-->>U: Операция завершена
+ loop До подтверждения доставки
+ P->>A: acceptAuditEvent
+ alt Audit доступен
+ A->>A: Устойчиво сохранить факт
+ A-->>P: ACK
+ else Audit недоступен
+ Note over P: Outbox сохраняется
+ end
+ end

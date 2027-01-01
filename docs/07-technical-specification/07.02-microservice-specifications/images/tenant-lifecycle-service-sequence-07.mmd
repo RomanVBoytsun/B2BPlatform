@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant P as Participation & Accession
+    participant T as Tenant Lifecycle
+    participant A as Access Management
+    P-->>T: Прекращение участия
+    T->>A: Проверить отзыв выданных доступов
+    A-->>T: Результат проверки
+    T->>A: Проверить оставшиеся полученные доступы
+    A-->>T: Актуальные основания
+    alt Полученные доступы сохраняются
+        T->>T: Изменить USER на CLIENT
+    else Все основания утрачены
+        T->>T: Заблокировать вход
+        T->>T: Зафиксировать TERMINATED
+    else Проверки не подтверждены
+        Note over T: Не расширять доступ, выполнить сверку
+    end

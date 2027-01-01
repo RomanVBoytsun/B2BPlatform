@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant W as Workflow
+ participant I as Independent Audit
+ participant C as Contract
+ participant D as Contract DB
+ W->>I: Аудит результата
+ I-->>W: ACK
+ W->>C: Подтверждённый результат
+ C->>D: Проверить статус и редакцию
+ alt Актуальная редакция
+ alt Положительный результат
+ C->>D: APPROVED
+ else Отрицательный результат
+ C->>D: DRAFT и новая редакция
+ end
+ C->>D: Версия, история, Outbox атомарно
+ else Устаревший результат
+ C->>C: Не применять
+ end

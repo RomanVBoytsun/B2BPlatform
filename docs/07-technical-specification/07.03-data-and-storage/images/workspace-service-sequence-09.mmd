@@ -1,0 +1,11 @@
+sequenceDiagram
+ participant A as Обработчик A
+ participant B as Обработчик B
+ participant D as Workspace DB
+ A->>D: Версия 6
+ B->>D: Версия 7
+ A->>D: Проверка и фиксация
+ B->>D: Проверка актуальной версии и фиксация 7
+ A->>D: Повтор 6
+ D-->>A: Версия 7
+ A->>A: Не перезаписывать

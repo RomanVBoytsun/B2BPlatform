@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant D as Central Owner DB
+ participant W as Workforce
+ participant A as Access Management
+ T->>D: Проверить обязательные размещения
+ T->>W: Проверить кадровое основание и Account
+ W-->>T: Результат
+ T->>A: Проверить первоначальное назначение
+ A-->>T: Подтверждённое назначение
+ alt Все условия выполнены
+ T->>D: BEGIN
+ T->>D: setup READY, версия и Outbox
+ T->>D: COMMIT
+ else Условия не выполнены
+ Note over T,D: READY не устанавливается
+ end

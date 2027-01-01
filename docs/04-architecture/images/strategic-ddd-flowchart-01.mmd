@@ -1,0 +1,19 @@
+flowchart LR
+ O[Organization] --> P[Participation / Accession]
+ O --> C[Counterparty]
+ P --> T[Tenant]
+ O --> W[Workforce / Identity Link]
+ W --> A[Authorization / ClientGrant]
+ T --> A
+ C --> K[Contract]
+ K --> A
+ K --> F[Workflow / Approval]
+ F --> K
+ F --> S[Workspace]
+ D[Document Registry] --> K
+ A --> S
+ A --> M[Chat / Notification]
+ K --> M
+ K --> U[Independent Audit]
+ A --> U
+ P --> U

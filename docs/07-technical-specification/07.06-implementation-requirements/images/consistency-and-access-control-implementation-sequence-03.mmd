@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant S as Предметный сервис
+    participant A as Access Management
+    participant D as Предметная БД
+    S->>A: acquireOperationPermit
+    alt Допуск разрешён
+        A-->>S: Operation Permit
+        S->>D: Локальная транзакция
+        D-->>S: Устойчивый результат
+        S->>A: releaseOperationPermit
+    else Допуск запрещён
+        A-->>S: Отказ
+    end

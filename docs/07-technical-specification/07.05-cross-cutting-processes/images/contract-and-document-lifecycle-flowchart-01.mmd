@@ -1,0 +1,7 @@
+flowchart TD
+    A["NEW — новый договор"] --> B["DRAFT"]
+    B --> C["ON_APPROVAL"]
+    C --> D["APPROVED"]
+    D --> E["SIGNED"]
+    F["CONCLUDED — ранее заключённый"] --> G["DRAFT"]
+    G --> E

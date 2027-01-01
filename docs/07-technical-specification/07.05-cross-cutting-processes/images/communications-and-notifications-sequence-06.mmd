@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant C as Communication
+    participant A as Access Management
+    participant I as Independent Audit
+    C->>C: Первоначальная ошибка и Outbox
+    C-->>I: NOTIFICATION_INITIAL_FAILURE
+    loop Допустимый повтор
+        C->>A: Проверить права и поколение
+        alt Основание действует
+            C->>C: Claim новой попытки и Audit Outbox
+            C-->>I: NOTIFICATION_RETRY_STARTED
+            C->>C: Завершить попытку и обновить notification
+            C-->>I: NOTIFICATION_RETRY_RESULT
+        else Основание окончательно утрачено
+            C->>C: Запретить дальнейшую доставку
+        end
+    end

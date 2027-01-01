@@ -1,0 +1,14 @@
+flowchart TD
+ A[Создание договора] --> B{Режим}
+ B -->|NEW| C[DRAFT]
+ B -->|CONCLUDED| D[DRAFT]
+ C --> E[ON_APPROVAL]
+ E --> F[APPROVED]
+ E -->|Отказ после ACK| C
+ F --> G[SIGNED]
+ D -->|Подтверждение заключения| G
+ G --> H[COMPLETED]
+ C --> I[CANCELLED]
+ E --> I
+ F --> I
+ D --> I

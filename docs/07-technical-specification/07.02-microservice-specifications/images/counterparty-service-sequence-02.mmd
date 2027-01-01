@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Counterparty
+ participant A as Access Management
+ U->>C: Запросить реестр
+ C->>A: Проверить полномочия и scope
+ A-->>C: Результат проверки
+ alt Доступ разрешён
+ C->>C: Ограничить выборку владельцем
+ C->>C: Применить поиск и фильтры
+ C->>C: Исключить недоступные записи
+ C-->>U: Разрешённый реестр
+ else Доступ запрещён
+ C-->>U: Отказ
+ end

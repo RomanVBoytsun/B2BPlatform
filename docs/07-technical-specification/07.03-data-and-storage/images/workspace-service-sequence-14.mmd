@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant W as Workspace
+ participant F as Workflow
+ participant D as Workspace DB
+ W->>F: Сверка назначений
+ alt Источник доступен
+ F-->>W: Актуальные сведения
+ W->>D: Сопоставить идентификаторы и версии
+ W->>D: Восстановить допустимые проекции
+ else Источник недоступен
+ W->>W: Не подтверждать сведения
+ end

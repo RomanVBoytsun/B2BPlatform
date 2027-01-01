@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Contract
+ participant R as Document Registry
+ participant D as Contract DB
+ U->>C: registerDocumentForContract + Idempotency-Key
+ C->>R: POST internal documents с тем же ключом
+ R-->>C: documentCardId
+ alt Связь сохранена
+ C->>D: Ссылка и итог
+ C-->>U: 201
+ else Связь ожидается
+ C-->>U: 202 LINK_PENDING
+ U->>C: Повтор с тем же ключом и телом
+ C->>R: Повтор регистрации
+ R-->>C: Тот же documentCardId
+ C->>D: Завершить связь
+ C-->>U: 201
+ end

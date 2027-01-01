@@ -1,0 +1,17 @@
+sequenceDiagram
+    actor U as Сотрудник
+    participant S as Workspace
+    participant W as Workflow
+    participant C as Contract
+    U->>S: Открыть очередь
+    S->>W: Подтвердить назначения
+    S->>C: Подтвердить доступ к договорам
+    S-->>U: Собственные доступные задачи
+    U->>S: Открыть задачу
+    S-->>U: Контекст точного contractId
+    U->>C: Открыть связанную карточку
+    C-->>U: Разрешенная карточка
+    U->>W: submitApprovalDecision
+    W->>W: Решение и переход атомарно
+    W-->>S: Событие изменения задачи
+    S->>S: Сверить источник и обновить проекцию

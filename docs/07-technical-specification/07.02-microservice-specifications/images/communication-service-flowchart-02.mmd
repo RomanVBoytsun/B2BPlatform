@@ -1,0 +1,12 @@
+flowchart TD
+ subgraph Chat
+ C[Chat] --> P[ChatParticipant]
+ C --> M[Message]
+ P -.->|Автор| M
+ end
+ subgraph Notification
+ N[Notification] --> R[NotificationRecipient]
+ R --> D[DeliveryAttempt]
+ R --> S[Доставка и прочтение]
+ end
+ M -.->|Допустимое событие| N

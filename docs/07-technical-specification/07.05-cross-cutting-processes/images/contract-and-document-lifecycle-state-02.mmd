@@ -1,0 +1,17 @@
+stateDiagram-v2
+    state "Проект" as DRAFT
+    state "На согласовании" as ON_APPROVAL
+    state "Утверждён" as APPROVED
+    state "Подписан" as SIGNED
+    state "Завершён" as COMPLETED
+    state "Отменён" as CANCELLED
+    [*] --> DRAFT
+    DRAFT --> ON_APPROVAL: NEW
+    ON_APPROVAL --> DRAFT: Отказ, ACK и новая ревизия
+    ON_APPROVAL --> APPROVED: Обе стороны и ACK
+    APPROVED --> SIGNED: Фиксация подписания NEW
+    DRAFT --> SIGNED: CONCLUDED
+    SIGNED --> COMPLETED: Завершение
+    DRAFT --> CANCELLED
+    ON_APPROVAL --> CANCELLED
+    APPROVED --> CANCELLED

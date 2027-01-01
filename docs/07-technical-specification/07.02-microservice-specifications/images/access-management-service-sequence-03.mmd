@@ -1,0 +1,27 @@
+sequenceDiagram
+    actor U as Администратор организации
+    participant A as Access Management
+    participant W as Workforce
+    participant I as Independent Audit
+    U->>A: Назначить роль
+    A->>W: Проверить User и кадровое основание
+    W-->>A: Актуальное основание
+    A->>A: Проверить полномочия и допустимость
+    alt Условия выполнены
+        A->>A: PENDING_AUDIT и Outbox
+        A->>I: Обязательный аудит
+        alt ACK подтверждён
+            I-->>A: ACK
+            A->>A: Повторно проверить основания
+            alt Условия сохраняются
+                A->>A: RoleAssignment ACTIVE
+                A-->>U: Назначение завершено
+            else Основание утрачено
+                A-->>U: Назначение не активировано
+            end
+        else ACK отсутствует
+            A-->>U: Назначение ожидает подтверждения
+        end
+    else Условия нарушены
+        A-->>U: Отказ
+    end

@@ -1,0 +1,6 @@
+stateDiagram-v2
+ [*] --> PENDING_AUDIT
+ PENDING_AUDIT --> ACTIVE: ACK и проверка оснований
+ PENDING_AUDIT --> CANCELLED: Доказанное отсутствие эффекта
+ ACTIVE --> REVOKING: Закрытие допуска
+ REVOKING --> REVOKED: Завершение операций и ACK

@@ -1,0 +1,35 @@
+erDiagram
+ EMPLOYEE ||--o{ EMPLOYMENT : employed
+ POSITION ||--o{ EMPLOYMENT : assigned
+ EMPLOYEE {
+ uuid employee_id PK
+ bigint version
+ uuid organization_id
+ text surname
+ text given_name
+ text patronymic
+ text email
+ text phone
+ uuid person_id
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ POSITION {
+ uuid position_id PK
+ bigint version
+ uuid organization_id
+ text name
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ EMPLOYMENT {
+ uuid employment_id PK
+ bigint version
+ uuid employee_id
+ uuid organization_id
+ uuid position_id
+ date effective_from
+ date effective_to
+ boolean is_current_position
+ timestamptz created_at
+ }

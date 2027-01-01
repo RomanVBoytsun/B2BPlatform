@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant P as Participation & Accession
+    participant A as Access Management
+    participant S as Предметный сервис
+    P->>A: Закрыть исходящий допуск периода
+    A->>A: Сериализовать закрытие с выдачей permit
+    A-->>P: Закрытие подтверждено
+    P->>P: Зафиксировать TERMINATED
+    par Новая операция
+        S->>A: Запросить permit
+        A-->>S: Отказ по закрытому периоду
+    and Отзыв выданных доступов
+        A->>A: Начать отзыв соответствующих ClientGrant
+        A->>A: Завершить permit и обязательный аудит
+    end
+    Note over P,A: Полученные клиентские доступы сохраняются

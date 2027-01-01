@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant S as Источник
+ participant D as БД источника
+ participant W as Worker
+ participant R as Получатель
+ participant B as БД получателя
+ S->>D: Эффект + Outbox
+ D-->>S: Commit
+ loop До устойчивого подтверждения
+ W->>R: Асинхронная доставка
+ R->>R: Валидация
+ alt Допустимое событие
+ R->>B: Атомарная дедупликация и эффект
+ B-->>R: Commit или подтверждённый повтор
+ R-->>W: ACK
+ W->>D: Подтверждение получателя
+ else Ошибка или недоступность
+ Note over W,D: Повтор или карантин по политике
+ end
+ end

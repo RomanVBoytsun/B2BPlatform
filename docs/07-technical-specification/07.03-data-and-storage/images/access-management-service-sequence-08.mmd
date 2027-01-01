@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Администратор
+ participant A as Access Management
+ participant W as Workforce
+ participant D as Service DB
+ participant I as Independent Audit
+ U->>A: Назначить роль
+ A->>W: Проверить кадровое основание
+ A->>D: PENDING_AUDIT и Outbox
+ A->>I: Аудиторский факт
+ I-->>A: ACK
+ A->>A: Повторная проверка
+ alt Основания актуальны
+ A->>D: ACTIVE, версия и Outbox атомарно
+ A-->>U: Роль назначена
+ else Основания утрачены
+ Note over A,D: Полномочия не предоставляются
+ end

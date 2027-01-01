@@ -1,0 +1,14 @@
+flowchart TD
+ subgraph H["Linux-сервер"]
+  T["systemd timer"]
+  subgraph C["PostgreSQL-контейнер"]
+   P["PostgreSQL 18.7"]
+   B["pgBackRest 2.60.1"]
+  end
+  D[("PGDATA и WAL")]
+  R[("POSIX repository")]
+  T --> B
+  P --> D
+  D --> B
+  B --> R
+ end

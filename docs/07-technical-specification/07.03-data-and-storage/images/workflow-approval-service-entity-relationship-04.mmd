@@ -1,0 +1,72 @@
+erDiagram
+ PROCESS_DEFINITION ||--o{ PROCESS_INSTANCE : instantiated_as
+ PROCESS_INSTANCE ||--o{ PROCESS_ROUTE : contains
+ PROCESS_ROUTE ||--o{ PROCESS_STEP : contains
+ PROCESS_STEP_DEFINITION ||--o{ PROCESS_STEP : defines
+ PROCESS_STEP ||--o| APPROVAL_DECISION : receives
+ PROCESS_INSTANCE ||--o{ PROCESS_TRANSITION_EXECUTION : records
+ PROCESS_TRANSITION_DEFINITION ||--o{ PROCESS_TRANSITION_EXECUTION : executed_as
+ PROCESS_STEP ||--o{ PROCESS_TRANSITION_EXECUTION : source
+ PROCESS_STEP o|--o{ PROCESS_TRANSITION_EXECUTION : target
+ PROCESS_INSTANCE {
+ uuid process_instance_id PK
+ bigint version
+ uuid contract_id
+ integer approval_revision
+ text process_definition_code
+ integer process_definition_version
+ text state
+ uuid started_by_user_id
+ timestamptz started_at
+ timestamptz completed_at
+ text outcome
+ }
+ PROCESS_ROUTE {
+ uuid route_id PK
+ bigint version
+ uuid process_instance_id
+ uuid organization_id
+ text route_state
+ timestamptz created_at
+ timestamptz completed_at
+ }
+ PROCESS_STEP {
+ uuid step_id PK
+ uuid task_reference_id
+ bigint version
+ uuid route_id
+ uuid process_instance_id
+ text process_definition_code
+ integer process_definition_version
+ text step_definition_code
+ integer sequence_number
+ text parallel_group
+ uuid assigned_user_id
+ text assigned_display_name
+ text assigned_role_code
+ text state
+ timestamptz opened_at
+ timestamptz closed_at
+ }
+ PROCESS_TRANSITION_EXECUTION {
+ uuid transition_execution_id PK
+ uuid process_instance_id
+ text process_definition_code
+ integer process_definition_version
+ uuid transition_definition_id
+ uuid from_step_id
+ uuid to_step_id
+ text evaluation_outcome
+ boolean condition_result
+ timestamptz evaluated_at
+ }
+ APPROVAL_DECISION {
+ uuid decision_id PK
+ uuid step_id
+ uuid process_instance_id
+ uuid contract_id
+ text decision_type
+ uuid participant_user_id
+ text comment
+ timestamptz decided_at
+ }

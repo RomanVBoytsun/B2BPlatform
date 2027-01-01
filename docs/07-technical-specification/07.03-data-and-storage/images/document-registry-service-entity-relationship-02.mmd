@@ -1,0 +1,44 @@
+erDiagram
+ LEGAL_NUMBER_RESERVATION o|--o{ EXTERNAL_LEGAL_NUMBER : reserves
+ EXTERNAL_LEGAL_NUMBER ||--o{ EXTERNAL_LEGAL_NUMBER_REGISTRATION : registered_by
+ DOCUMENT_CARD {
+ uuid document_id PK
+ text document_type
+ text document_number
+ date document_date
+ text author_sender
+ uuid owner_organization_id
+ text status
+ uuid responsible_employee_id
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ LEGAL_NUMBER_RESERVATION {
+ uuid operation_id PK
+ uuid contract_id
+ uuid owner_organization_id
+ jsonb request_payload
+ text state
+ timestamptz created_at
+ }
+ EXTERNAL_LEGAL_NUMBER {
+ uuid reservation_id FK
+ uuid external_number_id PK
+ text registered_object_type
+ uuid registered_object_id
+ text document_type
+ text customer_registration_key
+ uuid customer_organization_id
+ uuid executor_organization_id
+ date conclusion_date
+ text external_number
+ timestamptz created_at
+ }
+ EXTERNAL_LEGAL_NUMBER_REGISTRATION {
+ uuid registration_id PK
+ uuid external_number_id FK
+ uuid registering_organization_id
+ text source
+ date external_number_date
+ timestamptz created_at
+ }

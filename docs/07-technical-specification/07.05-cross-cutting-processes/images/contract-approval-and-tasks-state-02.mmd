@@ -1,0 +1,12 @@
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> ACTIVE
+    ACTIVE --> CONFIRMED: Согласование
+    ACTIVE --> APPROVED: Утверждение
+    ACTIVE --> REJECTED: Отказ
+    PENDING --> CANCELLED
+    ACTIVE --> CANCELLED
+    CONFIRMED --> [*]
+    APPROVED --> [*]
+    REJECTED --> [*]
+    CANCELLED --> [*]

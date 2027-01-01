@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant W as Workflow
+ participant D as Workflow DB
+ participant I as Independent Audit
+ participant C as Contract
+ W->>D: Проверить оба маршрута, сохранить итог и Outbox
+ W->>I: Обязательный аудит
+ alt ACK
+ I-->>W: ACK
+ W->>C: applyApprovalResult
+ C->>C: Проверить ревизию
+ alt Актуальна
+ C->>C: APPROVED
+ C-->>W: Применён
+ W->>D: COMPLETED
+ else Устарела
+ C-->>W: Не применён
+ end
+ else Нет ACK
+ Note over W,C: Итог не передаётся
+ end

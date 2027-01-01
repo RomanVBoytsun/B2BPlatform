@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant A as Access Management
+    participant S as Сервис-владелец операции
+    A->>A: Найти незавершённый permit
+    A->>S: Запросить состояние operationId
+    alt Завершение подтверждено
+        S-->>A: Подтверждённый результат
+        A->>A: Зафиксировать сверку и освободить permit
+    else Безопасная отмена подтверждена
+        S-->>A: Подтверждение отмены
+        A->>A: Освободить permit
+    else Исход неизвестен
+        A->>A: Сохранить незавершённый permit
+        Note over A: Отзываемый Grant остаётся REVOKING
+    end

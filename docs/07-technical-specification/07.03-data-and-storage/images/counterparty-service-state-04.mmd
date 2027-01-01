@@ -1,0 +1,6 @@
+stateDiagram-v2
+ state "Без глобальной связи" as Unlinked
+ state "Связь подтверждена" as Linked
+ [*] --> Unlinked
+ Unlinked --> Linked: Подтверждение Organization
+ Linked --> Linked: Повтор с той же Organization

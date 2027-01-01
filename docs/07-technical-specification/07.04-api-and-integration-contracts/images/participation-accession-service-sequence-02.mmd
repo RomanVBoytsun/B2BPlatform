@@ -1,0 +1,25 @@
+sequenceDiagram
+ actor U as Сотрудник Владельца
+ participant P as Participation
+ participant E as Access Management
+ participant I as Independent Audit
+ participant T as Tenant Lifecycle
+ U->>P: terminateAccessionAgreement
+ P->>E: Закрыть авторитетный допуск периода
+ E-->>P: Устойчивое ограничение
+ P->>P: TERMINATED и Outbox
+ P-->>E: Факт прекращения
+ E->>E: Drain и отзыв исходящих Grant
+ E->>I: Обязательный аудит отзыва
+ opt Ожидание
+ P-->>U: 202 operationRef
+ end
+ I-->>E: ACK
+ E-->>P: Отзывы завершены
+ P->>T: Переоценить основания тенанта
+ T-->>P: Подтверждение
+ P->>I: Аудит прекращения
+ I-->>P: ACK
+ U->>P: Повтор исходной команды
+ P-->>U: 200 AccessionAgreement
+ Note over E,T: Полученные связи сохраняются

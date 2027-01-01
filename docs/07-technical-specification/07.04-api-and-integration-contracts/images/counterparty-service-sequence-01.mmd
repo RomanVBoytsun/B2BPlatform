@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Сотрудник Исполнителя
+ participant C as Counterparty
+ participant T as Tenant Lifecycle
+ participant A as Access Management
+ participant D as Counterparty DB
+ U->>C: Сменить кандидата, If-Match
+ C->>T: Заморозить новые операции точной пары
+ T-->>C: Подтверждены поколение и состояние
+ C->>A: Проверить исход отмены и назначения
+ alt Исход подтверждён
+ A-->>C: COMMITTED или NO_EFFECT
+ C->>D: CAS карточки, кандидат и Outbox
+ C-->>U: 200 новый выбор
+ else Исход неизвестен
+ A-->>C: PENDING или ошибка
+ C-->>U: 409 или 503, старый выбор сохранён
+ end

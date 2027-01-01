@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant A as Входной микросервис
+    participant B as Получатель
+    participant K as Keycloak
+    participant W as Workforce
+    participant M as Access Management
+    U->>A: User access token
+    A->>A: Проверка пользовательского токена и контекста
+    A->>K: Проверить активность перед новым допуском
+    A->>B: Service token и Actor Context с исходным токеном при новом допуске
+    B->>B: Проверить service token и контекст
+    B->>K: Token Introspection исходного токена
+    B->>W: Сверить issuer, subject, User и Account
+    B->>M: Проверить полномочия и применимый permit
+    alt Сессия и основания подтверждены
+        B-->>A: Результат разрешённой операции
+    else Отказ или неизвестность
+        B-->>A: Операция не допущена
+    end

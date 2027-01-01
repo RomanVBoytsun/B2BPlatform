@@ -1,0 +1,7 @@
+stateDiagram-v2
+ state "Создаётся" as Creating
+ state "Активно" as Active
+ state "Прекращено" as Terminated
+ [*] --> Creating
+ Creating --> Active: Подтверждение готовности FR-022
+ Active --> Terminated: Утрата всех оснований FR-023

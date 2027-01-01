@@ -1,0 +1,4 @@
+stateDiagram-v2
+    [*] --> ACTIVE: COMMITTED после ACK и авторитетной проверки
+    ACTIVE --> REVOKING: Закрытие новых допусков
+    REVOKING --> REVOKED: Все permit завершены и ACK

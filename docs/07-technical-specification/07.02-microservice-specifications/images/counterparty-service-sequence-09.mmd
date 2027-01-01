@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant A as Access Management
+ participant C as Counterparty
+ A-->>C: Событие изменения ClientGrant
+ C->>C: Проверить Inbox
+ alt Событие уже обработано
+ C->>C: Не повторять эффект
+ else Новое событие
+ C->>C: Проверить направленную пару и Grant ID
+ alt Тот же Grant ID
+ C->>C: Проверить aggregateVersion и accessVersion
+ C->>C: Применить только актуальное состояние
+ else Проекция отсутствует или Grant ID отличается
+ C->>A: Получить авторитетное состояние пары
+ alt Состояние подтверждено
+ A-->>C: Актуальный Grant или его отсутствие
+ C->>C: Обновить проекцию
+ else Результат неизвестен
+ C->>C: Сохранить событие для повторной обработки
+ end
+ end
+ end

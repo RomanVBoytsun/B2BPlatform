@@ -26,42 +26,15 @@
 
 ERD описывает сущности и связи. Диаграммы последовательности UML поясняют транзакционные границы, конкурентные изменения, уникальность и межсервисные ссылки.
 
-```mermaid
-erDiagram
- LOCAL_COUNTERPARTY ||--o{ CONTACT_PERSON : contains
- LOCAL_COUNTERPARTY {
- uuid counterparty_id PK
- uuid owner_organization_id
- uuid organization_id "nullable"
- string local_name
- }
- CONTACT_PERSON {
- uuid contact_person_id PK
- uuid counterparty_id FK
- string full_name
- }
-```
+![Схема 01](images/data-and-storage-entity-relationship-01.svg)
+
+[Редактируемый исходник схемы](images/data-and-storage-entity-relationship-01.mmd)
 
 Пример логической связи, не полный словарь данных.
 
-```mermaid
-sequenceDiagram
- actor U as Пользователь
- participant S as Микросервис
- participant D as Локальная PostgreSQL DB
- participant W as Outbox Worker
- U->>S: Предметная команда
- S->>S: Проверить условия
- S->>D: BEGIN
- S->>D: Изменить предметные данные app
- S->>D: Сохранить событие infra.outbox_event
- alt Все изменения допустимы
- D-->>S: COMMIT
- W->>D: Получить событие для доставки
- else Ошибка
- D-->>S: ROLLBACK
- end
-```
+![Схема 02](images/data-and-storage-sequence-02.svg)
+
+[Редактируемый исходник схемы](images/data-and-storage-sequence-02.mmd)
 
 DDL-черновики не считаются проверенными миграциями. Предварительные технические предложения не являются утверждёнными решениями.
 

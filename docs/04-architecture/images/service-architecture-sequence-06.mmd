@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant P as Participation
+ participant A as Independent Audit
+ participant E as Eligibility Authority
+ P->>A: Request audit confirmation
+ A-->>P: ACK
+ par Activation
+ P->>E: Authoritative admission decision
+ and Termination
+ P->>E: Close eligibility
+ end
+ alt Restriction first
+ E-->>P: Denied
+ else Activation eligible
+ E-->>P: Activation decision
+ end

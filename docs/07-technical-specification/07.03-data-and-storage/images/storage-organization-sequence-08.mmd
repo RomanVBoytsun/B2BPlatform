@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant A as Операция A
+ participant B as Операция B
+ participant D as PostgreSQL
+ A->>D: Получить агрегат
+ D-->>A: version = 5
+ B->>D: Получить агрегат
+ D-->>B: version = 5
+ A->>D: Изменить при version = 5
+ D-->>A: Успех, version = 6
+ B->>D: Изменить при version = 5
+ D-->>B: Конфликт версии
+ B->>B: Обработать конфликт

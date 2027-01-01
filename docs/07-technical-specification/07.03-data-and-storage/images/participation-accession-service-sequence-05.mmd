@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as Сотрудник Владельца
+ participant S as Participation & Accession
+ participant D as Service DB
+ U->>S: Зафиксировать подписание
+ S->>S: Проверить полномочия
+ S->>D: Получить договор и версию
+ alt Условия выполнены
+ S->>D: BEGIN
+ S->>D: Сохранить номер, conclusion_date, signed_at
+ S->>D: Версия и Outbox
+ S->>D: COMMIT
+ S-->>U: Подписание зафиксировано
+ else Условия не выполнены
+ S-->>U: Отказ
+ end

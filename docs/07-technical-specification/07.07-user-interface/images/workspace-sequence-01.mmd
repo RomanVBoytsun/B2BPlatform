@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant UI as Web UI
+    participant A as Access Management
+    participant W as Workspace
+    participant C as Communication
+    U->>UI: Открыть главную
+    UI->>A: getOwnAccessContext
+    alt Контекст подтвержден
+        A-->>UI: Доступные функции
+        par Разрешенный блок задач
+            UI->>W: getPersonalDashboard
+            W-->>UI: Разрешенные активные задачи или ошибка
+        and Разрешенный блок уведомлений
+            UI->>C: listMyNotifications
+            C-->>UI: Разрешенные уведомления или ошибка
+        end
+        UI-->>U: Только подтвержденные блоки
+    else Отказ или неизвестность
+        UI-->>U: Без защищенных сведений
+    end

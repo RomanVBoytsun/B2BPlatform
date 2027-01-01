@@ -81,6 +81,10 @@ class StructuralValidationTests(unittest.TestCase):
         self.write("docs/01-model/scripts/bundle.psql", "\\ir missing.sql\n")
         self.run_validator("Missing script path", "Missing script input", "Missing SQL include")
 
+    def test_embedded_diagram(self):
+        self.append("```mermaid\nflowchart LR\nA --> B\n```")
+        self.run_validator("Embedded diagram must be stored as source and rendering")
+
     def test_graphic_locations_and_source_pairs(self):
         (self.root / "docs/01-model/images/diagram.svg").unlink()
         self.write("docs/01-model/diagram.puml", "@startuml\n@enduml")

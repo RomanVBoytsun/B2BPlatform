@@ -1,0 +1,10 @@
+stateDiagram-v2
+    [*] --> PREPARED
+    PREPARED --> ISSUED: Отправка подтверждена
+    PREPARED --> REVOKED: Отмена
+    ISSUED --> ACCEPTED: Адресат подтвердил и принял
+    ISSUED --> EXPIRED: Срок истёк
+    ISSUED --> REVOKED: Отмена
+    ACCEPTED --> [*]
+    EXPIRED --> [*]
+    REVOKED --> [*]

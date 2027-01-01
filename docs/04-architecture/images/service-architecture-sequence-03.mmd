@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant D as Предметный сервис
+ participant N as Communication / Notification
+ participant A as Access Management
+ participant P as Персональный центр
+ participant I as Independent Audit
+ D->>N: Событие для персонального уведомления
+ N->>N: Определить адресата по категории
+ loop Попытка доставки того же уведомления
+ N->>A: Проверить актуальные права и основания
+ alt Доступ подтверждён
+ N->>P: Обеспечить доступность без дубликата
+ P-->>N: Результат доставки
+ else Доступ не подтверждён
+ N->>N: Не раскрывать сведения
+ end
+ opt Первоначальная ошибка или повторная попытка
+ N->>I: Факт попытки и результат
+ end
+ end

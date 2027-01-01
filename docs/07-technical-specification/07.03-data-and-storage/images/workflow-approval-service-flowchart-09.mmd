@@ -1,0 +1,9 @@
+flowchart TD
+ A[Согласующий 1] --> J{Все CONFIRM}
+ B[Согласующий 2] --> J
+ C[Согласующий 3] --> J
+ J -->|Да| P[PARTY_APPROVAL ACTIVE]
+ J -->|Ожидание| W[PARTY_APPROVAL PENDING]
+ A -->|REJECT| R[Закрытие цикла]
+ B -->|REJECT| R
+ C -->|REJECT| R

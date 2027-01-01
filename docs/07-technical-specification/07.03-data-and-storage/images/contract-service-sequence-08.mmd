@@ -1,0 +1,13 @@
+sequenceDiagram
+ actor A as Пользователь A
+ actor B as Пользователь B
+ participant C as Contract
+ participant D as Contract DB
+ A->>C: Изменение версии 5
+ B->>C: Изменение версии 5
+ C->>D: Проверить и изменить
+ D-->>C: Версия 6
+ C-->>A: Успех
+ C->>D: Изменение с версией 5
+ D-->>C: Конфликт
+ C-->>B: Отказ

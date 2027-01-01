@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant C as Вызывающий сервис
+ participant D as Document Registry
+ participant A as Access Management
+ C->>D: Запрос карточки
+ D->>D: Проверить актуальные полномочия и scope
+ alt Чтение по ClientGrant
+ D->>A: Получить собственный Operation Permit
+ alt Permit подтверждён
+ A-->>D: Допуск
+ D->>D: Прочитать разрешённые данные
+ D-->>C: Передать результат
+ D->>A: Release после передачи
+ else Допуск не подтверждён
+ D-->>C: Отказ
+ end
+ else Собственная разрешённая область
+ D-->>C: Разрешённые данные без permit
+ end

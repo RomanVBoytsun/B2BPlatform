@@ -1,0 +1,75 @@
+erDiagram
+ CONTRACT ||--|{ CONTRACT_PARTY : contains
+ CONTRACT ||--o{ CONTRACT_PARTY_SNAPSHOT : captures
+ CONTRACT ||--o{ CONTRACT_REPRESENTATIVE : specifies
+ CONTRACT ||--o{ CONTRACT_SIGNATORY : specifies
+ CONTRACT ||--o| CONTRACT_TERMS : defines
+ CONTRACT ||--o{ CONTRACT_RESPONSIBLE : assigns
+ CONTRACT {
+ uuid contract_id PK
+ text contract_type
+ text creation_mode
+ jsonb proposed_external_numbers
+ jsonb customer_legal_details
+ text internal_number
+ uuid owner_organization_id
+ text name
+ text subject
+ date conclusion_date
+ date registration_date
+ date effective_date
+ date valid_from
+ date valid_to
+ date actual_termination_date
+ text status
+ timestamptz signed_at
+ uuid customer_counterparty_id
+ uuid customer_organization_id
+ uuid executor_organization_id
+ integer contract_version
+ integer approval_revision
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ CONTRACT_PARTY {
+ uuid contract_party_id PK
+ uuid contract_id
+ uuid party_organization_id
+ uuid party_counterparty_id
+ text party_role
+ timestamptz created_at
+ }
+ CONTRACT_PARTY_SNAPSHOT {
+ uuid snapshot_id PK
+ uuid contract_id
+ text party_role
+ jsonb snapshot_data
+ timestamptz captured_at
+ }
+ CONTRACT_REPRESENTATIVE {
+ uuid representative_id PK
+ uuid contract_id
+ text party_role
+ jsonb representative_data
+ timestamptz created_at
+ }
+ CONTRACT_SIGNATORY {
+ uuid signatory_id PK
+ uuid contract_id
+ text party_role
+ jsonb signatory_data
+ timestamptz created_at
+ }
+ CONTRACT_TERMS {
+ uuid contract_id PK
+ text subject
+ text main_conditions
+ timestamptz updated_at
+ }
+ CONTRACT_RESPONSIBLE {
+ uuid contract_id
+ text party_role
+ uuid employee_id
+ text display_name
+ timestamptz assigned_at
+ }

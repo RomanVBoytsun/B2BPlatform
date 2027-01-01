@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant P as Предметный микросервис
+ participant D as Предметная БД
+ participant A as Independent Audit
+ U->>P: Предметная операция
+ P->>P: Проверить обязательные условия
+ P->>D: Изменение или намерение + Outbox
+ alt Транзакция подтверждена
+ D-->>P: Commit
+ P->>A: Передать устойчивый факт
+ else Транзакция не выполнена
+ D-->>P: Ошибка
+ P-->>U: Операция не подтверждена
+ end

@@ -1,0 +1,26 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant S as Микросервис
+ participant T as Tenant Lifecycle
+ participant C as Storage Catalog
+ participant P as PgBouncer
+ participant D as Целевая БД
+ U->>S: Защищённая операция
+ S->>S: Проверить контекст и полномочия
+ S->>T: Получить размещение организации
+ T->>T: Определить service_id вызывающего
+ T->>C: Найти пару Б3
+ alt READY
+ C-->>T: Подтверждённое размещение
+ T-->>S: database_name и placement_id
+ S->>P: Подключение собственной Runtime-ролью
+ P->>D: Подключение к целевой БД
+ S->>P: Разрешённая предметная операция
+ P->>D: Выполнить операцию
+ D-->>P: Результат
+ P-->>S: Результат
+ S-->>U: Разрешённый ответ
+ else Размещение отсутствует или недоступно
+ T-->>S: Контролируемый отказ
+ S-->>U: Операция недоступна
+ end

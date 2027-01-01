@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant A as Access Management
+ participant W as Workforce
+ participant I as Independent Audit
+ T->>A: prepareInitialAdministratorAssignment
+ A->>W: Проверить кандидата и принадлежность
+ A->>A: PENDING и резерв организации
+ A->>I: Аудит подготовки
+ alt Точный ACK и актуальный резерв
+ I-->>A: ACK
+ A->>A: COMMITTED, роль, неизменяемый факт, Outbox
+ else Отмена выиграла или условие утрачено
+ A->>A: NO_EFFECT только при доказанном отсутствии эффекта
+ end
+ T->>A: getInitialAdministratorAssignment

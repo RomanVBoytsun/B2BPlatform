@@ -1,0 +1,26 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract Service
+ participant A as Access Management
+ participant O as Organization Service
+ participant P as Counterparty Service
+ participant D as Document Registry
+ U->>C: Подтвердить заключение договора
+ C->>A: Проверить полномочия
+ A-->>C: Результат проверки
+ C->>C: Проверить состояние, номер, дату и версию
+ C->>O: Получить реквизиты Исполнителя
+ O-->>C: Подтверждённые сведения
+ C->>P: Получить сведения Заказчика
+ P-->>C: Локальные и связанные сведения
+ opt Указаны внешние юридические номера
+ C->>D: Проверить и зарезервировать юридические ключи
+ D-->>C: Результат резервирования
+ end
+ alt Все обязательные условия выполнены
+ C->>C: Атомарно сохранить снимки сторон, SIGNED, signed_at и Outbox
+ C-->>U: Заключение зафиксировано
+ else Условия не выполнены
+ C-->>U: Отказ без перехода в SIGNED
+ end
+ Note over C,A: ClientGrant автоматически не создаётся

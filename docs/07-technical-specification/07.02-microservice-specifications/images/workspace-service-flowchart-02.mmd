@@ -1,0 +1,11 @@
+flowchart LR
+ subgraph WF[Workflow & Approval]
+ P[ProcessInstance] --> S[ProcessStep]
+ S --> A[ParticipantAssignment]
+ end
+ subgraph WS[Workspace]
+ T[TaskProjection]
+ end
+ A -.->|Проекция| T
+ S -.->|Ссылка| T
+ T -.->|contract_id| C[Contract]

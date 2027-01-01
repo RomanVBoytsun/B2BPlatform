@@ -1,0 +1,7 @@
+stateDiagram-v2
+ [*] --> PREPARING
+ PREPARING --> RESERVED: Непустой набор, резервирование подтверждено
+ PREPARING --> COMMITTED: Пустой набор, локальное подписание
+ RESERVED --> COMMITTED: Подписание зафиксировано
+ PREPARING --> ABORTED: Отсутствие эффекта подтверждено
+ RESERVED --> ABORTED: Безопасная отмена подтверждена

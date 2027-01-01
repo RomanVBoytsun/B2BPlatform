@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant C as CI / VSTest
+    participant T as Testcontainers
+    participant D as Docker Engine
+    participant S as PostgreSQL / Keycloak
+    C->>T: Инициализация тестовой среды
+    T->>D: Запуск закреплённых образов
+    D->>S: Создание контейнеров
+    T->>S: Readiness checks
+    S-->>T: Готовность
+    T-->>C: Параметры подключения
+    C->>S: Выполнение тестовых сценариев
+    S-->>C: Результаты
+    C->>T: Очистка ресурсов
+    T->>D: Удаление тестовых контейнеров
+    C->>C: Отчёт и код выхода

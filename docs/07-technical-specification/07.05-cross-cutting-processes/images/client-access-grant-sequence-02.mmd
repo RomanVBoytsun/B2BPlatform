@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor P as Сотрудник Пользователя
+    participant A as Access Management
+    participant S as Владельцы оснований
+    participant I as Independent Audit
+    P->>A: grantClientAccess
+    A->>A: Проверить и сохранить PENDING, резерв
+    A->>S: Подтвердить факты и подготовить Клиента
+    S-->>A: Авторитетные основания
+    A->>A: Привязать и запечатать девять оснований
+    A-->>P: 202 PENDING
+    A->>I: PREPARATION
+    I-->>A: Точный устойчивый ACK
+    alt Те же основания действуют, полномочие и допуск подтверждены
+        A->>A: ACTIVE, COMMITTED, Outbox атомарно
+        A-->>P: COMMITTED
+    else Основание закрыто или отмена победила
+        A->>A: Не создавать Grant, сверить отсутствие эффекта
+        A-->>P: NO_EFFECT при доказанном отсутствии эффекта
+    else Проверка недоступна
+        A->>A: Сохранить PENDING, доступ закрыт
+    end

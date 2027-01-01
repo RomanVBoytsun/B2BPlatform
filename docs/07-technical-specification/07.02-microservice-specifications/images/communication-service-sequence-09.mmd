@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant A as Access Management
+ participant C as Communication
+ actor U as Участник
+ A->>A: ClientGrant REVOKING
+ U->>C: Запросить историю
+ C->>A: Получить Operation Permit
+ A-->>C: Отказ
+ C-->>U: История недоступна
+ A->>A: Завершить отзыв
+ A-->>C: Подтверждённое прекращение доступа
+ Note over C: Прежнее членство недоступно
+ A->>A: Новая выдача ClientGrant
+ U->>C: Открыть старый диалог
+ C->>C: Проверить поколение и членство
+ C-->>U: Прежний доступ не восстановлен
+ Note over C: Требуется новое допустимое членство

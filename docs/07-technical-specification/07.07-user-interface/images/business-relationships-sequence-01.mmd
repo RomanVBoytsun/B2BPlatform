@@ -1,0 +1,16 @@
+sequenceDiagram
+    actor E as Сотрудник Исполнителя
+    participant UI as Web UI
+    participant A as Access Management
+    E->>UI: Подтвердить предоставление доступа
+    UI->>A: grantClientAccess с точной карточкой и договором
+    A-->>UI: 202 PENDING
+    Note over UI: Признак не действует
+    UI->>A: getClientGrantActivationOperation
+    alt Все условия подтверждены после ACK
+        A-->>UI: COMMITTED
+        UI->>A: getClientGrant
+        A-->>UI: ACTIVE
+    else Операция не завершена или доказан отказ
+        A-->>UI: PENDING или NO_EFFECT
+    end

@@ -1,0 +1,12 @@
+sequenceDiagram
+ actor U as Сотрудник
+ participant C as Contract
+ participant D as Contract DB
+ U->>C: Досрочное завершение
+ C->>C: Проверить полномочия и SIGNED
+ C->>D: BEGIN и проверка версии
+ C->>D: actual_termination_date и COMPLETED
+ C->>D: Версия, история, Outbox
+ C->>D: COMMIT
+ C-->>U: Договор завершён
+ Note over C,D: Содержание неизменно, Grant не отзывается

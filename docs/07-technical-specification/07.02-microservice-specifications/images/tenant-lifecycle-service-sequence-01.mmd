@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant S as Инициирующий сервис
+    participant T as Tenant Lifecycle
+    participant O as Organization Service
+    participant B as Сервис-владелец основания
+    S->>T: Создать или получить тенант
+    T->>O: Проверить глобальную идентичность
+    O-->>T: Результат проверки
+    T->>B: Проверить основание
+    B-->>T: Результат проверки
+    alt Основание и идентичность подтверждены
+        T->>T: Найти тенант организации
+        alt Тенант существует
+            T-->>S: Существующий tenant_id и состояние
+        else Тенант отсутствует
+            T->>T: Создать единственный Tenant
+            T-->>S: tenant_id, CREATING
+        end
+    else Обязательные условия не выполнены
+        T-->>S: Отказ
+    end

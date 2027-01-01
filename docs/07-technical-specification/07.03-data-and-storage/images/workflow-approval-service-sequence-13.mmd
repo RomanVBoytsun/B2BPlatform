@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant C as Contract
+ participant W as Workflow
+ participant D as Workflow DB
+ C->>W: startApprovalProcess
+ W->>W: Проверить договор, стороны и ревизию
+ W->>D: Найти экземпляр
+ alt Отсутствует
+ W->>D: Выбрать опубликованное определение
+ W->>D: BEGIN, STARTED, два маршрута PENDING, Outbox
+ W->>D: COMMIT
+ else Существует
+ W->>D: Получить исходный ID
+ end
+ W-->>C: process_instance_id

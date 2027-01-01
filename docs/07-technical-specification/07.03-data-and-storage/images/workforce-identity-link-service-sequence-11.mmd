@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant A as Подключение П1
+ participant B as Подключение П2
+ participant D as Global Workforce DB
+ A->>D: Зарезервировать User
+ B->>D: Зарезервировать тот же User
+ D-->>A: PENDING
+ D-->>B: Конфликт
+ A->>A: Проверить кадровое основание
+ alt Подтверждено
+ A->>D: ACTIVE
+ else Не подтверждено
+ A->>A: Сверить результат и завершить операцию
+ end

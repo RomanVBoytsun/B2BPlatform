@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Уполномоченный сотрудник
+ participant C as Counterparty
+ U->>C: Создать карточку
+ C->>C: Проверить полномочия и владельца
+ C->>C: Проверить локальные сведения
+ alt Сведения допустимы
+ C->>C: Создать LocalCounterparty
+ C->>C: Сохранить organization_id пустым
+ C->>C: Зарегистрировать исходящее событие
+ C-->>U: Карточка создана
+ else Условия нарушены
+ C-->>U: Отказ
+ end
+ Note over C: Organization, Tenant и ClientGrant не создаются

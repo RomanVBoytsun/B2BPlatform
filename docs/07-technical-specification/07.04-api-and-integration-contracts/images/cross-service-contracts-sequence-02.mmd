@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant W as Workforce
+ participant T as Tenant Lifecycle
+ participant A as Access Management
+ W->>T: acceptInvitation
+ T->>W: getInvitationProof
+ W-->>T: Точный proof
+ T->>T: Блокировка gate, потребление и резерв атомарно
+ T->>A: prepareInitialAdministratorAssignment
+ A-->>T: Устойчивый исход после Audit ACK
+ alt Отмена или неопределённость
+ T->>T: Закрыть gate, увеличить fence
+ T->>A: cancel / getInitialAdministratorAssignment
+ A-->>T: Подтверждённый исход / UNKNOWN
+ T->>T: Освободить только при доказанном no-effect
+ end

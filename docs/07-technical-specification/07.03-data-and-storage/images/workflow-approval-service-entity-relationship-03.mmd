@@ -1,0 +1,32 @@
+erDiagram
+ PROCESS_DEFINITION ||--o{ PROCESS_STEP_DEFINITION : defines
+ PROCESS_STEP_DEFINITION ||--o{ PROCESS_TRANSITION_DEFINITION : source
+ PROCESS_STEP_DEFINITION ||--o{ PROCESS_TRANSITION_DEFINITION : target
+ PROCESS_DEFINITION {
+ text process_definition_code
+ integer process_definition_version
+ text definition_state
+ text definition_hash
+ timestamptz published_at
+ }
+ PROCESS_STEP_DEFINITION {
+ text process_definition_code
+ integer process_definition_version
+ text step_definition_code
+ text step_type_code
+ integer step_type_version
+ text execution_mode
+ text decision_policy_code
+ text assignment_policy_code
+ }
+ PROCESS_TRANSITION_DEFINITION {
+ uuid transition_definition_id PK
+ text process_definition_code
+ integer process_definition_version
+ text from_step_definition_code
+ text to_step_definition_code
+ text transition_type
+ text condition_code
+ integer condition_version
+ integer priority
+ }

@@ -1,0 +1,13 @@
+sequenceDiagram
+ actor U as Сотрудник организации
+ participant S as Organization Service
+ participant D as Organization DB
+ U->>S: Изменить наименование или адрес
+ S->>S: Проверить полномочия и допустимость
+ alt Допустимо
+ S->>D: Обновить запись с контролем версии
+ D-->>S: Результат
+ S-->>U: Результат операции
+ else Недопустимо
+ S-->>U: Отказ
+ end

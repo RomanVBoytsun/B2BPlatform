@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant A as Access Management
+ participant C as Counterparty
+ participant D as Counterparty DB
+ A-->>C: G1 REVOKING
+ C->>D: Обновить G1, clientFlag false
+ A-->>C: G1 REVOKED
+ C->>D: Обновить G1
+ A-->>C: G2 ACTIVE
+ C->>A: Сверить пару
+ A-->>C: G2 ACTIVE
+ C->>D: Обновить G2
+ A-->>C: Запоздавшее событие G1
+ C->>A: Сверить пару
+ A-->>C: G2 ACTIVE
+ C->>D: Сохранить G2

@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant C as Contract
+ participant B as Contract DB
+ participant R as Document Registry
+ participant D as Registry DB
+ C->>B: Снимки, SIGNED и COMMITTED
+ B-->>C: Фиксация подтверждена
+ C->>R: Завершить резервирование
+ R->>C: Проверить устойчивый результат
+ C-->>R: COMMITTED
+ R->>D: BEGIN, блокировка операции
+ R->>D: Очистить reservation_id, COMMITTED
+ R->>D: COMMIT
+ R-->>C: Регистрация завершена

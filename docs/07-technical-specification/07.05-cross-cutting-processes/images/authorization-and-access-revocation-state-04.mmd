@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> ACTIVE
+    ACTIVE --> REVOKING: Закрыть новые допуски, accessVersion сохраняется
+    REVOKING --> REVOKED: Drain и ACK, accessVersion + 1
+    REVOKED --> [*]

@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant W as Workforce
+ participant G as Global Workforce
+ participant A as Access Management
+ participant D as Workforce Б3
+ W->>D: Проверить Employee, Employment, version и новый выбор
+ W->>G: Сохранить intent и закрыть точное поколение
+ W->>A: Закрыть новые permits по прекращаемому основанию
+ alt Закрытие подтверждено
+ W->>D: Окончание Employment, новый выбор, Outbox
+ W->>G: Завершить принадлежность и сохранить историю
+ W->>A: Подтвердить закрытие
+ else Сбой или неопределённость
+ W->>G: Сохранить intent и закрытый допуск
+ W->>W: Сверить исходную операцию
+ end

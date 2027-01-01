@@ -1,0 +1,43 @@
+erDiagram
+ LOCAL_COUNTERPARTY ||--o{ CONTACT_PERSON : contains
+ LOCAL_COUNTERPARTY ||--o{ COUNTERPARTY_CONTRACT_REFERENCE : references
+ LOCAL_COUNTERPARTY ||--o{ COUNTERPARTY_DOCUMENT_REFERENCE : references
+ LOCAL_COUNTERPARTY {
+ uuid counterparty_id PK
+ uuid owner_organization_id
+ uuid organization_id
+ text local_name
+ text country_code
+ jsonb registration_numbers
+ text legal_address
+ text postal_address
+ text interaction_description
+ uuid responsible_employee_id
+ text internal_comment
+ timestamptz created_at
+ timestamptz updated_at
+ bigint version
+ }
+ CONTACT_PERSON {
+ uuid contact_person_id PK
+ uuid counterparty_id
+ text full_name
+ text position_title
+ text phone
+ text email
+ text comment
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ COUNTERPARTY_CONTRACT_REFERENCE {
+ uuid counterparty_contract_reference_id PK
+ uuid counterparty_id
+ uuid contract_id
+ timestamptz created_at
+ }
+ COUNTERPARTY_DOCUMENT_REFERENCE {
+ uuid counterparty_document_reference_id PK
+ uuid counterparty_id
+ uuid document_card_id
+ timestamptz created_at
+ }

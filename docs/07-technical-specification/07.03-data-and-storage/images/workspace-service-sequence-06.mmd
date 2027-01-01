@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant F as Workflow
+ participant O as Outbox Worker
+ participant W as Workspace
+ participant D as Workspace DB
+ F->>F: Назначение и Outbox
+ F-->>O: Устойчивое событие
+ O->>W: Событие назначения
+ W->>W: Проверить источник и организацию
+ W->>D: BEGIN, проверить Inbox и проекцию
+ alt Отсутствует
+ W->>D: INSERT TaskProjection
+ else Существует
+ W->>D: Проверить source_version
+ end
+ W->>D: Inbox и проекция, COMMIT
+ W-->>O: Подтверждение

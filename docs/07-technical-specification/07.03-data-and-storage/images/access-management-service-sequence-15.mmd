@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant P as Participation and Accession
+ participant A as Access Management
+ participant D as Service DB
+ participant T as Tenant Lifecycle
+ P->>A: Закрыть исходящий допуск
+ A->>D: Устойчивое ограничение
+ A-->>P: Подтверждение
+ P->>P: Прекратить участие
+ P-->>A: Факт прекращения
+ loop Каждый исходящий Grant
+ A->>D: REVOKING
+ A->>A: Завершение операций и аудит
+ A->>D: REVOKED
+ end
+ A-->>T: Подтверждение отзыва
+ T->>T: Переоценить тип
+ Note over P,T: Независимые входящие доступы сохраняются

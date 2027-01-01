@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Участник
+ participant W as Workflow
+ participant D as Workflow DB
+ participant I as Independent Audit
+ participant C as Contract
+ U->>W: REJECT
+ W->>W: Проверить полномочия и назначение
+ W->>D: BEGIN, решение, шаг и маршрут REJECTED
+ W->>D: Закрыть незавершённые шаги и маршруты
+ W->>D: Процесс REJECTED, итог, Outbox, COMMIT
+ W->>I: Обязательный аудит
+ alt ACK
+ I-->>W: ACK
+ W->>C: Отрицательный итог и ревизия
+ C->>C: DRAFT и новая ревизия
+ else Нет ACK
+ Note over W,C: Решения закрыты, договор ON_APPROVAL
+ end

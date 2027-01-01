@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant UI as Frontend
+ participant A as Access Management
+ participant W as Workspace
+ participant N as Communication
+ U->>UI: Открыть стартовую панель
+ UI->>A: getOwnAccessContext
+ A-->>UI: Собственный контекст и разрешённые функции
+ par Задачи
+ UI->>W: Получить персональные задачи
+ W->>W: Проверить текущий контекст
+ W-->>UI: Разрешённые задачи
+ and Уведомления
+ UI->>N: Получить персональные уведомления
+ N-->>UI: Разрешённые уведомления
+ end
+ UI-->>U: Персональная стартовая панель

@@ -1,0 +1,7 @@
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> DELIVERED: Успешная доставка
+    PENDING --> FAILED: Ошибка или закрытие доступа
+    FAILED --> DELIVERED: Успешный допустимый повтор
+    FAILED --> FAILED: Ошибка повтора
+    DELIVERED --> [*]

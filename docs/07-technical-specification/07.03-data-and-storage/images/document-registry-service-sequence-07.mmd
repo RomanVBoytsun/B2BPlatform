@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ participant D as Registry DB
+ C->>R: Создать карточку, ключ K1
+ R->>D: Карточка, идемпотентность и Outbox
+ R->>D: COMMIT
+ R--xC: Ответ потерян
+ C->>R: Повтор K1 и того же тела
+ R->>D: Исходный результат
+ D-->>R: Существующий document_id
+ R-->>C: Тот же document_id

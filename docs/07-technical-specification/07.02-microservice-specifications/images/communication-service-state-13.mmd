@@ -1,0 +1,6 @@
+stateDiagram-v2
+ state "Действующее членство" as Active
+ state "Прекращённое членство" as Closed
+ [*] --> Active: Добавление
+ Active --> Closed: Прекращение
+ Closed --> [*]

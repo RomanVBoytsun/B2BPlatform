@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor P as Пользователь П1
+    participant C as Counterparty
+    participant T as Tenant Lifecycle
+    actor K as Кандидат К1
+    participant W as Workforce
+    participant A as Access Management
+    participant I as Independent Audit
+    P->>C: Выбрать кандидата К1
+    P->>C: Подтвердить отправку приглашения
+    C->>T: Инициировать приглашение
+    T->>T: Создать или переиспользовать тенант
+    T->>W: Подготовить адресное приглашение
+    W-->>K: Адресная ссылка
+    W->>T: Подтвердить отправку
+    K->>W: Подтвердить email и личность
+    W->>T: Принять с точным proof
+    T->>T: Атомарно принять и зарезервировать
+    T->>A: Первоначальное назначение
+    A->>I: Обязательный аудиторский факт
+    alt ACK и актуальные основания
+        I-->>A: ACK
+        A->>A: Назначить ADMINISTRATOR
+        A-->>T: Подтверждённый результат
+        T->>T: Проверить и подтвердить готовность
+    else Временный отказ или неизвестность
+        T->>T: Сохранить резервирование
+    end

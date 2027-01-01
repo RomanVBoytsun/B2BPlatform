@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> CREATING
+    CREATING --> ACTIVE: READY и подтверждённое основание
+    CREATING --> TERMINATED: Утрата всех оснований
+    ACTIVE --> TERMINATED: Утрата всех оснований

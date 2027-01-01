@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ participant D as Registry DB
+ C->>R: Отменить резервирование
+ R->>C: Проверить устойчивый ABORTED
+ alt Подтверждено
+ R->>D: BEGIN
+ alt Резервирование существует
+ R->>D: Удалить незавершённые регистрации и номера
+ else Ещё не поступило
+ R->>D: Сохранить ABORTED tombstone
+ end
+ R->>D: ABORTED и COMMIT
+ R-->>C: ABORTED
+ else Неизвестный результат
+ R->>R: Не освобождать ключи
+ end

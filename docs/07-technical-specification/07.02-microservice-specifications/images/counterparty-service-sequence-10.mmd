@@ -1,0 +1,17 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Counterparty
+ participant D as Contract Service
+ participant R as Document Registry
+ U->>C: Открыть связанные объекты
+ C->>C: Проверить доступ к карточке
+ par Договоры
+ C->>D: Запросить связанные договоры
+ D->>D: Проверить доступ к объектам
+ D-->>C: Разрешённые сведения
+ and Документы
+ C->>R: Запросить связанные документы
+ R->>R: Проверить доступ к объектам
+ R-->>C: Разрешённые сведения
+ end
+ C-->>U: Разрешённые ссылки

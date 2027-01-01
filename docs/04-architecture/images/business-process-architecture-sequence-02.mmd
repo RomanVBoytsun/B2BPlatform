@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant W as Workflow and Approval
+ participant A as Участник А
+ participant B as Участник Б
+ participant P as Workspace
+ participant C as Contract
+ W--)P: Две параллельные задачи
+ A->>W: Положительное решение
+ W--)P: Закрыть задачу А
+ Note over W,P: Задача Б остаётся активной
+ alt Положительное решение Б
+ B->>W: Положительное решение
+ W--)P: Закрыть задачу Б
+ Note over W,C: Итог только после всех обязательных решений и ACK аудита
+ W->>C: Подтверждённый итог текущей ревизии
+ else Отказ Б или отмена процесса
+ W--)P: Закрыть незавершённые задачи
+ Note over W,C: Нет успешного утверждения
+ end

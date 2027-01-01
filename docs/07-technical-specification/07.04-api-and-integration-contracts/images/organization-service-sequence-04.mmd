@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant O as Organization
+ participant A as Access Management
+ U->>O: Поиск
+ O->>A: Актуальный scope и применимый permit
+ O->>O: Фильтрация до items и total
+ O-->>U: Разрешённая коллекция
+ U->>O: Открыть карточку
+ O->>A: Повторная проверка доступа
+ alt Доступ подтверждён
+ O-->>U: 200
+ else Недоступна
+ O-->>U: 404
+ end

@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant P as Participation & Accession
+    participant T as Tenant Lifecycle
+    P-->>T: Подтверждённое ACTIVE Participation
+    T->>T: Проверить основание и готовность
+    alt Все условия выполнены
+        T->>T: Изменить CLIENT на USER
+        T->>T: Сохранить tenant_id и данные
+        T-->>P: Тип изменён
+    else Условия не выполнены
+        T->>T: Не расширять функции
+    end
+    Note over T: Полученные клиентские доступы сохраняются

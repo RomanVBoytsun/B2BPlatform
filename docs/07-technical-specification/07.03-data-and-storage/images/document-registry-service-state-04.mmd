@@ -1,0 +1,7 @@
+stateDiagram-v2
+ [*] --> RESERVED
+ [*] --> ABORTED: Отмена до резервирования
+ RESERVED --> COMMITTED: Подтверждённое подписание
+ RESERVED --> ABORTED: Подтверждённая отмена
+ COMMITTED --> COMMITTED: Повтор
+ ABORTED --> ABORTED: Повтор

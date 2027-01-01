@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Уполномоченный сотрудник
+ participant W as Workforce
+ participant D as Workforce DB организации
+ U->>W: Оформить трудовую принадлежность
+ W->>W: Проверить полномочия
+ W->>D: Проверить Employee и Position
+ alt Одна организация
+ W->>D: BEGIN
+ W->>D: INSERT Employment и обязательный Outbox
+ W->>D: COMMIT
+ W-->>U: Период создан
+ else Нарушение принадлежности
+ W-->>U: Отказ
+ end

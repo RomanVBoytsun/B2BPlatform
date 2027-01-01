@@ -1,0 +1,13 @@
+sequenceDiagram
+    participant A as Микросервис A
+    participant K as Keycloak
+    participant B as Микросервис B
+    A->>K: Client Credentials для аудитории B
+    K-->>A: Service access token
+    A->>B: HTTPS с service token
+    B->>B: Проверка токена и allowlist
+    alt Разрешённая область и полномочия
+        B-->>A: Результат
+    else Нет допуска
+        B-->>A: Контролируемый отказ
+    end

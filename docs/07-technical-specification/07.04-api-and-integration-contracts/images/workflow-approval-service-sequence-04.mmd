@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant W as Workflow
+ participant I as Independent Audit
+ participant C as Contract
+ W->>W: Сохранить устойчивый итог и Outbox
+ W->>I: Обязательный аудиторский факт
+ alt ACK подтверждён
+ I-->>W: ACK
+ W->>C: applyApprovalResult с approvalRevision
+ C->>C: Проверить актуальную ревизию
+ alt APPROVED
+ C->>C: APPROVED
+ else REFUSED
+ C->>C: DRAFT и новая ревизия
+ end
+ else ACK отсутствует
+ Note over W,C: Contract остаётся ON_APPROVAL
+ end

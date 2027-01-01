@@ -1,0 +1,6 @@
+erDiagram
+ PROCESS_INSTANCE ||--o{ PROCESS_STEP : contains
+ PROCESS_STEP ||--o{ TASK_PROJECTION : projected_as
+ CONTRACT ||--o{ TASK_PROJECTION : referenced_by
+ ORGANIZATION ||--o{ TASK_PROJECTION : scopes
+ PLATFORM_USER o|--o{ TASK_PROJECTION : assigned_to

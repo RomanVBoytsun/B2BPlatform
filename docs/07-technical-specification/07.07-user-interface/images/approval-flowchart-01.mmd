@@ -1,0 +1,8 @@
+flowchart TD
+    A["Договор ON_APPROVAL"] --> B["Свой маршрут PENDING"]
+    B --> C["Администратор или Руководитель назначает участников"]
+    C --> D["Параллельные шаги PARTY_REVIEW"]
+    D -->|Все CONFIRM| E["Один шаг PARTY_APPROVAL"]
+    E -->|APPROVE| F["Свой маршрут COMPLETED"]
+    D -->|REJECT| G["Закрытие незавершенных шагов обеих сторон"]
+    E -->|REJECT| G

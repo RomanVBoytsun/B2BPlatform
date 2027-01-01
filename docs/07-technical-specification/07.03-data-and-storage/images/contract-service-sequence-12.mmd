@@ -1,0 +1,24 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract
+ participant D as Contract DB
+ participant R as Document Registry
+ U->>C: Зафиксировать подписание
+ C->>C: Проверить условия
+ C->>D: PREPARING и контекст
+ C->>R: Проверить и зарезервировать все номера
+ alt Резервирование подтверждено
+ R-->>C: Подтверждение
+ C->>D: RESERVED
+ C->>D: BEGIN, проверить версию, дату, набор
+ C->>D: Снимки, SIGNED, signed_at
+ C->>D: Очистить предлагаемые номера
+ C->>D: COMMITTED, история, Outbox
+ C->>D: COMMIT
+ C-->>U: Успех
+ else Конфликт
+ R-->>C: Конфликт
+ C-->>U: Подписание не выполнено
+ else Неизвестный результат
+ C->>C: Сверить исходную операцию
+ end

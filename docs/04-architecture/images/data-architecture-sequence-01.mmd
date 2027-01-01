@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ C->>C: Сохранить durable intent
+ C->>R: Резервировать набор юридических ключей
+ alt Все ключи удерживаются
+ R-->>C: Подтверждение резерва
+ C->>C: Локально SIGNED и COMMITTED
+ loop До ACK
+ C->>R: Подтвердить резерв
+ R-->>C: ACK
+ end
+ else Конфликт или резерв не подтверждён
+ R-->>C: Конфликт или неизвестный исход
+ C->>C: Не фиксировать SIGNED
+ end

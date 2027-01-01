@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant S as Источник
+    participant D as БД источника
+    participant W as Outbox Worker
+    participant R as Получатель
+    participant I as БД получателя
+    S->>D: Предметное изменение и Outbox
+    D-->>S: Commit
+    W->>D: Claim обязательства
+    D-->>W: Token и lease
+    W->>R: Событие по точному адресу
+    R->>I: Inbox и предметный эффект
+    I-->>R: Commit
+    alt Ответ получен
+        R-->>W: Устойчивый Receipt
+        W->>D: Complete с точным token
+    else Ответ потерян
+        W->>R: Повтор исходного события
+        R-->>W: Исходный Receipt без повторного эффекта
+        W->>D: Complete с действующим token
+    end

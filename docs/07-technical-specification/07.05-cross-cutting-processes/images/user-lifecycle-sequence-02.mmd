@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as Уполномоченный сотрудник
+    participant W as Workforce
+    participant G as Global Workforce DB
+    participant K as Keycloak
+    U->>W: Создать или связать Account
+    W->>W: Проверить Person и User
+    W->>G: Устойчиво зарезервировать Person
+    alt Резервирование подтверждено
+        W->>K: Создать или связать Account
+        alt Результат подтверждён
+            K-->>W: Внешняя идентичность
+            W->>G: Сохранить AccountReference
+            W-->>U: Операция завершена
+        else Неопределённый результат
+            W->>G: Сохранить резервирование
+            W->>K: Сверить исходную операцию
+        end
+    else Конфликт резервирования
+        W-->>U: Повторное создание запрещено
+    end

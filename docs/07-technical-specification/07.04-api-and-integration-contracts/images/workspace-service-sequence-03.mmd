@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant W as Workspace
+ participant F as Workflow
+ participant C as Contract
+ U->>W: getTaskContext
+ W->>W: Проверить текущий контекст
+ W->>F: Подтвердить назначение и состояние
+ alt Назначение подтверждено
+ W->>C: Проверить доступ к договору
+ alt Доступ подтверждён
+ W-->>U: 200 TaskProjection
+ else Доступ отсутствует
+ W-->>U: Отказ без защищённых сведений
+ end
+ else Назначение недоступно
+ W-->>U: Отказ без раскрытия
+ end
+ Note over U,C: Переход по ссылке требует новой проверки

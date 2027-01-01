@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant S as Владелец операции
+ participant A as Access Management
+ participant D as Service DB
+ actor U as Инициатор отзыва
+ S->>A: Получить Permit
+ A->>D: Блокировка пары, проверка ACTIVE и версии
+ A->>D: ACQUIRED, COMMIT
+ A-->>S: Допуск
+ U->>A: Отозвать Grant
+ A->>D: Блокировка пары
+ A->>D: REVOKING и контекст, COMMIT
+ S->>S: Завершить ранее допущенную операцию
+ S->>A: Освободить Permit
+ A->>D: RELEASED
+ S->>A: Новый Permit
+ A-->>S: Отказ

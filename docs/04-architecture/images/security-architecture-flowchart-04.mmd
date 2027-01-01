@@ -1,0 +1,9 @@
+flowchart TD
+ A[Workforce loss intent] --> B[Close admission]
+ B --> C[Resolve outstanding assignment]
+ C --> D{Owner terminal outcome}
+ D -->|NO_EFFECT| E[No role created]
+ D -->|COMMITTED| F[Preserve historical role]
+ D -->|Unknown| G[Keep hold and admission closed]
+ E --> H[Finalize loss]
+ F --> H

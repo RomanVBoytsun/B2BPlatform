@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Администратор или Руководитель
+ participant W as Workflow
+ participant A as Access Management
+ participant F as Workforce
+ U->>W: configureApprovalRouteParticipants
+ W->>A: Проверить полномочие и scope
+ W->>F: Проверить Employment участников
+ F-->>W: Кадровые основания
+ alt Допустимый собственный PENDING маршрут
+ W->>W: Назначить участников и активировать review
+ W-->>U: 200 ACTIVE
+ else Конфликт или отказ
+ W-->>U: Ошибка
+ end

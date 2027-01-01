@@ -1,0 +1,21 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract
+ participant O as Organization
+ participant P as Counterparty
+ participant D as Contract DB
+ U->>C: Зафиксировать подписание
+ C->>C: Проверить полномочия, статус, версию
+ C->>O: Реквизиты Исполнителя
+ C->>P: Реквизиты Заказчика
+ C->>C: Проверить номер и conclusion_date
+ alt Условия выполнены
+ C->>D: BEGIN и повторная проверка версии
+ C->>D: Два снимка
+ C->>D: conclusion_date, signed_at, SIGNED
+ C->>D: История и Outbox
+ C->>D: COMMIT
+ C-->>U: Успех
+ else Нарушение
+ C-->>U: Отказ
+ end

@@ -1,0 +1,11 @@
+sequenceDiagram
+ participant O as Outbox Worker
+ participant W as Workspace
+ participant D as Workspace DB
+ O->>W: E1
+ W->>D: BEGIN, Inbox E1 и проекция, COMMIT
+ W--xO: Ответ потерян
+ O->>W: Повтор E1
+ W->>D: Проверить Inbox
+ D-->>W: Уже обработано
+ W-->>O: Подтверждение

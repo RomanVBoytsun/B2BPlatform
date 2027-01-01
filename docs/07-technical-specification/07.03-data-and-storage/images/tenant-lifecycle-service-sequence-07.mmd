@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant A as Операция A
+ participant B as Операция B
+ participant D as Central Owner DB
+ A->>D: Найти Tenant
+ B->>D: Найти Tenant
+ A->>D: INSERT
+ B->>D: INSERT той же организации
+ A->>D: COMMIT
+ D-->>B: Конфликт UNIQUE
+ B->>D: После отката получить существующий Tenant
+ D-->>B: Тот же tenant_id

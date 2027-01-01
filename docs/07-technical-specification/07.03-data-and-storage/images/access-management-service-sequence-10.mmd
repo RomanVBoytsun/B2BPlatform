@@ -1,0 +1,22 @@
+sequenceDiagram
+ participant A as Access Management
+ participant E as Eligibility Authority
+ participant D as Service DB
+ participant I as Independent Audit
+ A->>E: Проверить основания
+ E-->>A: Результат
+ A->>D: BEGIN, блокировка пары
+ A->>D: PENDING, контекст ACK и Outbox
+ A->>D: COMMIT
+ A->>I: Аудиторский факт
+ I-->>A: ACK
+ A->>E: Повторно проверить и защитить основания
+ alt Основания подтверждены
+ A->>D: BEGIN, блокировка пары и операции
+ A->>D: Проверить ACK и актуальность
+ A->>D: ACTIVE, COMMITTED, версия и Outbox
+ A->>D: COMMIT
+ else Основания утрачены
+ A->>A: Сверить отсутствие эффекта
+ A->>D: NO_EFFECT после подтверждения
+ end

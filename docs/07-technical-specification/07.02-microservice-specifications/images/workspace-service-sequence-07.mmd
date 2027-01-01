@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Назначенный сотрудник
+ participant F as Workflow & Approval
+ participant W as Workspace
+ U->>F: submitApprovalDecision
+ F->>F: Проверить назначение, права и ревизию
+ alt Решение допустимо
+ F->>F: Сохранить решение и Outbox
+ F-->>U: Локальное решение принято
+ F-->>W: Событие изменения задачи
+ W->>W: Обновить TaskProjection
+ else Решение недопустимо
+ F-->>U: Отказ
+ end
+ Note over F,W: Workspace не принимает решений

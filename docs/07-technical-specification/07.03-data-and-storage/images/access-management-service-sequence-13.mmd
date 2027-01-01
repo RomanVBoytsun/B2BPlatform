@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant A as Access Management
+ participant D as Service DB
+ participant I as Independent Audit
+ A->>D: Получить REVOKING и проверить Permit
+ alt Есть ACQUIRED
+ A->>A: Ожидать завершения или сверки
+ else Все допуски разрешены
+ A->>I: Обязательный аудит
+ I-->>A: ACK
+ A->>D: BEGIN, блокировка пары
+ A->>D: Повторная проверка
+ A->>D: REVOKED, access_version + 1, версия и Outbox
+ A->>D: COMMIT
+ end

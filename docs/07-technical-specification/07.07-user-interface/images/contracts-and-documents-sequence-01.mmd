@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor U as Сотрудник Исполнителя
+    participant UI as Web UI
+    participant C as Contract
+    participant R as Document Registry
+    U->>UI: Подтвердить внешнее подписание
+    UI->>C: markContractSigned с версией и ключом
+    C->>C: PREPARING и проверка снимков
+    opt Есть предварительные номера
+        C->>R: Зарезервировать весь набор
+        R-->>C: Подтверждение или конфликт
+    end
+    alt Допустимый подтверждённый результат
+        C-->>UI: 200 SIGNED
+        opt Нужна публикация номеров
+            C->>R: COMMITTED settlement
+            R-->>C: ACK после публикации
+        end
+    else Конфликт или неизвестность
+        C-->>UI: 409 или 503, нет ложного успеха
+    end

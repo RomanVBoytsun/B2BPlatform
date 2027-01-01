@@ -1,0 +1,24 @@
+sequenceDiagram
+ participant P as Доверенный producer
+ participant A as Independent Audit
+ participant D as Audit DB
+ P->>A: acceptAuditEvent
+ A->>A: Проверить service identity, producer и scope
+ A->>A: Проверить схему и correlationId
+ alt Событие допустимо
+ A->>D: Проверить eventId
+ alt Новый eventId
+ A->>D: Атомарно сохранить Inbox и AuditEvent
+ D-->>A: Commit
+ A-->>P: ACK устойчивого приёма
+ else eventId зарегистрирован
+ A->>A: Сверить источник и содержимое
+ alt Идентичное событие
+ A-->>P: Исходное подтверждение
+ else Конфликт
+ A-->>P: 409 Conflict
+ end
+ end
+ else Событие недопустимо
+ A-->>P: Отказ без записи
+ end

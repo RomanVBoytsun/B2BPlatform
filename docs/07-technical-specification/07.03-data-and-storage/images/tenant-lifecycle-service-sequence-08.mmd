@@ -1,0 +1,23 @@
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant D as Central Owner DB
+ participant P as Provisioner
+ participant M as Service Migrator
+ participant B as Целевая БД
+ T->>D: ProvisioningOperation и PROVISIONING
+ T->>P: Подготовить ресурсы
+ P->>B: Создать или проверить
+ alt Ресурсы подготовлены
+ P-->>T: Результат
+ T->>M: Координация миграций
+ M->>B: Применить миграции
+ M-->>T: Результат
+ T->>T: Проверить размещение и Runtime
+ alt Проверки успешны
+ T->>D: READY
+ else Ошибка
+ T->>D: FAILED
+ end
+ else Ошибка подготовки
+ T->>D: FAILED
+ end

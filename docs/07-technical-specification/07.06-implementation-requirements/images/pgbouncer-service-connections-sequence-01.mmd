@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant S as Микросервис
+ participant T as Tenant Lifecycle
+ participant P as PgBouncer
+ participant D as PostgreSQL
+ S->>S: Проверить полномочия и допуск
+ S->>T: Запросить размещение пары Б3
+ alt Размещение подтверждено
+  T-->>S: Имя БД и подтверждённое размещение
+  S->>P: TLS, Runtime, имя БД
+  P->>D: TLS, исходная роль и имя БД
+  alt SCRAM и CONNECT подтверждены
+   D-->>P: Подключение
+   P-->>S: Подключение
+  else Отказ
+   D-->>P: Ошибка
+   P-->>S: Контролируемый отказ
+  end
+ else Нет допустимого размещения
+  T-->>S: Отказ
+ end

@@ -1,0 +1,14 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant A as Access Management
+ participant W as Workspace
+ participant C as Contract Service
+ A->>A: Ограничить доступ
+ U->>W: Открыть ранее доступную задачу
+ W->>A: Проверить актуальное основание
+ A-->>W: Доступ отсутствует
+ W-->>U: Отказ без защищённых сведений
+ U->>C: Перейти по сохранённой ссылке
+ C->>A: Повторно проверить доступ
+ A-->>C: Доступ отсутствует
+ C-->>U: Отказ

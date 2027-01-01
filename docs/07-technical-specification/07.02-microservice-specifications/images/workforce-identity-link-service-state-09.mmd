@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> ACTIVE: Подтверждённое создание
+    ACTIVE --> BLOCKED: Блокировка
+    BLOCKED --> ACTIVE: Разрешённая разблокировка
+    ACTIVE --> TERMINATED: Прекращение
+    BLOCKED --> TERMINATED: Прекращение
+    ACTIVE --> REPLACED: Замена
+    BLOCKED --> REPLACED: Замена

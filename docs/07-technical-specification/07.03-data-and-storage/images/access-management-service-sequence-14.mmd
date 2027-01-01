@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant A as Access Management
+ participant D as Service DB
+ participant S as Владелец операции
+ A->>D: ACQUIRED, reconciliation PENDING
+ A->>S: Сверить operation_id
+ alt Завершение подтверждено
+ S-->>A: Подтверждение
+ A->>D: CONFIRMED_COMPLETED и RELEASED
+ else Безопасная отмена подтверждена
+ S-->>A: Подтверждение
+ A->>D: CONFIRMED_CANCELLED и RELEASED
+ else Результат неизвестен
+ A->>D: Сохранить ACQUIRED
+ end

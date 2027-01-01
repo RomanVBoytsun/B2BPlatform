@@ -1,0 +1,13 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract
+ participant D as Contract DB
+ participant W as Workflow
+ U->>C: Передать на согласование
+ C->>C: Проверить NEW, DRAFT и версию
+ C->>D: BEGIN
+ C->>D: ON_APPROVAL и фиксированная редакция
+ C->>D: История и Outbox
+ C->>D: COMMIT
+ C-->>W: Факт передачи
+ W->>W: Запустить процесс редакции

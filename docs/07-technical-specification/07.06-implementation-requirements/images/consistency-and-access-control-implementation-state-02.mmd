@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> CLAIMED: Claim
+    CLAIMED --> CLAIMED: Lease истёк, новый token
+    CLAIMED --> DELIVERED: Точный Receipt
+    CLAIMED --> PENDING: Retry
+    CLAIMED --> QUARANTINED: Quarantine
+    QUARANTINED --> PENDING: Подтверждённая сверка

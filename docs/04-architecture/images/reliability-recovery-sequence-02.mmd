@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant A as Recovery Authority
+ participant O as Owners
+ T->>A: Close affected admission
+ A->>O: Fence old writers
+ O-->>A: Evidence of exclusion
+ T->>O: Isolated restore and reconcile
+ O-->>A: Owner evidence
+ A->>A: Verify all ten gates and new generation
+ alt Complete evidence and explicit approval
+ A-->>T: Incident-scoped resume authorization
+ T->>O: Enable exclusive new writers
+ else Unknown or incomplete
+ A->>A: Keep admission closed
+ end
