@@ -21,7 +21,7 @@
 ## Область согласования
 
 - Состав и версии технологий определяются в подразделе [05.02 — Реестр технологического стека](05.02-technology-register.md).
-- Условия применения технологий определяются [ADR-139](../../project-management/decision-log/ADR-139-technology-stack-approval.md) с учётом [ADR-149](../../project-management/decision-log/ADR-149-local-linux-engine-without-desktop.md).
+- Условия применения технологий определяются [ADR-139](../../project-management/decision-log/ADR-139-technology-stack-approval.md) с учётом [06.01. Окружения](../06-deployment-model/06.01-environments.md).
 - Изменение согласованного технологического стека требует согласования Заказчиком.
 - Техническая совместимость подтверждается в соответствии с подразделом [05.13 — Техническая верификация технологического стека](05.13-verification/README.md).
 

@@ -123,7 +123,7 @@
 <title>P</title>
 <path fill="#eff6ff" stroke="#64748b" stroke-width="1.3" d="M615,-354C615,-354 341,-354 341,-354 335,-354 329,-348 329,-342 329,-342 329,-318 329,-318 329,-312 335,-306 341,-306 341,-306 615,-306 615,-306 621,-306 627,-312 627,-318 627,-318 627,-342 627,-342 627,-348 621,-354 615,-354"/>
 <text text-anchor="middle" x="478" y="-333.8" font-family="DejaVu Sans" font-size="14.00" fill="#172033">Единственное резервирование и ACK</text>
-<text text-anchor="middle" x="478" y="-318.8" font-family="DejaVu Sans" font-size="14.00" fill="#172033">ADR&#45;148 / ADR&#45;132</text>
+<text text-anchor="middle" x="478" y="-318.8" font-family="DejaVu Sans" font-size="14.00" fill="#172033">ADR&#45;148 / FR&#45;030</text>
 </g>
 <!-- A -->
 <g id="node7" class="node">

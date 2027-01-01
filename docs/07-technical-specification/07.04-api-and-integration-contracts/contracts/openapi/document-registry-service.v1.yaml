@@ -16,7 +16,7 @@
       "get": {
         "operationId": "listDocumentCards",
         "summary": "Реестр учётных карточек в разрешённой организационной области",
-        "description": "Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по ADR-131.",
+        "description": "Трассировка: FR-047 / AC-47. Требуется permission document.read. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers не являются доверенными. Чтение в собственной области выполняется без Operation Permit; межорганизационное чтение по ClientGrant требует permit по 07.05.06.",
         "parameters": [
           {
             "$ref": "#/components/parameters/RequestId"
@@ -163,7 +163,7 @@
       "get": {
         "operationId": "getDocumentCard",
         "summary": "Получить карточку в разрешённой организационной области",
-        "description": "Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers игнорируются как источник контекста. При serviceAuth доверенный backend Contract или Counterparty обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Counterparty использует операцию только для чтения связанных карточек по W108 и не получает прав на создание карточек или регистрационные команды. Получатель проверяет service identity, пользователя и организационный scope. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по ADR-131.",
+        "description": "Трассировка: FR-045 / AC-45; FR-047 / AC-47. Требуется permission document.read; недоступный объект не раскрывается. При bearerAuth Actor Context формируется Document Registry из проверенного пользовательского токена и серверного организационного контекста; переданные Actor headers игнорируются как источник контекста. При serviceAuth доверенный backend Contract или Counterparty обязан передать X-Actor-Id и X-Organization-Id по API-012; оба заголовка обязательны для такого вызова. Counterparty использует операцию только для чтения связанных карточек по W108 и не получает прав на создание карточек или регистрационные команды. Получатель проверяет service identity, пользователя и организационный scope. Для собственной организационной области permit не запрашивается; при чтении по межорганизационному ClientGrant обязателен Operation Permit по 07.05.06.",
         "security": [
           {
             "bearerAuth": []
@@ -232,7 +232,7 @@
       "put": {
         "operationId": "reserveContractLegalNumbers",
         "summary": "Атомарно зарезервировать все ключи перед SIGNED",
-        "description": "Только доверенный Contract Service; проверяемый Actor Context владельца с contract.mark_signed и document.register. Registry непосредственно получает getContractSigningOperation и сверяет operationId, contractId, ownerOrganizationId, contractVersion, conclusionDate и reservationFingerprint неизменяемого канонического набора. Новый резерв только PREPARING/RESERVED; COMMITTED допускает только точный повтор существующего резерва без нового эффекта. Неизвестный результат 503. Канонизация как ADR-146. Один набор в БД владельца, повтор того же operationId и тела возвращает прежний результат, изменение тела или конфликт любого ключа даёт 409. Резерв не виден пользователям и конфликтует с обычной регистрацией. ownerOrganizationId обязан совпадать с проверенным организационным контекстом. При ABORTED tombstone поздний reserve отклоняется.",
+        "description": "Только доверенный Contract Service; проверяемый Actor Context владельца с contract.mark_signed и document.register. Registry непосредственно получает getContractSigningOperation и сверяет operationId, contractId, ownerOrganizationId, contractVersion, conclusionDate и reservationFingerprint неизменяемого канонического набора. Новый резерв только PREPARING/RESERVED; COMMITTED допускает только точный повтор существующего резерва без нового эффекта. Неизвестный результат 503. Канонизация как FR-049. Один набор в БД владельца, повтор того же operationId и тела возвращает прежний результат, изменение тела или конфликт любого ключа даёт 409. Резерв не виден пользователям и конфликтует с обычной регистрацией. ownerOrganizationId обязан совпадать с проверенным организационным контекстом. При ABORTED tombstone поздний reserve отклоняется.",
         "security": [
           {
             "serviceAuth": []
@@ -466,7 +466,7 @@
       "get": {
         "operationId": "listExternalLegalNumbers",
         "summary": "Получить внешние юридические номера договорного объекта для стороны из Actor Context",
-        "description": "Трассировка: FR-049 / AC-49 / A-05. Требуется permission document.read. Перед чтением Document Registry проверяет актуальный registration-reference и допустимое состояние: хозяйственный договор SIGNED/COMPLETED; договор присоединения REGISTERED/TERMINATED с signedAt и conclusionDate. Для собственной области permit не требуется. Межорганизационное чтение требует действующий ClientGrant и Operation Permit по ADR-131; после отзыва ClientGrant доступ запрещён. Возвращаются только регистрации организации из проверенного Actor Context; source и externalNumberDate другой стороны не раскрываются. Повторная выдача ранее сохранённого ответа не обходит повторную проверку доступа.",
+        "description": "Трассировка: FR-049 / AC-49 / A-05. Требуется permission document.read. Перед чтением Document Registry проверяет актуальный registration-reference и допустимое состояние: хозяйственный договор SIGNED/COMPLETED; договор присоединения REGISTERED/TERMINATED с signedAt и conclusionDate. Для собственной области permit не требуется. Межорганизационное чтение требует действующий ClientGrant и Operation Permit по 07.05.06; после отзыва ClientGrant доступ запрещён. Возвращаются только регистрации организации из проверенного Actor Context; source и externalNumberDate другой стороны не раскрываются. Повторная выдача ранее сохранённого ответа не обходит повторную проверку доступа.",
         "security": [
           {
             "bearerAuth": []
@@ -567,7 +567,7 @@
       "get": {
         "operationId": "verifyDocumentCardReference",
         "summary": "Проверить существование и доступность карточки для Contract Service",
-        "description": "Трассировка: FR-045 / AC-45. Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по ADR-131 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.",
+        "description": "Трассировка: FR-045 / AC-45. Требуется permission document.read в переданном пользовательском контексте. Если проверка карточки выполняется в рамках защищённого межорганизационного ClientGrant, Contract Service предварительно получает собственный Operation Permit по 07.05.06 для своей операции. Если Document Registry обращается к карточке, защищённой ClientGrant, он также получает отдельный permit для собственного service_id и operation_id; permit Contract Service не передаётся и не переиспользуется. Document Registry проверяет service identity и Actor Context по API-012, а также scope карточки. Для чтения в собственной организационной области permit не требуется.",
         "security": [
           {
             "serviceAuth": []
@@ -899,7 +899,7 @@
         "name": "X-Request-Id",
         "in": "header",
         "required": true,
-        "description": "Идентификатор конкретного HTTP-запроса по общему контракту разделу 04.12.",
+        "description": "Идентификатор конкретного HTTP-запроса по общему контракту раздела 04.12.",
         "schema": {
           "type": "string"
         }
@@ -908,7 +908,7 @@
         "name": "X-Correlation-Id",
         "in": "header",
         "required": true,
-        "description": "Сквозной идентификатор цепочки вызовов по общему контракту разделу 04.12.",
+        "description": "Сквозной идентификатор цепочки вызовов по общему контракту раздела 04.12.",
         "schema": {
           "type": "string"
         }

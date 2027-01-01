@@ -3,7 +3,7 @@
 -- DocumentCard field requiredness is not specified by FR-047; user-supplied fields
 -- remain nullable text fields in the prototype; no enum catalog/status machine is introduced.
 CREATE SCHEMA IF NOT EXISTS app;
--- Infrastructure schema/tables are supplied by shared-infrastructure-v1.0.4.sql (ADR-144).
+-- Infrastructure schema/tables are supplied by shared-infrastructure-v1.0.4.sql (07.03.02).
 -- Apply this domain DDL through document-registry-service-bundle.psql.
 
 CREATE TABLE app.document_card (
@@ -31,7 +31,7 @@ CREATE INDEX ix_document_card_owner_organization_id_document_type
 -- registered_object_type is confirmed by the owner service; document_type is derived
 -- server-side from the confirmed contract/document kind, never supplied by the caller.
 -- FR-049: legal identity uses both parties, type, legal date and number (explicit б/н).
--- ADR-146: apply in authoritative owner database only. Same key and same object returns existing row; different object conflicts. Application must resolve conflict atomically and authorize reads. Canonical no-number value is б/н.
+-- FR-049: apply in authoritative owner database only. Same key and same object returns existing row; different object conflicts. Application must resolve conflict atomically and authorize reads. Canonical no-number value is б/н.
 -- Reservation rows and final identities use the SAME legal uniqueness constraint.
 -- Scope and payload canonicalization are verified by the service before calling these functions.
 CREATE TABLE app.legal_number_reservation (
