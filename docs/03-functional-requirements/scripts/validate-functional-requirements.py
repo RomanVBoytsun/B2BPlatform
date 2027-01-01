@@ -13,7 +13,7 @@ def card(directory, fr):
     return matches[0]
 
 def technical_file(name):
-    matches = [p for p in (root / 'docs/07-technical-specification').rglob(name) if 'originals' not in p.parts]
+    matches = [p for p in (root / 'docs/07-technical-specification').rglob(name)]
     if len(matches) != 1:
         raise FileNotFoundError(f'{name}: expected one canonical technical file, found {len(matches)}')
     return matches[0]

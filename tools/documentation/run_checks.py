@@ -97,8 +97,10 @@ def validate_graphics(root=ROOT):
     errors = []
     try:
         pairs = load_json(root / "tools/documentation/diagram-pairs.json")
-        actual = {p.relative_to(root).as_posix() for p in (root / "docs").rglob("*.mmd")
-                  if "originals" not in p.parts}
+        for directory in sorted(root.rglob("originals")):
+            if directory.is_dir() and ".git" not in directory.relative_to(root).parts:
+                errors.append(f"Forbidden originals directory: {directory.relative_to(root)}")
+        actual = {p.relative_to(root).as_posix() for p in (root / "docs").rglob("*.mmd")}
         seen = set()
         for pair in pairs:
             source = norm(root, pair["source"])
@@ -145,20 +147,6 @@ def validate_graphics(root=ROOT):
         if seen != actual:
             for name in sorted(seen ^ actual):
                 errors.append(f"Missing/unregistered diagram pair: {name}")
-        historical = set()
-        for item in load_json(root / "tools/documentation/historical-diagrams.json"):
-            name = norm(root, item["path"])
-            if name in historical:
-                errors.append(f"Duplicate historical material registration: {name}")
-            historical.add(name)
-            if ("originals" not in Path(name).parts
-                    or Path(name).name.endswith("-html-labels-original.svg")
-                    or hashlib.sha256((root / name).read_bytes()).hexdigest() != item["sha256"]):
-                errors.append(f"Historical material invalid or changed: {name}")
-        actual_historical = {p.relative_to(root).as_posix() for p in (root / "docs").rglob("*")
-                             if p.is_file() and "originals" in p.parts}
-        for name in sorted(actual_historical - historical):
-            errors.append(f"Unregistered historical material or redundant SVG backup: {name}")
         usages = {}
         ext = {".mmd", ".puml", ".drawio", ".svg", ".png", ".jpg", ".jpeg", ".webp"}
         for doc in (root / "docs").rglob("*.md"):
@@ -167,7 +155,7 @@ def validate_graphics(root=ROOT):
                 if u.scheme or u.netloc or not u.path:
                     continue
                 p = (doc.parent / unquote(u.path)).resolve()
-                if p.suffix.lower() in ext and "originals" not in p.parts and p.is_relative_to(root / "docs"):
+                if p.suffix.lower() in ext and p.is_relative_to(root / "docs"):
                     usages.setdefault(p, set()).add(doc.parent)
         for p, parents in usages.items():
             common = Path(os.path.commonpath(parents))

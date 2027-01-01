@@ -82,8 +82,16 @@ class IndependentCoverageTests(unittest.TestCase):
         render = Path(pair["render"])
         backup = render.parent / "originals" / (render.stem + "-html-labels-original.svg")
         raw = subprocess.check_output(["git", "-C", str(self.root), "cat-file", "blob", pair["legacy_blob"]])
+        self.addCleanup((self.root / backup.parent).rmdir)
         self.write(backup.as_posix(), raw)
-        self.assertIn("Unregistered historical material or redundant SVG backup:", "\n".join(validate_graphics(self.root)))
+        self.assertIn("Forbidden originals directory:", "\n".join(validate_graphics(self.root)))
+
+    def test_originals_directory_outside_docs_forbidden(self):
+        directory = self.root / "tools/documentation/originals"
+        directory.mkdir()
+        self.addCleanup(directory.rmdir)
+        self.assertIn("Forbidden originals directory: tools/documentation/originals",
+                      "\n".join(validate_graphics(self.root)))
 
     def test_converted_svg_cannot_omit_history(self):
         name = "tools/documentation/diagram-pairs.json"

@@ -331,7 +331,6 @@
     "prototypes/ui/index.html": "UI prototype, not an automated test",
     "tools/documentation/run_checks.py": "CI runner and independent coverage checks",
     "tools/documentation/ci-plan.json": "machine plan for CI steps",
-    "tools/documentation/historical-diagrams.json": "SHA-256 inventory of standalone historical diagram materials",
     "tools/documentation/diagram-pairs.json": "source/render integrity registry",
     "tools/documentation/normalize_svg.py": "deterministic native SVG label conversion",
     ".github/workflows/documentation-validation.yml": "CI workflow configuration"

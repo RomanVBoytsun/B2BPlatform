@@ -299,10 +299,6 @@ def check_graphics():
             continue
         parts = path.relative_to(docs).parts
         require("images" in parts, f"Graphic outside images/: {path.relative_to(root)}")
-        if "originals" in parts:
-            require("images" in parts and parts.index("originals") == parts.index("images") + 1,
-                    f"Original outside images/originals/: {path.relative_to(root)}")
-            continue
         valid_name = re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem)
         require(bool(valid_name), f"Invalid graphic filename: {path.relative_to(root)}")
         if path.suffix.lower() == ".mmd":
