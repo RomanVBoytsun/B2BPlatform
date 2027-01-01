@@ -118,5 +118,74 @@ if project_management.exists():
             require((p / "README.md").is_file(), "Missing README: " + str(p))
         elif p.suffix == ".md":
             check_document(p, numbered=False)
+
+# A link can name the target document or a genuinely numbered section
+# containing its anchor. The displayed number must not refer to an old path.
+link_pattern = re.compile(r"(?<!!)\[([^\]\n]+)\]\(\s*(?:<([^>]+)>|([^\s)]+))\s*\)")
+link_number = re.compile(r"^\s*(?:←\s*)?(?:\*\*|__)?(\d{2}(?:\.\d{2})*)(?=[.\s:—–-]|$)")
+heading_pattern = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+
+def heading_slug(title):
+    return re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+
+def anchor_section_number(path, anchor):
+    stack = []
+    seen = {}
+    fenced = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        match = heading_pattern.match(line)
+        if not match:
+            continue
+        level, title = len(match[1]), match[2]
+        while stack and stack[-1][0] >= level:
+            stack.pop()
+        number = link_number.match(title)
+        enclosing = number[1] if number else (stack[-1][1] if stack else None)
+        stack.append((level, enclosing))
+        slug = heading_slug(title)
+        occurrence = seen.get(slug, 0)
+        seen[slug] = occurrence + 1
+        if occurrence:
+            slug += "-" + str(occurrence)
+        if slug == anchor:
+            return enclosing
+    return None
+
+def check_numbered_links(path):
+    fenced = False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.lstrip().startswith(("```", "~~~")):
+            fenced = not fenced
+            continue
+        if fenced:
+            continue
+        for match in link_pattern.finditer(line):
+            label, target = match[1], match[2] or match[3]
+            number = link_number.match(label)
+            if not number or target.startswith(("#", "/")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
+                continue
+            relative, _, anchor = target.partition("#")
+            destination = (path.parent / unquote(relative)).resolve()
+            if destination.is_dir():
+                destination /= "README.md"
+            if not destination.is_relative_to(docs) or not destination.is_file() or destination.suffix.lower() != ".md":
+                continue
+            name = destination.parent.name if destination.name == "README.md" else destination.stem
+            expected = numbered_name.fullmatch(name)
+            if not expected or number[1] == expected[1]:
+                continue
+            if anchor and number[1].startswith(expected[1] + ".") and anchor_section_number(destination, unquote(anchor)) == number[1]:
+                continue
+            require(False, f"Cross-reference number mismatch: {path} -> {target}: {number[1]} (expected {expected[1]})")
+
+for document in root.rglob("*.md"):
+    if ".git" not in document.relative_to(root).parts:
+        check_numbered_links(document)
+
 print("\n".join(errors) if errors else "PASS: documentation structural checks")
 sys.exit(bool(errors))

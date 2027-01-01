@@ -15,8 +15,8 @@
 
 - Существующие [архитектура системы](../docs/04-architecture/README.md), [технологический стек](../docs/05-technology-stack/README.md), [модель развёртывания](../docs/06-deployment-model/README.md) и [техническое задание](../docs/07-technical-specification/README.md) сохранены; их применимость и согласованность проверяются на соответствующих этапах.
 - Изменения требований зафиксированы в [реестре изменений](../docs/03-functional-requirements/README.md) и [ADR](decision-log/README.md).
-- По согласованному [ADR-148](decision-log/ADR-148-initial-client-administrator-and-invitations.md) требуется синхронизировать [06.05.04. Первоначальное администрирование и приглашения](../docs/07-technical-specification/07.05-cross-cutting-processes/07.05.04-initial-administration-and-invitations.md) с OpenAPI, DDL и схемами аудита до разработки.
-- Документарные проверки, структурная валидация контрактов и исполнение DDL на проверочных БД не являются приёмкой прототипа. Оставшиеся технические проверки ведутся в [06.08.03. Верификация контрактов и моделей данных](../docs/07-technical-specification/07.08-control-and-acceptance/07.08.03-contract-and-data-model-verification.md); фактические испытания по программе T01–T38 не проведены.
+- По согласованному [ADR-148](decision-log/ADR-148-initial-client-administrator-and-invitations.md) требуется синхронизировать [07.05.04. Первоначальное администрирование и приглашения](../docs/07-technical-specification/07.05-cross-cutting-processes/07.05.04-initial-administration-and-invitations.md) с OpenAPI, DDL и схемами аудита до разработки.
+- Документарные проверки, структурная валидация контрактов и исполнение DDL на проверочных БД не являются приёмкой прототипа. Оставшиеся технические проверки ведутся в [07.08.03. Верификация контрактов и моделей данных](../docs/07-technical-specification/07.08-control-and-acceptance/07.08.03-contract-and-data-model-verification.md); фактические испытания по программе T01–T38 не проведены.
 
 ## Итог заключительной проверки
 
