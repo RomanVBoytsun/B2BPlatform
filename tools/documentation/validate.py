@@ -47,29 +47,8 @@ def check_document(p, numbered=True):
             else:
                 parent_title = next((line[2:].strip() for line in parent.read_text(encoding="utf-8").splitlines() if line.startswith("# ")), "")
             require(bool(parent_title) and next_line == f"[← {parent_title}]({parent_link})", "Incorrect parent link title: " + str(p))
-    # Check inline Markdown links outside fenced code; externally hosted links
-    # are not a substitute for links to files in the current repository.
-    fenced = False
-    for line in lines:
-        if line.lstrip().startswith(("```", "~~~")):
-            fenced = not fenced
-            continue
-        if fenced:
-            continue
-        for match in re.finditer(r"\[[^\]]*\]\(\s*(?:<([^>]+)>|([^\s)]+))", line):
-            target = match[1] or match[2]
-            if target.startswith("#"):
-                continue
-            if re.match(r"^https?://github\.com/RomanVBoytsun/B2BPlatform/(?:blob|tree)/", target, re.I):
-                require(False, "Internal link must be relative: " + str(p) + " -> " + target)
-                continue
-            if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
-                continue
-            if target.startswith("/"):
-                require(False, "Internal link must be relative: " + str(p) + " -> " + target)
-                continue
-            relative = unquote(target.split("#", 1)[0])
-            require((p.parent / relative).exists(), "Missing link target: " + str(p) + " -> " + target)
+require(docs.is_dir(), "Missing docs/")
+require((root / "README.md").is_file(), "Missing root README.md")
 if docs.exists():
     require((docs / "README.md").is_file(), "Missing docs/README.md")
     if (docs / "README.md").is_file():
@@ -111,6 +90,7 @@ if docs.exists():
                 indices.append(int(match[1].rsplit(".", 1)[-1]))
         require(sorted(indices) == list(range(1, len(indices) + 1)), "Non-contiguous or duplicate sibling numbering: " + str(parent))
 project_management = root / "project-management"
+require(project_management.is_dir(), "Missing project-management/")
 if project_management.exists():
     require((project_management / "README.md").is_file(), "Missing project-management/README.md")
     for p in project_management.rglob("*"):
@@ -119,25 +99,61 @@ if project_management.exists():
         elif p.suffix == ".md":
             check_document(p, numbered=False)
 
-# A link can name the target document or a genuinely numbered section
-# containing its anchor. The displayed number must not refer to an old path.
-link_pattern = re.compile(r"(?<!!)\[([^\]\n]+)\]\(\s*(?:<([^>]+)>|([^\s)]+))\s*\)")
-link_number = re.compile(r"^\s*(?:←\s*)?(?:\*\*|__)?(\d{2}(?:\.\d{2})*)(?=[.\s:—–-]|$)")
-heading_pattern = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+# Check every Markdown file, including root and agent instructions.
+import ast
+import html
+import os
+import shlex
+import unicodedata
+from functools import lru_cache
+from urllib.parse import urlsplit
+
+link_number = re.compile(r"^\s*(?:←\s*)?(?:\*\*|__)?(?:раздел[а-я]*\s+)?(\d{2}(?:\.\d{2})*)(?=[.\s:—–-]|$)", re.I)
+heading_pattern = re.compile(r"^ {0,3}(#{1,6})[ \t]+(.+?)\s*#*\s*$")
+inline_link = re.compile(r"!?\[((?:[^\[\]\n]|\[[^\]\n]*\])*)\]\(\s*(?:<([^>]+)>|([^\s)]+))(?:\s+[\"'][^\"']*[\"'])?\s*\)")
+reference_def = re.compile(r"^ {0,3}\[([^\]]+)\]:\s*(?:<([^>]+)>|([^\s]+))")
+reference_link = re.compile(r"!?\[([^\]\n]+)\]\[([^\]\n]*)\]")
+explicit_id = re.compile(r"<[A-Za-z][^>]*?\s(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+# Keep the legacy repository alias recognizable so stale URLs cannot bypass the rule.
+repo_aliases = {"b2bplatform", "b2bplatform_new"}
+repo_name = os.environ.get("GITHUB_REPOSITORY", "RomanVBoytsun/B2BPlatform").casefold().split("/")
+if len(repo_name) == 2:
+    repo_aliases.add(repo_name[1])
+repo_owner = repo_name[0]
+
+def markdown_lines(content):
+    fence = None
+    for lineno, line in enumerate(content.splitlines(), 1):
+        match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence:
+            if match and match[1][0] == fence[0] and len(match[1]) >= len(fence) and not match[2].strip():
+                fence = None
+            continue
+        if match:
+            fence = match[1]
+            continue
+        yield lineno, line
 
 def heading_slug(title):
-    return re.sub(r"[^\w\- ]", "", title.lower()).replace(" ", "-")
+    title = re.sub(r"!?\[([^\]]+)\]\([^)]*\)", r"\1", title)
+    title = re.sub(r"<[^>]+>", "", title)
+    title = html.unescape(title).replace("`", "").replace("*", "")
+    return "".join(c for c in title.lower() if c in "-_ " or unicodedata.category(c)[0] in "LMN").replace(" ", "-")
 
-def anchor_section_number(path, anchor):
-    stack = []
-    seen = {}
-    fenced = False
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.lstrip().startswith(("```", "~~~")):
-            fenced = not fenced
-            continue
-        if fenced:
-            continue
+@lru_cache(maxsize=None)
+def anchors(path):
+    result, stack, used = {}, [], set()
+    lines = list(markdown_lines(path.read_text(encoding="utf-8")))
+    for i, (_, line) in enumerate(lines):
+        for anchor in explicit_id.findall(line):
+            enclosing = stack[-1][1] if stack else None
+            if re.fullmatch(r"\s*<a\b[^>]*></a>\s*", line, re.I):
+                next_line = next((text for _, text in lines[i+1:] if text.strip()), "")
+                next_heading = heading_pattern.match(next_line)
+                next_number = link_number.match(next_heading[2]) if next_heading else None
+                if next_number:
+                    enclosing = next_number[1]
+            result[html.unescape(anchor)] = enclosing
         match = heading_pattern.match(line)
         if not match:
             continue
@@ -147,45 +163,254 @@ def anchor_section_number(path, anchor):
         number = link_number.match(title)
         enclosing = number[1] if number else (stack[-1][1] if stack else None)
         stack.append((level, enclosing))
-        slug = heading_slug(title)
-        occurrence = seen.get(slug, 0)
-        seen[slug] = occurrence + 1
-        if occurrence:
-            slug += "-" + str(occurrence)
-        if slug == anchor:
-            return enclosing
-    return None
+        base = heading_slug(title)
+        slug, suffix = base, 0
+        while slug in used:
+            suffix += 1
+            slug = f"{base}-{suffix}"
+        used.add(slug)
+        result[slug] = enclosing
+    return result
 
-def check_numbered_links(path):
-    fenced = False
-    for line in path.read_text(encoding="utf-8").splitlines():
-        if line.lstrip().startswith(("```", "~~~")):
-            fenced = not fenced
+def location(path, lineno):
+    return f"{path.relative_to(root)}:{lineno}"
+
+def check_link(path, lineno, label, target):
+    where = location(path, lineno)
+    target = html.unescape(target)
+    try:
+        parsed = urlsplit(target)
+    except ValueError:
+        require(False, f"Invalid link: {where} -> {target}")
+        return
+    if parsed.scheme or parsed.netloc:
+        parts = parsed.path.strip("/").split("/")
+        if parsed.hostname in {"github.com", "www.github.com", "raw.githubusercontent.com", "api.github.com"}:
+            if parsed.hostname == "api.github.com" and parts[:1] == ["repos"]:
+                parts = parts[1:]
+            if len(parts) >= 2 and parts[0].casefold() == repo_owner and parts[1].casefold() in repo_aliases:
+                require(False, f"Internal link must be relative: {where} -> {target}")
+        return
+    if target.startswith("/"):
+        require(False, f"Internal link must be relative: {where} -> {target}")
+        return
+    destination = (path.parent / unquote(parsed.path)).resolve() if parsed.path else path
+    if not destination.is_relative_to(root):
+        require(False, f"Link escapes repository: {where} -> {target}")
+        return
+    if not destination.exists():
+        require(False, f"Missing link target: {where} -> {target}")
+        return
+    if destination.is_dir():
+        destination /= "README.md"
+        if not destination.is_file():
+            # A link to a non-document technical directory is valid without an anchor.
+            require(not parsed.fragment, f"Missing anchor target: {where} -> {target}")
+            return
+    if destination.suffix.lower() != ".md":
+        return
+    anchor = unquote(parsed.fragment)
+    section = None
+    if anchor:
+        available = anchors(destination)
+        require(anchor in available, f"Missing anchor: {where} -> {target}")
+        section = available.get(anchor)
+    number = link_number.match(label)
+    if number and destination.is_relative_to(docs):
+        name = destination.parent.name if destination.name == "README.md" else destination.stem
+        expected = numbered_name.fullmatch(name)
+        if expected:
+            require(number[1] == expected[1] or (section == number[1] and (destination == path or number[1].startswith(expected[1] + "."))),
+                    f"Cross-reference number mismatch: {where} -> {target}: {number[1]} (expected {expected[1]})")
+
+def check_markdown(path):
+    lines = list(markdown_lines(path.read_text(encoding="utf-8")))
+    definitions = {}
+    for lineno, line in lines:
+        match = reference_def.match(line)
+        if match:
+            definitions[match[1].casefold()] = match[2] or match[3]
+            check_link(path, lineno, match[1], match[2] or match[3])
+    for lineno, line in lines:
+        if reference_def.match(line):
             continue
-        if fenced:
+        # Markdown links inside inline code are examples, not navigation.
+        stripped = re.sub(r"(?<!`)(`+).*?\1(?!`)", "", line)
+        for match in inline_link.finditer(stripped):
+            check_link(path, lineno, match[1], match[2] or match[3])
+        for match in reference_link.finditer(stripped):
+            key = (match[2] or match[1]).casefold()
+            if key in definitions:
+                check_link(path, lineno, match[1], definitions[key])
+        for match in re.finditer(r"<(?:a|img)\b[^>]*?\s(?:href|src)\s*=\s*([\"'])(.*?)\1", stripped, re.I):
+            check_link(path, lineno, "", match[2])
+        for match in re.finditer(r"https?://(?:github\.com|raw\.githubusercontent\.com|api\.github\.com)/[^\s<>\"')]+", stripped, re.I):
+            # Bare GitHub URLs are autolinks too. Inline links were checked above.
+            if not any(m.start() <= match.start() < m.end() for m in inline_link.finditer(stripped)):
+                check_link(path, lineno, "", match[0].rstrip(".,;"))
+        # Also detect prose/code-span references to the removed controls directory.
+        for target in re.findall(r"(?<![\w.-])\.migration/[\w./-]+", line):
+            target = target.rstrip(".")
+            require((root / target).exists(), f"Missing control material: {location(path, lineno)} -> {target}")
+
+source_ext = {".mmd", ".puml", ".drawio"}
+render_ext = {".svg", ".png", ".jpg", ".jpeg", ".webp"}
+graphic_ext = source_ext | render_ext
+def check_graphics():
+    for path in docs.rglob("*"):
+        if not path.is_file():
             continue
-        for match in link_pattern.finditer(line):
-            label, target = match[1], match[2] or match[3]
-            number = link_number.match(label)
-            if not number or target.startswith(("#", "/")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
-                continue
-            relative, _, anchor = target.partition("#")
-            destination = (path.parent / unquote(relative)).resolve()
-            if destination.is_dir():
-                destination /= "README.md"
-            if not destination.is_relative_to(docs) or not destination.is_file() or destination.suffix.lower() != ".md":
-                continue
-            name = destination.parent.name if destination.name == "README.md" else destination.stem
-            expected = numbered_name.fullmatch(name)
-            if not expected or number[1] == expected[1]:
-                continue
-            if anchor and number[1].startswith(expected[1] + ".") and anchor_section_number(destination, unquote(anchor)) == number[1]:
-                continue
-            require(False, f"Cross-reference number mismatch: {path} -> {target}: {number[1]} (expected {expected[1]})")
+        if path.suffix.lower() not in graphic_ext:
+            continue
+        parts = path.relative_to(docs).parts
+        require("images" in parts, f"Graphic outside images/: {path.relative_to(root)}")
+        if "originals" in parts:
+            require("images" in parts and parts.index("originals") == parts.index("images") + 1,
+                    f"Original outside images/originals/: {path.relative_to(root)}")
+            continue
+        # FR graphic filenames contain independent requirement identifiers.
+        valid_name = re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem) or re.fullmatch(r"FR-\d{3}-\d{2}", path.stem)
+        require(bool(valid_name), f"Invalid graphic filename: {path.relative_to(root)}")
+        if path.suffix.lower() in source_ext:
+            require(any(path.with_suffix(ext).is_file() for ext in render_ext),
+                    f"Diagram source has no same-name rendering: {path.relative_to(root)}")
+    for path in docs.rglob("assets"):
+        if path.is_dir():
+            require(not any(p.is_file() and p.suffix.lower() in graphic_ext for p in path.rglob("*")),
+                    f"Graphics in assets/ instead of images/: {path.relative_to(root)}")
+
+# Validate static repository paths without importing or installing technical scripts.
+# Dynamic paths must also be exercised by their existing technical tests in CI.
+script_ext = {".py", ".sql", ".psql", ".sh", ".ps1", ".js"}
+numbered_path = re.compile(r"^(?:\.{1,2}/)*(?:docs/)?\d{2}(?:\.\d{2})*-[a-z0-9-]+(?:/[^\s]+)?$")
+def check_script(path):
+    content = path.read_text(encoding="utf-8")
+    for lineno, line in enumerate(content.splitlines(), 1):
+        for target in re.findall(r"(?<![\w.-])\.migration/[\w./-]+", line):
+            require((root / target.rstrip(".")).exists(), f"Missing control material: {location(path, lineno)} -> {target}")
+    def check_path(value, lineno, strict=True):
+        if not isinstance(value, str) or not numbered_path.fullmatch(value):
+            return
+        if any(c in value for c in "*?[]{}$"):
+            return
+        value = value.strip("/")
+        # Static paths in scripts may be relative to __file__, a parent of it,
+        # or the repository root. No guessing by basename alone.
+        bases = [path.parent, *path.parents, root]
+        if not strict:
+            value = value.rsplit("/", 1)[0] if "/" in value and Path(value).suffix else value
+        require(any((base / value).resolve().is_relative_to(root) and (base / value).exists() for base in bases),
+                f"Missing script path: {location(path, lineno)} -> {value}")
+    if path.suffix == ".py":
+        try:
+            tree = ast.parse(content, filename=str(path))
+        except SyntaxError as error:
+            require(False, f"Invalid Python syntax: {path.relative_to(root)}:{error.lineno}: {error.msg}")
+            return
+        # Resolve statically known pathlib expressions (including split paths)
+        # without executing project scripts or treating generated files as inputs.
+        known = {"__file__": path}
+        def evaluate(node):
+            if isinstance(node, ast.Constant) and isinstance(node.value, (str, int)):
+                return node.value
+            if isinstance(node, ast.Name):
+                return known.get(node.id)
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                base, child = evaluate(node.left), evaluate(node.right)
+                if isinstance(base, Path) and isinstance(child, str):
+                    return base / child
+            if isinstance(node, ast.Attribute):
+                base = evaluate(node.value)
+                if isinstance(base, Path) and node.attr in {"parent", "parents"}:
+                    return getattr(base, node.attr)
+            if isinstance(node, ast.Subscript):
+                base, index = evaluate(node.value), evaluate(node.slice)
+                if type(base).__name__ == "_PathParents" and isinstance(index, int):
+                    try:
+                        return base[index]
+                    except IndexError:
+                        return None
+            if isinstance(node, ast.Call):
+                args = [evaluate(arg) for arg in node.args]
+                if ((isinstance(node.func, ast.Name) and node.func.id == "Path") or
+                        (isinstance(node.func, ast.Attribute) and node.func.attr == "Path")):
+                    if len(args) == 1 and isinstance(args[0], (str, Path)):
+                        return Path(args[0])
+                if isinstance(node.func, ast.Attribute):
+                    base = evaluate(node.func.value)
+                    if isinstance(base, Path):
+                        if node.func.attr == "resolve" and not args:
+                            return base.resolve()
+                        if node.func.attr in {"with_name", "joinpath", "with_suffix"} and all(isinstance(arg, str) for arg in args):
+                            try:
+                                return getattr(base, node.func.attr)(*args)
+                            except (TypeError, ValueError):
+                                return None
+            return None
+
+        # Track only known literal and pathlib assignments in source order.
+        for node in sorted(ast.walk(tree), key=lambda n: (getattr(n, "lineno", 0), getattr(n, "col_offset", 0))):
+            if isinstance(node, ast.Assign):
+                value = evaluate(node.value)
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        if value is not None:
+                            known[target.id] = value
+                        else:
+                            known.pop(target.id, None)
+            if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr in {"read_text", "read_bytes", "open"}:
+                target = evaluate(node.func.value)
+                if isinstance(target, Path) and target.is_absolute() and target.is_relative_to(root):
+                    if node.func.attr != "open" or not node.args or evaluate(node.args[0]) in {"r", "rb", "rt"}:
+                        require(target.is_file(), f"Missing script input: {location(path, node.lineno)} -> {target.relative_to(root)}")
+        path_nodes = set()
+        for node in ast.walk(tree):
+            if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+                path_nodes.add(node.right)
+            if isinstance(node, ast.Call) and ((isinstance(node.func, ast.Name) and node.func.id == "Path") or
+                    (isinstance(node.func, ast.Attribute) and node.func.attr in {"Path", "joinpath", "with_name"})):
+                path_nodes.update(node.args)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                check_path(node.value, node.lineno, strict=node in path_nodes)
+    else:
+        for lineno, line in enumerate(content.splitlines(), 1):
+            if path.suffix in {".sql", ".psql"}:
+                match = re.match(r"\s*\\(ir|include_relative|i|include)\s+(.+)", line)
+                if match:
+                    try:
+                        target = shlex.split(match[2])[0]
+                    except (ValueError, IndexError):
+                        require(False, f"Invalid SQL include: {location(path, lineno)}")
+                        continue
+                    if not target.startswith((":", "$")):
+                        base = path.parent if match[1] in {"ir", "include_relative"} else root
+                        require((base / target).is_file(), f"Missing SQL include: {location(path, lineno)} -> {target}")
+            for value in re.findall(r"[\w./-]+", line):
+                if "/" in value:
+                    check_path(value, lineno)
+
+def check_ci():
+    workflow = root / ".github/workflows/documentation-validation.yml"
+    alternatives = list((root / ".github/workflows").glob("*.yaml")) + list((root / ".github/workflows").glob("*.yml"))
+    require(bool(alternatives), "Missing CI: .github/workflows/")
+    require(workflow.is_file(), "Missing required documentation validation workflow")
+    if workflow.is_file():
+        content = workflow.read_text(encoding="utf-8")
+        require(bool(re.search(r"(?m)^  push:\s*$", content)), "CI must run automatically on push")
+        require(bool(re.search(r"(?m)^    branches:\s*\[main\]\s*$", content)), "CI must cover main")
+        require(bool(re.search(r'(?m)^\s*run_check python ["\']?tools/documentation/validate\.py["\']?\s*$', content)),
+                "CI does not invoke structural validator")
 
 for document in root.rglob("*.md"):
     if ".git" not in document.relative_to(root).parts:
-        check_numbered_links(document)
+        check_markdown(document)
+check_graphics()
+for script in docs.rglob("*"):
+    if script.is_file() and script.suffix in script_ext:
+        require("scripts" in script.relative_to(docs).parts, f"Script outside scripts/: {script.relative_to(root)}")
+        check_script(script)
+check_ci()
 
 print("\n".join(errors) if errors else "PASS: documentation structural checks")
 sys.exit(bool(errors))

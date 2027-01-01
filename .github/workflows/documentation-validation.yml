@@ -31,6 +31,7 @@ jobs:
           run_check python "docs/10-testing-and-acceptance/scripts/z02-readiness-gate.py"
           run_check python "docs/10-testing-and-acceptance/scripts/z02-recovery-evidence-binding.py"
           run_check python "docs/10-testing-and-acceptance/scripts/z02-recovery-gate.py"
+          run_check python "tools/documentation/test_validate.py"
           run_check python "tools/documentation/validate.py"
           exit "$failures"
   technical-sql-regressions:
