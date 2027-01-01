@@ -148,9 +148,9 @@
   },
   {
     "source": "docs/03-functional-requirements/03.02-requirements-register/images/fr-022-01.mmd",
-    "source_sha256": "d99ba4f7efe86e0a3bb6068a50e9f952df402f4eef3a93739dd64d1e3915c879",
+    "source_sha256": "df116e644047b4f739189b1ef2b92c63f66547b4e70b25cba56afc58ee4f5c7c",
     "render": "docs/03-functional-requirements/03.02-requirements-register/images/fr-022-01.svg",
-    "render_sha256": "6e454ff08501eeb9374c844d40f56cebb9c6ad25f0d80ca1417ad9ec85c57f07"
+    "render_sha256": "6d333f8e9f2104df54fa223dced0a256ab2b6305168d9cf4474971ec069aabf6"
   },
   {
     "source": "docs/03-functional-requirements/03.02-requirements-register/images/fr-023-01.mmd",
@@ -232,9 +232,9 @@
   },
   {
     "source": "docs/03-functional-requirements/03.02-requirements-register/images/fr-030-01.mmd",
-    "source_sha256": "17c34c0c9f2c9610b58270fdfa01282be2e0f8b65b0d541b6c9d959e74f5d963",
+    "source_sha256": "f8c124606fe23030ded41880bfc164ac25c5a9f3ca6f5c834f4561e013afb15b",
     "render": "docs/03-functional-requirements/03.02-requirements-register/images/fr-030-01.svg",
-    "render_sha256": "b75caf9ccedfb22ef208cf5388d86c5ef00f4ad9c952f20370beb87c13838201"
+    "render_sha256": "adf9afdb30763ae4f95b2ed29f9d17894308743d882b9ed6aa4e03018361b2f6"
   },
   {
     "source": "docs/03-functional-requirements/03.02-requirements-register/images/fr-030-02.mmd",
@@ -751,9 +751,9 @@
   },
   {
     "source": "docs/05-technology-stack/05.13-verification/images/verification-sequence-03.mmd",
-    "source_sha256": "a5e7849a2a1a087c1d3de80c216934e1c45725a41f7b556a10cb04bd5af76d8d",
+    "source_sha256": "89e2251d9b7a8e3f0b2497b81be3efaf15df2a94b7999b847e71167e2f8f255c",
     "render": "docs/05-technology-stack/05.13-verification/images/verification-sequence-03.svg",
-    "render_sha256": "85d19d682907cc380b0e280b0f35af4370e05885597a41ed82c508c4023991d1"
+    "render_sha256": "08cbdb94fa43f66b7beda124ddbf7897f79ef8f0cb6a6625574d0edcba88030c"
   },
   {
     "source": "docs/05-technology-stack/05.13-verification/images/verification-sequence-04.mmd",
