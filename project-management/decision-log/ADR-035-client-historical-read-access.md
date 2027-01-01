@@ -4,7 +4,7 @@
 
 - **Дата:** 2026-12-12
 - **Статус:** Заменено [03.02.26. FR-027. Контроль, отзыв и повторное предоставление клиентского доступа](../../docs/03-functional-requirements/03.02-requirements-register/03.02.26-fr-027.md)
-- **Уточняет:** [03.02.26](../../docs/03-functional-requirements/03.02-requirements-register/03.02.26-fr-027.md) и ADR-034.
+- **Уточняет:** [03.02.26](../../docs/03-functional-requirements/03.02-requirements-register/03.02.26-fr-027.md) и [02.04.01.06.01](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.06-platform-onboarding/02.04.01.06.01-platform-accession-agreement.md).
 
 ## Контекст
 

@@ -4,7 +4,7 @@
 
 - **Дата:** 2026-12-15
 - **Статус:** Принято
-- **Уточняет:** ADR-006, ADR-012, [03.04](../../docs/03-functional-requirements/03.04-constraints-and-exclusions.md).
+- **Уточняет:** ADR-006, [02.04.01.09](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.09-pluggable-functionality-management/README.md), [03.04](../../docs/03-functional-requirements/03.04-constraints-and-exclusions.md).
 
 ## Контекст
 

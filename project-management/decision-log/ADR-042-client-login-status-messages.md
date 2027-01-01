@@ -4,7 +4,7 @@
 
 - **Дата:** 2026-12-12
 - **Статус:** Принято
-- **Уточняет:** ADR-039 и ADR-041.
+- **Уточняет:** [02.04.01.06.01](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.06-platform-onboarding/02.04.01.06.01-platform-accession-agreement.md) и [02.04.01.06.01](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.06-platform-onboarding/02.04.01.06.01-platform-accession-agreement.md).
 
 ## Контекст
 
