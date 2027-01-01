@@ -20,8 +20,6 @@ def technical_file(name):
 sources, fail = source_index(root)
 if len(files) != 60: fail.append(f'Expected 60 FR cards, found {len(files)}')
 wmap = {}
-svg_refs = set()
-mermaid_count = 0
 for p in files:
     n = int(re.search(r'fr-(\d{3})', p.name, re.I).group(1))
     s = p.read_text(encoding='utf-8')
@@ -41,20 +39,47 @@ for p in files:
     for w, url in source_refs:
         if not source_link_ok('W' + w, url, sources, p.relative_to(root)):
             fail.append(f'{p}: W{w} source does not resolve to its main anchor')
-    for ref in re.findall(r'!\[[^\]]*\]\((images/[^)]+\.svg)\)', s):
-        svg_refs.add((p.parent / ref).resolve())
-    mermaid_count += len(re.findall(r'```mermaid\s', s))
 # W044, W092 and W188 moved to stage 2; W119 and W120 moved to stage 1 (2026-12-21).
 expected = ({f'{i:03d}' for i in range(1,207)} - {'007', '021', '024', '026', '027', '028', '029', '031', '032', '035', '036', '040', '044', '048', '054', '055', '059', '060', '064', '065', '067', '069', '071', '072', '073', '076', '077', '078', '082', '083', '085', '086', '087', '088', '089', '092', '093', '097', '098', '099', '106', '111', '112', '114', '118', '119', '120', '129', '131', '136', '143', '145', '151', '152', '154', '155', '158', '159', '163', '164', '165', '166', '170', '171', '173', '174', '176', '177', '180', '182', '188', '199', '203', '205'})
 if set(wmap) != expected: fail.append(f'W mismatch: missing={sorted(expected-set(wmap))}, extra={sorted(set(wmap)-expected)}')
+def validate_schemes(directory, cards, expected_count):
+    """Check one-to-one references and standalone source/rendering pairs."""
+    images = directory / 'images'
+    svg_files = {p.resolve() for p in images.glob('*.svg')}
+    source_files = {p.resolve() for p in images.glob('*.mmd')}
+    if len(svg_files) != expected_count:
+        fail.append(f'{directory}: expected {expected_count} SVG files, found {len(svg_files)}')
+    svg_refs, source_refs = [], []
+    for p in cards:
+        content = p.read_text(encoding='utf-8')
+        if re.search(r'^\s*(?:```+|~~~+)mermaid\b', content, re.M | re.I):
+            fail.append(f'{p}: Mermaid source must be stored separately in images/')
+        svgs = [(p.parent / ref).resolve() for ref in re.findall(r'!\[[^\]]*\]\((images/[^)]+\.svg)\)', content)]
+        sources = [(p.parent / ref).resolve() for ref in re.findall(r'(?<!!)\[[^\]]*\]\((images/[^)]+\.mmd)\)', content)]
+        if not svgs or [svg.with_suffix('.mmd') for svg in svgs] != sources:
+            fail.append(f'{p}: each SVG must have a matching Mermaid source link')
+        svg_refs.extend(svgs)
+        source_refs.extend(sources)
+    for label, refs, actual in [('SVG', svg_refs, svg_files), ('Mermaid', source_refs, source_files)]:
+        ref_set = set(refs)
+        if len(ref_set) != len(refs):
+            fail.append(f'{directory}: duplicate {label} references')
+        if ref_set != actual:
+            fail.append(f'{directory}: {label} reference mismatch: missing={sorted(str(x) for x in ref_set-actual)}, unreferenced={sorted(str(x) for x in actual-ref_set)}')
+    for svg in sorted(svg_files):
+        try:
+            ET.parse(svg)
+        except ET.ParseError as exc:
+            fail.append(f'{svg}: invalid SVG/XML: {exc}')
+        source = svg.with_suffix('.mmd')
+        if not source.is_file() or not source.read_text(encoding='utf-8').strip():
+            fail.append(f'{svg}: missing or empty Mermaid source')
+    if source_files != {svg.with_suffix('.mmd') for svg in svg_files}:
+        fail.append(f'{directory}: standalone Mermaid and SVG files must have matching names')
+    return len(svg_files), len(source_files)
+
 img_dir = d / 'images'
-svg_files = {p.resolve() for p in img_dir.glob('*.svg')}
-if svg_refs != svg_files: fail.append(f'SVG reference mismatch: missing={sorted(str(x) for x in svg_refs-svg_files)}, unreferenced={sorted(str(x) for x in svg_files-svg_refs)}')
-for svg in sorted(svg_files):
-    try: ET.parse(svg)
-    except ET.ParseError as exc: fail.append(f'{svg}: invalid SVG/XML: {exc}')
-if len(svg_files) != 72: fail.append(f'Expected 72 SVG files, found {len(svg_files)}')
-if mermaid_count != len(svg_refs): fail.append(f'Mermaid/SVG mismatch: Mermaid={mermaid_count}, SVG references={len(svg_refs)}')
+svg_count, mermaid_count = validate_schemes(d, files, 72)
 
 # Semantic cross-checks for the prototype's agreed scope and critical contracts.
 registry = d / 'README.md'
@@ -100,8 +125,7 @@ else:
     moved_text = moved.read_text(encoding='utf-8')
     if '### AC-36' not in moved_text or 'images/FR-036-01.svg' not in moved_text:
         fail.append('FR-036: AC-36 or scheme reference missing')
-    try: ET.parse(moved_svg)
-    except ET.ParseError as exc: fail.append(f'{moved_svg}: invalid SVG/XML: {exc}')
+validate_schemes(stage1, [moved], 1)
 
 doc_sql = technical_file('document-registry-service-draft.sql').read_text(encoding='utf-8')
 if 'CREATE TABLE app.external_legal_number_registration' not in doc_sql:
@@ -201,7 +225,7 @@ fr057_svg = (img_dir / 'FR-057-01.svg').read_text(encoding='utf-8')
 if 'W188' not in fr057_svg or 'этап 2' not in fr057_svg:
     fail.append('FR-057 SVG: W188 must be visibly marked stage 2')
 
-print(f'FR cards={len(files)}; unique W={len(wmap)}; AC groups={len(files)}; SVG={len(svg_files)}; Mermaid={mermaid_count}')
+print(f'FR cards={len(files)}; unique W={len(wmap)}; AC groups={len(files)}; SVG={svg_count}; Mermaid={mermaid_count}')
 if fail:
     print('\n'.join(fail)); sys.exit(1)
 print('Functional requirements structural validation passed.')
