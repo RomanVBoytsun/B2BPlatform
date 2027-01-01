@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import psycopg
 from psycopg import sql
 
-ROOT = pathlib.Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts"
+ROOT = pathlib.Path(__file__).resolve().parents[3] / "07-technical-specification/07.03-data-and-storage/scripts"
 def u(n):
     return f"00000000-0000-0000-0000-{n:012d}"
 
@@ -74,13 +74,13 @@ def cases(db, name):
         race(db,"CC-05",q,(u(1),u(2),u(3),u(4),1),q,(u(5),u(2),u(3),u(4),2),"invitation_acceptance_operation_id_key",False,"SELECT invitation_id::text FROM administration_invitation_proposal.invitation",[(u(1),)])
 
 with psycopg.connect(dbname="postgres",autocommit=True) as admin:
-    for name, filename in (("coordination","initial-administration-coordination-proposal.sql"),("assignment","initial-administrator-assignment-proposal.sql"),("invitation","administration-invitation-proposal.sql")):
+    for name, filename in (("coordination","proposal/initial-administration-coordination-proposal.sql"),("assignment","proposal/initial-administrator-assignment-proposal.sql"),("invitation","proposal/administration-invitation-proposal.sql")):
         db="b2b_onboarding_cc_"+name
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db)))
         try:
             with psycopg.connect(dbname=db,autocommit=True) as c:
                 if name=="assignment":
-                    for dep in ("shared-infrastructure-v1.0.2.sql","access-management-draft.sql"):
+                    for dep in ("historical/shared-infrastructure-v1.0.2.sql","baseline/access-management-draft.sql"):
                         c.execute((ROOT/dep).read_text(),prepare=False)
                 raw=(ROOT/filename).read_text().rstrip()
                 assert raw.endswith("ROLLBACK;")

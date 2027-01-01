@@ -11,3 +11,7 @@
 - [10.01. Методика тестирования и приёмки](10.01-testing-and-acceptance-methodology.md)
 - [10.02. Результаты испытаний и приёмки](10.02-test-and-acceptance-results.md)
 - [10.03. Матрица исполнения AC и сквозных испытаний прототипа](10.03-prototype-ac-and-end-to-end-test-execution-matrix.md)
+
+## Исполняемые проверки
+
+Локальные регрессии, модельные, SQL и интеграционные проверки расположены в `scripts/` по тестируемому компоненту: onboarding, client-access, audit, recovery-and-delivery, workflow-approval, communication, contract, document-registry и integration. Нормативные сценарии раздела 07.08 ссылаются на эти исполняемые материалы.

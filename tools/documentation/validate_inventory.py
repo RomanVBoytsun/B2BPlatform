@@ -96,6 +96,8 @@ def validate_inventory(root: Path):
         return errors, flattened
     for group in ("openapi", "schemas"):
         for path, category in flattened[group].items():
+            if not path.startswith(f"contracts/{group}/") or len(PurePosixPath(path).parts) != 3:
+                errors.append(f"{group}: incorrect artifact location {path}")
             if ("-proposal." in path) != (category == "proposal"):
                 errors.append(f"{group}: proposal classification mismatch {path}")
     # README documents historical/proposal/upgrade/bundle/seed designations;
@@ -109,12 +111,12 @@ def validate_inventory(root: Path):
             for p in sorted(documented ^ actual):
                 errors.append(f"SQL {category}: README classification mismatch {p}")
         shared = (data / "07.03.02-shared-infrastructure-model.md").read_text(encoding="utf-8")
-        match = re.search(r"\[DDL (v\d+\.\d+\.\d+)\]\(scripts/shared-infrastructure-\1\.sql\)", shared)
+        match = re.search(r"\[DDL (v\d+\.\d+\.\d+)\]\(scripts/baseline/shared-infrastructure-\1\.sql\)", shared)
         if not match:
             raise ValueError("current versioned infrastructure DDL is not documented")
         current = match.group(1)
         for path, category in flattened["sql"].items():
-            version = re.fullmatch(r"shared-infrastructure-(v\d+(?:\.\d+\.\d+)?)(-upgrade)?\.sql", path)
+            version = re.fullmatch(r"shared-infrastructure-(v\d+(?:\.\d+\.\d+)?)(-upgrade)?\.sql", PurePosixPath(path).name)
             if path.startswith("seeds/"):
                 expected = "seed"
             elif path.endswith(".psql"):
@@ -127,6 +129,9 @@ def validate_inventory(root: Path):
                 expected = "historical"
             else:
                 expected = "baseline"
+            expected_folder = "seeds" if category == "seed" else category
+            if len(PurePosixPath(path).parts) != 2 or PurePosixPath(path).parts[0] != expected_folder:
+                errors.append(f"SQL {category}: incorrect artifact location {path}")
             if category != expected:
                 errors.append(f"SQL classification mismatch: {path} is {category}, expected {expected}")
     except (OSError, ValueError) as e:

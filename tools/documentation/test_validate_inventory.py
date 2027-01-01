@@ -12,14 +12,14 @@ class InventoryTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.inventory = {
-            "openapi": {"baseline": ["service.v1.yaml"], "proposal": []},
-            "schemas": {"baseline": ["event-v1.schema.json"], "proposal": []},
+            "openapi": {"baseline": ["contracts/openapi/service.v1.yaml"], "proposal": []},
+            "schemas": {"baseline": ["contracts/schemas/event-v1.schema.json"], "proposal": []},
             "sql": {
-                "baseline": ["service-draft.sql", "shared-infrastructure-v1.0.4.sql"],
-                "historical": ["shared-infrastructure-v1.0.3.sql", "old-service-draft.sql"],
-                "proposal": ["service-proposal.sql"],
-                "upgrade": ["shared-infrastructure-v1.0.4-upgrade.sql"],
-                "bundle": ["service-bundle.psql"],
+                "baseline": ["baseline/service-draft.sql", "baseline/shared-infrastructure-v1.0.4.sql"],
+                "historical": ["historical/shared-infrastructure-v1.0.3.sql", "historical/old-service-draft.sql"],
+                "proposal": ["proposal/service-proposal.sql"],
+                "upgrade": ["upgrade/shared-infrastructure-v1.0.4-upgrade.sql"],
+                "bundle": ["bundle/service-bundle.psql"],
                 "seed": ["seeds/service.sql"],
             },
         }
@@ -34,9 +34,9 @@ class InventoryTests(unittest.TestCase):
                 f"- [{p}](scripts/{p})" for p in self.inventory["sql"][category]))
         self.write(DATA / "README.md", "\n\n".join(sections) + "\n")
         self.write(DATA / "07.03.02-shared-infrastructure-model.md",
-                   "[DDL v1.0.4](scripts/shared-infrastructure-v1.0.4.sql)\n")
-        self.write(CONTRACTS / "service.v1.yaml", "openapi: 3.1.0\npaths:\n  /example:\n    get:\n      operationId: sampleOperation\n")
-        self.write(CONTRACTS / "event-v1.schema.json", json.dumps({
+                   "[DDL v1.0.4](scripts/baseline/shared-infrastructure-v1.0.4.sql)\n")
+        self.write(CONTRACTS / "contracts/openapi/service.v1.yaml", "openapi: 3.1.0\npaths:\n  /example:\n    get:\n      operationId: sampleOperation\n")
+        self.write(CONTRACTS / "contracts/schemas/event-v1.schema.json", json.dumps({
             "$schema": "https://json-schema.org/draft/2020-12/schema", "type": "object"}))
         self.save()
 
@@ -65,17 +65,17 @@ class InventoryTests(unittest.TestCase):
 
     def test_missing_and_duplicate(self):
         self.inventory["sql"]["baseline"].append("missing.sql")
-        self.inventory["sql"]["baseline"].append("service-proposal.sql")
+        self.inventory["sql"]["baseline"].append("proposal/service-proposal.sql")
         self.save()
         self.assertIn("manifest entry has no file missing.sql", self.errors())
-        self.assertIn("duplicate classification service-proposal.sql", self.errors())
+        self.assertIn("duplicate classification proposal/service-proposal.sql", self.errors())
 
     def test_historical_cannot_be_baseline(self):
-        for name in ("shared-infrastructure-v1.0.3.sql", "old-service-draft.sql"):
+        for name in ("historical/shared-infrastructure-v1.0.3.sql", "historical/old-service-draft.sql"):
             self.inventory["sql"]["historical"].remove(name)
             self.inventory["sql"]["baseline"].append(name)
         self.save()
-        self.assertIn("SQL historical: README classification mismatch old-service-draft.sql", self.errors())
+        self.assertIn("SQL historical: README classification mismatch historical/old-service-draft.sql", self.errors())
         self.assertIn("expected historical", self.errors())
 
     def test_wrong_category_and_path(self):
@@ -86,8 +86,8 @@ class InventoryTests(unittest.TestCase):
         self.assertIn("unsafe or invalid relative path", self.errors())
 
     def test_invalid_ref_and_duplicate_yaml_key(self):
-        self.write(CONTRACTS / "service.v1.yaml", "openapi: 3.1.0\npaths: {}\npaths: {}\n")
-        self.write(CONTRACTS / "event-v1.schema.json", json.dumps({
+        self.write(CONTRACTS / "contracts/openapi/service.v1.yaml", "openapi: 3.1.0\npaths: {}\npaths: {}\n")
+        self.write(CONTRACTS / "contracts/schemas/event-v1.schema.json", json.dumps({
             "$schema": "https://json-schema.org/draft/2020-12/schema",
             "$ref": "missing.schema.json"}))
         _, flat = validate_inventory(self.root)

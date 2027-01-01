@@ -5,14 +5,14 @@ from psycopg import sql
 from pathlib import Path
 
 def u(): return uuid.uuid4()
-root=Path(__file__).resolve().parents[2]/"07.03-data-and-storage/scripts"
+root=Path(__file__).resolve().parents[3] / "07-technical-specification/07.03-data-and-storage/scripts"
 db_name="b2b_recovery_current_race"
 with psycopg.connect(dbname="postgres",autocommit=True) as admin:
     admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
     try:
         i, j, p, q, actor, org=u(),u(),u(),u(),u(),u()
         with psycopg.connect(dbname=db_name,autocommit=True) as c:
-            c.execute((root/"recovery-control-db-draft.sql").read_text(),prepare=False)
+            c.execute((root/"baseline/recovery-control-db-draft.sql").read_text(),prepare=False)
             c.execute("INSERT INTO app.recovery_authority VALUES(true,10,now())")
             for inc,pl in [(i,p),(j,q)]:
                 c.execute("INSERT INTO app.recovery_incident(incident_id,scope_type,target_id,state,version,operator_id,operator_organization_id,correlation_id) VALUES(%s,'PLACEMENT',%s,'CLOSING',1,%s,%s,%s)",(inc,pl,actor,org,u()))

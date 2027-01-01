@@ -18,14 +18,14 @@ class StructuralValidationTests(unittest.TestCase):
         tool.parent.mkdir(parents=True)
         shutil.copyfile(VALIDATOR, tool)
         self.write("README.md", "# B2B-платформа\n")
-        self.write("docs/README.md", "# Проектная документация\n\n[← На главную](../README.md)\n")
-        self.write("docs/01-model/README.md", "# 01. Модель\n\n[← Проектная документация](../README.md)\n")
+        self.write("docs/README.md", "# Проектная документация\n\n[← На главную](../README.md)\n\nДокументация охватывает предметную модель проекта.\n\n- [01. Модель](01-model/README.md)\n")
+        self.write("docs/01-model/README.md", "# 01. Модель\n\n[← Проектная документация](../README.md)\n\nРаздел описывает предметную модель и её границы.\n\n- [01.01. Карточка](01.01-card.md)\n")
         self.card = "docs/01-model/01.01-card.md"
         self.original = "# 01.01. Карточка\n\n[← 01. Модель](README.md)\n\n## 01.01.01. Решение\n\n<a name=\"w001\"></a>\n## Повтор\n## Повтор\n"
         self.write(self.card, self.original)
         self.write("project-management/README.md", "# Управление проектом\n\n[← На главную](../README.md)\n")
         self.workflow = ".github/workflows/documentation-validation.yml"
-        self.write(self.workflow, 'on:\n  push:\n    branches: [main]\njobs:\n  validate:\n    steps:\n      - run: |\n          run_check python "tools/documentation/validate.py"\n')
+        self.write(self.workflow, 'on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\njobs:\n  validate:\n    steps:\n      - run: |\n          run_check python "tools/documentation/validate.py"\n          run_check python "tools/documentation/test_validate.py"\n          run_check python "tools/documentation/validate_inventory.py"\n          run_check python "tools/documentation/test_validate_inventory.py"\n')
         self.write("docs/01-model/images/diagram.mmd", "flowchart LR\nA --> B\n")
         self.write("docs/01-model/images/diagram.svg", "<svg/>\n")
 
@@ -85,6 +85,21 @@ class StructuralValidationTests(unittest.TestCase):
         (self.root / "docs/01-model/images/diagram.svg").unlink()
         self.write("docs/01-model/diagram.puml", "@startuml\n@enduml")
         self.run_validator("Graphic outside images/", "Diagram source has no same-name rendering")
+
+    def test_readme_only_toc_and_missing_child(self):
+        self.write("docs/01-model/README.md",
+                   "# 01. Модель\n\n[← Проектная документация](../README.md)\n")
+        self.run_validator("README has no substantive domain content", "README lacks direct child link")
+
+    def test_non_russian_heading_and_source_html(self):
+        self.write(self.card, self.original.replace("Карточка", "Card", 1))
+        self.write("docs/01-model/scripts/prototype.html", "<html></html>")
+        self.run_validator("Document heading must be in Russian", "Source HTML must be outside docs/")
+
+    def test_missing_inventory_validator_in_ci(self):
+        content = (self.root / self.workflow).read_text()
+        self.write(self.workflow, content.replace("run_check python \"tools/documentation/validate_inventory.py\"", "echo skipped"))
+        self.run_validator("CI must invoke validate_inventory.py")
 
     def test_ci_absent(self):
         (self.root / self.workflow).unlink()

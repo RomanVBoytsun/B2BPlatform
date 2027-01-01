@@ -3,8 +3,8 @@ from pathlib import Path
 import uuid
 import psycopg
 
-ROOT = Path(__file__).resolve().parents[2]
-DDL = ROOT / "07-technical-specification/07.03-data-and-storage/scripts/client-access-activation-proposal.sql"
+ROOT = Path(__file__).resolve().parents[3]
+DDL = ROOT / "07-technical-specification/07.03-data-and-storage/scripts/proposal/client-access-activation-proposal.sql"
 T = "client_access_proposal.activation_operation"
 def uid():
     return uuid.uuid4()

@@ -47,7 +47,7 @@ class GateTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             assess(m)
     def test_repository_manifest(self):
-        path = pathlib.Path(__file__).resolve().parents[1] / "integration-adapter-readiness.json"
+        path = pathlib.Path(__file__).resolve().with_name("integration-adapter-readiness.json")
         self.assertIs(assess(json.loads(path.read_text()))["execution_allowed"], False)
 
 if __name__ == "__main__":

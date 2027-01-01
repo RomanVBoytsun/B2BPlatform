@@ -6,7 +6,7 @@ import uuid
 import psycopg
 from psycopg import sql
 
-DDL = Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts/client-access-activation-proposal.sql"
+DDL = Path(__file__).resolve().parents[3] / "07-technical-specification/07.03-data-and-storage/scripts/proposal/client-access-activation-proposal.sql"
 T = "client_access_proposal.activation_operation"
 db = "b02_cc_" + uuid.uuid4().hex
 def uid(): return uuid.uuid4()

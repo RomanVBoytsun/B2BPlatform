@@ -157,7 +157,7 @@ sequenceDiagram
 
 Событие — зафиксированный факт. Минимальный логический envelope по [ADR-133. Минимальные контракты межсервисного взаимодействия для прототипа](../../../project-management/decision-log/ADR-133-minimal-interservice-contracts-for-prototype.md): event_id, event_type, schema_version, occurred_at, producer, actor/subject при применимости, organization_id и service scope, aggregate_id, aggregate_version, correlation_id, causation_id и минимальный payload. Обязательные serviceScope, actorSubject (nullable), sourceRecoveryGeneration и subjectChangeId (nullable при неприменимости), точный адрес получателя, digest и receipt определены в 07.04.13. Точные JSON имена и обязательность по типу — [07.04.13. Контракты асинхронного взаимодействия и интеграционные события](07.04.13-event-catalog.md). Секреты и избыточные данные исключены. Версия схемы integer, aggregate_version >= 1 ([ADR-144. Единая версионируемая DDL-модель инфраструктурных таблиц](../../../project-management/decision-log/ADR-144-shared-versioned-infrastructure-ddl.md)). Валидация доверенными локальными схемами до эффекта; автоматическое разрешение внешних HTTP и файловых ссылок запрещено. Ошибка разрешения ссылки или превышение лимита обработки исключает бизнес-эффект.
 
-Эффект и Outbox атомарны в БД владельца; Inbox и эффект получателя атомарны. Доставка at-least-once, отдельное подтверждение каждого получателя, конкурентно безопасный claim и дедупликация по event_id в соответствующем scope. ACK только после устойчивого приёма. Ограниченные повторы с задержкой, карантин, диагностика и контролируемый повтор. Запоздалые события не отменяют актуальное состояние и не восстанавливают права. Нет общей runtime БД, распределённой ACID или exactly-once транспорта. Закрытый транспортный handoff фоновых Workers — [07.04.13](07.04.13-event-catalog.md) и [общий OpenAPI](event-delivery.v1.yaml); не синхронная предметная команда и не публичная маршрутизация. Точное подтверждение адреса и scope после commit; только получатель пишет в свой Inbox.
+Эффект и Outbox атомарны в БД владельца; Inbox и эффект получателя атомарны. Доставка at-least-once, отдельное подтверждение каждого получателя, конкурентно безопасный claim и дедупликация по event_id в соответствующем scope. ACK только после устойчивого приёма. Ограниченные повторы с задержкой, карантин, диагностика и контролируемый повтор. Запоздалые события не отменяют актуальное состояние и не восстанавливают права. Нет общей runtime БД, распределённой ACID или exactly-once транспорта. Закрытый транспортный handoff фоновых Workers — [07.04.13](07.04.13-event-catalog.md) и [общий OpenAPI](contracts/openapi/event-delivery.v1.yaml); не синхронная предметная команда и не публичная маршрутизация. Точное подтверждение адреса и scope после commit; только получатель пишет в свой Inbox.
 
 ```mermaid
 sequenceDiagram
@@ -213,6 +213,8 @@ sequenceDiagram
 
 ### 10. Машиночитаемые контракты и трассируемость
 
+Машиночитаемые OpenAPI-контракты хранятся в `contracts/openapi/`, JSON Schema — в `contracts/schemas/`. Точный состав, статус и относительные пути определяет [машинный реестр](contract-inventory.json).
+
 Основание FR/AC/ADR; назначение; operationId, метод и маршрут; инициатор; авторизация и scope; входные и выходные DTO; предусловия, инварианты и постусловия; транзакции и конкурентность; идемпотентность и неопределённый исход; ошибки; вызовы, события и ACK (либо явное отсутствие события); аудит; критерии приёмки. Согласно [05.06. Интеграционные технологии](../../05-technology-stack/05.06-integration.md), OpenAPI 3.1 и JSON Schema Draft 2020-12 должны соответствовать тексту и [07.03. Данные и хранилища](../07.03-data-and-storage/README.md), иметь уникальные идентификаторы операций и трассируемость.
 
 ### 11. Требования к проверке и приёмке
@@ -245,4 +247,4 @@ sequenceDiagram
 
 ## Предварительные машинные материалы
 
-Предложения B08 (OPEN) не являются действующими контрактами: [audit outcome](initial-administration-audit-outcome-proposal.schema.json), [operation outcome](initial-administration-operation-outcome-proposal.schema.json), [invitation SQL](../07.03-data-and-storage/scripts/administration-invitation-proposal.sql). Проверки реализации не подтверждены.
+Предложения B08 (OPEN) не являются действующими контрактами: [audit outcome](contracts/schemas/initial-administration-audit-outcome-proposal.schema.json), [operation outcome](contracts/schemas/initial-administration-operation-outcome-proposal.schema.json), [invitation SQL](../07.03-data-and-storage/scripts/proposal/administration-invitation-proposal.sql). Проверки реализации не подтверждены.

@@ -14,7 +14,7 @@ ADR-127 устанавливает отдельную БД для каждой �
 
 ## Принятое решение
 
-1. На дату решения каноническая версия общей инфраструктурной DDL-модели — [v1.0.2](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.2.sql).
+1. На дату решения каноническая версия общей инфраструктурной DDL-модели — [v1.0.2](../../docs/07-technical-specification/07.03-data-and-storage/scripts/historical/shared-infrastructure-v1.0.2.sql).
 2. Шаблон определяет единые структуры `infra.outbox_event`, `infra.outbox_delivery`, `infra.inbox_event` и `infra.idempotency_record`, их ключи, ограничения и индексы.
 3. DDL-шаблон применяется отдельно к каждой БД пары organization_id + service_id. Таблицы физически принадлежат соответствующей БД и сервису.
 4. Общей runtime-БД, общей таблицы для нескольких сервисов/организаций и межсервисного доступа к инфраструктурным таблицам не создаётся. Это сохраняет ADR-127 и ADR-128.
@@ -25,7 +25,7 @@ ADR-127 устанавливает отдельную БД для каждой �
 
 ## Актуализация версии
 
-Согласованная действующая модель [07.03.02](../../docs/07-technical-specification/07.03-data-and-storage/07.03.02-shared-infrastructure-model.md) использует [DDL v1.0.4](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.4.sql) и [upgrade v1.0.3→v1.0.4](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.4-upgrade.sql) для локального барьера и защищённых процедур доставки. Предыдущие [v1.0.0](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.sql), [v1.0.1](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.1.sql), v1.0.2 и [v1.0.3](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.3.sql) сохраняются для трассируемости; правило локального владения не изменяется. Исполнимость актуального DDL не подтверждается миграцией ADR.
+Согласованная действующая модель [07.03.02](../../docs/07-technical-specification/07.03-data-and-storage/07.03.02-shared-infrastructure-model.md) использует [DDL v1.0.4](../../docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/shared-infrastructure-v1.0.4.sql) и [upgrade v1.0.3→v1.0.4](../../docs/07-technical-specification/07.03-data-and-storage/scripts/upgrade/shared-infrastructure-v1.0.4-upgrade.sql) для локального барьера и защищённых процедур доставки. Предыдущие [v1.0.0](../../docs/07-technical-specification/07.03-data-and-storage/scripts/historical/shared-infrastructure-v1.sql), [v1.0.1](../../docs/07-technical-specification/07.03-data-and-storage/scripts/historical/shared-infrastructure-v1.0.1.sql), v1.0.2 и [v1.0.3](../../docs/07-technical-specification/07.03-data-and-storage/scripts/historical/shared-infrastructure-v1.0.3.sql) сохраняются для трассируемости; правило локального владения не изменяется. Исполнимость актуального DDL не подтверждается миграцией ADR.
 
 ## Последствия
 

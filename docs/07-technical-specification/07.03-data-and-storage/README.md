@@ -86,9 +86,9 @@ DDL-черновики не считаются проверенными мигр
 
 ## SQL-материалы
 
-Физические модели сервисов — справочные DDL-черновики, не подтверждённые EF Core Migration Bundle. Общее инфраструктурное DDL применяется отдельно к соответствующей БД; порядок и актуальная версия определяются моделью инфраструктуры. [Композиция Document Registry](scripts/document-registry-service-bundle.psql) использует [shared-infrastructure-v1.0.4.sql](scripts/shared-infrastructure-v1.0.4.sql) и [document-registry-service-draft.sql](scripts/document-registry-service-draft.sql).
+Физические модели сервисов — справочные DDL-черновики, не подтверждённые EF Core Migration Bundle. Общее инфраструктурное DDL применяется отдельно к соответствующей БД; порядок и актуальная версия определяются моделью инфраструктуры. [Композиция Document Registry](scripts/bundle/document-registry-service-bundle.psql) использует [shared-infrastructure-v1.0.4.sql](scripts/baseline/shared-infrastructure-v1.0.4.sql) и [document-registry-service-draft.sql](scripts/baseline/document-registry-service-draft.sql).
 
-Единая машинная классификация — [реестр контрактов и SQL-материалов](../07.04-api-and-integration-contracts/contract-inventory.json). Пути SQL в реестре относительны к каталогу `scripts/` этого подраздела. Каждый исполняемый SQL/PSQL-артефакт учитывается ровно в одной категории; текущие DDL-черновики (`baseline`) не считаются продуктивными миграциями.
+Единая машинная классификация — [реестр контрактов и SQL-материалов](../07.04-api-and-integration-contracts/contract-inventory.json). Пути SQL в реестре относительны к каталогу `scripts/` этого подраздела. Каждый статус выделен в одноимённый каталог; seed-файлы находятся в `seeds/`. Исторические и предварительные материалы не смешиваются с текущим DDL. Каждый исполняемый SQL/PSQL-артефакт учитывается ровно в одной категории; текущие DDL-черновики (`baseline`) не считаются продуктивными миграциями.
 
 | Категория | Назначение |
 |---|---|
@@ -103,22 +103,22 @@ DDL-черновики не считаются проверенными мигр
 
 Исторические версии и заменённые объединённые черновики не являются действующей схемой развёртывания:
 
-- [contract-document-draft.sql](scripts/contract-document-draft.sql)
-- [core-organization-tenant-draft.sql](scripts/core-organization-tenant-draft.sql)
-- [shared-infrastructure-v1.0.1.sql](scripts/shared-infrastructure-v1.0.1.sql)
-- [shared-infrastructure-v1.0.2-upgrade.sql](scripts/shared-infrastructure-v1.0.2-upgrade.sql)
-- [shared-infrastructure-v1.0.2.sql](scripts/shared-infrastructure-v1.0.2.sql)
-- [shared-infrastructure-v1.sql](scripts/shared-infrastructure-v1.sql)
-- [shared-infrastructure-v1.0.3.sql](scripts/shared-infrastructure-v1.0.3.sql)
-- [shared-infrastructure-v1.0.3-upgrade.sql](scripts/shared-infrastructure-v1.0.3-upgrade.sql)
+- [contract-document-draft.sql](scripts/historical/contract-document-draft.sql)
+- [core-organization-tenant-draft.sql](scripts/historical/core-organization-tenant-draft.sql)
+- [shared-infrastructure-v1.0.1.sql](scripts/historical/shared-infrastructure-v1.0.1.sql)
+- [shared-infrastructure-v1.0.2-upgrade.sql](scripts/historical/shared-infrastructure-v1.0.2-upgrade.sql)
+- [shared-infrastructure-v1.0.2.sql](scripts/historical/shared-infrastructure-v1.0.2.sql)
+- [shared-infrastructure-v1.sql](scripts/historical/shared-infrastructure-v1.sql)
+- [shared-infrastructure-v1.0.3.sql](scripts/historical/shared-infrastructure-v1.0.3.sql)
+- [shared-infrastructure-v1.0.3-upgrade.sql](scripts/historical/shared-infrastructure-v1.0.3-upgrade.sql)
 
 ### Текущий переход (upgrade)
 
-- [shared-infrastructure-v1.0.4-upgrade.sql](scripts/shared-infrastructure-v1.0.4-upgrade.sql)
+- [shared-infrastructure-v1.0.4-upgrade.sql](scripts/upgrade/shared-infrastructure-v1.0.4-upgrade.sql)
 
 ### Композиция (bundle)
 
-- [document-registry-service-bundle.psql](scripts/document-registry-service-bundle.psql)
+- [document-registry-service-bundle.psql](scripts/bundle/document-registry-service-bundle.psql)
 
 ### Скрипты фиксированных данных и ролей (seed)
 
@@ -130,9 +130,9 @@ DDL-черновики не считаются проверенными мигр
 
 Изолированные предложения по подключению, первоначальному администрированию и восстановлению имеют статус предварительных технических материалов, не миграций продуктивных БД:
 
-- [client-access-activation-proposal.sql](scripts/client-access-activation-proposal.sql)
-- [client-access-atomic-proposal.sql](scripts/client-access-atomic-proposal.sql)
-- [initial-administration-coordination-proposal.sql](scripts/initial-administration-coordination-proposal.sql)
-- [initial-administrator-assignment-proposal.sql](scripts/initial-administrator-assignment-proposal.sql)
-- [administration-invitation-proposal.sql](scripts/administration-invitation-proposal.sql)
-- [recovery-authority-proposal.sql](scripts/recovery-authority-proposal.sql)
+- [client-access-activation-proposal.sql](scripts/proposal/client-access-activation-proposal.sql)
+- [client-access-atomic-proposal.sql](scripts/proposal/client-access-atomic-proposal.sql)
+- [initial-administration-coordination-proposal.sql](scripts/proposal/initial-administration-coordination-proposal.sql)
+- [initial-administrator-assignment-proposal.sql](scripts/proposal/initial-administrator-assignment-proposal.sql)
+- [administration-invitation-proposal.sql](scripts/proposal/administration-invitation-proposal.sql)
+- [recovery-authority-proposal.sql](scripts/proposal/recovery-authority-proposal.sql)

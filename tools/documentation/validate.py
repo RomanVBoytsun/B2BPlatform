@@ -16,7 +16,7 @@ for agent in (root / ".agents/agents").glob("*.md"):
     for ref in refs:
         require((root / ".agents/skills" / ref / "SKILL.md").is_file(), "Missing skill: " + ref)
 docs = root / "docs"
-service_dirs = {"images", "scripts"}
+service_dirs = {"images", "scripts", "contracts"}
 numbered_name = re.compile(r"^(\d{2}(?:\.\d{2})*)-[a-z0-9]+(?:-[a-z0-9]+)*$")
 def check_document(p, numbered=True):
     try:
@@ -29,6 +29,24 @@ def check_document(p, numbered=True):
     require(heading_idx is not None, "Missing document heading: " + str(p))
     if heading_idx is None:
         return
+    if numbered and p.is_relative_to(docs):
+        require(bool(re.search(r"[А-Яа-яЁё]", lines[heading_idx])), "Document heading must be in Russian: " + str(p))
+        if p.name == "README.md":
+            # A substantive sentence (including a bullet of domain rules) must
+            # remain after excluding headings, navigation, and Markdown links.
+            prose = [inline_link.sub("", re.sub(r"^\s*[-*+]\s+", "", line.strip())).strip()
+                     for _, line in markdown_lines(content)]
+            require(any(len(line) >= 30 and re.search(r"[А-Яа-яЁё]", line)
+                        and not re.match(r"^(?:#|\[|\||>|\*\*|<|[-]{3}|\d+[.)]\s)", line) for line in prose),
+                    "README has no substantive domain content: " + str(p))
+            targets = {unquote(m.group(2) or m.group(3)).split("#", 1)[0].removeprefix("./")
+                       for _, line in markdown_lines(content) for m in inline_link.finditer(line)}
+            for child in p.parent.iterdir():
+                if child == p or child.name in service_dirs:
+                    continue
+                target = child.name + "/README.md" if child.is_dir() else child.name
+                if child.is_dir() or child.suffix == ".md":
+                    require(target in targets, "README lacks direct child link: " + str(p) + " -> " + target)
     if p != root / "README.md":
         name = p.parent.name if p.name == "README.md" else p.stem
         match = numbered_name.fullmatch(name)
@@ -49,46 +67,47 @@ def check_document(p, numbered=True):
             require(bool(parent_title) and next_line == f"[← {parent_title}]({parent_link})", "Incorrect parent link title: " + str(p))
 require(docs.is_dir(), "Missing docs/")
 require((root / "README.md").is_file(), "Missing root README.md")
-if docs.exists():
-    require((docs / "README.md").is_file(), "Missing docs/README.md")
-    if (docs / "README.md").is_file():
-        check_document(docs / "README.md")
-    for p in docs.rglob("*"):
-        if p == docs / "README.md":
-            continue
-        if service_dirs.intersection(p.relative_to(docs).parts):
-            continue
-        if p.is_dir():
-            require((p / "README.md").is_file(), "Missing README: " + str(p))
-        elif p.suffix != ".md":
-            continue
-        if p.name != "README.md":
-            name = p.name if p.is_dir() else p.stem
-            match = numbered_name.fullmatch(name)
-            require(bool(match), "Invalid numbered name: " + str(p))
-            if match:
-                if p.parent == docs:
-                    require("." not in match[1], "Invalid first-level numbering: " + str(p))
-                else:
-                    parent = numbered_name.fullmatch(p.parent.name)
-                    require(bool(parent and match[1].rsplit(".", 1)[0] == parent[1]), "Invalid hierarchy: " + str(p))
-        if p.is_file():
-            check_document(p)
-    # Document numbering is contiguous among actual siblings; identifiers
-    # W, FR, ADR, B and M are not document numbers.
-    for parent in [docs] + [p for p in docs.rglob("*") if p.is_dir()]:
-        if service_dirs.intersection(parent.relative_to(docs).parts):
-            continue
-        indices = []
-        for child in parent.iterdir():
-            if child.name in service_dirs or child.name == "README.md":
+def check_structure():
+    if docs.exists():
+        require((docs / "README.md").is_file(), "Missing docs/README.md")
+        if (docs / "README.md").is_file():
+            check_document(docs / "README.md")
+        for p in docs.rglob("*"):
+            if p == docs / "README.md":
                 continue
-            if not child.is_dir() and child.suffix != ".md":
+            if service_dirs.intersection(p.relative_to(docs).parts):
                 continue
-            match = numbered_name.fullmatch(child.name if child.is_dir() else child.stem)
-            if match:
-                indices.append(int(match[1].rsplit(".", 1)[-1]))
-        require(sorted(indices) == list(range(1, len(indices) + 1)), "Non-contiguous or duplicate sibling numbering: " + str(parent))
+            if p.is_dir():
+                require((p / "README.md").is_file(), "Missing README: " + str(p))
+            elif p.suffix != ".md":
+                continue
+            if p.name != "README.md":
+                name = p.name if p.is_dir() else p.stem
+                match = numbered_name.fullmatch(name)
+                require(bool(match), "Invalid numbered name: " + str(p))
+                if match:
+                    if p.parent == docs:
+                        require("." not in match[1], "Invalid first-level numbering: " + str(p))
+                    else:
+                        parent = numbered_name.fullmatch(p.parent.name)
+                        require(bool(parent and match[1].rsplit(".", 1)[0] == parent[1]), "Invalid hierarchy: " + str(p))
+            if p.is_file():
+                check_document(p)
+        # Document numbering is contiguous among actual siblings; identifiers
+        # W, FR, ADR, B and M are not document numbers.
+        for parent in [docs] + [p for p in docs.rglob("*") if p.is_dir()]:
+            if service_dirs.intersection(parent.relative_to(docs).parts):
+                continue
+            indices = []
+            for child in parent.iterdir():
+                if child.name in service_dirs or child.name == "README.md":
+                    continue
+                if not child.is_dir() and child.suffix != ".md":
+                    continue
+                match = numbered_name.fullmatch(child.name if child.is_dir() else child.stem)
+                if match:
+                    indices.append(int(match[1].rsplit(".", 1)[-1]))
+            require(sorted(indices) == list(range(1, len(indices) + 1)), "Non-contiguous or duplicate sibling numbering: " + str(parent))
 project_management = root / "project-management"
 require(project_management.is_dir(), "Missing project-management/")
 if project_management.exists():
@@ -396,17 +415,30 @@ def check_ci():
     require(workflow.is_file(), "Missing required documentation validation workflow")
     if workflow.is_file():
         content = workflow.read_text(encoding="utf-8")
+        require(bool(re.search(r"(?m)^  pull_request:\s*$", content)), "CI must run automatically on pull requests")
         require(bool(re.search(r"(?m)^  push:\s*$", content)), "CI must run automatically on push")
         require(bool(re.search(r"(?m)^    branches:\s*\[main\]\s*$", content)), "CI must cover main")
         require(bool(re.search(r'(?m)^\s*run_check python ["\']?tools/documentation/validate\.py["\']?\s*$', content)),
                 "CI does not invoke structural validator")
+        for validator in ("validate_inventory.py", "test_validate_inventory.py", "test_validate.py"):
+            require(bool(re.search(r'(?m)^\s*run_check python ["\']?tools/documentation/' + re.escape(validator) + r'["\']?\s*$', content)), "CI must invoke " + validator)
 
+check_structure()
 for document in root.rglob("*.md"):
     if ".git" not in document.relative_to(root).parts:
         check_markdown(document)
 check_graphics()
 for script in docs.rglob("*"):
+    if script.is_dir() and script.name == "contracts":
+        require(script.relative_to(docs).as_posix() == "07-technical-specification/07.04-api-and-integration-contracts/contracts", "Unexpected contracts directory: " + str(script))
+    if script.is_file() and script.suffix.lower() == ".html":
+        require(False, "Source HTML must be outside docs/: " + str(script))
     if script.is_file() and script.suffix in script_ext:
+        parts = script.relative_to(docs).parts
+        if parts[0] == "10-testing-and-acceptance":
+            require(len(parts) == 4 and parts[1] == "scripts" and bool(re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", parts[2])), "Acceptance test outside component suite: " + str(script))
+        if parts[0] == "07-technical-specification" and len(parts) > 1 and parts[1] == "07.08-control-and-acceptance":
+            require(False, "Executable acceptance tests belong to section 10 component suites: " + str(script))
         require("scripts" in script.relative_to(docs).parts, f"Script outside scripts/: {script.relative_to(root)}")
         check_script(script)
 check_ci()

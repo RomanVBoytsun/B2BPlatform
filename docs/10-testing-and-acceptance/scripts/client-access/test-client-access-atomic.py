@@ -2,12 +2,12 @@
 from pathlib import Path
 import uuid
 import psycopg
-root=Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts"
+root=Path(__file__).resolve().parents[3]/"07-technical-specification/07.03-data-and-storage/scripts"
 S="client_access_proposal"
 u=uuid.uuid4
 with psycopg.connect() as c:
     for name in ("activation","atomic"):
-        c.execute((root/f"client-access-{name}-proposal.sql").read_text())
+        c.execute((root/"proposal"/f"client-access-{name}-proposal.sql").read_text())
     def fixture(pair=None):
         a,b=pair or (u(),u())
         if pair is None: c.execute(f"INSERT INTO {S}.pair_admission VALUES (%s,%s)",(a,b))

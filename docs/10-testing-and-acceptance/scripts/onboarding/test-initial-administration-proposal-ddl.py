@@ -2,12 +2,12 @@ import pathlib
 import psycopg
 from psycopg import sql
 
-root = pathlib.Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts"
+root = pathlib.Path(__file__).resolve().parents[3] / "07-technical-specification/07.03-data-and-storage/scripts"
 cases = [
-    ("candidate", "counterparty-service-draft.sql", None, "app.admin_candidate"),
-    ("coordination", "initial-administration-coordination-proposal.sql", None, "initial_administration_proposal.target_state"),
-    ("assignment", "initial-administrator-assignment-proposal.sql", "access-management-draft.sql", "initial_administrator_assignment_proposal.bootstrap_fact"),
-    ("invitation", "administration-invitation-proposal.sql", None, "administration_invitation_proposal.invitation"),
+    ("candidate", "baseline/counterparty-service-draft.sql", None, "app.admin_candidate"),
+    ("coordination", "proposal/initial-administration-coordination-proposal.sql", None, "initial_administration_proposal.target_state"),
+    ("assignment", "proposal/initial-administrator-assignment-proposal.sql", "baseline/access-management-draft.sql", "initial_administrator_assignment_proposal.bootstrap_fact"),
+    ("invitation", "proposal/administration-invitation-proposal.sql", None, "administration_invitation_proposal.invitation"),
 ]
 def verify(conn, name):
     def u(n):
@@ -77,7 +77,7 @@ with psycopg.connect(dbname="postgres", autocommit=True) as admin:
         try:
             with psycopg.connect(dbname=db, autocommit=True) as conn:
                 if baseline or name == "candidate":
-                    dependencies = ("shared-infrastructure-v1.0.2.sql", baseline) if baseline else ("shared-infrastructure-v1.0.2.sql",)
+                    dependencies = ("historical/shared-infrastructure-v1.0.2.sql", baseline) if baseline else ("historical/shared-infrastructure-v1.0.2.sql",)
                     for dependency in dependencies:
                         conn.execute((root / dependency).read_text(encoding="utf-8"), prepare=False)
                 raw = (root / filename).read_text(encoding="utf-8")
