@@ -10,6 +10,6 @@
 |---|---|---|---|---|
 | <a name="fr-036"></a>[FR-036](03.06.01-fr-036.md) | Выбор следующего шага по условию | [W119](../../02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.03-business-process-management/02.04.02.03.05-conditions-and-routes.md#w119), [W120](../../02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.03-business-process-management/02.04.02.03.05-conditions-and-routes.md#w120) | Согласовано для этапа 1; реализация и приёмка не выполнялись | [Карточка](03.06.01-fr-036.md) |
 
-Функциональная схема FR-036 размещается вместе с [карточкой требования](03.06.01-fr-036.md); исходный SVG предусмотрен в `images/FR-036-01.svg`.
+Функциональная схема FR-036 размещается вместе с [карточкой требования](03.06.01-fr-036.md); исходный SVG предусмотрен в `images/fr-036-01.svg`.
 
 - [03.06.01. FR-036. Выбор следующего шага по условию](03.06.01-fr-036.md)

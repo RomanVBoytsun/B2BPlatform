@@ -268,8 +268,7 @@ def check_graphics():
             require("images" in parts and parts.index("originals") == parts.index("images") + 1,
                     f"Original outside images/originals/: {path.relative_to(root)}")
             continue
-        # FR graphic filenames contain independent requirement identifiers.
-        valid_name = re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem) or re.fullmatch(r"FR-\d{3}-\d{2}", path.stem)
+        valid_name = re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem)
         require(bool(valid_name), f"Invalid graphic filename: {path.relative_to(root)}")
         if path.suffix.lower() in source_ext:
             require(any(path.with_suffix(ext).is_file() for ext in render_ext),

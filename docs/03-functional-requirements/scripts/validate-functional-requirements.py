@@ -118,12 +118,12 @@ for fr, marker in {
 # FR-036 retains its acceptance criteria and scheme in stage 1.
 stage1 = root / 'docs/03-functional-requirements/03.06-requirements-register'
 moved = card(stage1, 'FR-036')
-moved_svg = stage1 / 'images/FR-036-01.svg'
+moved_svg = stage1 / 'images/fr-036-01.svg'
 if not moved.is_file() or not moved_svg.is_file():
     fail.append('FR-036: stage 1 card or SVG missing')
 else:
     moved_text = moved.read_text(encoding='utf-8')
-    if '### AC-36' not in moved_text or 'images/FR-036-01.svg' not in moved_text:
+    if '### AC-36' not in moved_text or 'images/fr-036-01.svg' not in moved_text:
         fail.append('FR-036: AC-36 or scheme reference missing')
 validate_schemes(stage1, [moved], 1)
 
@@ -221,7 +221,7 @@ if '## Уточнение F-03 / ADR-146' in fr048:
 fr029 = card(d, 'FR-029').read_text(encoding='utf-8')
 if 'пользовательский сценарий изменения параметров отсутствует' not in fr029:
     fail.append('FR-029: prototype must not expose user-managed settings')
-fr057_svg = (img_dir / 'FR-057-01.svg').read_text(encoding='utf-8')
+fr057_svg = (img_dir / 'fr-057-01.svg').read_text(encoding='utf-8')
 if 'W188' not in fr057_svg or 'этап 2' not in fr057_svg:
     fail.append('FR-057 SVG: W188 must be visibly marked stage 2')
 
