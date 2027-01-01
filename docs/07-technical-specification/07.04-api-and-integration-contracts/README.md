@@ -166,7 +166,7 @@ DTO соответствуют [07.03. Данные и хранилища](../07
 - [07.04.02. API — сервис участия и присоединения (Participation & Accession Service)](07.04.02-participation-accession-service.md)
 - [07.04.03. API — сервис жизненного цикла тенантов (Tenant Lifecycle Service)](07.04.03-tenant-lifecycle-service.md)
 - [07.04.04. API — сервис сотрудников и связи с идентичностью (Workforce & Identity Link Service)](07.04.04-workforce-identity-link-service.md)
-- [07.04.05. API — сервис управления доступом (Access Management Service)](07.04.05-access-management-service.md)
+- [07.04.05. API — сервис управления доступом (Access Management Service)](07.04.05-access-management-service/README.md)
 - [07.04.06. API — сервис контрагентов (Counterparty Service)](07.04.06-counterparty-service.md)
 - [07.04.07. API — сервис договоров (Contract Service)](07.04.07-contract-service.md)
 - [07.04.08. API — сервис реестра документов (Document Registry Service)](07.04.08-document-registry-service.md)

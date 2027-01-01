@@ -17,6 +17,7 @@ class StructuralValidationTests(unittest.TestCase):
         tool = self.root / "tools/documentation/validate.py"
         tool.parent.mkdir(parents=True)
         shutil.copyfile(VALIDATOR, tool)
+        shutil.copyfile(VALIDATOR.with_name("run_checks.py"), tool.with_name("run_checks.py"))
         self.write("README.md", "# B2B-платформа\n")
         self.write("docs/README.md", "# Проектная документация\n\n[← На главную](../README.md)\n\nДокументация охватывает предметную модель проекта.\n\n- [01. Модель](01-model/README.md)\n")
         self.write("docs/01-model/README.md", "# 01. Модель\n\n[← Проектная документация](../README.md)\n\nРаздел описывает предметную модель и её границы.\n\n- [01.01. Карточка](01.01-card.md)\n")
@@ -25,7 +26,7 @@ class StructuralValidationTests(unittest.TestCase):
         self.write(self.card, self.original)
         self.write("project-management/README.md", "# Управление проектом\n\n[← На главную](../README.md)\n")
         self.workflow = ".github/workflows/documentation-validation.yml"
-        self.write(self.workflow, 'on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\njobs:\n  validate:\n    steps:\n      - run: |\n          run_check python "tools/documentation/validate.py"\n          run_check python "tools/documentation/test_validate.py"\n          run_check python "tools/documentation/validate_inventory.py"\n          run_check python "tools/documentation/test_validate_inventory.py"\n')
+        self.write(self.workflow, 'on:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\njobs:\n  validate:\n    steps:\n      - run: python tools/documentation/run_checks.py offline\n  technical-sql-regressions:\n    steps:\n      - run: python tools/documentation/run_checks.py sql\n')
         self.write("docs/01-model/images/diagram.mmd", "flowchart LR\nA --> B\n")
         self.write("docs/01-model/images/diagram.svg", "<svg/>\n")
 
@@ -102,8 +103,13 @@ class StructuralValidationTests(unittest.TestCase):
 
     def test_missing_inventory_validator_in_ci(self):
         content = (self.root / self.workflow).read_text()
-        self.write(self.workflow, content.replace("run_check python \"tools/documentation/validate_inventory.py\"", "echo skipped"))
-        self.run_validator("CI must invoke validate_inventory.py")
+        self.write(self.workflow, content.replace("python tools/documentation/run_checks.py offline", "echo skipped"))
+        self.run_validator("Mandatory CI runner missing or bypassable: validate")
+
+    def test_pr_filter_independent_of_push(self):
+        content = (self.root / self.workflow).read_text()
+        self.write(self.workflow, content.replace("pull_request:\n    branches: [main]", "pull_request:\n    branches: [not-main]"))
+        self.run_validator("CI pull_request must independently cover all changes to main")
 
     def test_duplicate_active_graphic_and_bad_svg(self):
         self.write("docs/01-model/images/diagram-copy.mmd", "flowchart LR\n  A --> B\n")
@@ -126,7 +132,7 @@ class StructuralValidationTests(unittest.TestCase):
 
     def test_ci_not_automatic_or_missing_validator(self):
         self.write(self.workflow, "on:\n  workflow_dispatch:\njobs: {}\n")
-        self.run_validator("CI must run automatically on push", "CI does not invoke structural validator")
+        self.run_validator("CI push must independently cover all changes to main", "Invalid workflow")
 
 if __name__ == "__main__":
     unittest.main()

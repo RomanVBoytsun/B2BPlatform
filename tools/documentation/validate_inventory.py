@@ -139,7 +139,7 @@ def validate_inventory(root: Path):
     return errors, flattened
 
 
-def validate_contracts(root: Path, flattened):
+def validate_contracts(root: Path, flattened, *, full=True):
     """Strict syntax, duplicate keys, local references and operation identity."""
     import yaml
     from jsonschema import Draft202012Validator
@@ -170,6 +170,10 @@ def validate_contracts(root: Path, flattened):
                 else:
                     if not str(doc.get("openapi", "")).startswith("3.1.") or not isinstance(doc.get("paths"), dict):
                         raise ValueError("expected OpenAPI 3.1 and paths object")
+                    info = doc.get("info")
+                    if not isinstance(info, dict) or not all(isinstance(info.get(k), str) and info[k] for k in ("title", "version")):
+                        raise ValueError("OpenAPI info.title and info.version are required")
+
                     for route, methods in doc["paths"].items():
                         if not isinstance(route, str) or not route.startswith("/") or not isinstance(methods, dict):
                             raise ValueError(f"invalid path item: {route}")
@@ -178,6 +182,9 @@ def validate_contracts(root: Path, flattened):
                                 continue
                             if not isinstance(operation, dict):
                                 raise ValueError(f"invalid operation: {verb} {route}")
+                            responses = operation.get("responses")
+                            if not isinstance(responses, dict) or not responses:
+                                raise ValueError(f"OpenAPI responses must be a nonempty object: {verb} {route}")
                             oid = operation.get("operationId")
                             if not isinstance(oid, str) or not oid:
                                 raise ValueError(f"missing operationId: {verb} {route}")
@@ -222,19 +229,40 @@ def validate_contracts(root: Path, flattened):
                 walk(value, path, source_category)
     for path, (doc, category) in parsed.items():
         walk(doc, path, category)
+    # Do not dereference any untrusted URI until the repository-local reference
+    # check above succeeds. Then validate against the normative OpenAPI 3.1
+    # specification using the pinned full validator, including local file refs.
+    if full and not errors:
+        try:
+            from openapi_spec_validator import validate
+        except ImportError:
+            errors.append("Full OpenAPI validation requires openapi-spec-validator==0.7.2")
+        else:
+            for path, (doc, _) in parsed.items():
+                if path in flattened.get("openapi", {}):
+                    try:
+                        validate(doc, base_uri=(base / path).resolve().as_uri())
+                    except Exception as e:
+                        errors.append(f"{path}: OpenAPI specification validation: {e}")
     return errors, len(operations)
 
 
 def main():
+    # An explicit local diagnostic option does NOT qualify as full CI.
+    if sys.argv[1:] not in ([], ["--structural-only"]):
+        raise SystemExit("usage: validate_inventory.py [--structural-only]")
+    full = not sys.argv[1:]
+    from run_checks import validate_plan
     errors, flattened = validate_inventory(ROOT)
+    errors.extend(validate_plan(ROOT))
     count = 0
     if not errors:
-        contract_errors, count = validate_contracts(ROOT, flattened)
+        contract_errors, count = validate_contracts(ROOT, flattened, full=full)
         errors.extend(contract_errors)
     if errors:
         print("\n".join(errors))
         return 1
-    print("PASS: exact technical inventory, SQL classification, strict contract syntax, local references")
+    print("PASS: exact technical inventory, SQL classification, strict contract syntax, local references" + (", full OpenAPI specification" if full else " (structural diagnostic only; not full OpenAPI validation)"))
     print(f"OpenAPI: {len(flattened['openapi'])}; schemas: {len(flattened['schemas'])}; SQL/PSQL: {len(flattened['sql'])}; operationId: {count}")
     return 0
 
