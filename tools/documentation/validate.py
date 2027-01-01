@@ -290,6 +290,8 @@ source_ext = {".mmd", ".puml", ".drawio"}
 render_ext = {".svg", ".png", ".jpg", ".jpeg", ".webp"}
 graphic_ext = source_ext | render_ext
 def check_graphics():
+    from xml.etree import ElementTree
+    active_mermaid = {}
     for path in docs.rglob("*"):
         if not path.is_file():
             continue
@@ -303,6 +305,16 @@ def check_graphics():
             continue
         valid_name = re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", path.stem)
         require(bool(valid_name), f"Invalid graphic filename: {path.relative_to(root)}")
+        if path.suffix.lower() == ".mmd":
+            normalized = "\n".join(line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+            other = active_mermaid.setdefault(normalized, path)
+            require(other == path, f"Duplicate active Mermaid source: {other.relative_to(root)} and {path.relative_to(root)}")
+        if path.suffix.lower() == ".svg":
+            try:
+                require(ElementTree.parse(path).getroot().tag.rsplit("}", 1)[-1] == "svg",
+                        f"Invalid SVG root: {path.relative_to(root)}")
+            except ElementTree.ParseError:
+                require(False, f"Malformed SVG: {path.relative_to(root)}")
         if path.suffix.lower() in source_ext:
             require(any(path.with_suffix(ext).is_file() for ext in render_ext),
                     f"Diagram source has no same-name rendering: {path.relative_to(root)}")
@@ -422,6 +434,43 @@ def check_script(path):
                 if "/" in value:
                     check_path(value, lineno)
 
+def check_canonical_technical_storage():
+    """Detect exact duplicate technical prose and SQL indexes, not semantic equivalence."""
+    technical = docs / "07-technical-specification"
+    data = technical / "07.03-data-and-storage"
+    paragraphs = {}
+    for folder in technical.glob("07.0[234]-*"):
+        for path in folder.glob("*.md"):
+            content = path.read_text(encoding="utf-8")
+            # Ignore navigation, tables, code, headings and inline cross-references.
+            prose = "\n".join(line for _, line in markdown_lines(content))
+            for paragraph in re.split(r"\n\s*\n", prose):
+                if paragraph.startswith(("#", "|", "![", "[", "<", "- ", "* ", ">")):
+                    continue
+                key = " ".join(inline_link.sub("", paragraph).split())
+                if len(key) <= 150:
+                    continue
+                other = paragraphs.setdefault(key, path)
+                require(other == path, f"Duplicate technical rule: {other.relative_to(root)} and {path.relative_to(root)}")
+    if data.is_dir():
+        indexes = re.compile(r"(?is)\bCREATE\s+(?:UNIQUE\s+)?INDEX\s+[^;]+;")
+        ddl = {}
+        for path in (data / "scripts/baseline").glob("*.sql"):
+            for statement in indexes.findall(path.read_text(encoding="utf-8")):
+                ddl[" ".join(statement.split())] = path
+        for path in data.glob("*.md"):
+            content = path.read_text(encoding="utf-8")
+            for body in re.findall(r"(?ms)^ {0,3}```sql[ \t]*\n(.*?)^ {0,3}```[ \t]*$", content):
+                for statement in indexes.findall(body):
+                    canonical = ddl.get(" ".join(statement.split()))
+                    require(canonical is None, f"Duplicate executable SQL index in documentation: {path.relative_to(root)}")
+    for path in docs.rglob("*.md"):
+        content = path.read_text(encoding="utf-8")
+        require("Technical contract validation" not in content,
+                f"Obsolete workflow reference: {path.relative_to(root)}")
+        require(not re.search(r"open-questions\.md#q-011(?:\b|$)", content, re.I),
+                f"Closed Q-011 must reference ADR-147: {path.relative_to(root)}")
+
 def check_ci():
     workflow = root / ".github/workflows/documentation-validation.yml"
     alternatives = list((root / ".github/workflows").glob("*.yaml")) + list((root / ".github/workflows").glob("*.yml"))
@@ -442,6 +491,7 @@ for document in root.rglob("*.md"):
     if ".git" not in document.relative_to(root).parts:
         check_markdown(document)
 check_graphics()
+check_canonical_technical_storage()
 for script in docs.rglob("*"):
     if script.is_dir() and script.name == "contracts":
         require(script.relative_to(docs).as_posix() == "07-technical-specification/07.04-api-and-integration-contracts/contracts", "Unexpected contracts directory: " + str(script))

@@ -105,6 +105,21 @@ class StructuralValidationTests(unittest.TestCase):
         self.write(self.workflow, content.replace("run_check python \"tools/documentation/validate_inventory.py\"", "echo skipped"))
         self.run_validator("CI must invoke validate_inventory.py")
 
+    def test_duplicate_active_graphic_and_bad_svg(self):
+        self.write("docs/01-model/images/diagram-copy.mmd", "flowchart LR\n  A --> B\n")
+        self.write("docs/01-model/images/diagram-copy.svg", "not SVG")
+        self.run_validator("Duplicate active Mermaid source", "Malformed SVG")
+
+    def test_duplicated_rule_and_index_and_stale_reference(self):
+        rule = "Правило должно быть единственным источником истины для всех связанных документов. " * 3
+        self.write("docs/07-technical-specification/07.02-services/07.02.01-service.md", rule)
+        self.write("docs/07-technical-specification/07.03-data-and-storage/07.03.01-data.md",
+                   rule + "\n\n```sql\nCREATE INDEX ix ON app.t (id);\n```\n")
+        self.write("docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/test.sql",
+                   "CREATE INDEX ix ON app.t (id);")
+        self.append("Technical contract validation, [Q-011](../../project-management/open-questions.md#q-011)")
+        self.run_validator("Duplicate technical rule", "Duplicate executable SQL index", "Obsolete workflow reference", "Closed Q-011 must reference ADR-147")
+
     def test_ci_absent(self):
         (self.root / self.workflow).unlink()
         self.run_validator("Missing CI", "Missing required documentation validation workflow")
