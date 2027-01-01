@@ -60,7 +60,7 @@ def check_document(p, numbered=True):
             target = match[1] or match[2]
             if target.startswith("#"):
                 continue
-            if re.match(r"^https?://github\.com/RomanVBoytsun/B2BPlatform_new/(?:blob|tree)/", target, re.I):
+            if re.match(r"^https?://github\.com/RomanVBoytsun/B2BPlatform/(?:blob|tree)/", target, re.I):
                 require(False, "Internal link must be relative: " + str(p) + " -> " + target)
                 continue
             if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target):
