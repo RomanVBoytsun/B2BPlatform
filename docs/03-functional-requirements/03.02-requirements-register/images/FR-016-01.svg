@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360">
+<title>FR-016 — Создание, проверка и отзыв сессии</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#59718b"/></marker></defs>
+<rect width="880" height="360" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#18344d" text-anchor="middle">
+<text x="440" y="25" font-size="18">FR-016 — Управление пользовательскими сессиями</text>
+<g fill="#eaf2fa" stroke="#52749a" stroke-width="1.2"><rect x="285" y="44" width="310" height="40" rx="8"/><rect x="285" y="110" width="310" height="40" rx="8"/><rect x="285" y="177" width="310" height="54" rx="8"/><rect x="655" y="110" width="205" height="40" rx="8"/><rect x="14" y="290" width="256" height="55" rx="8"/><rect x="304" y="290" width="272" height="55" rx="8"/><rect x="610" y="290" width="256" height="55" rx="8"/></g>
+<g fill="none" stroke="#59718b" stroke-width="1.4" marker-end="url(#arrow)"><path d="M440 84 V110"/><path d="M440 150 V177"/><path d="M595 130 H655"/><path d="M365 231 L142 290"/><path d="M440 231 V290"/><path d="M515 231 L738 290"/></g>
+<g font-size="12"><text x="440" y="69">Успешная аутентификация</text><text x="440" y="135">W046. Сессия создана</text><text x="440" y="199">W049. Проверка действительности</text><text x="440" y="216">сессии и актуальности доступа</text><text x="758" y="135">Текущая сессия завершена</text><text x="142" y="312">W047. Все сессии отозваны</text><text x="440" y="312">W047. Доступ в соответствующей</text><text x="440" y="328">области прекращён</text><text x="738" y="320">Работа продолжается</text></g>
+<g font-size="10" fill="#2f4d68"><text x="625" y="120">Выход</text><text x="160" y="254">Блокировка учётной записи</text><rect x="362" y="244" width="156" height="16" fill="white"/><text x="440" y="255">Утрата основания или прав</text><text x="690" y="256">Доступ актуален</text></g>
+</g></svg>

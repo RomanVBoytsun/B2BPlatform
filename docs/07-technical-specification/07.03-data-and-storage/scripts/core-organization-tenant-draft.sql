@@ -1,0 +1,3 @@
+-- DEPRECATED CONSOLIDATED DRAFT. Do not apply this file.
+-- Organization Service and Tenant Lifecycle Service have separate database ownership.
+-- Use organization-service-draft.sql and tenant-lifecycle-service-draft.sql instead.

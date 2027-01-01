@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="657pt" height="474pt"
+ viewBox="0.00 0.00 657.00 474.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 456)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-456 639,-456 639,18 -18,18"/>
+<text text-anchor="middle" x="310.5" y="-419.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;002 — Функциональная схема</text>
+<!-- G -->
+<g id="node1" class="node">
+<title>G</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M437,-410C437,-410 275,-410 275,-410 269,-410 263,-404 263,-398 263,-398 263,-382 263,-382 263,-376 269,-370 275,-370 275,-370 437,-370 437,-370 443,-370 449,-376 449,-382 449,-382 449,-398 449,-398 449,-404 443,-410 437,-410"/>
+<text text-anchor="middle" x="356" y="-393.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Глобальная карточка своей</text>
+<text text-anchor="middle" x="356" y="-381.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">организации</text>
+</g>
+<!-- A -->
+<g id="node2" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M331,-329C331,-329 111,-329 111,-329 105,-329 99,-323 99,-317 99,-317 99,-301 99,-301 99,-295 105,-289 111,-289 111,-289 331,-289 331,-289 337,-289 343,-295 343,-301 343,-301 343,-317 343,-317 343,-323 337,-329 331,-329"/>
+<text text-anchor="middle" x="221" y="-312.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Разрешено изменять: наименование,</text>
+<text text-anchor="middle" x="221" y="-300.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">юридический адрес</text>
+</g>
+<!-- G&#45;&gt;A -->
+<g id="edge1" class="edge">
+<title>G&#45;&gt;A</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M323.32,-369.88C304.31,-358.75 280.22,-344.66 260.19,-332.94"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="261.33,-330.68 253.85,-329.22 258.79,-335.03 261.33,-330.68"/>
+</g>
+<!-- B -->
+<g id="node3" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M609,-329C609,-329 375,-329 375,-329 369,-329 363,-323 363,-317 363,-317 363,-301 363,-301 363,-295 369,-289 375,-289 375,-289 609,-289 609,-289 615,-289 621,-295 621,-301 621,-301 621,-317 621,-317 621,-323 615,-329 609,-329"/>
+<text text-anchor="middle" x="492" y="-312.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Защищены: тип, страна, ОГРН/ОГРНИП,</text>
+<text text-anchor="middle" x="492" y="-300.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">ИНН, organization_id</text>
+</g>
+<!-- G&#45;&gt;B -->
+<g id="edge2" class="edge">
+<title>G&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M388.92,-369.88C408.07,-358.75 432.34,-344.66 452.51,-332.94"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="453.95,-335.02 458.91,-329.22 451.42,-330.66 453.95,-335.02"/>
+</g>
+<!-- Q -->
+<g id="node4" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="221,-248 28,-208 221,-168 414,-208 221,-248"/>
+<text text-anchor="middle" x="221" y="-211.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Полномочия и обязательные</text>
+<text text-anchor="middle" x="221" y="-199.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">данные проверены?</text>
+</g>
+<!-- A&#45;&gt;Q -->
+<g id="edge3" class="edge">
+<title>A&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M221,-288.91C221,-279.33 221,-267.26 221,-255.42"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="223.52,-255.31 221,-248.11 218.48,-255.31 223.52,-255.31"/>
+</g>
+<!-- R -->
+<g id="node5" class="node">
+<title>R</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M194.5,-117C194.5,-117 33.5,-117 33.5,-117 27.5,-117 21.5,-111 21.5,-105 21.5,-105 21.5,-93 21.5,-93 21.5,-87 27.5,-81 33.5,-81 33.5,-81 194.5,-81 194.5,-81 200.5,-81 206.5,-87 206.5,-93 206.5,-93 206.5,-105 206.5,-105 206.5,-111 200.5,-117 194.5,-117"/>
+<text text-anchor="middle" x="114" y="-96.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Обновление той же записи</text>
+</g>
+<!-- Q&#45;&gt;R -->
+<g id="edge4" class="edge">
+<title>Q&#45;&gt;R</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M188.61,-174.61C171.73,-157.73 151.52,-137.52 136.4,-122.4"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="137.94,-120.38 131.07,-117.07 134.38,-123.94 137.94,-120.38"/>
+<text text-anchor="middle" x="169" y="-140" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- N -->
+<g id="node6" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M417.5,-117C417.5,-117 238.5,-117 238.5,-117 232.5,-117 226.5,-111 226.5,-105 226.5,-105 226.5,-93 226.5,-93 226.5,-87 232.5,-81 238.5,-81 238.5,-81 417.5,-81 417.5,-81 423.5,-81 429.5,-87 429.5,-93 429.5,-93 429.5,-105 429.5,-105 429.5,-111 423.5,-117 417.5,-117"/>
+<text text-anchor="middle" x="328" y="-96.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Прежние сведения сохранены</text>
+</g>
+<!-- Q&#45;&gt;N -->
+<g id="edge5" class="edge">
+<title>Q&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M253.39,-174.61C270.27,-157.73 290.48,-137.52 305.6,-122.4"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="307.62,-123.94 310.93,-117.07 304.06,-120.38 307.62,-123.94"/>
+<text text-anchor="middle" x="301" y="-140" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- L -->
+<g id="node7" class="node">
+<title>L</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M216,-40C216,-40 12,-40 12,-40 6,-40 0,-34 0,-28 0,-28 0,-12 0,-12 0,-6 6,0 12,0 12,0 216,0 216,0 222,0 228,-6 228,-12 228,-12 228,-28 228,-28 228,-34 222,-40 216,-40"/>
+<text text-anchor="middle" x="114" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Связанные локальные карточки</text>
+<text text-anchor="middle" x="114" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">показывают актуальные сведения</text>
+</g>
+<!-- R&#45;&gt;L -->
+<g id="edge6" class="edge">
+<title>R&#45;&gt;L</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M114,-80.91C114,-71.12 114,-58.62 114,-47.57"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="116.52,-47.41 114,-40.21 111.48,-47.41 116.52,-47.41"/>
+</g>
+</g>
+</svg>

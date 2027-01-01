@@ -1,0 +1,3469 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Independent Audit Service API",
+    "version": "1.0.0",
+    "description": "06.04.12, закрытый контур. Не публикуется через Caddy."
+  },
+  "paths": {
+    "/api/v1/platform/audit-events": {
+      "get": {
+        "operationId": "queryPlatformAuditEvents",
+        "summary": "Чтение разрешённых аудиторских событий в защищённом пользовательском контуре",
+        "description": "Только подтверждённый сотрудник Владельца с отдельным audit.read и явным scope. Не публикуется через внешний Caddy; браузер использует пользовательский JWT, не service credentials. Тот же обработчик, фильтры, порядок, ошибки и устойчивая фиксация доступа, что queryAuditEvents; ровно одна запись факта чтения на вызов. При невозможности устойчивой фиксации допущенного чтения 503 без данных.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "organizationId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "objectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "operationId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANIZATION_LIFECYCLE",
+                "IDENTITY_ACCESS_MANAGEMENT",
+                "CLIENT_ACCESS_LIFECYCLE",
+                "PERMIT_RECONCILIATION",
+                "CONTRACT_CREATE_UPDATE",
+                "CONTRACT_APPROVAL",
+                "NOTIFICATION_DELIVERY",
+                "AUDIT_ACCESS"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Устойчиво подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AuditEvent"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "audit.read"
+      }
+    },
+    "/internal/api/v1/audit-events": {
+      "post": {
+        "operationId": "acceptAuditEvent",
+        "summary": "acceptAuditEvent",
+        "description": "Проверить identity, allowlist producer/action/object/scope, correlation; атомарный Inbox + AuditEvent; eventId и неизменяемый канонический DTO; ACK только после commit.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditEventSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Устойчиво подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Authorized audit producer"
+        ]
+      },
+      "get": {
+        "operationId": "queryAuditEvents",
+        "summary": "queryAuditEvents",
+        "description": "Внутренний control plane, отдельное audit.read, scope до фильтрации; до выдачи устойчиво зарегистрировать доступ. Полная коллекция [from,to), сортировка occurredAt DESC, идентификатор DESC.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "organizationId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "objectId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "operationId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "ORGANIZATION_LIFECYCLE",
+                "IDENTITY_ACCESS_MANAGEMENT",
+                "CLIENT_ACCESS_LIFECYCLE",
+                "PERMIT_RECONCILIATION",
+                "CONTRACT_CREATE_UPDATE",
+                "CONTRACT_APPROVAL",
+                "NOTIFICATION_DELIVERY",
+                "AUDIT_ACCESS"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Устойчиво подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AuditEvent"
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Authorized audit query backend"
+        ]
+      }
+    },
+    "/internal/api/v1/audit-events/{eventId}/receipt/query": {
+      "post": {
+        "operationId": "getAuditReceipt",
+        "summary": "getAuditReceipt",
+        "description": "Только исходный producer или Recovery Authority с подтверждённым инцидентом и scope; точное совпадение, только CURRENT, отсутствующая запись не доказывает отсутствие предметного эффекта. Аудировать обращение.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "eventId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditReceiptQuery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Устойчиво подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Original audit producer",
+          "Recovery operator gateway"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "XRequestId": {
+        "name": "X-Request-Id",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "XCorrelationId": {
+        "name": "X-Correlation-Id",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "XCausationId": {
+        "name": "X-Causation-Id",
+        "in": "header",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "AuditEventSubmission": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AuditEventFields"
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "AuditReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accepted": {
+            "const": true
+          },
+          "acceptedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](\\.[0-9]{1,6})?Z$"
+          },
+          "producerServiceId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "objectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "payloadDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "PREPARATION",
+              "FINAL_OUTCOME"
+            ]
+          },
+          "requestDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "receiptId",
+          "eventId",
+          "accepted",
+          "acceptedAt",
+          "producerServiceId",
+          "operationId",
+          "objectId",
+          "organizationId",
+          "sourceScope",
+          "payloadDigest",
+          "recoveryGeneration"
+        ],
+        "dependentRequired": {
+          "phase": [
+            "requestDigest"
+          ],
+          "requestDigest": [
+            "phase"
+          ]
+        }
+      },
+      "AuditReceiptQuery": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "producerServiceId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "objectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "payloadDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "recoveryIncidentId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "producerServiceId",
+          "operationId",
+          "objectId",
+          "organizationId",
+          "sourceScope",
+          "recoveryGeneration",
+          "payloadDigest",
+          "recoveryIncidentId"
+        ]
+      },
+      "CurrentAuditEvent": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/AuditEventFields"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "auditEventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "producerServiceId": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              },
+              "acceptedAt": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](\\.[0-9]{1,6})?Z$"
+              },
+              "payloadDigest": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "provenance": {
+                "const": "CURRENT"
+              }
+            },
+            "required": [
+              "auditEventId",
+              "producerServiceId",
+              "acceptedAt",
+              "payloadDigest",
+              "provenance"
+            ]
+          }
+        ],
+        "unevaluatedProperties": false
+      },
+      "LegacyAuditEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "auditEventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "producerServiceId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "actorReference": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "objectType": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "objectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "acceptedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "phase": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PREPARATION",
+                  "FINAL_OUTCOME"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "requestDigest": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "provenance": {
+            "const": "LEGACY"
+          }
+        },
+        "required": [
+          "auditEventId",
+          "eventId",
+          "producerServiceId",
+          "category",
+          "actorReference",
+          "organizationId",
+          "objectType",
+          "objectId",
+          "occurredAt",
+          "operationId",
+          "correlationId",
+          "result",
+          "acceptedAt",
+          "phase",
+          "requestDigest",
+          "provenance"
+        ]
+      },
+      "AuditAccessEvent": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "accessEventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "const": "AUDIT_ACCESS"
+          },
+          "actorReference": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "organizationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "actionCode": {
+            "type": "string",
+            "enum": [
+              "AUDIT_QUERY",
+              "AUDIT_RECEIPT_QUERY"
+            ]
+          },
+          "result": {
+            "type": "string",
+            "enum": [
+              "ALLOWED",
+              "DENIED",
+              "FAILED"
+            ]
+          },
+          "scopeDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "requestDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "effectiveFilter": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "organizationId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "objectId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "operationId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "category": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "to": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "eventId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "producerServiceId": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sourceScope": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recoveryGeneration": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "recoveryIncidentId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "scopeReference": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "accessEventId",
+          "category",
+          "actorReference",
+          "organizationId",
+          "operationId",
+          "correlationId",
+          "occurredAt",
+          "actionCode",
+          "result",
+          "scopeDigest",
+          "requestDigest",
+          "effectiveFilter",
+          "scopeReference"
+        ]
+      },
+      "AuditEvent": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/CurrentAuditEvent"
+          },
+          {
+            "$ref": "#/components/schemas/LegacyAuditEvent"
+          },
+          {
+            "$ref": "#/components/schemas/AuditAccessEvent"
+          }
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "correlationId"
+        ]
+      },
+      "AuditEventFields": {
+        "type": "object",
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "ORGANIZATION_LIFECYCLE",
+              "IDENTITY_ACCESS_MANAGEMENT",
+              "CLIENT_ACCESS_LIFECYCLE",
+              "PERMIT_RECONCILIATION",
+              "CONTRACT_CREATE_UPDATE",
+              "CONTRACT_APPROVAL",
+              "NOTIFICATION_DELIVERY"
+            ]
+          },
+          "actionCode": {
+            "type": "string",
+            "enum": [
+              "ORGANIZATION_REGISTERED",
+              "ORGANIZATION_VERIFIED",
+              "ORGANIZATION_DETAILS_CHANGED",
+              "ORGANIZATION_IDENTITY_MATCH_CONFIRMED",
+              "ACCESSION_REGISTERED",
+              "ACCESSION_SIGNED",
+              "PARTICIPATION_ACTIVATED",
+              "PARTICIPATION_TERMINATED",
+              "TENANT_TYPE_CHANGED",
+              "TENANT_STATE_CHANGED",
+              "INVITATION_CREATED",
+              "INVITATION_SENT",
+              "INVITATION_FIRST_OPENED",
+              "INVITATION_EMAIL_VERIFIED",
+              "INVITATION_ACCEPTED",
+              "INVITATION_CANCELLED",
+              "INVITATION_REISSUED",
+              "INVITATION_INVALIDATED",
+              "PLATFORM_ADMINISTRATOR_FLAG_CHANGED",
+              "USER_CREATED",
+              "USER_CHANGED",
+              "ACCOUNT_CREATED",
+              "ACCOUNT_STATE_CHANGED",
+              "ACCOUNT_IDENTITY_LINKED",
+              "AFFILIATION_CHANGED",
+              "ROLE_ASSIGNED",
+              "ROLE_REVOKED",
+              "INITIAL_ADMINISTRATOR_ASSIGNED",
+              "CLIENT_ACCESS_GRANTED",
+              "CLIENT_ACCESS_REVOKED",
+              "PERMIT_MANUAL_RECONCILIATION",
+              "CONTRACT_CREATED",
+              "CONTRACT_UPDATED",
+              "CONTRACT_SIGNED",
+              "CONTRACT_COMPLETED",
+              "CONTRACT_CANCELLED",
+              "CONTRACT_TERMINATED",
+              "CONTRACT_DOCUMENT_LINKED",
+              "CONTRACT_DOCUMENT_UNLINKED",
+              "DOCUMENT_REGISTERED",
+              "EXTERNAL_LEGAL_NUMBER_REGISTERED",
+              "APPROVAL_STARTED",
+              "APPROVAL_FINAL_RESULT",
+              "APPROVAL_DECISION_RECORDED",
+              "NOTIFICATION_INITIAL_FAILURE",
+              "NOTIFICATION_RETRY_STARTED",
+              "NOTIFICATION_RETRY_RESULT"
+            ]
+          },
+          "actorReference": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "objectType": {
+            "type": "string",
+            "enum": [
+              "Organization",
+              "AccessionAgreement",
+              "Participation",
+              "Tenant",
+              "Invitation",
+              "CounterpartyContact",
+              "User",
+              "Account",
+              "Affiliation",
+              "RoleAssignment",
+              "ClientGrant",
+              "OperationPermit",
+              "Contract",
+              "DocumentCard",
+              "ExternalLegalNumber",
+              "ProcessInstance",
+              "ProcessStep",
+              "Notification"
+            ]
+          },
+          "objectId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](\\.[0-9]{1,6})?(Z|[+-][0-9]{2}:[0-9]{2})$"
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "result": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sourceScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "details": {
+            "type": "object"
+          },
+          "phase": {
+            "type": "string",
+            "enum": [
+              "PREPARATION",
+              "FINAL_OUTCOME"
+            ]
+          },
+          "requestDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "eventId",
+          "category",
+          "actionCode",
+          "actorReference",
+          "organizationId",
+          "objectType",
+          "objectId",
+          "occurredAt",
+          "operationId",
+          "correlationId",
+          "result",
+          "sourceScope",
+          "recoveryGeneration",
+          "details"
+        ],
+        "dependentRequired": {
+          "phase": [
+            "requestDigest"
+          ],
+          "requestDigest": [
+            "phase"
+          ]
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ORGANIZATION_REGISTERED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Organization"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ORGANIZATION_VERIFIED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Organization"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ORGANIZATION_DETAILS_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Organization"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ORGANIZATION_IDENTITY_MATCH_CONFIRMED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Organization"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ACCESSION_REGISTERED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "AccessionAgreement"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ACCESSION_SIGNED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "AccessionAgreement"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "PARTICIPATION_ACTIVATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Participation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "PARTICIPATION_TERMINATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Participation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "TENANT_TYPE_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Tenant"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "TENANT_STATE_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "ORGANIZATION_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "Tenant"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_CREATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_SENT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_FIRST_OPENED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_EMAIL_VERIFIED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_ACCEPTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_CANCELLED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_REISSUED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_INVALIDATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Invitation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "invitationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "invitationId",
+                    "administratorFlag",
+                    "acceptanceSequence"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "targetOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "targetCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "PLATFORM_ADMINISTRATOR_FLAG_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "CounterpartyContact"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "targetCounterpartyId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "contactId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "administratorFlag": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "targetCounterpartyId",
+                    "contactId",
+                    "administratorFlag"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "USER_CREATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "User"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "USER_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "User"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ACCOUNT_CREATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Account"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ACCOUNT_STATE_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Account"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ACCOUNT_IDENTITY_LINKED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Account"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "AFFILIATION_CHANGED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "Affiliation"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ROLE_ASSIGNED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "RoleAssignment"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "ROLE_REVOKED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "RoleAssignment"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INITIAL_ADMINISTRATOR_ASSIGNED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "IDENTITY_ACCESS_MANAGEMENT"
+                },
+                "objectType": {
+                  "const": "RoleAssignment"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "targetOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "contactId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "invitationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "acceptanceSequence": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "userId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "roleAssignmentId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "required": [
+                    "targetOrganizationId",
+                    "contactId",
+                    "invitationId",
+                    "acceptanceSequence",
+                    "userId",
+                    "roleAssignmentId"
+                  ],
+                  "allOf": [
+                    {
+                      "if": {
+                        "properties": {
+                          "invitationId": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "then": {
+                        "properties": {
+                          "acceptanceSequence": {
+                            "type": "null"
+                          }
+                        }
+                      },
+                      "else": {
+                        "properties": {
+                          "contactId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "acceptanceSequence": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "format": "int64"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "phase",
+                "requestDigest"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CLIENT_ACCESS_GRANTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CLIENT_ACCESS_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "ClientGrant"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "executorOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "clientOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "clientCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "accessVersion": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "executorOrganizationId",
+                    "clientOrganizationId",
+                    "clientCounterpartyId",
+                    "accessVersion"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "clientOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "clientCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "phase",
+                "requestDigest"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CLIENT_ACCESS_REVOKED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CLIENT_ACCESS_LIFECYCLE"
+                },
+                "objectType": {
+                  "const": "ClientGrant"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "executorOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "clientOrganizationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "clientCounterpartyId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "accessVersion": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "executorOrganizationId",
+                    "clientOrganizationId",
+                    "clientCounterpartyId",
+                    "accessVersion"
+                  ],
+                  "anyOf": [
+                    {
+                      "properties": {
+                        "clientOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "clientCounterpartyId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "phase",
+                "requestDigest"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "PERMIT_MANUAL_RECONCILIATION"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "PERMIT_RECONCILIATION"
+                },
+                "objectType": {
+                  "const": "OperationPermit"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "protectedOperationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "callerServiceId": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "basisKind": {
+                      "type": "string",
+                      "enum": [
+                        "CLIENT_GRANT",
+                        "PARTICIPATION"
+                      ]
+                    },
+                    "basisId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "basisGeneration": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "resourceScope": {
+                      "type": "string",
+                      "minLength": 1,
+                      "pattern": "\\S"
+                    },
+                    "evidenceId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "CONFIRMED_COMPLETED",
+                        "CONFIRMED_CANCELLED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "protectedOperationId",
+                    "callerServiceId",
+                    "basisKind",
+                    "basisId",
+                    "basisGeneration",
+                    "resourceScope",
+                    "evidenceId",
+                    "outcome"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_CREATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_UPDATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_SIGNED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_COMPLETED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_CANCELLED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_TERMINATED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_DOCUMENT_LINKED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "CONTRACT_DOCUMENT_UNLINKED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "Contract"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "DOCUMENT_REGISTERED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "DocumentCard"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "EXTERNAL_LEGAL_NUMBER_REGISTERED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_CREATE_UPDATE"
+                },
+                "objectType": {
+                  "const": "ExternalLegalNumber"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "APPROVAL_STARTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_APPROVAL"
+                },
+                "objectType": {
+                  "const": "ProcessInstance"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "APPROVAL_FINAL_RESULT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_APPROVAL"
+                },
+                "objectType": {
+                  "const": "ProcessInstance"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "contractId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "approvalRevision": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "APPROVED",
+                        "REFUSED"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "contractId",
+                    "approvalRevision",
+                    "outcome"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "APPROVAL_DECISION_RECORDED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "CONTRACT_APPROVAL"
+                },
+                "objectType": {
+                  "const": "ProcessStep"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {},
+                  "required": []
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "NOTIFICATION_INITIAL_FAILURE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "NOTIFICATION_DELIVERY"
+                },
+                "objectType": {
+                  "const": "Notification"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "attemptId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "attemptNumber": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "recipientOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "recipientUserId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "IN_PROGRESS",
+                        "TEMPORARY_FAILURE",
+                        "DELIVERED",
+                        "ACCESS_CLOSED"
+                      ]
+                    },
+                    "errorCode": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "attemptId",
+                    "attemptNumber",
+                    "recipientOrganizationId",
+                    "recipientUserId",
+                    "outcome",
+                    "errorCode"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "NOTIFICATION_RETRY_STARTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "NOTIFICATION_DELIVERY"
+                },
+                "objectType": {
+                  "const": "Notification"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "attemptId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "attemptNumber": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "recipientOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "recipientUserId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "IN_PROGRESS",
+                        "TEMPORARY_FAILURE",
+                        "DELIVERED",
+                        "ACCESS_CLOSED"
+                      ]
+                    },
+                    "errorCode": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "attemptId",
+                    "attemptNumber",
+                    "recipientOrganizationId",
+                    "recipientUserId",
+                    "outcome",
+                    "errorCode"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "NOTIFICATION_RETRY_RESULT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "NOTIFICATION_DELIVERY"
+                },
+                "objectType": {
+                  "const": "Notification"
+                },
+                "details": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "attemptId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "attemptNumber": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "recipientOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "recipientUserId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "IN_PROGRESS",
+                        "TEMPORARY_FAILURE",
+                        "DELIVERED",
+                        "ACCESS_CLOSED"
+                      ]
+                    },
+                    "errorCode": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "minLength": 1,
+                          "pattern": "\\S"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "attemptId",
+                    "attemptNumber",
+                    "recipientOrganizationId",
+                    "recipientUserId",
+                    "outcome",
+                    "errorCode"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "INVITATION_ACCEPTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "details": {
+                  "properties": {
+                    "acceptanceSequence": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "NOTIFICATION_INITIAL_FAILURE"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "details": {
+                  "properties": {
+                    "attemptNumber": {
+                      "const": 1
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "TEMPORARY_FAILURE",
+                        "ACCESS_CLOSED"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "NOTIFICATION_RETRY_STARTED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "details": {
+                  "properties": {
+                    "attemptNumber": {
+                      "type": "integer",
+                      "minimum": 2
+                    },
+                    "outcome": {
+                      "const": "IN_PROGRESS"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "actionCode": {
+                  "const": "NOTIFICATION_RETRY_RESULT"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "details": {
+                  "properties": {
+                    "attemptNumber": {
+                      "type": "integer",
+                      "minimum": 2
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "enum": [
+                        "DELIVERED",
+                        "TEMPORARY_FAILURE",
+                        "ACCESS_CLOSED"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "BadRequest",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Unauthorized",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Forbidden",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "NotFound",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Conflict",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Unavailable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    }
+  }
+}

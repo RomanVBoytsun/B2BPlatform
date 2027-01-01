@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/tenant-created-v1.schema.json",
+  "title": "tenant.created.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "const": "tenant.created.v1"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "producerService": {
+          "const": "tenant-lifecycle-service"
+        },
+        "aggregateType": {
+          "const": "Tenant"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tenantId",
+            "organizationId",
+            "tenantState"
+          ],
+          "properties": {
+            "tenantId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "organizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "tenantState": {
+              "const": "CREATING"
+            }
+          }
+        }
+      },
+      "required": [
+        "organizationId"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

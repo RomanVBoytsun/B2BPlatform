@@ -1,0 +1,791 @@
+openapi: "3.1.0"
+info:
+  title: "B2BPlatform Participation & Accession Service API"
+  version: "1.0.0"
+  description: "Согласованный контракт API Participation & Accession Service, этап 0."
+jsonSchemaDialect: "https://json-schema.org/draft/2020-12/schema"
+security: [{"bearerAuth":[]}]
+paths:
+  /api/v1/accession-agreements:
+    get:
+      operationId: listAccessionAgreements
+      summary: "Получить реестр договоров присоединения Владельца"
+      description: "Только уполномоченный сотрудник Владельца с accession.manage. Сервер определяет ownerOrganizationId; список включает разрешённые договоры с локальным joiningCounterpartyId и без joiningOrganizationId. Опциональный agreementId только сужает выборку. Сортировка agreementId ASC. Для каждого договора возвращаются подтверждённое участие при наличии и последняя операция каждого типа (ACTIVATE и TERMINATE) из существующего журнала длительных операций, в том числе PENDING. Не изменяет состояние и не повторяет команду. При неизвестной проверке 503."
+      x-required-permissions: ["accession.manage"]
+      tags: ["Accession"]
+      parameters: [{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"},{"name":"agreementId","in":"query","required":false,"schema":{"type":"string","format":"uuid"}}]
+      responses:
+        "200":
+          description: "Полная разрешённая коллекция"
+          content:
+            "application/json":
+              schema: {"type":"object","additionalProperties":false,"required":["items","total"],"properties":{"items":{"type":"array","items":{"$ref":"#/components/schemas/AccessionAgreementListItem"}},"total":{"type":"integer","minimum":0}}}
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+    post:
+      operationId: registerAccessionAgreement
+      parameters: [{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+      summary: "Зарегистрировать договор присоединения"
+      description: "Действие уполномоченного сотрудника Владельца с accession.manage. ownerOrganizationId определяется сервером из платформенного контура и не передаётся клиентом. Договор присоединения не является хозяйственным договором организации перевозок. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. Присоединяемая сторона задаётся joiningCounterpartyId владельца. Глобальный ID не обязателен."
+      x-required-permissions: ["accession.manage"]
+      tags: ["Accession"]
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/AccessionAgreementCreate"
+      responses:
+        "201":
+          description: "Договор присоединения зарегистрирован"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/AccessionAgreement"
+          headers:
+            ETag:
+              schema:
+                type: "string"
+                pattern: "^\"[1-9][0-9]*\"$"
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+  /api/v1/accession-agreements/{agreementId}:
+    patch:
+      operationId: updateAccessionAgreement
+      summary: "Указать или исправить внутренний номер и юридическую дату до подписания"
+      description: "Только уполномоченный сотрудник Владельца платформы из проверенного Actor Context с accession.internal_number.update может изменить internalNumber и conclusionDate до signedAt. ownerOrganizationId берётся из серверного контекста. Номер может отсутствовать до подписания. После signedAt изменение запрещено."
+      x-required-permissions: ["accession.internal_number.update"]
+      parameters: [{"$ref":"#/components/parameters/AgreementId"},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/IfMatch"},{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/AccessionAgreementUpdate"
+      responses:
+        "200":
+          description: "Договор обновлён"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/AccessionAgreement"
+          headers:
+            ETag:
+              schema:
+                type: "string"
+                pattern: "^\"[1-9][0-9]*\"$"
+              description: "Версия договора в кавычках."
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+    parameters: [{"$ref":"#/components/parameters/AgreementId"}]
+    get:
+      operationId: getAccessionAgreement
+      summary: "Получить карточку договора присоединения"
+      description: "Актуальная авторизация и scope при каждом чтении; недоступный объект не раскрывается. Внешние номера только текущей стороны, локальный ID контрагента только владельцу."
+      tags: ["Accession"]
+      responses:
+        "200":
+          description: "Карточка договора присоединения"
+          content:
+            "application/json":
+              schema:
+                allOf: [{"$ref":"#/components/schemas/AccessionAgreement"},{"required":["externalLegalNumbers"]}]
+          headers:
+            ETag:
+              schema:
+                type: "string"
+                pattern: "^\"[1-9][0-9]*\"$"
+              description: "Версия договора в кавычках."
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+      parameters: [{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+  /api/v1/accession-agreements/{agreementId}/mark-signed:
+    post:
+      operationId: markAccessionAgreementSigned
+      summary: "Зафиксировать факт подписания договора присоединения"
+      description: "Только доверенный пользователь платформенного control plane с accession.mark_signed может зафиксировать факт внешнего подписания. Договор остаётся в состоянии REGISTERED; SIGNED не является состоянием AccessionAgreement. Требуются актуальный If-Match/version, непустой internalNumber и фактическая conclusionDate, заранее внесённая уполномоченным сотрудником Владельца. conclusionDate — календарная юридическая дата; signedAt — отдельное системное UTC-время фиксации факта внешнего подписания, не юридическая дата и не реальное время подписания сторонами. Операция атомарно фиксирует signedAt и Outbox. Ручная регистрация способа/доказательств подписи и подписанные файлы не входят в прототип (ADR-106/147). После фиксации обе даты и номер неизменяемы. Подписание не активирует Participation."
+      x-required-permissions: ["accession.mark_signed"]
+      parameters: [{"$ref":"#/components/parameters/AgreementId"},{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/IfMatch"},{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+      responses:
+        "200":
+          description: "Подписание зафиксировано"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/AccessionAgreement"
+          headers:
+            ETag:
+              schema:
+                type: "string"
+                pattern: "^\"[1-9][0-9]*\"$"
+              description: "Версия договора в кавычках."
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+  /internal/api/v1/accession-agreements/{agreementId}/registration-reference:
+    get:
+      operationId: getAccessionRegistrationReference
+      summary: "Подтвердить договор присоединения для регистрации внешнего номера"
+      description: "Закрытый вызов Document Registry для проверки договорного объекта при регистрации и чтении внешнего юридического номера. Допустимы состояния REGISTERED и TERMINATED, но только при signedAt != null и заполненной неизменяемой conclusionDate. REGISTERED без signedAt и TERMINATED без signedAt возвращают 409. TERMINATED доступен только как исторический объект: вызов не меняет договор, Participation или Tenant и не реактивирует участие. Только serviceAuth; Actor Context, полномочия, сторону и scope проверяет получатель по API-012. Межорганизационный доступ дополнительно требует действующий ClientGrant и Operation Permit по ADR-131. customerRegistrationKey — неизменяемый снимок ключа; глобальный ID проверяется по текущей связи конкретной карточки, при отсутствии подтверждённой связи null. Область уникальности — Владелец договора."
+      security: [{"serviceAuth":[]}]
+      parameters: [{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"},{"$ref":"#/components/parameters/AgreementId"},{"name":"X-Actor-Id","in":"header","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"X-Organization-Id","in":"header","required":true,"schema":{"type":"string","format":"uuid"}},{"$ref":"#/components/parameters/XActorAccessToken"}]
+      responses:
+        "200":
+          description: "Подтверждённый договор присоединения"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required: ["agreementId","registeredObjectType","ownerOrganizationId","joiningCounterpartyId","joiningOrganizationId","conclusionDate","customerRegistrationKey"]
+                properties:
+                  agreementId:
+                    type: "string"
+                    format: "uuid"
+                  registeredObjectType:
+                    type: "string"
+                    const: "ACCESSION_AGREEMENT"
+                  ownerOrganizationId:
+                    type: "string"
+                    format: "uuid"
+                  customerRegistrationKey:
+                    type: "string"
+                    minLength: 1
+                  joiningCounterpartyId:
+                    type: "string"
+                    format: "uuid"
+                  joiningOrganizationId:
+                    type: ["string","null"]
+                    format: "uuid"
+                  conclusionDate:
+                    type: "string"
+                    format: "date"
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+      x-allowed-calling-services: ["Document Registry"]
+  /api/v1/accession-agreements/{agreementId}/activate-participation:
+    parameters: [{"$ref":"#/components/parameters/AgreementId"}]
+    post:
+      operationId: activateParticipation
+      parameters: [{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+      summary: "Активировать участие организации"
+      description: "Создаёт/активирует отдельный период участия только при REGISTERED, signedAt != null, непустом internalNumber, conclusionDate != null, наступившей effectiveDate в бизнес-часовой зоне платформы, отсутствии прекращения, подтверждённой глобальной идентичности и связи контрагента, TenantReady и полномочии Владельца. До ACK Independent Audit период остаётся PENDING; после ACK условия повторно проверяются, активация сериализуется с прекращением. Отсутствие договорного условия даёт 409; ошибка проверки закрывает доступ. Не создаёт и не изменяет тенант самостоятельно. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. 202 после устойчивого принятия до завершения, включая ожидание авторитетного открытия допуска. После ACK и подготовки целевого типа фиксируется предметный ACTIVE; допуск открывается последним с проверкой поколения и всех оснований. 200 только после подтверждения открытия допуска и при CLIENT → USER подтверждения фиксации действующего типа. Повтор с исходным ключом возвращает актуальный статус, поздний ACK не открывает прекращённый период."
+      tags: ["Participation"]
+      responses:
+        "200":
+          description: "Активация полностью завершена; авторитетный допуск открыт и при переходе CLIENT → USER подтверждена фиксация действующего типа."
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/Participation"
+        "202":
+          description: "Устойчиво принято, завершение ещё ожидается."
+          content:
+            "application/json":
+              schema:
+                allOf: [{"$ref":"#/components/schemas/AccessionOperationStatus"},{"properties":{"status":{"const":"PENDING"}}}]
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+  /api/v1/accession-agreements/{agreementId}/terminate:
+    parameters: [{"$ref":"#/components/parameters/AgreementId"}]
+    post:
+      operationId: terminateAccessionAgreement
+      parameters: [{"$ref":"#/components/parameters/IdempotencyKey"},{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+      summary: "Прекратить договор присоединения и связанный период участия"
+      description: "Только уполномоченный сотрудник Владельца с accession.manage. Прекращение ACTIVE немедленно закрывает функции Пользователя и новые операции по исходящим ClientGrant через Access Management; асинхронное событие не является единственным барьером доступа. Ранее разрешённые операции безопасно завершаются. Окончательный результат требует завершения отзывов и ACK по ADR-131/132. Прекращение PENDING исключает позднюю активацию и не отзывает доступы другого действующего периода. Полученные клиентские доступы сохраняются. Tenant Lifecycle самостоятельно оценивает оставшиеся основания тенанта. Повтор команды обрабатывается по Idempotency-Key согласно 06.07. Только действующее подписанное основание. 202 после устойчивого принятия; неизвестный исход ограничения не открывает новый допуск. 200 после подтверждения ограничения, предметного прекращения, завершения исходящих отзывов и ранее разрешённых операций, переоценки тенанта и обязательного ACK."
+      x-required-permissions: ["accession.manage"]
+      tags: ["Accession"]
+      responses:
+        "200":
+          description: "Прекращение полностью завершено после обязательных подтверждений"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/AccessionAgreement"
+          headers:
+            ETag:
+              schema:
+                type: "string"
+                pattern: "^\"[1-9][0-9]*\"$"
+              description: "Версия договора в кавычках."
+        "202":
+          description: "Устойчиво принято, обязательные действия ещё не завершены."
+          content:
+            "application/json":
+              schema:
+                allOf: [{"$ref":"#/components/schemas/AccessionOperationStatus"},{"properties":{"status":{"const":"PENDING"}}}]
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+  /api/v1/organizations/{organizationId}/participation:
+    get:
+      operationId: getOrganizationParticipation
+      summary: "Получить состояние участия организации"
+      description: "Только разрешённая область текущего пользователя; исторический период не предоставляет доступ. Повторная проверка прав при каждом чтении. Полная разрешённая коллекция, сортировка createdAt DESC, participationId DESC; без пагинации."
+      tags: ["Participation"]
+      parameters: [{"name":"organizationId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"$ref":"#/components/parameters/XRequestId"},{"$ref":"#/components/parameters/XCorrelationId"},{"$ref":"#/components/parameters/XCausationId"}]
+      responses:
+        "200":
+          description: "Текущий и исторические периоды участия"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ParticipationHistory"
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+  /internal/api/v1/accession-agreements/{agreementId}/validate-registration-basis:
+    post:
+      operationId: validateAccessionRegistrationBasis
+      summary: "Проверить основание регистрации глобальной идентичности"
+      description: "Только Organization Service с проверенным service identity и контекстом инициатора. Проверить конкретный договор: REGISTERED, signedAt и номер и conclusionDate заполнены, effectiveDate наступила в бизнес-часовой зоне, отсутствие прекращения, точное совпадение владельца, локальной карточки и нормализованного регистрационного ключа (внешние пробелы удалены), subjectType и countryCode по подтверждённой карточке. Глобальный ID не требуется. Не меняет данные. Недоступность проверки не считается подтверждением."
+      parameters: [{"name":"agreementId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"X-Request-Id","in":"header","required":true,"schema":{"type":"string","minLength":1}},{"name":"X-Correlation-Id","in":"header","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"X-Actor-Id","in":"header","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"X-Organization-Id","in":"header","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"X-Causation-Id","in":"header","required":false,"schema":{"type":"string","format":"uuid"}},{"$ref":"#/components/parameters/XActorAccessToken"}]
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              type: "object"
+              additionalProperties: false
+              required: ["subjectType","countryCode","registrationKey","sourceOwnerOrganizationId","sourceCounterpartyId"]
+              properties:
+                subjectType:
+                  type: "string"
+                  enum: ["LEGAL_ENTITY","SOLE_PROPRIETOR"]
+                countryCode:
+                  type: "string"
+                  const: "RU"
+                registrationKey:
+                  type: "string"
+                  minLength: 1
+                  maxLength: 20
+                sourceOwnerOrganizationId:
+                  type: "string"
+                  format: "uuid"
+                sourceCounterpartyId:
+                  type: "string"
+                  format: "uuid"
+      responses:
+        "200":
+          description: "Авторитетный результат проверки"
+          content:
+            "application/json":
+              schema:
+                type: "object"
+                additionalProperties: false
+                required: ["basisConfirmed"]
+                properties:
+                  basisConfirmed:
+                    type: "boolean"
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "500":
+          "$ref": "#/components/responses/InternalServerError"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+      security: [{"serviceAuth":[]}]
+      x-allowed-calling-services: ["Organization"]
+  /internal/api/v1/protected-operation-outcomes/{operationId}/query:
+    post:
+      operationId: getParticipationProtectedOperationOutcome
+      summary: "Защищённая сверка результата операции владельцем по исходному permit"
+      description: "Только Access Management. Проверить точный сохранённый контекст, отсутствие дальнейшего эффекта/передачи и актуальность восстановления. Отсутствие записи, время ожидания или неизвестность не доказывают отмену."
+      security: [{"serviceAuth":[]}]
+      parameters: [{"name":"operationId","in":"path","required":true,"schema":{"type":"string","format":"uuid"}},{"name":"X-Request-Id","in":"header","required":true,"schema":{"type":"string"}},{"name":"X-Correlation-Id","in":"header","required":true,"schema":{"type":"string"}},{"name":"X-Causation-Id","in":"header","required":false,"schema":{"type":"string"}}]
+      requestBody:
+        required: true
+        content:
+          "application/json":
+            schema:
+              "$ref": "#/components/schemas/ProtectedOperationOutcomeQuery"
+      responses:
+        "200":
+          description: "Подтверждённый исход или UNKNOWN"
+          content:
+            "application/json":
+              schema:
+                "$ref": "#/components/schemas/ProtectedOperationOutcome"
+        "400":
+          "$ref": "#/components/responses/BadRequest"
+        "401":
+          "$ref": "#/components/responses/Unauthorized"
+        "403":
+          "$ref": "#/components/responses/Forbidden"
+        "404":
+          "$ref": "#/components/responses/NotFound"
+        "409":
+          "$ref": "#/components/responses/Conflict"
+        "503":
+          "$ref": "#/components/responses/Unavailable"
+      x-allowed-calling-services: ["Access Management"]
+components:
+  securitySchemes:
+    bearerAuth:
+      type: "http"
+      scheme: "bearer"
+      bearerFormat: "JWT"
+    serviceAuth:
+      type: "oauth2"
+      flows:
+        clientCredentials:
+          tokenUrl: "/realms/b2b/protocol/openid-connect/token"
+          scopes: {}
+  parameters:
+    XActorAccessToken: {"name":"X-Actor-Access-Token","in":"header","required":false,"description":"Только при новом защищённом пользовательском допуске в сервисной ветке: исходный пользовательский access token для авторитетной проверки конкретной сессии через Keycloak introspection и привязки к User/Account/scope. Условно обязателен в этом режиме. Не является сервисным bearer. Не передавать при фоновом продолжении ранее принятой операции, техническом вызове или пользовательском bearerAuth; не хранить, не логировать, не переносить в события.","schema":{"type":"string","minLength":1}}
+    XRequestId:
+      name: "X-Request-Id"
+      in: "header"
+      required: true
+      description: "Идентификатор внутреннего HTTP-запроса по ADR-133."
+      schema:
+        type: "string"
+        minLength: 1
+    XCorrelationId:
+      name: "X-Correlation-Id"
+      in: "header"
+      required: true
+      description: "Сквозной идентификатор цепочки запросов по ADR-133."
+      schema:
+        type: "string"
+        format: "uuid"
+    XCausationId:
+      name: "X-Causation-Id"
+      in: "header"
+      required: false
+      description: "Указывается при наличии причинной команды или события."
+      schema:
+        type: "string"
+        format: "uuid"
+    XActorId:
+      name: "X-Actor-Id"
+      in: "header"
+      required: false
+      description: "Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий."
+      schema:
+        type: "string"
+        format: "uuid"
+    XActorOrganizationId:
+      name: "X-Organization-Id"
+      in: "header"
+      required: false
+      description: "Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе пользователя; проверяется получателем."
+      schema:
+        type: "string"
+        format: "uuid"
+    AgreementId:
+      name: "agreementId"
+      in: "path"
+      required: true
+      schema:
+        type: "string"
+        format: "uuid"
+    IdempotencyKey:
+      name: "Idempotency-Key"
+      in: "header"
+      required: true
+      schema:
+        type: "string"
+        minLength: 1
+    IfMatch:
+      name: "If-Match"
+      in: "header"
+      required: true
+      schema:
+        type: "string"
+        pattern: "^\"[1-9][0-9]*\"$"
+      description: "Точная версия договора в кавычках; без wildcard и weak ETag."
+  schemas:
+    AccessionAgreementCreate:
+      type: "object"
+      additionalProperties: false
+      required: ["joiningCounterpartyId","effectiveDate"]
+      properties:
+        joiningCounterpartyId:
+          type: "string"
+          format: "uuid"
+        effectiveDate:
+          type: "string"
+          format: "date"
+        conclusionDate:
+          type: ["string","null"]
+          format: "date"
+          description: "Фактическая юридическая дата заключения; обязательна до фиксации signedAt."
+        internalNumber:
+          type: ["string","null"]
+          minLength: 1
+          pattern: ".*\\S.*"
+          description: "Необязателен до подписания; изменяется только Владельцем платформы."
+    AccessionAgreementUpdate:
+      type: "object"
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        internalNumber:
+          type: ["string","null"]
+          minLength: 1
+          pattern: ".*\\S.*"
+          description: "Только владелец; допускается до подписания"
+        conclusionDate:
+          type: ["string","null"]
+          format: "date"
+          description: "Фактическая юридическая дата; только Владелец до фиксации signedAt"
+    AccessionAgreement:
+      type: "object"
+      additionalProperties: false
+      required: ["agreementId","ownerOrganizationId","joiningOrganizationId","effectiveDate","state","version","internalNumber","conclusionDate","terminationDate","signedAt"]
+      properties:
+        agreementId:
+          type: "string"
+          format: "uuid"
+          readOnly: true
+        ownerOrganizationId:
+          type: "string"
+          format: "uuid"
+          readOnly: true
+        joiningCounterpartyId:
+          type: "string"
+          format: "uuid"
+          readOnly: true
+          description: "Только в контуре владельца"
+        joiningOrganizationId:
+          type: ["string","null"]
+          format: "uuid"
+          readOnly: true
+          description: "Снимок глобального ID при регистрации, не подтверждение актуальной связи."
+        effectiveDate:
+          type: "string"
+          format: "date"
+        conclusionDate:
+          type: ["string","null"]
+          format: "date"
+          description: "Фактическая юридическая дата договора; отдельна от signedAt"
+        terminationDate:
+          type: ["string","null"]
+          format: "date"
+        internalNumber:
+          type: ["string","null"]
+          minLength: 1
+          pattern: ".*\\S.*"
+          description: "Может отсутствовать до подписания; после signedAt обязателен и неизменяем"
+        signedAt:
+          type: ["string","null"]
+          format: "date-time"
+          readOnly: true
+        externalLegalNumbers:
+          type: "array"
+          readOnly: true
+          description: "Только записи текущей стороны при чтении; пустой массив при отсутствии разрешённых записей. Не локальные данные. При недоступности обязательной проверки 503."
+          items:
+            type: "object"
+            additionalProperties: false
+            required: ["registeringOrganizationId","documentType","externalNumber","source","externalNumberDate","conclusionDate"]
+            properties:
+              registeringOrganizationId:
+                type: "string"
+                format: "uuid"
+              documentType:
+                type: "string"
+              externalNumber:
+                type: "string"
+              source:
+                type: "string"
+              externalNumberDate:
+                type: "string"
+                format: "date"
+              conclusionDate:
+                type: "string"
+                format: "date"
+        state: { type: string, enum: [REGISTERED, TERMINATED] }
+        version:
+          type: "integer"
+          minimum: 1
+          readOnly: true
+          maximum: 2147483647
+    Participation:
+      type: "object"
+      additionalProperties: false
+      required: ["organizationId","accessionAgreementId","participationId","state","effectiveFrom","effectiveTo","tenantId","activatedAt","terminatedAt"]
+      properties:
+        organizationId:
+          type: "string"
+          format: "uuid"
+        accessionAgreementId:
+          type: "string"
+          format: "uuid"
+        participationId:
+          type: "string"
+          format: "uuid"
+        state:
+          type: "string"
+          enum: ["PENDING","ACTIVE","TERMINATED"]
+        effectiveFrom:
+          type: ["string","null"]
+          format: "date"
+          description: "Календарная дата предметной активации после ACK в бизнес-часовой зоне; null до активации или при прекращении до неё. Авторитетный допуск подтверждается отдельно."
+        effectiveTo:
+          type: ["string","null"]
+          format: "date"
+        tenantId:
+          type: ["string","null"]
+          format: "uuid"
+          readOnly: true
+        activatedAt:
+          type: ["string","null"]
+          format: "date-time"
+        terminatedAt:
+          type: ["string","null"]
+          format: "date-time"
+      allOf: [{"if":{"properties":{"state":{"const":"PENDING"}}},"then":{"properties":{"effectiveFrom":{"type":"null"},"activatedAt":{"type":"null"},"effectiveTo":{"type":"null"},"terminatedAt":{"type":"null"}}}},{"if":{"properties":{"state":{"const":"ACTIVE"}}},"then":{"properties":{"effectiveFrom":{"type":"string"},"activatedAt":{"type":"string"},"effectiveTo":{"type":"null"},"terminatedAt":{"type":"null"}}}},{"if":{"properties":{"state":{"const":"TERMINATED"}}},"then":{"properties":{"effectiveTo":{"type":"string"},"terminatedAt":{"type":"string"}},"allOf":[{"if":{"properties":{"activatedAt":{"type":"null"}}},"then":{"properties":{"effectiveFrom":{"type":"null"}}},"else":{"properties":{"effectiveFrom":{"type":"string"}}}}]}}]
+    ParticipationHistory:
+      type: "object"
+      additionalProperties: false
+      required: ["organizationId","periods"]
+      properties:
+        organizationId:
+          type: "string"
+          format: "uuid"
+        periods:
+          type: "array"
+          items:
+            "$ref": "#/components/schemas/Participation"
+    ApiError:
+      type: "object"
+      additionalProperties: false
+      required: ["code","message","correlationId"]
+      properties:
+        code:
+          type: "string"
+        message:
+          type: "string"
+        correlationId:
+          type: "string"
+          format: "uuid"
+        operation:
+          "$ref": "#/components/schemas/AccessionOperationStatus"
+    AccessionAgreementListItem:
+      type: "object"
+      additionalProperties: false
+      required: ["agreement","participation","operations"]
+      properties:
+        agreement:
+          "$ref": "#/components/schemas/AccessionAgreement"
+        participation:
+          oneOf: [{"$ref":"#/components/schemas/Participation"},{"type":"null"}]
+        operations:
+          type: "array"
+          maxItems: 2
+          items:
+            "$ref": "#/components/schemas/AccessionOperationStatus"
+    AccessionOperationStatus:
+      type: "object"
+      additionalProperties: false
+      required: ["operationRef","agreementId","participationId","operationType","status"]
+      properties:
+        operationRef:
+          type: "string"
+          format: "uuid"
+        agreementId:
+          type: "string"
+          format: "uuid"
+        participationId:
+          type: ["string","null"]
+          format: "uuid"
+        operationType:
+          enum: ["ACTIVATE","TERMINATE"]
+        status:
+          enum: ["PENDING","COMPLETED","CANCELLED","REJECTED"]
+    ProtectedOperationOutcomeQuery:
+      type: "object"
+      additionalProperties: false
+      required: ["grantId","accessVersion","callerServiceId","resourceScope","recoveryGeneration"]
+      properties:
+        grantId:
+          type: "string"
+          format: "uuid"
+        accessVersion:
+          type: "integer"
+          minimum: 1
+          format: "int64"
+        callerServiceId:
+          type: "string"
+          minLength: 1
+        resourceScope:
+          type: "string"
+          minLength: 1
+        recoveryGeneration:
+          type: "integer"
+          minimum: 1
+          format: "int64"
+    ProtectedOperationOutcome:
+      type: "object"
+      additionalProperties: false
+      required: ["operationId","grantId","accessVersion","callerServiceId","resourceScope","recoveryGeneration","outcome","evidenceId"]
+      properties:
+        operationId:
+          type: "string"
+          format: "uuid"
+        grantId:
+          type: "string"
+          format: "uuid"
+        accessVersion:
+          type: "integer"
+          minimum: 1
+          format: "int64"
+        callerServiceId:
+          type: "string"
+          minLength: 1
+        resourceScope:
+          type: "string"
+          minLength: 1
+        recoveryGeneration:
+          type: "integer"
+          minimum: 1
+          format: "int64"
+        outcome:
+          type: "string"
+          enum: ["CONFIRMED_COMPLETED","CONFIRMED_CANCELLED","UNKNOWN"]
+        evidenceId:
+          type: ["string","null"]
+      allOf: [{"if":{"properties":{"outcome":{"enum":["CONFIRMED_COMPLETED","CONFIRMED_CANCELLED"]}}},"then":{"properties":{"evidenceId":{"type":"string","minLength":1}}}}]
+  responses:
+    BadRequest:
+      description: "Ошибка валидации"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"
+    Unauthorized:
+      description: "Не аутентифицирован"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"
+    Forbidden:
+      description: "Недостаточно полномочий"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"
+    NotFound:
+      description: "Объект отсутствует или недоступен"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"
+    Conflict:
+      description: "Конфликт состояния или конкурентного изменения"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"
+    Unavailable:
+      description: "Обязательная зависимость недоступна"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"
+    InternalServerError:
+      description: "Необработанная внутренняя ошибка без внутренних деталей"
+      content:
+        "application/json":
+          schema:
+            "$ref": "#/components/schemas/ApiError"

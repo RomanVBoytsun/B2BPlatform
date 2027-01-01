@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Z02 bootstrap final audit payload — proposal",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "targetOrganizationId",
+    "reservationId",
+    "outcome"
+  ],
+  "properties": {
+    "targetOrganizationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "reservationId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "outcome": {
+      "enum": [
+        "COMMITTED",
+        "CANCELLED_NO_EFFECT",
+        "REJECTED_NO_EFFECT"
+      ]
+    },
+    "preparationEventId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "roleAssignmentId": {
+      "type": "string",
+      "format": "uuid"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "COMMITTED"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "preparationEventId",
+          "roleAssignmentId"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "roleAssignmentId"
+          ]
+        }
+      }
+    }
+  ]
+}

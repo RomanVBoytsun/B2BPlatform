@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-labelledby="title desc">
+<title id="title">Принципиальная компоновка интерфейса Пользователя</title><desc id="desc">Верхняя панель с логотипом, персональными элементами и организацией П1, горизонтальное меню и рабочая область с реестром.</desc>
+<rect width="960" height="480" rx="16" fill="#f1f5f9"/>
+<g font-family="Arial, sans-serif" fill="#1e293b"><rect x="18" y="18" width="924" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+<text x="38" y="47" font-size="20" font-weight="700">B2B-платформа</text><text x="38" y="73" font-size="14" fill="#475569">Текущая организация: П1 · Пользователь</text>
+<text x="922" y="46" text-anchor="end" font-size="15" fill="#334155">Поиск · Чаты · Уведомления · Профиль</text>
+<line x1="18" y1="86" x2="942" y2="86" stroke="#e2e8f0"/>
+<g font-size="15" font-weight="600"><text x="38" y="112">Деловые отношения</text><text x="245" y="112">Договорная работа</text><text x="453" y="112">Коммуникации</text><text x="622" y="112">Система</text></g>
+<text x="38" y="159" font-size="14" fill="#64748b">Рабочая область</text><text x="38" y="190" font-size="24" font-weight="600">Наименование текущего раздела</text>
+<rect x="38" y="210" width="696" height="39" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="54" y="235" font-size="15" fill="#64748b">Поиск</text>
+<rect x="748" y="210" width="174" height="39" rx="6" fill="#fff" stroke="#cbd5e1"/><text x="835" y="235" text-anchor="middle" font-size="15">Фильтры</text>
+<rect x="38" y="264" width="884" height="190" rx="8" fill="#fff" stroke="#cbd5e1"/><text x="54" y="290" font-size="15" fill="#475569">Реестр, карточка или пользовательская форма</text>
+<rect x="54" y="318" width="288" height="9" rx="4.5" fill="#e2e8f0"/><rect x="748" y="318" width="154" height="9" rx="4.5" fill="#e2e8f0"/><rect x="54" y="350" width="288" height="9" rx="4.5" fill="#e2e8f0"/><rect x="748" y="350" width="154" height="9" rx="4.5" fill="#e2e8f0"/><rect x="54" y="382" width="288" height="9" rx="4.5" fill="#e2e8f0"/><rect x="748" y="382" width="154" height="9" rx="4.5" fill="#e2e8f0"/><rect x="54" y="414" width="288" height="9" rx="4.5" fill="#e2e8f0"/><rect x="748" y="414" width="154" height="9" rx="4.5" fill="#e2e8f0"/></g></svg>

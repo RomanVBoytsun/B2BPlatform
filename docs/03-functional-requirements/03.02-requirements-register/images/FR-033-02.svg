@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="550pt" height="288pt"
+ viewBox="0.00 0.00 550.00 288.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 270)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-270 532,-270 532,18 -18,18"/>
+<text text-anchor="middle" x="257" y="-233.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;033 — Пример изменения источника реквизитов</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M352.5,-224C352.5,-224 154.5,-224 154.5,-224 148.5,-224 142.5,-218 142.5,-212 142.5,-212 142.5,-184 142.5,-184 142.5,-178 148.5,-172 154.5,-172 154.5,-172 352.5,-172 352.5,-172 358.5,-172 364.5,-178 364.5,-184 364.5,-184 364.5,-212 364.5,-212 364.5,-218 358.5,-224 352.5,-224"/>
+<text text-anchor="middle" x="253.5" y="-207.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">До сопоставления: локальные</text>
+<text text-anchor="middle" x="253.5" y="-195.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">юридические и регистрационные</text>
+<text text-anchor="middle" x="253.5" y="-183.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сведения К1</text>
+</g>
+<!-- B -->
+<g id="node2" class="node">
+<title>B</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M355.5,-132C355.5,-132 151.5,-132 151.5,-132 145.5,-132 139.5,-126 139.5,-120 139.5,-120 139.5,-104 139.5,-104 139.5,-98 145.5,-92 151.5,-92 151.5,-92 355.5,-92 355.5,-92 361.5,-92 367.5,-98 367.5,-104 367.5,-104 367.5,-120 367.5,-120 367.5,-126 361.5,-132 355.5,-132"/>
+<text text-anchor="middle" x="253.5" y="-115.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Подтверждена связь с глобальной</text>
+<text text-anchor="middle" x="253.5" y="-103.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">записью</text>
+</g>
+<!-- A&#45;&gt;B -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;B</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M253.5,-171.8C253.5,-161.53 253.5,-149.66 253.5,-139.29"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="256.02,-139.24 253.5,-132.04 250.98,-139.24 256.02,-139.24"/>
+</g>
+<!-- C -->
+<g id="node3" class="node">
+<title>C</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M229,-52C229,-52 14,-52 14,-52 8,-52 2,-46 2,-40 2,-40 2,-12 2,-12 2,-6 8,0 14,0 14,0 229,0 229,0 235,0 241,-6 241,-12 241,-12 241,-40 241,-40 241,-46 235,-52 229,-52"/>
+<text text-anchor="middle" x="121.5" y="-35.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">После: подтверждённые реквизиты</text>
+<text text-anchor="middle" x="121.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">читаются из глобального источника</text>
+<text text-anchor="middle" x="121.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">без редактируемой копии</text>
+</g>
+<!-- B&#45;&gt;C -->
+<g id="edge2" class="edge">
+<title>B&#45;&gt;C</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M223.55,-91.94C206.87,-81.33 185.77,-67.9 167.09,-56.01"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="168.28,-53.78 160.85,-52.04 165.57,-58.03 168.28,-53.78"/>
+</g>
+<!-- D -->
+<g id="node4" class="node">
+<title>D</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M500,-52C500,-52 273,-52 273,-52 267,-52 261,-46 261,-40 261,-40 261,-12 261,-12 261,-6 267,0 273,0 273,0 500,0 500,0 506,0 512,-6 512,-12 512,-12 512,-40 512,-40 512,-46 506,-52 500,-52"/>
+<text text-anchor="middle" x="386.5" y="-35.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Локальные контакты, ответственный,</text>
+<text text-anchor="middle" x="386.5" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">комментарии и хозяйственные</text>
+<text text-anchor="middle" x="386.5" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">сведения остаются у Исполнителя</text>
+</g>
+<!-- B&#45;&gt;D -->
+<g id="edge3" class="edge">
+<title>B&#45;&gt;D</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M283.68,-91.94C300.48,-81.33 321.74,-67.9 340.57,-56.01"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="342.11,-58.02 346.85,-52.04 339.42,-53.76 342.11,-58.02"/>
+</g>
+</g>
+</svg>

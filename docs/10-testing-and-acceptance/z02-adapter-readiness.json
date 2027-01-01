@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "adapters": {
+    "tenant_lifecycle": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    },
+    "access_management": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    },
+    "independent_audit": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    },
+    "event_transport": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    },
+    "authoritative_db": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    },
+    "durable_barrier": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    },
+    "isolated_fixture": {
+      "build_ref": null,
+      "binding_ref": null,
+      "verification_ref": null
+    }
+  }
+}

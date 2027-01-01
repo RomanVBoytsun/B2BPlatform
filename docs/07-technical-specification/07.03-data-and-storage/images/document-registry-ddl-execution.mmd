@@ -1,0 +1,38 @@
+---
+config:
+  flowchart:
+    nodeSpacing: 28
+    rankSpacing: 30
+    curve: linear
+---
+flowchart TD
+    A["Запуск psql на изолированной БД"]
+    B["Общая инфраструктура v1.0.4"]
+    C{"Инфраструктура применена?"}
+    D["Предметный DDL Document Registry"]
+    E{"DDL применён?"}
+    F["ON_ERROR_STOP: остановка при ошибке"]
+    G["Без общей транзакции уже зафиксированные изменения могут сохраниться"]
+    H["Проверка не пройдена: сверить состояние и повторить на чистой БД"]
+    I["Проверить полный состав объектов и ограничения"]
+    J["Результат проверочного сценария, не штатная миграция"]
+    A --> B
+    B --> C
+    C -->|Да| D
+    C -->|Нет| F
+    D --> E
+    E -->|Да| I
+    E -->|Нет| F
+    F --> G
+    G --> H
+    I --> J
+    classDef normal fill:#eaf2f8,stroke:#427296,color:#172b3a;
+    classDef decision fill:#f6f3e6,stroke:#a7802c,color:#372d18;
+    classDef error fill:#fdebec,stroke:#a83e46,color:#5d2026;
+    classDef warning fill:#fff3d6,stroke:#b77f22,color:#573b13;
+    classDef success fill:#e8f5ea,stroke:#458254,color:#1e4729;
+    class A,B,D,I normal;
+    class C,E decision;
+    class F,H error;
+    class G warning;
+    class J success;

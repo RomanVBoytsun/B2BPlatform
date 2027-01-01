@@ -1,0 +1,29 @@
+---
+config:
+  themeCSS: 'text[fill="#444444"] { paint-order: stroke; stroke: white; stroke-width: 4px; stroke-linejoin: round; }'
+  c4:
+    c4ShapeInRow: 3
+    c4BoundaryInRow: 1
+---
+C4Context
+    title B2B-платформа — контекст системы (Этап 0)
+
+    Person(ownerUser, "Представитель — Владелец", "Действует от имени организации-Владельца.")
+    Person(userUser, "Представитель — Пользователь", "Действует от имени организации-Пользователя.")
+    Person(clientUser, "Представитель — Клиент", "Действует от имени организации-Клиента.")
+
+    System(b2b, "B2B-платформа", "B2B-платформа для взаимодействия организаций. Хозяйственные договоры заключаются вне B2B-платформы; внешнее подписание и ЭДО не входят в этап 0.")
+
+    System_Ext(keycloak, "Keycloak", "Внешняя по отношению к B2B-платформе система аутентификации (Identity Provider).")
+
+    Rel(ownerUser, b2b, "Использует")
+    Rel(userUser, b2b, "Использует")
+    Rel(clientUser, b2b, "Использует")
+    Rel(b2b, keycloak, "OIDC-аутентификация и проверка результата")
+
+    UpdateLayoutConfig(3, 1)
+    UpdateRelStyle(ownerUser, b2b, $offsetX="-30", $offsetY="-34")
+    UpdateRelStyle(userUser, b2b, $offsetX="15", $offsetY="-10")
+    UpdateRelStyle(clientUser, b2b, $offsetX="-30", $offsetY="-15")
+    UpdateRelStyle(b2b, keycloak, $offsetX="-10", $offsetY="42")
+    UpdateElementStyle(keycloak, $bgColor="#e2e8f0", $fontColor="#172033", $borderColor="#64748b")

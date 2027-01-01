@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="614pt" height="504pt"
+ viewBox="0.00 0.00 614.00 504.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 486)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-486 596,-486 596,18 -18,18"/>
+<text text-anchor="middle" x="289" y="-449.6" font-family="DejaVu Sans" font-size="18.00">FR&#45;039 — Функциональная схема</text>
+<!-- A -->
+<g id="node1" class="node">
+<title>A</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M243.5,-440C243.5,-440 46.5,-440 46.5,-440 40.5,-440 34.5,-434 34.5,-428 34.5,-428 34.5,-412 34.5,-412 34.5,-406 40.5,-400 46.5,-400 46.5,-400 243.5,-400 243.5,-400 249.5,-400 255.5,-406 255.5,-412 255.5,-412 255.5,-428 255.5,-428 255.5,-434 249.5,-440 243.5,-440"/>
+<text text-anchor="middle" x="145" y="-423.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Открытие процесса из контекста</text>
+<text text-anchor="middle" x="145" y="-411.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">договора</text>
+</g>
+<!-- Q -->
+<g id="node2" class="node">
+<title>Q</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="145,-359 0,-319 145,-279 290,-319 145,-359"/>
+<text text-anchor="middle" x="145" y="-322.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Экземпляр доступен</text>
+<text text-anchor="middle" x="145" y="-310.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">пользователю?</text>
+</g>
+<!-- A&#45;&gt;Q -->
+<g id="edge1" class="edge">
+<title>A&#45;&gt;Q</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M145,-399.91C145,-390.33 145,-378.26 145,-366.42"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="147.52,-366.31 145,-359.11 142.48,-366.31 147.52,-366.31"/>
+</g>
+<!-- X -->
+<g id="node3" class="node">
+<title>X</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M187,-226C187,-226 59,-226 59,-226 53,-226 47,-220 47,-214 47,-214 47,-202 47,-202 47,-196 53,-190 59,-190 59,-190 187,-190 187,-190 193,-190 199,-196 199,-202 199,-202 199,-214 199,-214 199,-220 193,-226 187,-226"/>
+<text text-anchor="middle" x="123" y="-205.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Просмотр недоступен</text>
+</g>
+<!-- Q&#45;&gt;X -->
+<g id="edge2" class="edge">
+<title>Q&#45;&gt;X</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M137.49,-280.79C134.34,-265.18 130.76,-247.46 127.95,-233.53"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="130.37,-232.78 126.47,-226.22 125.43,-233.77 130.37,-232.78"/>
+<text text-anchor="middle" x="143" y="-251" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- S -->
+<g id="node4" class="node">
+<title>S</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M456.5,-228C456.5,-228 231.5,-228 231.5,-228 225.5,-228 219.5,-222 219.5,-216 219.5,-216 219.5,-200 219.5,-200 219.5,-194 225.5,-188 231.5,-188 231.5,-188 456.5,-188 456.5,-188 462.5,-188 468.5,-194 468.5,-200 468.5,-200 468.5,-216 468.5,-216 468.5,-222 462.5,-228 456.5,-228"/>
+<text text-anchor="middle" x="344" y="-211.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Актуальные состояние, текущий этап</text>
+<text text-anchor="middle" x="344" y="-199.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">и время запуска</text>
+</g>
+<!-- Q&#45;&gt;S -->
+<g id="edge3" class="edge">
+<title>Q&#45;&gt;S</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M192.41,-292.03C225.9,-273.69 270.35,-249.34 302.44,-231.76"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="303.99,-233.79 309.1,-228.12 301.57,-229.37 303.99,-233.79"/>
+<text text-anchor="middle" x="276" y="-251" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+<!-- T -->
+<g id="node5" class="node">
+<title>T</title>
+<polygon fill="#fff1cb" stroke="#997128" stroke-width="1.2" points="344,-147 207,-119 344,-91 481,-119 344,-147"/>
+<text text-anchor="middle" x="344" y="-116.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Процесс завершён?</text>
+</g>
+<!-- S&#45;&gt;T -->
+<g id="edge4" class="edge">
+<title>S&#45;&gt;T</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M344,-187.69C344,-177.92 344,-165.76 344,-154.45"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="346.52,-154.37 344,-147.17 341.48,-154.37 346.52,-154.37"/>
+</g>
+<!-- N -->
+<g id="node6" class="node">
+<title>N</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M318,-38C318,-38 132,-38 132,-38 126,-38 120,-32 120,-26 120,-26 120,-14 120,-14 120,-8 126,-2 132,-2 132,-2 318,-2 318,-2 324,-2 330,-8 330,-14 330,-14 330,-26 330,-26 330,-32 324,-38 318,-38"/>
+<text text-anchor="middle" x="225" y="-17.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Время завершения отсутствует</text>
+</g>
+<!-- T&#45;&gt;N -->
+<g id="edge5" class="edge">
+<title>T&#45;&gt;N</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M317.29,-96.23C297.71,-80.27 271.23,-58.69 251.66,-42.73"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="253.25,-40.78 246.08,-38.18 250.07,-44.68 253.25,-40.78"/>
+<text text-anchor="middle" x="295" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Нет</text>
+</g>
+<!-- F -->
+<g id="node7" class="node">
+<title>F</title>
+<path fill="#eaf2fa" stroke="#52749a" stroke-width="1.2" d="M566,-40C566,-40 362,-40 362,-40 356,-40 350,-34 350,-28 350,-28 350,-12 350,-12 350,-6 356,0 362,0 362,0 566,0 566,0 572,0 578,-6 578,-12 578,-12 578,-28 578,-28 578,-34 572,-40 566,-40"/>
+<text text-anchor="middle" x="464" y="-23.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">Отображается фактическое время</text>
+<text text-anchor="middle" x="464" y="-11.2" font-family="DejaVu Sans" font-size="11.00" fill="#18344d">завершения</text>
+</g>
+<!-- T&#45;&gt;F -->
+<g id="edge6" class="edge">
+<title>T&#45;&gt;F</title>
+<path fill="none" stroke="#59718b" stroke-width="1.2" d="M370.93,-96.23C389.84,-80.94 415.13,-60.5 434.57,-44.79"/>
+<polygon fill="#59718b" stroke="#59718b" stroke-width="1.2" points="436.39,-46.56 440.4,-40.07 433.22,-42.64 436.39,-46.56"/>
+<text text-anchor="middle" x="422" y="-63" font-family="DejaVu Sans" font-size="10.00" fill="#2f4d68">Да</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/accession-agreement-signed-v1.schema.json",
+  "title": "AccessionAgreementSigned v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [
+        "organizationId"
+      ],
+      "properties": {
+        "eventType": {
+          "const": "accession.agreement-signed.v1"
+        },
+        "producerService": {
+          "const": "participation-accession-service"
+        },
+        "aggregateType": {
+          "const": "AccessionAgreement"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "agreementId",
+            "ownerOrganizationId",
+            "internalNumber",
+            "signedAt"
+          ],
+          "properties": {
+            "agreementId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "internalNumber": {
+              "type": "string",
+              "minLength": 1
+            },
+            "signedAt": {
+              "type": "string",
+              "format": "date-time",
+              "description": "Системное UTC-время фиксации факта внешнего подписания в платформе; не юридическая дата заключения и не фактическое время подписания сторонами."
+            }
+          }
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

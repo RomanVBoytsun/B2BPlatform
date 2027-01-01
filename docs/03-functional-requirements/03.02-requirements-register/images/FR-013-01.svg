@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="270" viewBox="0 0 620 270">
+<title>FR-013 — Функциональная схема</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#59718b"/></marker></defs>
+<rect width="620" height="270" fill="white"/>
+<g font-family="DejaVu Sans, sans-serif" fill="#18344d" text-anchor="middle"><text x="310" y="26" font-size="18">FR-013 — Функциональная схема</text>
+<g fill="#eaf2fa" stroke="#52749a" stroke-width="1.2"><rect x="165" y="48" width="290" height="40" rx="8"/><rect x="25" y="129" width="172" height="42" rx="8"/><rect x="224" y="129" width="172" height="42" rx="8"/><rect x="422" y="129" width="172" height="42" rx="8"/><rect x="124" y="216" width="372" height="40" rx="8"/></g>
+<g fill="none" stroke="#59718b" stroke-width="1.5" marker-end="url(#arrow)"><path d="M270 88 L111 129"/><path d="M310 88 L310 129"/><path d="M350 88 L508 129"/><path d="M111 171 L270 216"/><path d="M310 171 L310 216"/><path d="M508 171 L350 216"/></g>
+<g font-size="13"><text x="310" y="73">Предопределённый каталог ролей</text><text x="111" y="155">Администратор</text><text x="310" y="155">Руководитель</text><text x="508" y="155">Сотрудник</text><text x="310" y="241">Состав разрешений выбранной роли</text></g></g></svg>

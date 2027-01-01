@@ -1,0 +1,268 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/notification-created-v1.schema.json",
+  "title": "NotificationCreated v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "required": [],
+      "properties": {
+        "eventType": {
+          "const": "notification.created.v1"
+        },
+        "producerService": {
+          "const": "communication-service"
+        },
+        "aggregateType": {
+          "const": "Notification"
+        },
+        "causationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "organizationId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "tenantId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "notificationId",
+            "recipientUserId",
+            "category",
+            "sourceReference",
+            "importance",
+            "occurredAt",
+            "ownerOrganizationId",
+            "recipientOrganizationId",
+            "sourceServiceId",
+            "subjectChangeId",
+            "sourceEventId",
+            "basisReference",
+            "membershipId",
+            "relevance"
+          ],
+          "properties": {
+            "notificationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "W190",
+                "W191",
+                "W192",
+                "W193",
+                "W194",
+                "W195",
+                "W196",
+                "W197"
+              ]
+            },
+            "sourceReference": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^(USER|ACCOUNT|ROLE_ASSIGNMENT|CLIENT_GRANT|CONTRACT|ACCESSION_AGREEMENT|TENANT|CHAT):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            "importance": {
+              "type": "string"
+            },
+            "occurredAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "sourceServiceId": {
+              "type": "string",
+              "minLength": 1
+            },
+            "subjectChangeId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "sourceEventId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "basisReference": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "grantId",
+                    "accessVersion",
+                    "executorOrganizationId",
+                    "clientOrganizationId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "CLIENT_GRANT"
+                    },
+                    "grantId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "accessVersion": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "executorOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "clientOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "participationId",
+                    "participationGeneration",
+                    "ownerOrganizationId",
+                    "joiningOrganizationId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "PARTICIPATION"
+                    },
+                    "participationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "participationGeneration": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "ownerOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "joiningOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              ]
+            },
+            "membershipId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "relevance": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "category": {
+                    "const": "W196"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "membershipId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sourceServiceId": {
+                    "const": "communication-service"
+                  },
+                  "sourceReference": {
+                    "type": "string",
+                    "pattern": "^CHAT:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "membershipId": {
+                    "type": "null"
+                  }
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "category": {
+                    "const": "W197"
+                  }
+                },
+                "required": [
+                  "category"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "sourceReference": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "schemaVersion": {
+          "const": 1
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/notification-delivered-v1.schema.json",
+  "title": "notification.delivered.v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "const": "notification.delivered.v1"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "producerService": {
+          "const": "communication-service"
+        },
+        "aggregateType": {
+          "const": "Notification"
+        },
+        "organizationId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "notificationId",
+            "ownerOrganizationId",
+            "recipientOrganizationId",
+            "recipientUserId",
+            "deliveredAt"
+          ],
+          "properties": {
+            "notificationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "recipientUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "deliveredAt": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        }
+      },
+      "required": [
+        "organizationId"
+      ]
+    }
+  ],
+  "unevaluatedProperties": false
+}

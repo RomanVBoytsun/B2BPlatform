@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="590" viewBox="0 0 720 590">
+  <rect width="720" height="590" fill="#ffffff"/>
+  <text x="360" y="32" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#18344d">FR-027 — Жизненный цикл клиентского доступа</text>
+  <rect x="210" y="55" width="300" height="54" rx="9" fill="#eaf2fa" stroke="#52749a" stroke-width="2"/>
+  <text x="360" y="87" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" fill="#18344d">ACTIVE — доступ действует</text>
+  <path d="M360 109 V145" stroke="#59718b" stroke-width="2" fill="none"/>
+  <path d="M354 137 L360 145 L366 137" stroke="#59718b" stroke-width="2" fill="none"/>
+  <rect x="210" y="145" width="300" height="62" rx="9" fill="#fff4df" stroke="#bd8734" stroke-width="2"/>
+  <text x="360" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#7a531b">REVOKING</text>
+  <text x="360" y="190" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7a531b">Новые операции запрещены сразу</text>
+  <path d="M360 207 V243" stroke="#59718b" stroke-width="2" fill="none"/>
+  <path d="M354 235 L360 243 L366 235" stroke="#59718b" stroke-width="2" fill="none"/>
+  <rect x="210" y="243" width="300" height="62" rx="9" fill="#fff4df" stroke="#bd8734" stroke-width="2"/>
+  <text x="360" y="268" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#7a531b">Завершение допущенных операций</text>
+  <text x="360" y="288" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#7a531b">Новые операции не допускаются</text>
+  <path d="M360 305 V341" stroke="#59718b" stroke-width="2" fill="none"/>
+  <path d="M354 333 L360 341 L366 333" stroke="#59718b" stroke-width="2" fill="none"/>
+  <rect x="210" y="341" width="300" height="62" rx="9" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="360" y="366" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#334155">Подтверждение аудита</text>
+  <text x="360" y="386" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">Повторная доставка идемпотентна</text>
+  <path d="M360 403 V439" stroke="#59718b" stroke-width="2" fill="none"/>
+  <path d="M354 431 L360 439 L366 431" stroke="#59718b" stroke-width="2" fill="none"/>
+  <rect x="210" y="439" width="300" height="54" rx="9" fill="#e8f3ea" stroke="#5d8b66" stroke-width="2"/>
+  <text x="360" y="471" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#245b31">REVOKED — история пары закрыта</text>
+  <path d="M360 493 V529" stroke="#59718b" stroke-width="2" fill="none"/>
+  <path d="M354 521 L360 529 L366 521" stroke="#59718b" stroke-width="2" fill="none"/>
+  <rect x="210" y="529" width="300" height="48" rx="9" fill="#eaf2fa" stroke="#52749a" stroke-width="2"/>
+  <text x="360" y="549" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#18344d">Новая выдача = новый период доступа</text>
+  <text x="360" y="565" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" fill="#18344d">Старый период остаётся REVOKED</text>
+  <rect x="18" y="250" width="165" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="100" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">Независимые связи</text>
+  <text x="100" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">других Исполнителей</text>
+  <text x="100" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">не затрагиваются</text>
+  <rect x="537" y="250" width="165" height="80" rx="8" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="619" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">Данные и факты</text>
+  <text x="619" y="296" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">аудита сохраняются</text>
+  <text x="619" y="314" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#334155">у владельца</text>
+</svg>

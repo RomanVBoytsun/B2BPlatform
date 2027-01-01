@@ -1,0 +1,1727 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "B2BPlatform Workflow & Approval Service API",
+    "version": "1.0.0-draft",
+    "description": "Контракт фиксированного маршрута CONTRACT_PARTY_APPROVAL_V1: параллельное согласование назначенными сотрудниками стороны, затем последовательное утверждение одним назначенным сотрудником; два независимых маршрута Заказчика и Исполнителя."
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/internal/api/v1/approval-processes": {
+      "post": {
+        "operationId": "startApprovalProcess",
+        "summary": "Запустить фиксированный процесс по договору",
+        "description": "Вызывается Contract Service. Экземпляр привязан к approvalRevision, а не к версии записи договора; повтор запуска той же ревизии не создаёт второй экземпляр. Только NEW; Workflow выбирает опубликованное неизменяемое определение CONTRACT_PARTY_APPROVAL_V1 v1 и сохраняет его версию в экземпляре. Стороны, инициатор, владелец и launchOperationId сверяются непосредственно с getContractApprovalContext; Idempotency-Key равен launchOperationId. До подтверждения ON_APPROVAL, processId и ревизии новые действия запрещены. Точный повтор возвращает текущее состояние существующего экземпляра, включая терминальное. Tombstone отмены запрещает поздний запуск. Пользовательский конструктор отсутствует. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope.",
+        "security": [
+          {
+            "serviceBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorIdRequired"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationIdRequired"
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "contractId",
+                  "approvalRevision",
+                  "customerOrganizationId",
+                  "executorOrganizationId"
+                ],
+                "properties": {
+                  "contractId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "approvalRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "customerOrganizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "executorOrganizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Процесс принят или существующее состояние возвращено; без повторного эффекта",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessAccepted"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Contract"
+        ]
+      }
+    },
+    "/api/v1/approval-processes/{processId}": {
+      "parameters": [
+        {
+          "name": "processId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getApprovalProcess",
+        "summary": "Получить доступное состояние процесса",
+        "description": "Актуальная проверка членства, contract.read, полномочий, owner scope при каждом чтении. Доступ проверяется до маршрутизации. Внутренние участники и решения другой стороны не раскрываются. При применимости ADR-131 требуется собственный permit до завершения передачи ответа.",
+        "responses": {
+          "200": {
+            "description": "Состояние процесса без раскрытия внутренних шагов другой стороны",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/approval-processes/{processId}/my-route": {
+      "parameters": [
+        {
+          "name": "processId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getMyApprovalRoute",
+        "summary": "Получить маршрут только собственной стороны",
+        "description": "Сторона определяется сервером из проверенного контекста и contract.read. Повторная авторизация обязательна, включая сохранённые ссылки. При применимости ADR-131 требуется собственный permit. Ответ отражает только собственную сторону. canConfigureParticipants=true только для Администратора/Руководителя с approval.route.configure_participants и действующим основанием, подтверждённым PENDING маршрутом, текущим ON_APPROVAL, точным processId/approvalRevision и без CANCEL_PENDING; allowedDecisionTypes рассчитываются по тем же текущим проверкам для назначенного участника с approval.step.decide и ACTIVE шагом. Для закрытого/исторического цикла или недопустимого состояния — false/[]; неизвестность обязательной проверки — 503. Возвращать минимальное имя при назначении, собственные решения из журнала, comment только автору или уполномоченному Администратору/Руководителю своей стороны с approval.route.configure_participants и contract.read. Без чужих назначений, контактов и кадровых полей; неразрешённые поля отсутствуют.",
+        "responses": {
+          "200": {
+            "description": "Маршрут текущей стороны",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "routeId",
+                    "state",
+                    "steps",
+                    "canConfigureParticipants"
+                  ],
+                  "properties": {
+                    "routeId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "PENDING",
+                        "ACTIVE",
+                        "COMPLETED",
+                        "REJECTED",
+                        "CANCELLED"
+                      ]
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ApprovalStep"
+                      }
+                    },
+                    "canConfigureParticipants": {
+                      "type": "boolean",
+                      "description": "Авторитетная доступность настройки текущего собственного маршрута; сервер повторно проверяет при команде."
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/approval-processes/{processId}/my-route/participants": {
+      "parameters": [
+        {
+          "name": "processId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "put": {
+        "operationId": "configureApprovalRouteParticipants",
+        "summary": "Настроить участников собственного маршрута",
+        "description": "Доступно Администратору или Руководителю собственной стороны с approval.route.configure_participants только до активации маршрута и после прямого подтверждения ON_APPROVAL, processId и ревизии у Contract; CANCEL_PENDING запрещает новый допуск. reviewerUserIds содержит одного или нескольких конкретных сотрудников; approverUserId — одного конкретного сотрудника для последовательного финального шага. Workflow проверяет принадлежность и действующий Employment каждого пользователя через Workforce. Роль без конкретного userId не является назначением. Проверяются актуальное системное членство и полномочия; конкурентные настройки сериализуются с активацией маршрута. Настроенный маршрут может исполняться до настройки второй стороны. Перед созданием шагов получить от Workforce подтвержденное минимальное имя каждого точного собственного User в режиме validateUserAffiliation includeDisplayName=true; не использовать клиентские имена. При неизвестности не активировать маршрут. Сохранить displayName с assignedUserId в той же транзакции, что назначения и активация; имя неизменяемо после активации.",
+        "x-required-permissions": [
+          "approval.route.configure_participants"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "reviewerUserIds",
+                  "approverUserId"
+                ],
+                "properties": {
+                  "reviewerUserIds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  },
+                  "approverUserId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Участники собственного маршрута назначены; параллельные шаги согласования активированы",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalRouteConfigured"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/approval-steps/{stepId}/decisions": {
+      "parameters": [
+        {
+          "name": "stepId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "submitApprovalDecision",
+        "summary": "Принять решение по активному назначенному шагу",
+        "description": "Требуется approval.step.decide, актуальное членство, действующий Employment и назначение текущего пользователя, активный шаг и актуальная approvalRevision. PARTY_REVIEW допускает CONFIRM или REJECT, PARTY_APPROVAL допускает APPROVE или REJECT. Contract непосредственно подтверждает ON_APPROVAL, processId, актуальную ревизию и отсутствие CANCEL_PENDING. Решения и закрытие сериализуются по строке process_instance; повтор того же ключа и тела возвращает исходный результат после проверки доступа. Отказ немедленно закрывает незавершённые шаги обоих маршрутов. Локальное решение не означает окончательного результата договора: итог передаётся Contract только после обязательного Audit ACK по ADR-132. При применимости ADR-131 требуется собственный permit.",
+        "x-required-permissions": [
+          "approval.step.decide"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "decisionType"
+                ],
+                "properties": {
+                  "decisionType": {
+                    "type": "string",
+                    "enum": [
+                      "APPROVE",
+                      "CONFIRM",
+                      "REJECT"
+                    ]
+                  },
+                  "comment": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Локальное решение зафиксировано; окончательный итог договора не подтверждается этим ответом",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApprovalDecision"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/internal/api/v1/approval-processes/cancellations/{operationId}": {
+      "put": {
+        "operationId": "cancelApprovalProcess",
+        "summary": "Устойчиво закрыть цикл либо исключить поздний запуск",
+        "description": "Только Contract Service. Проверить напрямую getContractApprovalContext, соответствие CANCEL_PENDING, operationId, owner, contractId и approvalRevision; при точном повторе вернуть сохранённое подтверждение. Закрыть незавершённые шаги и маршруты, не переписывать решения; при отсутствии экземпляра сохранить tombstone. 200 только после commit. Неизвестность 503.",
+        "security": [
+          {
+            "serviceBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "contractId",
+                  "ownerOrganizationId",
+                  "approvalRevision"
+                ],
+                "properties": {
+                  "contractId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "ownerOrganizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "approvalRevision": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Подтверждено устойчивое закрытие точной ревизии",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "operationId",
+                    "contractId",
+                    "approvalRevision",
+                    "ownerOrganizationId",
+                    "processId",
+                    "closedAt"
+                  ],
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "contractId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "approvalRevision": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "ownerOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "processId": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "format": "uuid"
+                    },
+                    "closedAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Contract"
+        ]
+      }
+    },
+    "/internal/api/v1/approval-tasks": {
+      "get": {
+        "operationId": "listAssignedApprovalTasks",
+        "summary": "Полная разрешённая выборка активированных назначений в точной области владельца",
+        "description": "Только Workspace. Пользовательский режим с обоими Actor headers и актуальными workspace.read, scope, назначением и собственным permit Workflow при применимости. Техническая сверка только по подтверждённому service scope, organizationId и assignedUserId вместе, без выдачи пользовательского результата; режимы не смешиваются. Никогда не возвращать неактивированные шаги. Недоступность авторитета 503.",
+        "security": [
+          {
+            "serviceBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "ownerOrganizationId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organizationId",
+            "in": "query",
+            "required": false,
+            "description": "Только техническая сверка с проверенным сервисным scope; не доверять клиенту.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "assignedUserId",
+            "in": "query",
+            "required": false,
+            "description": "Только техническая сверка; exact scope подтверждается источником.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "X-Actor-Id",
+            "in": "header",
+            "required": false,
+            "description": "Обязателен вместе с X-Organization-Id в пользовательской операции.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": false,
+            "description": "Обязателен вместе с X-Actor-Id в пользовательской операции.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Полная коллекция подтверждённых назначений",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/AssignedApprovalTask"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Workspace"
+        ]
+      }
+    },
+    "/internal/api/v1/approval-tasks/{taskId}": {
+      "get": {
+        "operationId": "getAssignedApprovalTask",
+        "summary": "Проверить конкретное назначение по устойчивому идентификатору",
+        "description": "Только Workspace. Та же проверка и режимы как listAssignedApprovalTasks; taskId равен taskReferenceId, определять точный owner до маршрутизации. Не раскрывать чужие назначения.",
+        "security": [
+          {
+            "serviceBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ownerOrganizationId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "organizationId",
+            "in": "query",
+            "required": false,
+            "description": "Только техническая сверка с проверенным сервисным scope; не доверять клиенту.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "assignedUserId",
+            "in": "query",
+            "required": false,
+            "description": "Только техническая сверка; exact scope подтверждается источником.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "X-Actor-Id",
+            "in": "header",
+            "required": false,
+            "description": "Обязателен вместе с X-Organization-Id в пользовательской операции.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": false,
+            "description": "Обязателен вместе с X-Actor-Id в пользовательской операции.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Авторитетное назначение и версия шага",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssignedApprovalTask"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalServerError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Workspace"
+        ]
+      }
+    },
+    "/internal/api/v1/protected-operation-outcomes/{operationId}/query": {
+      "post": {
+        "operationId": "getWorkflowProtectedOperationOutcome",
+        "summary": "Только Access Management",
+        "description": "Только Access Management. Сверить точный operationId, grantId, accessVersion, callerServiceId, resourceScope, recoveryGeneration. UNKNOWN при отсутствии доказательства; 409 конфликт контекста; восстановленный результат проверяется по актуальному authority.",
+        "security": [
+          {
+            "serviceBearer": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Access Management"
+        ],
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Causation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Устойчивый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProtectedOperationOutcome"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Безопасный отказ / ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "message",
+                    "correlationId"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Безопасный отказ / ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "message",
+                    "correlationId"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Безопасный отказ / ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "message",
+                    "correlationId"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Безопасный отказ / ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "message",
+                    "correlationId"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Безопасный отказ / ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "message",
+                    "correlationId"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Безопасный отказ / ошибка",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "code",
+                    "message",
+                    "correlationId"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "message": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "correlationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProtectedOperationOutcomeQuery"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "serviceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "parameters": {
+      "XRequestId": {
+        "name": "X-Request-Id",
+        "in": "header",
+        "required": true,
+        "description": "Идентификатор внутреннего HTTP-запроса по ADR-133.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XCorrelationId": {
+        "name": "X-Correlation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Сквозной идентификатор цепочки запросов по ADR-133.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XCausationId": {
+        "name": "X-Causation-Id",
+        "in": "header",
+        "required": false,
+        "description": "Указывается при наличии причинной команды или события.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XActorIdRequired": {
+        "name": "X-Actor-Id",
+        "in": "header",
+        "required": true,
+        "description": "Проверенный внутренний User ID для вызова по инициативе пользователя.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "XActorOrganizationIdRequired": {
+        "name": "X-Organization-Id",
+        "in": "header",
+        "required": true,
+        "description": "Проверенный организационный scope для вызова по инициативе пользователя.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XActorAccessToken": {
+        "name": "X-Actor-Access-Token",
+        "in": "header",
+        "required": false,
+        "description": "Только при новом защищённом пользовательском допуске в сервисной ветке: исходный пользовательский access token для авторитетной проверки конкретной сессии через Keycloak introspection и привязки к User/Account/scope. Условно обязателен в этом режиме. Не является сервисным bearer. Не передавать при фоновом продолжении ранее принятой операции, техническом вызове или пользовательском bearerAuth; не хранить, не логировать, не переносить в события.",
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "schemas": {
+      "AssignedApprovalTask": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "taskReferenceId",
+          "sourceStepId",
+          "processInstanceId",
+          "contractId",
+          "ownerOrganizationId",
+          "organizationId",
+          "assignedUserId",
+          "approvalRevision",
+          "sourceVersion",
+          "stepCode",
+          "stepState",
+          "assignedRoleCode"
+        ],
+        "properties": {
+          "taskReferenceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sourceStepId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "processInstanceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "ownerOrganizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assignedUserId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "approvalRevision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sourceVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "stepCode": {
+            "type": "string",
+            "enum": [
+              "PARTY_REVIEW",
+              "PARTY_APPROVAL"
+            ]
+          },
+          "stepState": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "CONFIRMED",
+              "APPROVED",
+              "REJECTED",
+              "CANCELLED"
+            ]
+          },
+          "assignedRoleCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ProcessAccepted": {
+        "type": "object",
+        "required": [
+          "processId",
+          "state",
+          "approvalRevision"
+        ],
+        "properties": {
+          "processId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "approvalRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "STARTED",
+              "RUNNING",
+              "COMPLETED",
+              "REJECTED",
+              "CANCELLED"
+            ]
+          }
+        }
+      },
+      "ProcessSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "processId",
+          "state",
+          "contractId",
+          "approvalRevision",
+          "startedAt",
+          "completedAt",
+          "ownRouteState",
+          "ownCurrentStage",
+          "resultDeliveryState"
+        ],
+        "properties": {
+          "processId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "approvalRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "STARTED",
+              "RUNNING",
+              "COMPLETED",
+              "REJECTED",
+              "CANCELLED"
+            ]
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "ownRouteState": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "COMPLETED",
+              "REJECTED",
+              "CANCELLED",
+              null
+            ]
+          },
+          "ownCurrentStage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "PARTY_REVIEW",
+              "PARTY_APPROVAL",
+              null
+            ]
+          },
+          "resultDeliveryState": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "AWAITING_AUDIT",
+              "AWAITING_CONTRACT",
+              "APPLIED",
+              "NOT_APPLIED"
+            ]
+          }
+        }
+      },
+      "ApprovalRouteConfigured": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "routeId",
+          "state",
+          "reviewStepCount",
+          "approverAssigned"
+        ],
+        "properties": {
+          "routeId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "const": "ACTIVE"
+          },
+          "reviewStepCount": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "approverAssigned": {
+            "type": "boolean",
+            "const": true
+          }
+        }
+      },
+      "ApprovalStep": {
+        "type": "object",
+        "required": [
+          "stepId",
+          "stepCode",
+          "state",
+          "sequence",
+          "assignedToCurrentUser",
+          "allowedDecisionTypes",
+          "openedAt",
+          "closedAt"
+        ],
+        "properties": {
+          "stepId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "stepCode": {
+            "type": "string",
+            "enum": [
+              "PARTY_REVIEW",
+              "PARTY_APPROVAL"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "ACTIVE",
+              "CONFIRMED",
+              "APPROVED",
+              "REJECTED",
+              "CANCELLED"
+            ]
+          },
+          "sequence": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "parallelGroup": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "openedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "closedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "assignedToCurrentUser": {
+            "type": "boolean"
+          },
+          "allowedDecisionTypes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "CONFIRM",
+                "APPROVE",
+                "REJECT"
+              ]
+            },
+            "description": "Только текущие разрешённые решения с подтверждённым допуском, назначением и состоянием Contract/Workflow. Иначе []; обязательная неизвестность 503."
+          },
+          "assignedUserId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true,
+            "description": "Конкретный участник разрешённого собственного маршрута; при отсутствии права поле не выдаётся."
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "readOnly": true,
+            "description": "Имя, подтверждённое Workforce и сохранённое при назначении, не текущий кадровый статус."
+          },
+          "decision": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "readOnly": true,
+            "required": [
+              "decisionType",
+              "decidedAt"
+            ],
+            "properties": {
+              "decisionType": {
+                "type": "string",
+                "enum": [
+                  "CONFIRM",
+                  "APPROVE",
+                  "REJECT"
+                ]
+              },
+              "decidedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "comment": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Только автору или уполномоченному Администратору/Руководителю своей стороны; при отсутствии права ключ отсутствует."
+              }
+            },
+            "description": "Сохранённое решение собственного шага; null при подтверждённом отсутствии решения, поле опускается при отсутствии права. Не раскрывать чужую сторону."
+          }
+        },
+        "additionalProperties": false
+      },
+      "ApprovalDecision": {
+        "type": "object",
+        "required": [
+          "decisionId",
+          "stepId",
+          "decisionType",
+          "decidedAt",
+          "approvalRevision"
+        ],
+        "properties": {
+          "decisionId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "stepId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "approvalRevision": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true
+          },
+          "decisionType": {
+            "type": "string",
+            "enum": [
+              "APPROVE",
+              "CONFIRM",
+              "REJECT"
+            ]
+          },
+          "comment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "decidedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "correlationId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "VALIDATION_ERROR",
+              "AUTHENTICATION_REQUIRED",
+              "PERMISSION_DENIED",
+              "RESOURCE_NOT_FOUND",
+              "INVALID_STATE",
+              "IDEMPOTENCY_KEY_REUSED",
+              "APPROVAL_REVISION_CONFLICT",
+              "APPROVAL_CANCELLATION_PENDING",
+              "INTERNAL_ERROR",
+              "DEPENDENCY_UNAVAILABLE"
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "ProtectedOperationOutcomeQuery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grantId",
+          "accessVersion",
+          "callerServiceId",
+          "resourceScope",
+          "recoveryGeneration"
+        ],
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accessVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "callerServiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resourceScope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      },
+      "ProtectedOperationOutcome": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "grantId",
+          "accessVersion",
+          "callerServiceId",
+          "resourceScope",
+          "recoveryGeneration",
+          "outcome",
+          "evidenceId"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accessVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "callerServiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resourceScope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED_COMPLETED",
+              "CONFIRMED_CANCELLED",
+              "UNKNOWN"
+            ]
+          },
+          "evidenceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Ошибка валидации",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Не аутентифицирован",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Недостаточно полномочий",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Объект отсутствует или недоступен",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Конфликт состояния или повтор решения",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Обязательная зависимость недоступна; операция не считается успешно завершённой.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "InternalServerError": {
+        "description": "Внутренняя ошибка без раскрытия деталей",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    }
+  }
+}

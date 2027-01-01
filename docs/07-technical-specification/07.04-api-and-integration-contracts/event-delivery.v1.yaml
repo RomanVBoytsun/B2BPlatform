@@ -1,0 +1,469 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "B2BPlatform Internal Event Delivery Adapter",
+    "version": "1.0.0",
+    "description": "Единый транспортный шаблон на закрытом endpoint каждого получателя; не публичная предметная команда, не брокер. Audit использует отдельный acceptAuditEvent."
+  },
+  "paths": {
+    "/internal/api/v1/event-deliveries": {
+      "post": {
+        "operationId": "acceptEventDelivery",
+        "summary": "Приём адресного события фонового Worker",
+        "description": "Только доверенная service identity producer и подтверждённая область. Проверка схемы конкретного eventType, контекста, digest, поколений и разрешённого адреса. 200 после локальной транзакции Inbox и APPLIED/NO_EFFECT, идентичный повтор возвращает исходный receipt, конфликт 409. Не принимает специализированные аудиторские факты или локальные in-process события.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EventDelivery"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Устойчивое подтверждение обработки",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeliveryReceipt"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Некорректный запрос",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Не аутентифицирован",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Запрещённый адрес/источник",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Конфликт eventId или поколения",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Неподдерживаемая схема/событие",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Неизвестность и временный сбой",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "x-allowed-calling-services": [
+          "Producer authorized by exact event type and recipient scope"
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "serviceAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "EventDelivery": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "recipientServiceId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "recipientStorageScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "recipientRecoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          },
+          "dispatchSourceGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          },
+          "claimToken": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recoveryEvidenceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "payloadDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "event": {
+            "$ref": "#/components/schemas/EventEnvelope"
+          },
+          "recoveryIncidentId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "recoveryManifestDigest": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "originalRecipientGeneration": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          }
+        },
+        "required": [
+          "recipientServiceId",
+          "recipientStorageScope",
+          "recipientRecoveryGeneration",
+          "dispatchSourceGeneration",
+          "claimToken",
+          "recoveryEvidenceId",
+          "payloadDigest",
+          "event"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "recoveryEvidenceId": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "recoveryEvidenceId"
+              ]
+            },
+            "then": {
+              "required": [
+                "recoveryIncidentId",
+                "recoveryManifestDigest",
+                "originalRecipientGeneration"
+              ],
+              "properties": {
+                "recoveryIncidentId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "recoveryManifestDigest": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "originalRecipientGeneration": {
+                  "type": "integer",
+                  "format": "int64",
+                  "minimum": 1,
+                  "maximum": 9223372036854775807
+                }
+              }
+            }
+          }
+        ]
+      },
+      "DeliveryReceipt": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "receiptId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "producerService": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "serviceScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sourceRecoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          },
+          "recipientServiceId": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "recipientStorageScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "recipientRecoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          },
+          "payloadDigest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "disposition": {
+            "type": "string",
+            "enum": [
+              "APPLIED",
+              "NO_EFFECT"
+            ]
+          },
+          "processedAt": {
+            "type": "string",
+            "format": "date-time",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-5][0-9](\\.[0-9]{1,6})?Z$"
+          }
+        },
+        "required": [
+          "receiptId",
+          "eventId",
+          "producerService",
+          "serviceScope",
+          "sourceRecoveryGeneration",
+          "recipientServiceId",
+          "recipientStorageScope",
+          "recipientRecoveryGeneration",
+          "payloadDigest",
+          "disposition",
+          "processedAt"
+        ]
+      },
+      "ApiError": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "correlationId"
+        ]
+      },
+      "EventEnvelope": {
+        "type": "object",
+        "required": [
+          "eventId",
+          "eventType",
+          "schemaVersion",
+          "occurredAt",
+          "producerService",
+          "aggregateType",
+          "aggregateId",
+          "aggregateVersion",
+          "operationId",
+          "correlationId",
+          "payload",
+          "actorSubject",
+          "serviceScope",
+          "sourceRecoveryGeneration",
+          "subjectChangeId"
+        ],
+        "properties": {
+          "eventId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "eventType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "schemaVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "occurredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "producerService": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aggregateType": {
+            "type": "string",
+            "minLength": 1
+          },
+          "aggregateId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "aggregateVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          },
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correlationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "causationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "tenantId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "actorSubject": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "serviceScope": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sourceRecoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64",
+            "maximum": 9223372036854775807
+          },
+          "subjectChangeId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

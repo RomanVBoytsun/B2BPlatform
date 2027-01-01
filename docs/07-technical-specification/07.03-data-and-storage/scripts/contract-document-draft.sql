@@ -1,0 +1,6 @@
+-- DEPRECATED CONSOLIDATED DRAFT.
+-- Do not apply this file: it places two service-owned models in one script and is retained only for historical traceability.
+-- Use the separated service-specific drafts instead:
+--   contract-service-draft.sql
+--   document-registry-service-draft.sql
+-- Both files are drafts, not migration bundles, and must be reviewed against ADR-127 and the B3 model.

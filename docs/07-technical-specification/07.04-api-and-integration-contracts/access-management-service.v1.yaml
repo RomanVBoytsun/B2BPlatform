@@ -1,0 +1,5612 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "B2BPlatform Access Management Service API",
+    "version": "1.0.0",
+    "description": "Системные роли, ClientGrant, Eligibility Authority и Operation Permit; авторитетная БД вне хозяйственных Б3."
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/client-grants/by-counterparty/{clientCounterpartyId}/context": {
+      "get": {
+        "operationId": "getClientGrantCardContext",
+        "summary": "Восстановить подтверждённое состояние выдачи и отзыва по собственной карточке",
+        "description": "Только counterparty.read и точный scope владельца, подтверждённый Counterparty getCounterpartyScopeEvidence; actor organization — executor. Найти PENDING по owner/card независимо от clientOrganizationId; если нет, последняя терминальная запись по created_at DESC, operation_id DESC. Текущий Grant по подтверждённой глобальной паре либо последний COMMITTED Grant по этой карточке, если текущего нет. Согласованный snapshot проверок/версий; при конкуренции повторить чтение, UNKNOWN 503, не ложное отсутствие. grant и activationOutcome — разрешённые состояния; полная activation только при актуальном client_access.grant или client_access.revoke для точной операции; полная revocation только с client_access.revoke, иначе null. Не отдавать разрешение на команду; каждая команда заново проверяет права, состояние и свою версию. Не создавать Grant или permit.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "x-required-permission": "counterparty.read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "clientCounterpartyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrantCardContext"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/client-grants/received": {
+      "get": {
+        "operationId": "listReceivedClientRelationships",
+        "summary": "Получить доступные действующие клиентские отношения текущей организации",
+        "description": "Текущая организация-Клиент и действующая сессия определяются как getOwnAccessContext, без параметров чужой стороны. Только ACTIVE Grant, действующие обязательные основания и применимое разрешение на хотя бы одно хозяйственное чтение в данной паре (contract.read, document.read, workspace.read или chat.read); проверка scope до выдачи, неизвестная обязательная проверка 503. Не раскрывать локальные поля Исполнителя, историю, PENDING, REVOKING или REVOKED; полный разрешённый перечень в порядке executorOrganizationId, grantId, без общего количества недоступных. Не permit, не выдаёт право на конкретный договор или чат.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ReceivedClientRelationship"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/roles": {
+      "get": {
+        "operationId": "listFixedRoles",
+        "summary": "Получить фиксированный каталог ролей",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Фиксированные системные роли",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Role"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "role.read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{userId}/role-assignments": {
+      "parameters": [
+        {
+          "name": "userId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listUserRoleAssignments",
+        "summary": "Получить назначения ролей пользователя в своей организации",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Назначения ролей",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/RoleAssignment"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "user.read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ]
+      },
+      "post": {
+        "operationId": "assignUserRole",
+        "summary": "Назначить фиксированную системную роль",
+        "description": "Для критического назначения права вступают в силу только после обязательного подтверждения Independent Audit по ADR-132; до этого состояние PENDING_AUDIT. Обычная команда не назначает второго или заменяющего ADMINISTRATOR; единственное первоначальное назначение выполняется специальной процедурой FR-022/ADR-148.",
+        "tags": [
+          "Roles"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "roleCode"
+                ],
+                "properties": {
+                  "roleCode": {
+                    "type": "string",
+                    "enum": [
+                      "MANAGER",
+                      "EMPLOYEE"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Терминальный результат исходной операции",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleAssignmentOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Устойчиво принято; повтор того же ключа возвращает состояние",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleAssignmentOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "role.assign"
+      }
+    },
+    "/api/v1/role-assignments/{assignmentId}/revoke": {
+      "parameters": [
+        {
+          "name": "assignmentId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "revokeRoleAssignment",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "summary": "Отозвать назначение роли",
+        "description": "Переход в REVOKING немедленно прекращает права, обеспечиваемые только этим назначением, с сохранением прав других ACTIVE назначений; REVOKED фиксируется после обязательного подтверждения аудита. Повтор команды обрабатывается по Idempotency-Key согласно 06.07.",
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "Терминальный результат исходной операции",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleAssignmentOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Устойчиво принято; повтор того же ключа возвращает состояние",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleAssignmentOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "role.assign"
+      }
+    },
+    "/api/v1/roles/{roleCode}/permissions": {
+      "parameters": [
+        {
+          "name": "roleCode",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Код предопределённой роли из управляемого платформой каталога"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "listRolePermissions",
+        "summary": "Получить системные permissions фиксированной роли",
+        "responses": {
+          "200": {
+            "description": "Фиксированный набор разрешений системной роли",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "roleCode",
+                    "permissions"
+                  ],
+                  "properties": {
+                    "roleCode": {
+                      "type": "string"
+                    },
+                    "permissions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Permission"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "role.read",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ]
+      }
+    },
+    "/api/v1/users/{userId}/effective-permissions": {
+      "get": {
+        "operationId": "getEffectivePermissions",
+        "summary": "Получить эффективные permissions пользователя в своей организации",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Объединение разрешений только ACTIVE назначений при актуальном основании членства; object-level scope проверяется отдельно",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "userId",
+                    "permissions"
+                  ],
+                  "properties": {
+                    "userId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "permissions": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Permission"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "user.read"
+      }
+    },
+    "/internal/api/v1/permissions/evaluate": {
+      "post": {
+        "operationId": "evaluatePermission",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "summary": "Проверить permission для пользователя, ресурса и действия",
+        "description": "Только доверенный backend/service identity. Переданный Actor Context проверяется и не заменяет permission evaluation. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Операция только проверяет полномочие, не изменяет назначение или ClientGrant; Idempotency-Key не требуется.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "userId",
+                  "organizationId",
+                  "resourceCode",
+                  "actionCode"
+                ],
+                "properties": {
+                  "userId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "organizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "resourceCode": {
+                    "type": "string"
+                  },
+                  "actionCode": {
+                    "type": "string"
+                  },
+                  "objectId": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Результат проверки",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "allowed"
+                  ],
+                  "properties": {
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "reasonCode": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Authorized backend"
+        ]
+      }
+    },
+    "/api/v1/role-assignments/{assignmentId}": {
+      "get": {
+        "operationId": "getRoleAssignment",
+        "summary": "Получить назначение роли",
+        "parameters": [
+          {
+            "name": "assignmentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Назначение роли",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleAssignment"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "user.read"
+      }
+    },
+    "/api/v1/client-grants": {
+      "post": {
+        "operationId": "grantClientAccess",
+        "summary": "Предоставить доступ организации-Клиенту",
+        "description": "Решение по локальной карточке. PENDING — только операция; ClientGrant создаётся при COMMITTED. SIGNED/COMPLETED, устойчивый ACK, актуальное полномочие и основания в Authority DB. Неизвестность сохраняет резерв; NO_EFFECT только при доказанном отсутствии Grant.",
+        "tags": [
+          "ClientAccess"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ClientGrantCreate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Терминальный результат исходной выдачи",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrantActivationOperationResult"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Решение о выдаче принято; до ACK Independent Audit и повторной проверки обязательных условий Grant не становится ACTIVE",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrantActivationOperationResult"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "client_access.grant"
+      }
+    },
+    "/api/v1/client-grants/{grantId}": {
+      "parameters": [
+        {
+          "name": "grantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getClientGrant",
+        "summary": "Получить состояние выдачи доступа",
+        "description": "Неопределённость авторитетного состояния не интерпретируется как отсутствие Grant. PENDING_AUDIT не предоставляет доступ.",
+        "tags": [
+          "ClientAccess"
+        ],
+        "responses": {
+          "200": {
+            "description": "ClientGrant",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrant"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ]
+      }
+    },
+    "/api/v1/client-grants/{grantId}/revocation": {
+      "parameters": [
+        {
+          "name": "grantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "beginClientGrantRevocation",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "summary": "Начать отзыв клиентского доступа",
+        "description": "Атомарно переводит Grant в REVOKING без увеличения access_version; новые permit, включая permit для чтения истории, запрещаются. REVOKED и увеличение access_version фиксируются атомарно только после завершения/сверки всех permit и отдельного обязательного Audit acknowledgement отзыва. После REVOKED Клиенту недоступны текущие и исторические хозяйственные сведения этой пары; история данных сохраняется без отдельного основания чтения (FR-027, ADR-036). Повтор команды обрабатывается по Idempotency-Key согласно 06.07.",
+        "tags": [
+          "ClientAccess"
+        ],
+        "responses": {
+          "200": {
+            "description": "REVOKED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevocationOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "REVOKING",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevocationOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "client_access.revoke"
+      }
+    },
+    "/internal/api/v1/client-grants/{grantId}/permits": {
+      "parameters": [
+        {
+          "name": "grantId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "acquireOperationPermit",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "summary": "Получить permit для защищённой операции",
+        "description": "Сериализация с Grant, закрытием периода Participation, Account/Affiliation, применимыми разрешениями и recovery gate. Повтор возвращает исторический результат без нового допуска; RELEASED не возобновляется.",
+        "tags": [
+          "OperationPermit"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OperationPermitRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ранее выданный permit; не новый допуск",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationPermit"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Permit выдан",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationPermit"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Protected operation owner"
+        ]
+      }
+    },
+    "/internal/api/v1/operation-permits/{operationId}/release": {
+      "parameters": [
+        {
+          "name": "operationId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "releaseOperationPermit",
+        "description": "При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope. Только доверенный сервис-владелец операции. Release после подтверждённого завершения или безопасной отмены, включая окончание потоковой передачи. Утрата пользовательских прав не блокирует техническое завершение ранее допущенной операции. Повтор release того же operationId не повторяет эффект; Idempotency-Key отдельно не требуется.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "summary": "Освободить permit после завершения операции",
+        "tags": [
+          "OperationPermit"
+        ],
+        "responses": {
+          "200": {
+            "description": "Permit освобождён",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationPermit"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Original permit owner"
+        ]
+      }
+    },
+    "/api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}": {
+      "get": {
+        "operationId": "getGrantByPair",
+        "summary": "Получить текущее состояние доступа направленной пары",
+        "description": "Пользовательский доступ в разрешённом scope. Доверенный Counterparty Service может сверить только направленную пару для read-only проекции по service identity; пользовательская инициатива требует проверяемого Actor Context. Ответ 404 в разрешённом сервисном scope означает отсутствие текущего Grant; отказ в полномочиях не трактуется как отсутствие. При serviceAuth X-Request-Id и X-Correlation-Id обязательны; Actor Context передаётся только при пользовательской инициативе. При bearerAuth Actor Context формируется сервером.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestIdForService"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationIdForService"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "name": "executorOrganizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "clientOrganizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Текущий Grant пары, если существует",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrant"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Counterparty"
+        ]
+      }
+    },
+    "/api/v1/client-grants/by-pair/{executorOrganizationId}/{clientOrganizationId}/history": {
+      "get": {
+        "operationId": "getGrantHistory",
+        "summary": "Получить историю периодов доступа пары в разрешённом scope",
+        "description": "Возвращает факты периодов ClientGrant, а не хозяйственную историю пары. Не предоставляет разрешение на чтение ранее доступных договоров, документов и иных сведений отозванной связи (FR-027, ADR-036).",
+        "parameters": [
+          {
+            "name": "executorOrganizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "clientOrganizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "История Grant пары",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/ClientGrant"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/client-grants/{grantId}/revocation-operation": {
+      "get": {
+        "operationId": "getRevocationOperation",
+        "summary": "Получить состояние процедуры отзыва ClientGrant",
+        "parameters": [
+          {
+            "name": "grantId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevocationOperation"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "client_access.revoke"
+      }
+    },
+    "/internal/api/v1/operation-permits": {
+      "get": {
+        "operationId": "listActivePermits",
+        "summary": "Получить незавершённые permit для восстановления и сверки",
+        "description": "Только доверенные service identities с отдельным permission; не публикуется через Caddy. При пользовательской инициативе доверенный вызывающий сервис передаёт оба Actor headers; получатель проверяет service identity, пользователя, полномочия и scope.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "name": "grantId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Список permit со state ACQUIRED",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/OperationPermit"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Affected scope owner",
+          "Recovery operator gateway"
+        ]
+      }
+    },
+    "/internal/api/v1/operation-permits/{operationId}/reconciliation": {
+      "post": {
+        "operationId": "reconcileOperationPermit",
+        "summary": "Зафиксировать подтверждённый исход незавершённой операции",
+        "description": "Access Management напрямую запрашивает устойчивый исход у подтверждённого сервиса-владельца по operationId, grantId, accessVersion, scope и recoveryGeneration; evidenceId только ссылка. Сверить все поля и итог; неизвестность сохраняет ACQUIRED.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "outcome",
+                  "evidenceId"
+                ],
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "CONFIRMED_COMPLETED",
+                      "CONFIRMED_CANCELLED"
+                    ]
+                  },
+                  "evidenceId": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат сверки",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OperationPermit"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Original permit owner",
+          "Recovery operator gateway"
+        ]
+      }
+    },
+    "/internal/api/v1/client-grant-activation-operations/{operationId}/validate-registration-basis": {
+      "post": {
+        "operationId": "validateClientAccessRegistrationBasis",
+        "summary": "Проверить основание регистрации глобальной идентичности",
+        "description": "Только Organization Service с проверенным service identity и контекстом инициатора. Без изменения предметных данных. Проверяется актуальное основание и соответствие юридического ключа локальной карточки; глобальный ID Клиента не требуется. Недоступность проверки не считается подтверждением. Источник должен совпадать с владельцем и локальной карточкой основания; регистрационный ключ сравнивается после удаления внешних пробелов. Для CLIENT_ACCESS владелец источника равен Исполнителю; для договора присоединения — владелец договора. Договорное основание проверяется по подтверждённому достоверному факту заключения SIGNED или COMPLETED, если это хозяйственный договор.",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Request-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Correlation-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Actor-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Causation-Id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "subjectType",
+                  "countryCode",
+                  "registrationKey",
+                  "executorOrganizationId",
+                  "contractId",
+                  "sourceOwnerOrganizationId",
+                  "sourceCounterpartyId"
+                ],
+                "properties": {
+                  "subjectType": {
+                    "type": "string",
+                    "enum": [
+                      "LEGAL_ENTITY",
+                      "SOLE_PROPRIETOR"
+                    ]
+                  },
+                  "countryCode": {
+                    "type": "string",
+                    "const": "RU"
+                  },
+                  "registrationKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 20
+                  },
+                  "executorOrganizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "contractId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sourceOwnerOrganizationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sourceCounterpartyId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Авторитетный результат проверки",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "basisConfirmed"
+                  ],
+                  "properties": {
+                    "basisConfirmed": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Organization"
+        ]
+      }
+    },
+    "/api/v1/client-grant-activation-operations/{operationId}": {
+      "get": {
+        "operationId": "getClientGrantActivationOperation",
+        "summary": "Получить устойчивый результат выдачи",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrantActivationOperationResult"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "client_access.grant"
+      }
+    },
+    "/api/v1/client-grant-activation-operations/{operationId}/cancel": {
+      "post": {
+        "operationId": "cancelClientGrantActivation",
+        "summary": "Отменить PENDING либо начать отзыв уже созданного Grant",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrantActivationOperationResult"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClientGrantActivationOperationResult"
+                }
+              }
+            },
+            "headers": {
+              "ETag": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "pattern": "^\"[1-9][0-9]*\"$"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "412": {
+            "$ref": "#/components/responses/PreconditionFailed"
+          },
+          "428": {
+            "$ref": "#/components/responses/PreconditionRequired"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-required-permission": "client_access.revoke"
+      }
+    },
+    "/internal/api/v1/initial-administrator-assignments": {
+      "post": {
+        "operationId": "prepareInitialAdministratorAssignment",
+        "summary": "Подготовить единственное первоначальное назначение",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitialAdministratorOperation"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitialAdministratorOperation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitialAdministratorRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Tenant Lifecycle"
+        ]
+      }
+    },
+    "/internal/api/v1/initial-administrator-assignments/{operationId}": {
+      "get": {
+        "operationId": "getInitialAdministratorAssignment",
+        "summary": "Сверить устойчивый результат назначения",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitialAdministratorOperation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Tenant Lifecycle"
+        ]
+      }
+    },
+    "/internal/api/v1/initial-administrator-assignments/{operationId}/cancel": {
+      "post": {
+        "operationId": "cancelInitialAdministratorAssignment",
+        "summary": "Сериализовать отмену и окончательный результат; сохранить tombstone до prepare",
+        "parameters": [
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitialAdministratorOperation"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitialAdministratorOperation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitialAdministratorRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Tenant Lifecycle"
+        ]
+      }
+    },
+    "/internal/api/v1/eligibility-bases/open": {
+      "post": {
+        "operationId": "openEligibilityBasis",
+        "summary": "Авторитетное открытие точного поколения",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EligibilityCommand"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Authoritative basis owner"
+        ]
+      }
+    },
+    "/internal/api/v1/eligibility-bases/close": {
+      "post": {
+        "operationId": "closeEligibilityBasis",
+        "summary": "Авторитетное закрытие точного поколения",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EligibilityCommand"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Authoritative basis owner"
+        ]
+      }
+    },
+    "/internal/api/v1/eligibility-bases/status": {
+      "post": {
+        "operationId": "getEligibilityBasis",
+        "summary": "Авторитетная сверка основания и результата команды",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Подтверждённый результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EligibilityResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EligibilityStatusQuery"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "x-allowed-calling-services": [
+          "Authoritative basis owner",
+          "Authorized basis consumer"
+        ]
+      }
+    },
+    "/internal/api/v1/workspace-owner-scopes": {
+      "get": {
+        "operationId": "listWorkspaceOwnerScopes",
+        "summary": "Получить полные подтверждённые области владельцев для персональной очереди",
+        "description": "Только Workspace с обоими Actor headers, актуальным workspace.read и подтверждённой принадлежностью. Собственная разрешённая область и применимые ACTIVE ClientGrant; не выдавать REVOKING/REVOKED. Перечень не является permit. Неизвестность обязательного источника 503.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "name": "X-Actor-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Organization-Id",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Полные подтверждённые области",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "items"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "ownerOrganizationId",
+                          "grantId",
+                          "accessVersion",
+                          "recoveryGeneration",
+                          "scopeKind"
+                        ],
+                        "properties": {
+                          "ownerOrganizationId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "grantId": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "format": "uuid"
+                          },
+                          "accessVersion": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ],
+                            "format": "int64",
+                            "minimum": 1
+                          },
+                          "recoveryGeneration": {
+                            "type": "integer",
+                            "format": "int64",
+                            "minimum": 1
+                          },
+                          "scopeKind": {
+                            "type": "string",
+                            "enum": [
+                              "OWN",
+                              "CLIENT_GRANT"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Workspace"
+        ]
+      }
+    },
+    "/internal/api/v1/communication-owner-scopes": {
+      "get": {
+        "operationId": "listCommunicationOwnerScopes",
+        "summary": "listCommunicationOwnerScopes",
+        "description": "Только Communication. Текущий доверенный actor, собственный scope и действующие Grant/Participation для обеих допустимых сторон. Не является permit. Без ссылок на закрытые области.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "ownerOrganizationId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "basis": {
+                            "anyOf": [
+                              {
+                                "oneOf": [
+                                  {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "kind": {
+                                        "const": "PARTICIPATION"
+                                      },
+                                      "participationId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      "participationGeneration": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "format": "int64"
+                                      },
+                                      "ownerOrganizationId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      "joiningOrganizationId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "participationId",
+                                      "participationGeneration",
+                                      "ownerOrganizationId",
+                                      "joiningOrganizationId"
+                                    ]
+                                  },
+                                  {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "kind": {
+                                        "const": "CLIENT_GRANT"
+                                      },
+                                      "grantId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      "accessVersion": {
+                                        "type": "integer",
+                                        "minimum": 1,
+                                        "format": "int64"
+                                      },
+                                      "executorOrganizationId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      },
+                                      "clientOrganizationId": {
+                                        "type": "string",
+                                        "format": "uuid"
+                                      }
+                                    },
+                                    "required": [
+                                      "kind",
+                                      "grantId",
+                                      "accessVersion",
+                                      "executorOrganizationId",
+                                      "clientOrganizationId"
+                                    ]
+                                  }
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "ownerOrganizationId",
+                          "basis"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Communication"
+        ]
+      }
+    },
+    "/internal/api/v1/participation-operation-permits/acquire": {
+      "post": {
+        "operationId": "acquireParticipationOperationPermit",
+        "summary": "acquireParticipationOperationPermit",
+        "description": "Только Communication. Действующий Participation периода, точная пара, роль, актуальные полномочия, recoveryGeneration; сериализация с закрытием guard. Повтор exact fingerprint не создаёт допуск.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorAccessToken"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "operationId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "basis": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "kind": {
+                        "const": "PARTICIPATION"
+                      },
+                      "participationId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "participationGeneration": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "format": "int64"
+                      },
+                      "ownerOrganizationId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "joiningOrganizationId": {
+                        "type": "string",
+                        "format": "uuid"
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "participationId",
+                      "participationGeneration",
+                      "ownerOrganizationId",
+                      "joiningOrganizationId"
+                    ]
+                  },
+                  "resourceScope": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "operationKind": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "recoveryGeneration": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "format": "int64"
+                  },
+                  "actorId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "affiliationId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "operationId",
+                  "basis",
+                  "resourceScope",
+                  "operationKind",
+                  "recoveryGeneration",
+                  "actorId",
+                  "affiliationId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "basis": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "PARTICIPATION"
+                        },
+                        "participationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "participationGeneration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        "ownerOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "joiningOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "participationId",
+                        "participationGeneration",
+                        "ownerOrganizationId",
+                        "joiningOrganizationId"
+                      ]
+                    },
+                    "resourceScope": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "operationKind": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "recoveryGeneration": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "actorId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "affiliationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "callerServiceId": {
+                      "const": "communication-service"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "ACQUIRED",
+                        "RELEASED"
+                      ]
+                    },
+                    "acquiredAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "releasedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "outcome": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONFIRMED_COMPLETED",
+                            "CONFIRMED_CANCELLED"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidenceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "operationId",
+                    "basis",
+                    "resourceScope",
+                    "operationKind",
+                    "recoveryGeneration",
+                    "actorId",
+                    "affiliationId",
+                    "callerServiceId",
+                    "state",
+                    "acquiredAt",
+                    "releasedAt",
+                    "outcome",
+                    "evidenceId"
+                  ]
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Успешный результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "basis": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "PARTICIPATION"
+                        },
+                        "participationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "participationGeneration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        "ownerOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "joiningOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "participationId",
+                        "participationGeneration",
+                        "ownerOrganizationId",
+                        "joiningOrganizationId"
+                      ]
+                    },
+                    "resourceScope": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "operationKind": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "recoveryGeneration": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "actorId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "affiliationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "callerServiceId": {
+                      "const": "communication-service"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "ACQUIRED",
+                        "RELEASED"
+                      ]
+                    },
+                    "acquiredAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "releasedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "outcome": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONFIRMED_COMPLETED",
+                            "CONFIRMED_CANCELLED"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidenceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "operationId",
+                    "basis",
+                    "resourceScope",
+                    "operationKind",
+                    "recoveryGeneration",
+                    "actorId",
+                    "affiliationId",
+                    "callerServiceId",
+                    "state",
+                    "acquiredAt",
+                    "releasedAt",
+                    "outcome",
+                    "evidenceId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Communication"
+        ]
+      }
+    },
+    "/internal/api/v1/participation-operation-permits/{operationId}/release": {
+      "post": {
+        "operationId": "releaseParticipationOperationPermit",
+        "summary": "releaseParticipationOperationPermit",
+        "description": "Только владелец после завершения/безопасной отмены включая передачу ответа. Повтор идемпотентен.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "CONFIRMED_COMPLETED",
+                      "CONFIRMED_CANCELLED"
+                    ]
+                  },
+                  "evidenceId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "evidenceId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "basis": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "PARTICIPATION"
+                        },
+                        "participationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "participationGeneration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        "ownerOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "joiningOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "participationId",
+                        "participationGeneration",
+                        "ownerOrganizationId",
+                        "joiningOrganizationId"
+                      ]
+                    },
+                    "resourceScope": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "operationKind": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "recoveryGeneration": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "actorId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "affiliationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "callerServiceId": {
+                      "const": "communication-service"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "ACQUIRED",
+                        "RELEASED"
+                      ]
+                    },
+                    "acquiredAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "releasedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "outcome": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONFIRMED_COMPLETED",
+                            "CONFIRMED_CANCELLED"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidenceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "operationId",
+                    "basis",
+                    "resourceScope",
+                    "operationKind",
+                    "recoveryGeneration",
+                    "actorId",
+                    "affiliationId",
+                    "callerServiceId",
+                    "state",
+                    "acquiredAt",
+                    "releasedAt",
+                    "outcome",
+                    "evidenceId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Communication"
+        ]
+      }
+    },
+    "/internal/api/v1/participation-operation-permits": {
+      "get": {
+        "operationId": "listActiveParticipationPermits",
+        "summary": "listActiveParticipationPermits",
+        "description": "Только Communication и Access Management, незавершённые допуски точной разрешённой области; внутреннее восстановление.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Успешный результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "operationId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "basis": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "kind": {
+                                "const": "PARTICIPATION"
+                              },
+                              "participationId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "participationGeneration": {
+                                "type": "integer",
+                                "minimum": 1,
+                                "format": "int64"
+                              },
+                              "ownerOrganizationId": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "joiningOrganizationId": {
+                                "type": "string",
+                                "format": "uuid"
+                              }
+                            },
+                            "required": [
+                              "kind",
+                              "participationId",
+                              "participationGeneration",
+                              "ownerOrganizationId",
+                              "joiningOrganizationId"
+                            ]
+                          },
+                          "resourceScope": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "operationKind": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "recoveryGeneration": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "format": "int64"
+                          },
+                          "actorId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "affiliationId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "callerServiceId": {
+                            "const": "communication-service"
+                          },
+                          "state": {
+                            "type": "string",
+                            "enum": [
+                              "ACQUIRED",
+                              "RELEASED"
+                            ]
+                          },
+                          "acquiredAt": {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          "releasedAt": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "date-time"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "outcome": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "enum": [
+                                  "CONFIRMED_COMPLETED",
+                                  "CONFIRMED_CANCELLED"
+                                ]
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "evidenceId": {
+                            "anyOf": [
+                              {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "operationId",
+                          "basis",
+                          "resourceScope",
+                          "operationKind",
+                          "recoveryGeneration",
+                          "actorId",
+                          "affiliationId",
+                          "callerServiceId",
+                          "state",
+                          "acquiredAt",
+                          "releasedAt",
+                          "outcome",
+                          "evidenceId"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Communication",
+          "Participation",
+          "Recovery operator gateway"
+        ]
+      }
+    },
+    "/internal/api/v1/participation-operation-permits/{operationId}/reconciliation": {
+      "post": {
+        "operationId": "reconcileParticipationOperationPermit",
+        "summary": "reconcileParticipationOperationPermit",
+        "description": "Access Management проверяет непосредственно в Communication устойчивый ответ по basis, scope, operationId и recoveryGeneration. UNKNOWN сохраняет ACQUIRED.",
+        "security": [
+          {
+            "serviceAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorId"
+          },
+          {
+            "$ref": "#/components/parameters/XActorOrganizationId"
+          },
+          {
+            "name": "operationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "CONFIRMED_COMPLETED",
+                      "CONFIRMED_CANCELLED"
+                    ]
+                  },
+                  "evidenceId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "evidenceId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Успешный результат",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "operationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "basis": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "properties": {
+                        "kind": {
+                          "const": "PARTICIPATION"
+                        },
+                        "participationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "participationGeneration": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "format": "int64"
+                        },
+                        "ownerOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "joiningOrganizationId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "participationId",
+                        "participationGeneration",
+                        "ownerOrganizationId",
+                        "joiningOrganizationId"
+                      ]
+                    },
+                    "resourceScope": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "operationKind": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "recoveryGeneration": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "format": "int64"
+                    },
+                    "actorId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "affiliationId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "callerServiceId": {
+                      "const": "communication-service"
+                    },
+                    "state": {
+                      "type": "string",
+                      "enum": [
+                        "ACQUIRED",
+                        "RELEASED"
+                      ]
+                    },
+                    "acquiredAt": {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    "releasedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "outcome": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "CONFIRMED_COMPLETED",
+                            "CONFIRMED_CANCELLED"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidenceId": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "operationId",
+                    "basis",
+                    "resourceScope",
+                    "operationKind",
+                    "recoveryGeneration",
+                    "actorId",
+                    "affiliationId",
+                    "callerServiceId",
+                    "state",
+                    "acquiredAt",
+                    "releasedAt",
+                    "outcome",
+                    "evidenceId"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        },
+        "x-allowed-calling-services": [
+          "Communication",
+          "Recovery operator gateway"
+        ]
+      }
+    },
+    "/api/v1/access-context": {
+      "get": {
+        "operationId": "getOwnAccessContext",
+        "summary": "Получить собственный подтверждённый организационный контекст",
+        "description": "Текущий аутентифицированный субъект и его единственная действующая организация определяются сервером. user.read не требуется. Актуальные сессия, Account, системная принадлежность, тип и состояние тенанта, основания, полномочия и recoveryGeneration подтверждаются сервером; UNKNOWN обязательной проверки — 503. Нет path/query/body идентификаторов, нет чужих сведений, нет новых прав, нет permit. availableFunctions и specialPermissions содержат только применимые к текущей функциональной области коды, уникальные и отсортированные по permissionCode. Объектная проверка обязательна для каждой предметной операции. Не кэшировать. При подтверждённом собственном контексте Клиента, окончательном прекращении всех соответствующих договоров присоединения Исполнителей, снятии признаков «Клиент» и отсутствии иных оснований входа — 403 ApiError.code=ALL_EXECUTOR_PARTICIPATIONS_TERMINATED. Не раскрывать сведения об Исполнителях; при независимом действующем основании не возвращать этот код. UNKNOWN — 503.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/XRequestId"
+          },
+          {
+            "$ref": "#/components/parameters/XCorrelationId"
+          },
+          {
+            "$ref": "#/components/parameters/XCausationId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Собственный актуальный контекст; не является допуском к объекту",
+            "headers": {
+              "Cache-Control": {
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "const": "no-store"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnAccessContext"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "description": "Внутренняя ошибка без защищённых сведений",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      },
+      "serviceAuth": {
+        "type": "oauth2",
+        "flows": {
+          "clientCredentials": {
+            "tokenUrl": "/realms/b2b/protocol/openid-connect/token",
+            "scopes": {}
+          }
+        }
+      }
+    },
+    "parameters": {
+      "XRequestId": {
+        "name": "X-Request-Id",
+        "in": "header",
+        "required": true,
+        "description": "Идентификатор внутреннего HTTP-запроса по ADR-133.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XCorrelationId": {
+        "name": "X-Correlation-Id",
+        "in": "header",
+        "required": true,
+        "description": "Сквозной идентификатор цепочки запросов по ADR-133.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XCausationId": {
+        "name": "X-Causation-Id",
+        "in": "header",
+        "required": false,
+        "description": "Указывается при наличии причинной команды или события.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XActorId": {
+        "name": "X-Actor-Id",
+        "in": "header",
+        "required": false,
+        "description": "Обязателен вместе с X-Organization-Id при доверенном вызове по инициативе пользователя; не является доказательством полномочий.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "XActorOrganizationId": {
+        "name": "X-Organization-Id",
+        "in": "header",
+        "required": false,
+        "description": "Обязателен вместе с X-Actor-Id при доверенном вызове по инициативе пользователя; проверяется получателем.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "XRequestIdForService": {
+        "name": "X-Request-Id",
+        "in": "header",
+        "required": false,
+        "description": "Обязателен при serviceAuth-вызове; при пользовательском запросе контекст формируется сервером.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XCorrelationIdForService": {
+        "name": "X-Correlation-Id",
+        "in": "header",
+        "required": false,
+        "description": "Обязателен при serviceAuth-вызове; при пользовательском запросе контекст формируется сервером.",
+        "schema": {
+          "type": "string"
+        }
+      },
+      "IdempotencyKey": {
+        "name": "Idempotency-Key",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "IfMatch": {
+        "name": "If-Match",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^\"[1-9][0-9]*\"$"
+        }
+      },
+      "XActorAccessToken": {
+        "name": "X-Actor-Access-Token",
+        "in": "header",
+        "required": false,
+        "description": "Только при новом защищённом пользовательском допуске в сервисной ветке: исходный пользовательский access token для авторитетной проверки конкретной сессии через Keycloak introspection и привязки к User/Account/scope. Условно обязателен в этом режиме. Не является сервисным bearer. Не передавать при фоновом продолжении ранее принятой операции, техническом вызове или пользовательском bearerAuth; не хранить, не логировать, не переносить в события.",
+        "schema": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "schemas": {
+      "ClientGrantCardContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "counterpartyId",
+          "grant",
+          "activationOutcome",
+          "activation",
+          "revocation"
+        ],
+        "properties": {
+          "counterpartyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grant": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "grantId",
+                  "state",
+                  "version",
+                  "accessVersion"
+                ],
+                "properties": {
+                  "grantId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "state": {
+                    "type": "string",
+                    "enum": [
+                      "ACTIVE",
+                      "REVOKING",
+                      "REVOKED"
+                    ]
+                  },
+                  "version": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  },
+                  "accessVersion": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "activationOutcome": {
+            "oneOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "PENDING",
+                  "COMMITTED",
+                  "NO_EFFECT"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "activation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ClientGrantActivationOperationResult"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "revocation": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RevocationOperation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      },
+      "ReceivedClientRelationship": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "executorOrganizationId",
+          "grantId",
+          "accessVersion"
+        ],
+        "properties": {
+          "executorOrganizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accessVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 1
+          }
+        }
+      },
+      "Role": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "roleCode",
+          "displayName"
+        ],
+        "properties": {
+          "roleCode": {
+            "type": "string",
+            "enum": [
+              "ADMINISTRATOR",
+              "MANAGER",
+              "EMPLOYEE"
+            ]
+          },
+          "displayName": {
+            "type": "string",
+            "readOnly": true
+          }
+        }
+      },
+      "Permission": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "permissionCode",
+          "resourceCode",
+          "actionCode"
+        ],
+        "properties": {
+          "permissionCode": {
+            "type": "string"
+          },
+          "resourceCode": {
+            "type": "string"
+          },
+          "actionCode": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      },
+      "RoleAssignment": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "assignmentId",
+          "userId",
+          "roleCode",
+          "state",
+          "version",
+          "organizationId",
+          "affiliationId",
+          "assignedAt",
+          "auditAcknowledgedAt",
+          "revocationStartedAt",
+          "revocationAuditAcknowledgedAt",
+          "revokedAt",
+          "cancelledAt"
+        ],
+        "properties": {
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "roleCode": {
+            "type": "string",
+            "enum": [
+              "ADMINISTRATOR",
+              "MANAGER",
+              "EMPLOYEE"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "PENDING_AUDIT",
+              "ACTIVE",
+              "REVOKING",
+              "REVOKED",
+              "CANCELLED"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true
+          },
+          "auditAcknowledgedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "revocationStartedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "revocationAuditAcknowledgedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "assignedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "revokedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "affiliationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "cancelledAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "ClientGrantActivationOperationResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "executorOrganizationId",
+          "clientCounterpartyId",
+          "clientOrganizationId",
+          "outcome",
+          "reservedGrantId",
+          "version",
+          "revocationOperationId"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "executorOrganizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientCounterpartyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientOrganizationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "COMMITTED",
+              "NO_EFFECT"
+            ]
+          },
+          "reservedGrantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "revocationOperationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "ClientGrantCreate": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clientCounterpartyId",
+          "contractBasisReference"
+        ],
+        "properties": {
+          "clientCounterpartyId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "clientOrganizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractBasisReference": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "contractId",
+              "contractType"
+            ],
+            "properties": {
+              "contractId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "contractType": {
+                "type": "string",
+                "const": "TRANSPORT_ORGANIZATION"
+              }
+            }
+          }
+        }
+      },
+      "ClientGrant": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grantId",
+          "executorOrganizationId",
+          "clientOrganizationId",
+          "state",
+          "accessVersion",
+          "version",
+          "participationId",
+          "contractBasisId",
+          "grantedAt",
+          "auditAcknowledgedAt",
+          "revocationStartedAt",
+          "revocationAuditAcknowledgedAt",
+          "revokedAt",
+          "participationGeneration"
+        ],
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "executorOrganizationId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "clientOrganizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACTIVE",
+              "REVOKING",
+              "REVOKED"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true
+          },
+          "auditAcknowledgedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "revocationStartedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "accessVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "readOnly": true
+          },
+          "grantedAt": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "revokedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "readOnly": true
+          },
+          "participationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "contractBasisId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revocationAuditAcknowledgedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "participationGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "OperationPermitRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "callerServiceId",
+          "operationKind",
+          "expectedAccessVersion",
+          "recoveryGeneration",
+          "resourceScope",
+          "affiliationId"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "callerServiceId": {
+            "type": "string"
+          },
+          "operationKind": {
+            "type": "string"
+          },
+          "expectedAccessVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Ожидаемое поколение доступа по ADR-131"
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "resourceScope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "affiliationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "OperationPermit": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "grantId",
+          "accessVersion",
+          "state",
+          "callerServiceId",
+          "operationKind",
+          "resourceScope",
+          "participationId",
+          "recoveryGeneration",
+          "affiliationId",
+          "acquiredAt",
+          "releasedAt",
+          "reconciliationState",
+          "reconciledAt",
+          "reconciliationEvidenceId",
+          "participationGeneration"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accessVersion": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ACQUIRED",
+              "RELEASED"
+            ]
+          },
+          "acquiredAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "releasedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reconciliationState": {
+            "type": "string",
+            "enum": [
+              "NOT_REQUIRED",
+              "PENDING",
+              "CONFIRMED_COMPLETED",
+              "CONFIRMED_CANCELLED"
+            ]
+          },
+          "reconciledAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "reconciliationEvidenceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "callerServiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operationKind": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resourceScope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "participationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "affiliationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "participationGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "correlationId"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "correlationId": {
+            "type": "string"
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "field",
+                "code"
+              ],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "RoleAssignmentOperation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "assignmentId",
+          "operationType",
+          "outcome",
+          "version"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "assignmentId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "operationType": {
+            "type": "string",
+            "enum": [
+              "ASSIGN",
+              "REVOKE"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "COMMITTED",
+              "NO_EFFECT"
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "RevocationOperation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "grantId",
+          "state",
+          "activePermitCount",
+          "auditAcknowledged",
+          "version"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "REVOKING",
+              "REVOKED"
+            ]
+          },
+          "activePermitCount": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "auditAcknowledged": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "InitialAdministratorRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "organizationId",
+          "tenantId",
+          "userId",
+          "affiliationId",
+          "invitationId",
+          "reservationId",
+          "acceptanceSequence",
+          "setupEvidenceReference",
+          "recoveryGeneration"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "tenantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "affiliationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invitationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "reservationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "acceptanceSequence": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "setupEvidenceReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "invitationId": {
+                  "type": "null"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "acceptanceSequence": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "acceptanceSequence": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "InitialAdministratorOperation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "organizationId",
+          "reservationId",
+          "userId",
+          "affiliationId",
+          "outcome",
+          "assignmentId",
+          "version"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reservationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "userId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "affiliationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "COMMITTED",
+              "NO_EFFECT"
+            ]
+          },
+          "assignmentId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "EligibilityScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "participationId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "PARTICIPATION"
+              },
+              "participationId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "accountReferenceId",
+              "personId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "ACCOUNT"
+              },
+              "accountReferenceId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "personId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "affiliationId",
+              "userId",
+              "employeeId",
+              "employmentId",
+              "accountReferenceId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "AFFILIATION"
+              },
+              "affiliationId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "userId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "employeeId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "employmentId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "accountReferenceId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "contractId",
+              "clientCounterpartyId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "CONTRACT_CONCLUSION"
+              },
+              "contractId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "clientCounterpartyId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "organizationId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "ORGANIZATION_IDENTITY"
+              },
+              "organizationId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "counterpartyId",
+              "linkedOrganizationId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "COUNTERPARTY_LINK"
+              },
+              "counterpartyId": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "linkedOrganizationId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "tenantId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "TENANT_LIFECYCLE"
+              },
+              "tenantId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "basisType",
+              "tenantId"
+            ],
+            "properties": {
+              "basisType": {
+                "const": "SETUP_READINESS"
+              },
+              "tenantId": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          }
+        ]
+      },
+      "EligibilityCommand": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "basisId",
+          "organizationId",
+          "expectedVersion",
+          "generation",
+          "recoveryGeneration",
+          "evidenceReference",
+          "scope"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "basisId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "minimum": 0,
+            "format": "int64"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "evidenceReference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "$ref": "#/components/schemas/EligibilityScope"
+          }
+        }
+      },
+      "EligibilityBasis": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "basisId",
+          "organizationId",
+          "scope",
+          "generation",
+          "version",
+          "state",
+          "recoveryGeneration",
+          "lastOperationId"
+        ],
+        "properties": {
+          "basisId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "scope": {
+            "$ref": "#/components/schemas/EligibilityScope"
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ]
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "lastOperationId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "EligibilityStatusQuery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "basisId",
+          "organizationId",
+          "basisType",
+          "generation",
+          "operationId"
+        ],
+        "properties": {
+          "basisId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "basisType": {
+            "type": "string",
+            "enum": [
+              "PARTICIPATION",
+              "ACCOUNT",
+              "AFFILIATION",
+              "CONTRACT_CONCLUSION",
+              "ORGANIZATION_IDENTITY",
+              "COUNTERPARTY_LINK",
+              "TENANT_LIFECYCLE",
+              "SETUP_READINESS"
+            ]
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        }
+      },
+      "EligibilityResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "basis",
+          "outcome"
+        ],
+        "properties": {
+          "operationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "basis": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/EligibilityBasis"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "APPLIED",
+              "NO_EFFECT",
+              "NOT_FOUND"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "const": "NOT_FOUND"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "basis": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ],
+        "description": "Outcome — неизменяемый исход указанной команды; basis — текущее состояние запрошенного поколения. Старый успешный OPEN сам по себе не доказывает актуальный допуск."
+      },
+      "ProtectedOperationOutcomeQuery": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "grantId",
+          "accessVersion",
+          "callerServiceId",
+          "resourceScope",
+          "recoveryGeneration"
+        ],
+        "properties": {
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accessVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "callerServiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resourceScope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          }
+        }
+      },
+      "ProtectedOperationOutcome": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "operationId",
+          "grantId",
+          "accessVersion",
+          "callerServiceId",
+          "resourceScope",
+          "recoveryGeneration",
+          "outcome",
+          "evidenceId"
+        ],
+        "properties": {
+          "operationId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "grantId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "accessVersion": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "callerServiceId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resourceScope": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recoveryGeneration": {
+            "type": "integer",
+            "minimum": 1,
+            "format": "int64"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "CONFIRMED_COMPLETED",
+              "CONFIRMED_CANCELLED",
+              "UNKNOWN"
+            ]
+          },
+          "evidenceId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "outcome": {
+                  "enum": [
+                    "CONFIRMED_COMPLETED",
+                    "CONFIRMED_CANCELLED"
+                  ]
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidenceId": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "OwnAccessContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "userId",
+          "organizationId",
+          "tenantType",
+          "availableFunctions",
+          "specialPermissions"
+        ],
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "organizationId": {
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true
+          },
+          "tenantType": {
+            "type": "string",
+            "enum": [
+              "OWNER",
+              "USER",
+              "CLIENT"
+            ],
+            "readOnly": true
+          },
+          "availableFunctions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "approval.route.configure_participants",
+                "approval.step.decide",
+                "chat.create",
+                "chat.manage",
+                "chat.read",
+                "chat.send",
+                "client_access.grant",
+                "client_access.revoke",
+                "contract.complete",
+                "contract.create",
+                "contract.internal_number.update",
+                "contract.mark_signed",
+                "contract.read",
+                "contract.submit",
+                "contract.update",
+                "counterparty.create",
+                "counterparty.read",
+                "counterparty.update",
+                "document.read",
+                "document.register",
+                "employee.create",
+                "employee.read",
+                "employee.update",
+                "employment.manage",
+                "notification.mark_read",
+                "notification.read",
+                "organization.read",
+                "organization.update_legal_details",
+                "position.manage",
+                "role.assign",
+                "role.read",
+                "tenant.read",
+                "user.manage",
+                "user.read",
+                "workspace.read"
+              ]
+            },
+            "readOnly": true
+          },
+          "specialPermissions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "accession.internal_number.update",
+                "accession.manage",
+                "accession.mark_signed",
+                "audit.read",
+                "invitation_duration.manage",
+                "organization.identity.review",
+                "organization.identity.verify",
+                "tenant.initialize"
+              ]
+            },
+            "readOnly": true
+          }
+        }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Ошибка запроса",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "Не аутентифицирован",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Forbidden": {
+        "description": "Недостаточно полномочий",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Объект отсутствует или недоступен",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Conflict": {
+        "description": "Конфликт состояния/версии/уникальности",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "Unavailable": {
+        "description": "Обязательная зависимость недоступна; операция не считается успешно завершённой.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "PreconditionFailed": {
+        "description": "Несовпадение версии",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      },
+      "PreconditionRequired": {
+        "description": "Необходим If-Match",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ApiError"
+            }
+          }
+        }
+      }
+    }
+  }
+}

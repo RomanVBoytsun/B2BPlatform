@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://b2bplatform.local/schemas/operation-user-action-required-v1.schema.json",
+  "title": "User Operation Action Required v1",
+  "allOf": [
+    {
+      "$ref": "event-envelope-v1.schema.json#/$defs/envelope"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "eventType": {
+          "const": "operation.user-action-required.v1"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "producerService": {
+          "enum": [
+            "organization-service",
+            "participation-accession-service",
+            "tenant-lifecycle-service",
+            "workforce-identity-link-service",
+            "access-management-service",
+            "counterparty-service",
+            "contract-service",
+            "document-registry-service",
+            "workflow-approval-service",
+            "workspace-service",
+            "communication-service"
+          ]
+        },
+        "aggregateType": {
+          "const": "UserOperationFailure"
+        },
+        "aggregateVersion": {
+          "const": 1
+        },
+        "actorSubject": {
+          "type": "string",
+          "minLength": 1
+        },
+        "subjectChangeId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "failureId",
+            "initiatorUserId",
+            "initiatorOrganizationId",
+            "ownerOrganizationId",
+            "operationCode",
+            "errorCode",
+            "basisReference"
+          ],
+          "properties": {
+            "failureId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "initiatorUserId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "initiatorOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "ownerOrganizationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "operationCode": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9]{0,79}$"
+            },
+            "errorCode": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{0,79}$"
+            },
+            "basisReference": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "grantId",
+                    "accessVersion",
+                    "executorOrganizationId",
+                    "clientOrganizationId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "CLIENT_GRANT"
+                    },
+                    "grantId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "accessVersion": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "executorOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "clientOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "participationId",
+                    "participationGeneration",
+                    "ownerOrganizationId",
+                    "joiningOrganizationId"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "PARTICIPATION"
+                    },
+                    "participationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "participationGeneration": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "ownerOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "joiningOrganizationId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}
