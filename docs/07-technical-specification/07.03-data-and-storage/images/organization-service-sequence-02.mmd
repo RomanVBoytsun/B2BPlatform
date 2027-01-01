@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Сотрудник Владельца
+ participant O as Organization Service
+ participant D as Organization DB
+ U->>O: Регистрационные сведения
+ O->>D: IdentityRegistrationRequest
+ U->>O: Результат проверки
+ O->>D: VerificationRecord
+ U->>O: Поиск кандидатов
+ O->>D: Поиск по регистрационному ключу
+ D-->>O: Кандидаты
+ O-->>U: Результаты
+ alt MATCH_EXISTING
+ U->>O: Ручное решение
+ O->>D: Сохранить решение
+ else REGISTER_NEW
+ U->>O: Ручное решение
+ O->>O: Проверить идентичность и основание
+ O->>D: Решение и создание Organization
+ else Неоднозначность
+ O-->>U: Требуется уточнение
+ end

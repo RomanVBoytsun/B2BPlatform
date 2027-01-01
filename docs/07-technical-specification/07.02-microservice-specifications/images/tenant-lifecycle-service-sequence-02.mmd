@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant T as Tenant Lifecycle
+    participant P as Provisioner
+    participant M as Service Migrator
+    loop Каждое обязательное размещение
+        T->>T: Зафиксировать операцию подготовки
+        T->>P: Подготовить физические ресурсы
+        P-->>T: Результат подготовки
+        alt Ресурсы подготовлены
+            T->>M: Координация применения миграций
+            M-->>T: Результат миграций
+            T->>T: Проверить готовность размещения
+            alt Проверки успешны
+                T->>T: Размещение READY
+            else Проверки не пройдены
+                T->>T: Размещение FAILED
+            end
+        else Ошибка подготовки
+            T->>T: Размещение FAILED
+        end
+    end
+    Note over T: Готовые размещения сохраняются

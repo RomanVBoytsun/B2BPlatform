@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant C as Communication
+ participant A as Access Management
+ participant I as Independent Audit
+ C->>C: Обнаружить неподтверждённую доставку
+ C-->>I: Аудиторский факт первоначальной ошибки
+ loop Допустимая повторная попытка
+ C->>A: Повторно проверить права адресата
+ alt Основание сохраняется
+ C->>C: Повторить доставку тому же адресату
+ alt Успешная доставка
+ C->>C: DELIVERED и delivered_at
+ else Ошибка
+ C->>C: Сохранить неподтверждённый результат
+ end
+ else Основание утрачено
+ C->>C: Не раскрывать уведомление
+ end
+ C-->>I: Факт попытки и результат через Outbox
+ end

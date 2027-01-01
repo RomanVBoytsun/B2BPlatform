@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant A as Команда A
+ participant B as Команда B
+ participant D as Workflow DB
+ A->>D: Решение S1
+ B->>D: Конкурирующее решение S1
+ A->>D: Проверка, INSERT, закрытие, COMMIT
+ B->>D: Повторная проверка
+ D-->>B: Шаг закрыт
+ B->>B: Отклонить второй эффект

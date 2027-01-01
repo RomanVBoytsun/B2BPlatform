@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant D as Central Owner DB
+ participant A as Access Management
+ participant I as Independent Audit
+ T->>D: CREATING, setup READY
+ T-->>A: Готовность
+ A->>A: Проверить основания, сохранить намерение
+ A->>I: Обязательный аудит
+ I-->>A: ACK
+ A->>A: Повторная проверка
+ alt Условия выполнены
+ A->>A: ClientGrant ACTIVE
+ A-->>T: Подтверждённое основание
+ T->>T: Проверить актуальную готовность
+ T->>D: Tenant ACTIVE, версия и Outbox
+ else Условия не выполнены
+ Note over T,A: Хозяйственный доступ закрыт
+ end

@@ -1,0 +1,5 @@
+stateDiagram-v2
+ [*] --> PENDING
+ PENDING --> ACTIVE: Основания подтверждены
+ ACTIVE --> CLOSING
+ CLOSING --> [*]: Завершение закрытия

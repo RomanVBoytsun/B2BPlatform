@@ -1,0 +1,20 @@
+sequenceDiagram
+ actor U as Уполномоченный пользователь Владельца
+ participant A as Independent Audit
+ participant M as Access Management
+ participant D as Audit DB
+ U->>A: queryAuditEvents
+ A->>M: Проверить актуальное audit.read
+ M-->>A: Результат проверки
+ A->>A: Проверить разрешённый scope
+ alt Доступ подтверждён
+ A->>D: Получить разрешённые записи
+ A->>A: Устойчиво зафиксировать факт чтения
+ alt Фиксация подтверждена
+ A-->>U: Разрешённые записи
+ else Фиксация невозможна
+ A-->>U: 503 без записей
+ end
+ else Доступ не подтверждён
+ A-->>U: Отказ без раскрытия
+ end

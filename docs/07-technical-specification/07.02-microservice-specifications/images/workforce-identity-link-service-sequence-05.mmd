@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor U as Пользователь
+    participant K as Keycloak
+    participant B as Backend
+    participant W as Workforce
+    participant A as Access Management
+    U->>K: Аутентификация
+    K-->>U: OIDC сессия
+    U->>B: Защищённый запрос
+    B->>B: Проверить токен
+    B->>K: Подтвердить актуальность сессии
+    B->>W: Проверить внешнюю идентичность и основания
+    W->>W: Проверить Account и Employment
+    alt Сессия и основание действительны
+        W-->>B: Подтверждённый User и принадлежность
+        B->>A: Проверить полномочия и scope
+        alt Операция разрешена
+            A-->>B: Разрешение
+            B-->>U: Результат операции
+        else Полномочия отсутствуют
+            B-->>U: Отказ
+        end
+    else Основание не подтверждено
+        B-->>U: Отказ
+    end

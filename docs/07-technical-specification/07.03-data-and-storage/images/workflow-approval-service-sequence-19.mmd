@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant C as Contract
+ participant W as Workflow
+ participant D as Workflow DB
+ Note over C,D: Предыдущая ревизия REJECTED
+ C->>C: DRAFT, новая ревизия
+ C->>W: Запустить новую ревизию
+ W->>D: Новый экземпляр и маршруты
+ W-->>C: Новый ID
+ Note over C,D: Старые решения и назначения сохраняются

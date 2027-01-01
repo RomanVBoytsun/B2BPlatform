@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant A as API / Worker
+    participant O as OpenTelemetry SDK
+    participant J as Jaeger
+    participant L as stdout / stderr
+    participant I as Independent Audit
+    A->>O: Диагностический span без секретов
+    O->>J: OTLP через TLS с проверкой CA и имени
+    A->>L: Структурированный журнал без секретов
+    A->>I: Прикладное аудиторское событие по ADR-132
+    Note over O,J: Только трассировки
+    Note over A,I: Аудит независим от диагностики

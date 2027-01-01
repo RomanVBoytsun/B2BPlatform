@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant A as Операция A
+ participant B as Операция B
+ participant D as PostgreSQL
+ A->>D: Активировать P1
+ B->>D: Активировать P2 той же организации
+ A->>D: COMMIT
+ D-->>A: ACTIVE
+ D-->>B: Конфликт UNIQUE
+ B->>B: Сверить результат

@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant S as Источник
+ participant W as Worker
+ participant R as Получатель
+ S->>S: Предметное изменение и Outbox
+ W->>S: Захват обязательства доставки
+ W->>R: Передача исходного события
+ R->>R: Inbox и предметный эффект
+ alt Подтверждение получено
+  R-->>W: DeliveryReceipt
+  W->>S: Фиксация подтверждения
+ else Ответ потерян
+  W->>R: Повтор исходного eventId и контекста
+  R-->>W: Исходный DeliveryReceipt
+  W->>S: Фиксация подтверждения
+ end

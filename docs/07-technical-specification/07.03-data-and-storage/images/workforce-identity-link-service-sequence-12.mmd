@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Администратор
+ participant W as Workforce
+ participant D as Global Workforce DB
+ participant K as Keycloak
+ U->>W: Заблокировать Account
+ W->>W: Проверить полномочия
+ W->>D: Устойчиво закрыть допуск и сохранить намерение
+ W->>K: Заблокировать Account
+ W->>K: Отозвать действующие сессии
+ alt Подтверждено
+ K-->>W: Подтверждение
+ W->>D: BLOCKED, версия и Outbox
+ W-->>U: Завершено
+ else Неопределённый результат
+ W->>D: Сохранить закрытый допуск
+ W-->>U: Требуется сверка
+ end

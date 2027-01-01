@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant C as Contract
+ participant W as Workflow
+ participant D as Workflow DB
+ C->>W: startApprovalProcess
+ W->>W: Проверить identity, actor, NEW и стороны
+ W->>D: Найти contractId + approvalRevision
+ alt Новый цикл
+ W->>D: Создать экземпляр и два PENDING маршрута
+ else Повтор
+ D-->>W: Существующий экземпляр
+ end
+ W-->>C: 202 ProcessAccepted

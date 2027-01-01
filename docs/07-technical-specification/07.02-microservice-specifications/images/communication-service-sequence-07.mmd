@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Участник
+ participant C as Communication
+ participant A as Access Management
+ U->>C: sendChatMessage
+ C->>C: Проверить членство и текущий контекст
+ C->>A: Проверить актуальные полномочия
+ opt Операция защищена ClientGrant или Participation
+ C->>A: Acquire Operation Permit
+ end
+ alt Доступ подтверждён
+ C->>C: Сохранить сообщение и локальные эффекты
+ C-->>U: Сообщение принято
+ opt Permit получен
+ C->>A: Release после завершения
+ end
+ else Доступ не подтверждён
+ C-->>U: Отказ
+ end

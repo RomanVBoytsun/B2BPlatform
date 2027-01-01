@@ -1,0 +1,4 @@
+flowchart TD
+ A[Access Management: авторитетное состояние Grant] -->|События| P[ClientGrantProjection]
+ P --> C[Карточка: вычисляемый признак Клиент]
+ P -. Не авторизует .-> A

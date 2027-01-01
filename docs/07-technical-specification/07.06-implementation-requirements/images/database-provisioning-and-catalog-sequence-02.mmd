@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant T as Tenant Lifecycle
+    participant P as Provisioner
+    participant D as PostgreSQL
+    participant M as Migrator
+    participant R as Runtime
+    T->>T: Записать намерение и PROVISIONING
+    T->>P: prepareStoragePlacement
+    P->>D: Проверить область и создать закрытую БД
+    P->>D: Настроить ограничения подключения
+    P->>M: Передать целевое размещение
+    M->>D: Применить миграции и права
+    M->>R: Проверить штатное подключение
+    R->>D: Проверить доступ через PgBouncer
+    alt Все проверки успешны
+        P-->>T: Подтвержденный результат
+        T->>T: READY
+    else Сбой или неизвестность
+        P-->>T: Ошибка или UNKNOWN
+        T->>P: Запросить результат операции
+        T->>T: Закрытый допуск до подтверждения
+    end

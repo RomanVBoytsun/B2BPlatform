@@ -1,0 +1,17 @@
+sequenceDiagram
+ actor U as Администратор или Руководитель
+ participant W as Workflow
+ participant A as Access Management
+ participant F as Workforce
+ participant D as Workflow DB
+ U->>W: Настроить участников
+ W->>A: Проверить полномочие
+ W->>F: Проверить кадровые основания
+ W->>D: Проверить маршрут и процесс
+ alt Допустимо
+ W->>D: BEGIN, PARTY_REVIEW ACTIVE, PARTY_APPROVAL PENDING
+ W->>D: Маршрут ACTIVE, версии, Outbox, COMMIT
+ W-->>U: Успех
+ else Нарушение
+ W-->>U: Отказ
+ end

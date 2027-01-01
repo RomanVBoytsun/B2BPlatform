@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant A as Запрос A
+ participant B as Запрос B
+ participant O as Organization Service
+ participant D as Organization DB
+ A->>O: REGISTER_NEW
+ B->>O: REGISTER_NEW
+ O->>D: INSERT A
+ O->>D: INSERT B
+ D-->>O: Commit A
+ D-->>O: UNIQUE B
+ O-->>A: 200 + organizationId
+ O-->>B: 409

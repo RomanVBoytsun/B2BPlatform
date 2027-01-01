@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant A as Access Management
+ participant C as Contract
+ participant P as Counterparty
+ A->>C: Проверить договорное основание
+ C-->>A: Авторитетный факт договора
+ A->>P: Проверить актуальную связь Заказчика
+ P-->>A: Результат
+ A->>A: Проверить остальные основания и ACK
+ Note over A,C: SIGNED или COMPLETED не создаёт Grant автоматически

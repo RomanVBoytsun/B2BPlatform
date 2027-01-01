@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant P as Participation
+ participant T as Tenant Lifecycle
+ participant E as Eligibility Authority
+ P->>T: prepareTenantType
+ T-->>P: READY preparationRef
+ P->>P: Предметный ACTIVE после ACK
+ P->>E: Открыть допуск текущего поколения
+ alt Основания подтверждены
+ E-->>P: Допуск открыт
+ P->>T: changeTenantType
+ T-->>P: USER
+ else Ограничение или неизвестность
+ E-->>P: Допуск закрыт
+ Note over T,E: Новых функций нет
+ end

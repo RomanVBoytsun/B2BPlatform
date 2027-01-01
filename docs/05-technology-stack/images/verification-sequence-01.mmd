@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant D as Разработчик / CI
+    participant N as npm registry
+    participant B as Build container
+    participant T as T12 / T26
+    D->>N: Получить метаданные закреплённых версий
+    N-->>D: engines, peerDependencies, integrity
+    D->>B: Передать manifest и lock-файл кандидата
+    B->>B: npm ci --strict-peer-deps
+    B->>B: tsc --noEmit и production build
+    B-->>T: Результаты сборки и проверок
+    alt Все проверки успешны
+        T-->>D: Кандидат к согласованию по ADR-139
+    else Ошибка совместимости
+        T-->>D: Сохранить baseline и зарегистрировать дефект
+    end

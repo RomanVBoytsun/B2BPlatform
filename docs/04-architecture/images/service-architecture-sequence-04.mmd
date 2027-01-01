@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant P as Participation
+ participant E as Eligibility Authority
+ participant A as Access Management
+ participant I as Independent Audit
+ A->>I: Аудит выдачи
+ I-->>A: Durable ACK
+ par Выдача
+ A->>E: Активировать ClientGrant
+ and Прекращение участия
+ P->>E: Закрыть допуск
+ end
+ alt Ограничение первым
+ E-->>A: Отказ
+ else Выдача первой
+ E-->>A: ACTIVE
+ E->>E: Закрыть новые операции
+ end
+ E-->>P: Допуск закрыт

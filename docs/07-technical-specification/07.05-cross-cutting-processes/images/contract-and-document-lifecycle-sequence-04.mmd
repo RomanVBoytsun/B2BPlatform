@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor U as Уполномоченный сотрудник
+    participant C as Contract
+    participant R as Document Registry
+    U->>C: registerDocumentForContract
+    C->>C: Проверить доступ, сохранить ACCEPTED
+    C->>R: createDocumentCard с исходным ключом
+    R-->>C: documentCardId
+    alt Связь сохранена
+        C->>C: Ссылка, LINKED, версия и Outbox
+        C-->>U: 201
+    else Связь ещё не создана
+        C->>C: LINK_PENDING с известным documentCardId
+        C-->>U: 202
+        U->>C: Повтор исходной команды
+        C->>R: Точный повтор при необходимости
+        R-->>C: Тот же documentCardId
+        C->>C: Ссылка, LINKED, версия и Outbox
+        C-->>U: 201
+    end

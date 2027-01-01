@@ -1,0 +1,7 @@
+stateDiagram-v2
+ [*] --> PROVISIONING
+ PROVISIONING --> READY: Подготовка подтверждена
+ PROVISIONING --> FAILED: Ошибка подготовки
+ FAILED --> PROVISIONING: Повтор
+ READY --> MAINTENANCE: Обслуживание
+ MAINTENANCE --> READY: Готовность подтверждена

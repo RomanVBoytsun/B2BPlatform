@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Contract
+ participant D as Contract DB
+ participant R as Document Registry
+ U->>C: Регистрация, Idempotency-Key
+ C->>D: IN_PROGRESS
+ C->>R: Создать карточку с тем же ключом
+ R-->>C: document_card_id
+ C->>D: resource_id
+ alt Локальная фиксация успешна
+ C->>D: BEGIN
+ C->>D: Ссылка и COMPLETED, ответ 201
+ C->>D: COMMIT
+ C-->>U: 201 Created
+ else Связь не зафиксирована
+ C-->>U: 202 LINK_PENDING
+ U->>C: Повтор с тем же ключом
+ C->>D: Получить resource_id
+ C->>D: Ссылка и COMPLETED атомарно
+ C-->>U: 201 Created
+ end

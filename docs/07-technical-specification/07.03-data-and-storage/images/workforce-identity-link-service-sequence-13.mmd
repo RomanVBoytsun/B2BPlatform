@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Уполномоченный сотрудник
+ participant W as Workforce
+ participant G as Global Workforce DB
+ participant D as Workforce DB организации
+ participant A as Access Management
+ U->>W: Прекратить Employment
+ W->>D: Проверить Employment и version
+ W->>G: Закрыть зависимый допуск
+ alt Закрытие подтверждено
+ W->>D: BEGIN
+ W->>D: Окончание Employment и обязательный Outbox
+ W->>D: COMMIT
+ W-->>A: Факт прекращения
+ A->>A: Прекратить зависимые права
+ else Результат не подтверждён
+ W->>W: Сверить без расширения доступа
+ end
+ Note over W,A: Независимые основания сохраняются

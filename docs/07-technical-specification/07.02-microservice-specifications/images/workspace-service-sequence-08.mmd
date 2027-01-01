@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant F as Workflow & Approval
+ participant W as Workspace
+ participant B as БД Workspace
+ F-->>W: Событие изменения задачи
+ W->>B: Проверить обработку события
+ alt Повторная доставка
+ W->>W: Не повторять бизнес-эффект
+ else Устаревшее событие
+ W->>W: Не откатывать проекцию
+ else Актуальное событие
+ W->>B: Атомарно сохранить Inbox и проекцию
+ B-->>W: Изменение зафиксировано
+ end

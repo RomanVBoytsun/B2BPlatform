@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant W as Workforce
+ participant D as Global DB
+ participant K as Keycloak
+ W->>D: Атомарно слот Person, operationId, технический ID
+ W->>K: Создать внешнюю запись без допуска
+ alt Ответ подтверждён
+ K-->>W: Проверенный issuer/subject
+ else Ответ потерян
+ W->>K: Точный поиск по зарезервированному ID
+ end
+ alt Эффект подтверждён
+ W->>D: Сохранить связь и состояние
+ W->>W: Обязательные проверки и аудит
+ W->>K: Подтвердить допустимую активацию
+ W->>D: Итог SUCCEEDED и Outbox
+ else Отсутствие эффекта доказано
+ W->>W: Продолжить исходную операцию или FAILED
+ else Неизвестный результат
+ W->>D: RUNNING, reconciliationRequired, слот сохранён
+ end

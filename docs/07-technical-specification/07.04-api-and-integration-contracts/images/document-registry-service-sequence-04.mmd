@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ participant A as Access Management
+ C->>R: verifyDocumentCardReference
+ R->>R: Проверить identity, actor и scope
+ alt Защищённая область
+ R->>A: acquireOperationPermit для Registry
+ alt Допуск подтверждён
+ A-->>R: ACQUIRED
+ R->>R: Проверить карточку
+ R-->>C: 204
+ R->>A: release после передачи
+ else Допуск не подтверждён
+ R-->>C: Отказ
+ end
+ else Собственная разрешённая область
+ R-->>C: 204 после проверки
+ end

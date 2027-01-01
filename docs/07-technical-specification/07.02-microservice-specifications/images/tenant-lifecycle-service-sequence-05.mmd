@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant A as Access Management
+    participant T as Tenant Lifecycle
+    participant I as Independent Audit
+    A->>T: Подтверждённое основание подготовки
+    T->>T: Создать Tenant в CREATING
+    T->>T: Завершить первоначальную настройку
+    T-->>A: Setup READY
+    A->>A: Проверить условия предоставления доступа
+    A->>I: Обязательный аудит
+    alt ACK и условия подтверждены
+        I-->>A: ACK
+        A->>A: ClientGrant ACTIVE
+        A-->>T: Подтверждённое клиентское основание
+        T->>T: Проверить актуальную готовность
+        T->>T: Tenant ACTIVE
+    else Условия не подтверждены
+        Note over A,T: Хозяйственный доступ закрыт
+    end

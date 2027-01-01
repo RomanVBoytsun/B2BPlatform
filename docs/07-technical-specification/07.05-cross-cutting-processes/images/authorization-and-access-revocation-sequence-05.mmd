@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor P as Сотрудник Пользователя
+    participant A as Access Management
+    participant S as Предметный сервис
+    participant I as Independent Audit
+    P->>A: Начать отзыв
+    A->>A: REVOKING и контекст, Outbox
+    A-->>P: 202 Отзыв начат
+    S->>A: Новый acquire
+    A-->>S: Отказ
+    par Завершение ранее допущенных операций
+        S->>A: Освободить существующие permit
+    and Независимый аудит
+        A->>I: PREPARATION отзыва
+        I-->>A: Точный устойчивый ACK
+    end
+    alt Нет ACQUIRED и получен точный ACK
+        A->>A: REVOKED, accessVersion + 1, Outbox
+        A-->>P: Отзыв завершён
+    else Нет ACK либо исход неизвестен
+        A-->>P: REVOKING
+    end

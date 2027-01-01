@@ -1,0 +1,35 @@
+erDiagram
+ TENANT ||--o{ TENANT_DATABASE_PLACEMENT : contains
+ TENANT ||--o{ PROVISIONING_OPERATION : provisions
+ TENANT {
+ uuid tenant_id PK
+ uuid organization_id
+ text tenant_type
+ text tenant_state
+ text setup_state
+ timestamptz created_at
+ timestamptz updated_at
+ timestamptz activated_at
+ timestamptz terminated_at
+ timestamptz decommissioned_at
+ bigint version
+ }
+ TENANT_DATABASE_PLACEMENT {
+ uuid placement_id PK
+ uuid tenant_id
+ uuid organization_id
+ varchar service_id
+ varchar database_name
+ text placement_state
+ uuid last_operation_id
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ PROVISIONING_OPERATION {
+ uuid operation_id PK
+ uuid tenant_id
+ text state
+ timestamptz started_at
+ timestamptz completed_at
+ text failure_code
+ }

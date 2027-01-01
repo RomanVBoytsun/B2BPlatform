@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Contract
+ participant R as Document Registry
+ U->>C: registerDocumentForContract
+ C->>R: createDocumentCard с тем же ключом
+ R->>R: Проверить identity, actor, permission и scope
+ R->>R: Карточка, идемпотентность, Outbox атомарно
+ R-->>C: 201 documentId
+ alt Связь сохранена
+ C-->>U: 201 documentCardId
+ else Связь ожидается
+ C-->>U: 202 LINK_PENDING
+ U->>C: Повтор с тем же ключом и телом
+ C->>R: Повтор createDocumentCard
+ R-->>C: Тот же documentId
+ C->>C: Завершить связь
+ C-->>U: 201
+ end

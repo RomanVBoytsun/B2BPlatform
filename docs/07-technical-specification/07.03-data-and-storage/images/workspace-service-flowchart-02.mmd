@@ -1,0 +1,9 @@
+flowchart LR
+ P[ProcessInstance] --> S[ProcessStep]
+ S --> A[ParticipantAssignment]
+ A -. Проекция .-> T[TaskProjection]
+ S -. source_step_id .-> T
+ T -. contract_id .-> C[Contract]
+ T --> V[WorkspaceView]
+ AM[Access Management] -->|Доступные функции| V
+ N[Communication] -->|Уведомления| V

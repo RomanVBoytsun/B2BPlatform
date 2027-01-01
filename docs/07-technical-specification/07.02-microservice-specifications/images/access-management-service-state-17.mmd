@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> Acquired: Допуск зарегистрирован
+    Acquired --> Released: Завершение подтверждено
+    Acquired --> Acquired: Исход неизвестен
+    Acquired --> Released: Авторитетная сверка

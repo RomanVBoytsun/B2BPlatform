@@ -1,0 +1,11 @@
+flowchart LR
+ D[DocumentCard] -.-> O[Organization]
+ D -.-> W[Workforce]
+ N[ExternalLegalNumber] -.-> C[Contract]
+ N -.-> P[Participation and Accession]
+ N -.-> O
+ R[Registration] --> N
+ R -.-> O
+ N --> L[Reservation]
+ L -.-> C
+ C -. ContractDocumentReference .-> D

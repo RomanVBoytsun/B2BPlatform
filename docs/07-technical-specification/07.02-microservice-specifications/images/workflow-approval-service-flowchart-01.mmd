@@ -1,0 +1,8 @@
+flowchart TD
+ D["ProcessDefinition: code + version"] --> P[ProcessInstance]
+ P --> R1[Маршрут Исполнителя]
+ P --> R2[Маршрут Заказчика]
+ R1 --> S1[Шаги]
+ R2 --> S2[Шаги]
+ S1 --> A1[Назначения и решения]
+ S2 --> A2[Назначения и решения]

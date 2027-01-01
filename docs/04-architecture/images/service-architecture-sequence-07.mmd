@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant P as Participation
+ participant A as Independent Audit
+ participant T as Tenant Lifecycle
+ participant E as Eligibility Authority
+ Note over P,E: User admission closed
+ P->>A: Request audit confirmation
+ A-->>P: ACK
+ P->>T: Prepare target User type and placements
+ T-->>P: Ready
+ P->>P: Persist ACTIVE
+ P->>E: Open admission if all grounds valid
+ alt Valid grounds and generation
+ E-->>P: Admission open
+ else Restricted or unknown
+ E-->>P: Admission closed
+ end
+ P->>E: Close admission before termination
+ E-->>P: Durable restriction
+ P->>P: Persist TERMINATED

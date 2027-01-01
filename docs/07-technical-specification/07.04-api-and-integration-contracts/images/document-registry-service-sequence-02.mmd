@@ -1,0 +1,19 @@
+sequenceDiagram
+ actor U as Сторона договора
+ participant R as Document Registry
+ participant S as Сервис-владелец договора
+ participant B as Registry DB владельца
+ U->>R: registerExternalLegalNumber
+ R->>S: registration-reference
+ S-->>R: Подтверждённый объект
+ R->>R: Проверить permission, сторону и применимый permit
+ R->>B: Атомарно проверить юридический ключ
+ alt Новый ключ
+ B-->>R: Идентичность и регистрация созданы
+ R-->>U: 201
+ else Тот же объект и ключ
+ B-->>R: Получить или создать регистрацию стороны
+ R-->>U: 200 или 201
+ else Другой объект
+ R-->>U: 409 EXTERNAL_NUMBER_CONFLICT
+ end

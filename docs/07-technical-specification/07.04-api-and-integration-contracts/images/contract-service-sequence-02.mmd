@@ -1,0 +1,32 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Contract
+ participant O as Organization / Counterparty
+ participant R as Document Registry
+ participant D as Contract DB
+ U->>C: markContractSigned + If-Match
+ C->>C: Проверить состояние, полномочия, номер и дату
+ C->>O: Получить реквизиты сторон
+ O-->>C: Подтверждённые сведения
+ opt Есть предварительные номера
+ C->>R: Зарезервировать все юридические ключи
+ R-->>C: Подтверждение резерва
+ end
+ alt Все условия подтверждены
+ C->>D: SIGNED, снимки, история, Outbox, COMMITTED атомарно
+ C-->>U: 200 Contract
+ opt Есть резерв
+ C->>R: COMMITTED через durable worker
+ R->>R: Опубликовать все регистрации
+ R-->>C: Settlement ACK
+ end
+ else Доказанный отказ локальной операции
+ C->>D: ABORTED
+ opt Есть резерв
+ C->>R: ABORTED через durable worker
+ R->>R: Снять все резервы
+ R-->>C: Settlement ACK
+ end
+ else Неизвестный исход
+ C->>C: Сверка устойчивой операции, без TTL
+ end

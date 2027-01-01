@@ -1,0 +1,24 @@
+sequenceDiagram
+    actor U as Участник
+    participant W as Workflow
+    participant A as Independent Audit
+    participant C as Contract
+    U->>W: submitApprovalDecision
+    W->>W: Решение, переход и Outbox атомарно
+    W-->>U: Локальное решение принято
+    alt Окончательный итог
+        W->>W: Сохранить итоговую операцию и Audit Outbox
+        W->>A: acceptAuditEvent
+        alt Подтвержденный ACK
+            A-->>W: ACK
+            W->>C: applyApprovalResult
+            alt Оба маршрута положительные
+                C->>C: APPROVED
+            else Отказ
+                C->>C: DRAFT и новая ревизия
+            end
+            C-->>W: Устойчивый результат
+        else ACK отсутствует
+            Note over W,C: Договор остается ON_APPROVAL
+        end
+    end

@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant O as Оператор
+ participant R as Recovery Authority
+ participant S as Владельцы данных
+ O->>R: beginRecovery
+ R->>S: Закрыть допуск и исключить старых writers
+ S-->>R: Закрытие, fencing и сверка commit
+ R->>R: Выделить поколение и связать доказательства
+ O->>S: Изолированное восстановление выбранных БД
+ S->>R: recordRecoveryEvidence по размещениям
+ O->>R: authorizeRecoveryResume
+ alt Десять проверок и отдельное разрешение
+  R->>S: Эксклюзивно включить новое поколение
+  S-->>R: Включение подтверждено
+  R-->>O: RESUMED
+ else Неизвестность или неполная проверка
+  R-->>O: Допуск закрыт
+ end

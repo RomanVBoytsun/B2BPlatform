@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as Сотрудник
+ participant C as Counterparty
+ participant D as Counterparty DB
+ U->>C: Создать карточку
+ C->>C: Проверить полномочия, владельца и сведения
+ alt Допустимо
+ C->>D: BEGIN
+ C->>D: INSERT карточки с organization_id NULL
+ C->>D: Контакты и Outbox
+ C->>D: COMMIT
+ C-->>U: Карточка создана
+ else Ошибка
+ C-->>U: Отказ
+ end
+ Note over C,D: Organization, Tenant и Grant не создаются

@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant M as Операция изменения
+ participant D as Workflow DB
+ participant T as Guard Trigger
+ M->>D: UPDATE шага
+ D->>T: Проверить родителя
+ T->>D: SELECT definition_state FOR SHARE
+ alt DRAFT
+ T-->>D: Допустимо
+ else PUBLISHED или RETIRED
+ T-->>D: Исключение
+ end

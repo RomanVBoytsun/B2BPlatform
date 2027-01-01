@@ -1,0 +1,8 @@
+flowchart TD
+ F[Workflow & Approval] -->|События задач| W[Workspace Service]
+ W -->|Проверка назначения| F
+ W -->|Контекст договора| C[Contract Service]
+ W -->|Проверка доступа| A[Access Management]
+ UI[Frontend] --> W
+ UI -->|Уведомления| N[Communication]
+ UI -->|Решение| F

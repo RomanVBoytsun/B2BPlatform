@@ -1,0 +1,21 @@
+sequenceDiagram
+ actor U as Сотрудник Владельца
+ participant O as Organization Service
+ participant B as Владелец основания
+ participant D as Organization DB
+ U->>O: Создать запрос
+ O->>D: Сохранить запрос
+ O-->>U: 201 + registrationRequestId
+ U->>O: Результат проверки
+ O->>D: Сохранить результат
+ U->>O: Поиск кандидатов
+ O-->>U: Кандидаты для ручного решения
+ U->>O: Решение
+ alt REGISTER_NEW
+ O->>B: Проверить применимое основание
+ B-->>O: Подтверждение
+ O->>D: Решение + Organization + применимый Outbox
+ else MATCH_EXISTING
+ O->>D: Решение с существующим ID
+ end
+ O-->>U: 200 + organizationId

@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant W as Workspace
+ participant D as Workspace DB
+ participant F as Workflow
+ participant C as Contract
+ U->>W: getTaskContext
+ W->>W: Проверить контекст
+ W->>D: Найти проекцию
+ W->>F: Проверить назначение и состояние
+ alt Задача доступна
+ W->>C: Контекст по contract_id
+ C->>C: Проверить полномочия
+ alt Доступ подтверждён
+ C-->>W: Разрешённые сведения
+ W-->>U: Контекст
+ else Нет доступа
+ W-->>U: Без защищённых сведений
+ end
+ else Нет назначения
+ W-->>U: Отказ без раскрытия
+ end

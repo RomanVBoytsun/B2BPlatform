@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant A as Операция A
+ participant B as Операция B
+ participant D as PostgreSQL
+ A->>D: Проверить уникальный ключ
+ D-->>A: Отсутствует
+ B->>D: Проверить тот же ключ
+ D-->>B: Отсутствует
+ A->>D: INSERT
+ B->>D: INSERT с тем же ключом
+ A->>D: COMMIT
+ D-->>A: Создано
+ D-->>B: Конфликт UNIQUE
+ B->>B: Обработать согласно контракту

@@ -1,0 +1,32 @@
+sequenceDiagram
+    actor E as Исполнитель
+    participant A as Access Management
+    participant C as Contract Service
+    participant T as Tenant Lifecycle
+    participant I as Independent Audit
+    E->>A: Предоставить клиентский доступ
+    A->>C: Проверить выбранный договор
+    C-->>A: Подтверждённое основание
+    A->>T: Проверить готовность Клиента
+    T-->>A: Результат проверки
+    A->>A: Проверить остальные условия
+    alt Предварительные условия выполнены
+        A->>A: Зарезервировать Grant ID и пару
+        A->>A: Сохранить операцию и Outbox
+        A-->>E: PENDING_AUDIT
+        A->>I: Аудит подготовки
+        alt Получен соответствующий ACK
+            I-->>A: ACK
+            A->>A: Авторитетная проверка Eligibility Authority
+            alt Все основания сохраняются
+                A->>A: Атомарно зафиксировать ACTIVE
+                A->>A: Зарегистрировать исходящее событие
+            else Основания утрачены
+                A->>A: Не активировать Grant
+            end
+        else ACK отсутствует
+            Note over A: Доступ не предоставляется
+        end
+    else Условия не выполнены
+        A-->>E: Отказ
+    end

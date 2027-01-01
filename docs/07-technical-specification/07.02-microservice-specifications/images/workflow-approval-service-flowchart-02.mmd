@@ -1,0 +1,17 @@
+flowchart TD
+ S[Запуск] --> E[Маршрут Исполнителя]
+ S --> C[Маршрут Заказчика]
+ E --> ER[Назначение и параллельное согласование]
+ C --> CR[Назначение и параллельное согласование]
+ ER -->|Все CONFIRM| EA[Утверждение]
+ CR -->|Все CONFIRM| CA[Утверждение]
+ EA -->|APPROVE| J{Оба маршрута завершены}
+ CA -->|APPROVE| J
+ J -->|Да| I[Обязательный Audit ACK]
+ I --> A[Contract: APPROVED]
+ ER -->|REJECT| R[Закрытие цикла]
+ CR -->|REJECT| R
+ EA -->|REJECT| R
+ CA -->|REJECT| R
+ R --> N[Audit ACK отрицательного итога]
+ N --> D[Contract: DRAFT, новая ревизия]

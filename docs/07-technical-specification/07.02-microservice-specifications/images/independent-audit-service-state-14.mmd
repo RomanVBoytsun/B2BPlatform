@@ -1,0 +1,10 @@
+stateDiagram-v2
+ state "Обязательство доставки сохранено" as Pending
+ state "Ожидание подтверждения" as Waiting
+ state "Приём подтверждён" as Confirmed
+ state "Требуется сверка" as Reconcile
+ [*] --> Pending
+ Pending --> Waiting: Передача события
+ Waiting --> Pending: Временная ошибка или потеря ответа
+ Waiting --> Confirmed: Соответствующий ACK
+ Waiting --> Reconcile: Конфликт содержимого

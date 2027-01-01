@@ -1,0 +1,60 @@
+erDiagram
+ PERSON ||--o{ USER_PERSON_LINK : identifies
+ PLATFORM_USER ||--o{ USER_PERSON_LINK : linked
+ PERSON ||--o{ ACCOUNT_REFERENCE : owns
+ PLATFORM_USER ||--o{ EXTERNAL_IDENTITY_LINK : resolves
+ ACCOUNT_REFERENCE o|--o{ EXTERNAL_IDENTITY_LINK : references
+ PERSON ||--o| ACCOUNT_OPERATION_SLOT : reserves
+ PLATFORM_USER ||--o| AFFILIATION_SLOT : reserves
+ PERSON {
+ uuid person_id PK
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ PLATFORM_USER {
+ uuid user_id PK
+ timestamptz created_at
+ timestamptz updated_at
+ }
+ USER_PERSON_LINK {
+ uuid user_person_link_id PK
+ uuid user_id
+ uuid person_id
+ timestamptz linked_at
+ }
+ ACCOUNT_REFERENCE {
+ uuid account_reference_id PK
+ bigint version
+ uuid person_id
+ text external_account_id
+ text account_state
+ boolean admission_closed
+ bigint admission_generation
+ timestamptz created_at
+ timestamptz updated_at
+ timestamptz terminated_at
+ }
+ EXTERNAL_IDENTITY_LINK {
+ uuid identity_link_id PK
+ uuid user_id
+ text issuer
+ text subject
+ uuid account_reference_id
+ timestamptz linked_at
+ }
+ ACCOUNT_OPERATION_SLOT {
+ uuid person_id PK
+ uuid operation_id
+ text request_digest
+ timestamptz created_at
+ }
+ AFFILIATION_SLOT {
+ uuid user_id PK
+ uuid affiliation_id
+ uuid organization_id
+ uuid employee_id
+ uuid employment_id
+ uuid operation_id
+ text affiliation_state
+ bigint version
+ }

@@ -1,0 +1,15 @@
+sequenceDiagram
+    actor U as Сотрудник Владельца
+    participant P as Participation & Accession
+    participant C as Counterparty Service
+    U->>P: Регистрация договора присоединения
+    P->>C: Проверить локальную карточку
+    C-->>P: Подтверждённые сведения
+    P->>P: Проверить полномочия и реквизиты
+    alt Условия выполнены
+        P->>P: Зарегистрировать договор
+        P-->>U: REGISTERED
+    else Условия не выполнены
+        P-->>U: Отказ в регистрации
+    end
+    Note over P: Участие не активируется

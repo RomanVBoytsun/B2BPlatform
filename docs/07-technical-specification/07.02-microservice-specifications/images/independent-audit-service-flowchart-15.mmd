@@ -1,0 +1,13 @@
+flowchart TD
+ O[Organization] --> A[Independent Audit]
+ P[Participation & Accession] --> A
+ T[Tenant Lifecycle] --> A
+ W[Workforce & Identity Link] --> A
+ M[Access Management] --> A
+ C[Contract] --> A
+ D[Document Registry] --> A
+ F[Workflow & Approval] --> A
+ N[Communication] --> A
+ A -->|Проверка полномочия чтения| M
+ A --> DB[(Independent Audit DB)]
+ U[Control plane Владельца] -->|Разрешённое чтение| A

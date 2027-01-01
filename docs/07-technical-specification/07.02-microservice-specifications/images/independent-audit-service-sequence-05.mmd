@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant P as Producer
+ participant A as Independent Audit
+ participant D as Audit DB
+ P->>A: acceptAuditEvent, eventId = E1
+ A->>D: Inbox и AuditEvent
+ D-->>A: Commit
+ A--xP: ACK потерян
+ Note over P: Обязательство доставки сохраняется
+ P->>A: Повтор E1
+ A->>D: Получить факт E1
+ D-->>A: Существующая запись
+ A->>A: Сверить источник и содержимое
+ A-->>P: Исходный ACK
+ P->>P: Зафиксировать подтверждение

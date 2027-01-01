@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor E as Исполнитель
+    participant A as Access Management
+    participant S as Предметный сервис
+    participant I as Independent Audit
+    S->>A: Acquire permit, version v
+    A-->>S: Permit
+    E->>A: Начать отзыв
+    A->>A: REVOKING, версия v сохраняется
+    par Новая операция
+        S->>A: Acquire нового permit
+        A-->>S: Отказ
+    and Ранее допущенная операция
+        S->>S: Завершить операцию и передачу ответа
+        S->>A: Release
+    and Обязательный аудит
+        A->>I: Аудиторский факт отзыва
+        I-->>A: ACK
+    end
+    alt Все permit завершены и ACK подтверждён
+        A->>A: REVOKED и version v+1 атомарно
+        A-->>E: Отзыв завершён
+    else Условия завершения не подтверждены
+        A-->>E: REVOKING
+    end

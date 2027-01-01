@@ -1,0 +1,21 @@
+sequenceDiagram
+ participant S as Participation & Accession
+ participant C as Counterparty
+ participant T as Tenant Lifecycle
+ participant W as Workforce
+ participant A as Independent Audit
+ participant D as Service DB
+ S->>C: Подтвердить идентичность
+ S->>T: Проверить TenantReady
+ S->>W: Проверить ответственного сотрудника
+ S->>D: Устойчивое намерение и Outbox
+ S->>A: Обязательный аудиторский факт
+ A-->>S: Устойчивый ACK
+ S->>D: BEGIN и блокировка договора
+ S->>S: Повторно проверить условия
+ alt Условия актуальны
+ S->>D: ACTIVE, signed basis, UNIQUE и Outbox
+ S->>D: COMMIT
+ else Основание утрачено
+ S->>D: ROLLBACK
+ end

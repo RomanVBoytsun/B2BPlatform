@@ -1,0 +1,15 @@
+flowchart TD
+ subgraph P[Платформенный контур]
+ C[(Central Owner DB)]
+ W[(Global Workforce DB)]
+ A[(Independent Audit DB)]
+ K[(Keycloak DB)]
+ R[(Recovery Control DB)]
+ end
+ subgraph B[Хозяйственный контур Б3]
+ O[(Владелец: БД сервиса)]
+ U[(П1: БД сервиса)]
+ V[(П2: БД сервиса)]
+ X[(К1: БД сервиса)]
+ Y[(К2: БД сервиса)]
+ end

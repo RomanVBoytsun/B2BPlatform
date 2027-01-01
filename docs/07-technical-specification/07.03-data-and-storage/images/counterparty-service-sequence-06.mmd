@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant A as Карточка A
+ participant B as Карточка B
+ participant O as Organization
+ participant D as Counterparty DB
+ A->>O: Проверить Organization
+ O-->>A: Подтверждено
+ B->>O: Проверить ту же Organization
+ O-->>B: Подтверждено
+ A->>D: UPDATE organization_id
+ B->>D: UPDATE organization_id
+ A->>D: COMMIT
+ D-->>B: Конфликт UNIQUE
+ B->>D: ROLLBACK

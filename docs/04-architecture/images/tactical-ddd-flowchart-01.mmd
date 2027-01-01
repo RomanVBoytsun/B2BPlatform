@@ -1,0 +1,12 @@
+flowchart LR
+ O[Organization] --> T[Tenant]
+ O --> P[PlatformParticipation]
+ O --> C[LocalCounterparty: подтверждённая связь]
+ O --> G[ClientGrant: направленная пара]
+ C --> K[Contract]
+ K --> R[Ревизия договора]
+ K --> D[Ссылка на DocumentCard]
+ R --> F[ProcessInstance]
+ F --> A[Approval]
+ F --> S[Task]
+ D --> N[ExternalLegalNumber]

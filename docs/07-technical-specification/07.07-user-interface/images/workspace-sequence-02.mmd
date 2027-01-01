@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor U as Участник
+    participant UI as Web UI
+    participant S as Workspace
+    participant C as Contract
+    participant W as Workflow
+    U->>UI: Открыть задачу
+    UI->>S: getTaskContext
+    alt Доступ подтвержден
+        S-->>UI: Точные идентификаторы задачи
+        UI->>C: getContract
+        UI->>W: getApprovalProcess и getMyApprovalRoute
+        alt Связи и доступ подтверждены
+            UI-->>U: Карточка и допустимые действия
+        else Отказ или неизвестность
+            UI-->>U: Без закрытого контекста
+        end
+    else Нет подтвержденного доступа
+        S-->>UI: Отказ или ошибка
+    end

@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor U as Администратор
+    participant UI as Web UI
+    participant AM as Access Management
+    U->>UI: Назначить роль
+    UI->>AM: assignUserRole с исходным ключом
+    AM-->>UI: 202 PENDING
+    UI->>AM: listUserRoleAssignments
+    AM-->>UI: PENDING_AUDIT
+    Note over UI: Новые права не активны
+    UI->>AM: Повторное чтение состояния
+    alt Подтверждён ACK и действующее основание
+        AM-->>UI: ACTIVE
+        UI->>AM: getEffectivePermissions
+        AM-->>UI: Актуальные разрешения
+    else Нет подтверждения
+        AM-->>UI: Незавершённое состояние или отказ
+    end

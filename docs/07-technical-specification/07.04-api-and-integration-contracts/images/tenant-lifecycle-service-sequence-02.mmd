@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant A as Access Management
+ participant T as Tenant Lifecycle
+ participant I as Independent Audit
+ A->>T: createOrGetTenant
+ T->>T: initializeTenant, единственный администратор и ACK
+ T->>T: markTenantReady
+ T-->>A: CREATING + READY
+ A->>I: Аудит выдачи
+ I-->>A: ACK
+ A->>A: Авторитетная проверка и Grant ACTIVE
+ A->>T: activateTenant
+ T->>T: Проверить текущую готовность и основание
+ T-->>A: Tenant ACTIVE
+ Note over A,T: Защищённые операции только при обоих ACTIVE и актуальном допуске

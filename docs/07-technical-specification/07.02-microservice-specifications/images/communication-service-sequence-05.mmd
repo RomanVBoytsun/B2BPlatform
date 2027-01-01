@@ -1,0 +1,24 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Communication
+ participant W as Workforce
+ participant A as Access Management
+ participant P as Participation
+ U->>C: createChat
+ C->>W: Проверить кадровые основания
+ C->>C: Проверить тип и состав участников
+ alt Внутренний диалог
+ C->>C: Проверить принадлежность организации
+ else Пользователь и Клиент
+ C->>A: Проверить связь и получить ClientGrant Operation Permit
+ else Владелец и Пользователь
+ C->>P: Проверить основание участия
+ C->>A: Получить Participation Operation Permit
+ end
+ alt Все обязательные условия выполнены
+ C->>C: Сохранить диалог и членства
+ C-->>U: Диалог создан
+ C->>A: Освободить применимый permit после ответа
+ else Основание отсутствует
+ C-->>U: Отказ
+ end

@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant W as Workspace
+ participant F as Workflow & Approval
+ participant C as Contract Service
+ U->>W: getTaskContext
+ W->>W: Проверить пользователя и организацию
+ W->>F: Подтвердить назначение и состояние
+ alt Задача доступна
+ W->>C: Получить контекст по contract_id
+ C->>C: Проверить актуальный доступ
+ alt Договор доступен
+ C-->>W: Разрешённые сведения
+ W-->>U: Контекст задачи
+ else Доступ к договору утрачен
+ C-->>W: Отказ
+ W-->>U: Без защищённых реквизитов
+ end
+ else Задача недоступна
+ W-->>U: Отказ без раскрытия
+ end
+ Note over U,C: Просмотр не изменяет решение

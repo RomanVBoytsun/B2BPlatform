@@ -1,0 +1,24 @@
+sequenceDiagram
+ actor U as Инициатор
+ participant P as Предметный микросервис
+ participant A as Independent Audit
+ participant D as Audit DB
+ U->>P: Критическая операция
+ P->>P: Проверить основания
+ P->>P: Сохранить намерение и Outbox
+ P->>A: acceptAuditEvent
+ alt Audit доступен
+ A->>D: Inbox и AuditEvent
+ D-->>A: Commit
+ A-->>P: ACK
+ P->>P: Сверить контекст ACK
+ P->>P: Повторно проверить основания
+ alt Все условия сохраняются
+ P->>P: Завершить предметный переход
+ P-->>U: Операция завершена
+ else Основание утрачено
+ P-->>U: Переход не выполнен
+ end
+ else ACK не получен
+ P-->>U: Завершение не подтверждено
+ end

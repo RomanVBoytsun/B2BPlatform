@@ -1,0 +1,5 @@
+stateDiagram-v2
+    [*] --> PENDING
+    PENDING --> ACTIVE: Активация и ACK
+    PENDING --> TERMINATED: Прекращение до активации
+    ACTIVE --> TERMINATED: Прекращение

@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor U as Сотрудник Клиента
+    participant S as Предметный сервис
+    participant A as Access Management
+    participant D as База данных владельца
+    U->>S: Запрос операции
+    S->>A: acquireOperationPermit
+    A->>A: Проверить основания, scope и полномочия
+    alt Все условия подтверждены
+        A->>A: Атомарно зарегистрировать ACQUIRED
+        A-->>S: Permit
+        S->>D: Защищённая операция
+        D-->>S: Результат
+        S-->>U: Ответ
+        S->>A: releaseOperationPermit
+    else Допуск не подтверждён
+        A-->>S: Отказ
+        S-->>U: Операция запрещена
+    end

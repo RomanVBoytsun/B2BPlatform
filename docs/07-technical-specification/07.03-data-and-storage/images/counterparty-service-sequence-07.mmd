@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Counterparty
+ participant W as Workforce
+ participant D as Counterparty DB
+ U->>C: Изменить карточку
+ C->>C: Проверить полномочия
+ opt Назначается ответственный
+ C->>W: Проверить Employee и Employment
+ W-->>C: Результат
+ end
+ C->>D: BEGIN и проверка version
+ alt Изменения допустимы
+ C->>D: Изменить сведения
+ opt Передан список контактов
+ C->>D: Обновить контакты по стабильным ID
+ end
+ C->>D: Версия и Outbox
+ C->>D: COMMIT
+ else Конфликт
+ C->>D: ROLLBACK
+ end

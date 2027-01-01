@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant S as Participation & Accession
+ participant A as Access Management
+ participant D as Service DB
+ participant T as Tenant Lifecycle
+ S->>A: Закрыть допуск новых исходящих операций
+ A-->>S: Ограничение установлено
+ S->>D: BEGIN и блокировка договора
+ S->>D: Прекращение и Outbox
+ S->>D: COMMIT
+ S-->>A: Событие прекращения
+ A->>A: Завершить отзыв исходящих ClientGrant
+ A-->>T: Подтверждение изменения доступа
+ T->>T: Переоценить тип тенанта

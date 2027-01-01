@@ -1,0 +1,8 @@
+sequenceDiagram
+ participant W as Workflow
+ participant C as Contract
+ participant D as Contract DB
+ W->>C: Итог ревизии 1
+ C->>D: Проверить актуальную ревизию
+ D-->>C: Ревизия 3
+ C-->>W: Не применён

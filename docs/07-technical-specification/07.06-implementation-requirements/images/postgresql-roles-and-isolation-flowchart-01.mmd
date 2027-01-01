@@ -1,0 +1,15 @@
+flowchart TD
+ S1[Микросервис S1] --> P1[PgBouncer: Runtime S1]
+ S2[Микросервис S2] --> P2[PgBouncer: Runtime S2]
+ subgraph B1[Хранилища S1]
+  D1[(П1 × S1)]
+  D2[(П2 × S1)]
+ end
+ subgraph B2[Хранилища S2]
+  D3[(П1 × S2)]
+  D4[(П2 × S2)]
+ end
+ P1 --> D1
+ P1 --> D2
+ P2 --> D3
+ P2 --> D4

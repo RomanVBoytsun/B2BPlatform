@@ -1,0 +1,11 @@
+sequenceDiagram
+ participant A as Операция A
+ participant B as Операция B
+ participant D as Organization DB
+ A->>D: INSERT с регистрационным ключом
+ B->>D: INSERT с тем же ключом
+ A->>D: COMMIT
+ D-->>A: Создана запись
+ D-->>B: Конфликт UNIQUE
+ B->>B: Требуется ручное сопоставление
+ Note over A,D: Вторая глобальная запись не создаётся

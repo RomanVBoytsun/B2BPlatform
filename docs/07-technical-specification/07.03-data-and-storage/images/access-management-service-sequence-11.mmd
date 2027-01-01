@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant A as Access Management
+ participant D as Service DB
+ participant I as Independent Audit
+ A->>D: Получить PENDING
+ A->>I: Сверить ожидаемый факт
+ alt ACK соответствует
+ I-->>A: ACK
+ A->>A: Повторная проверка оснований
+ else Неизвестный результат
+ A->>D: Сохранить PENDING
+ end
+ Note over A,D: Новая операция пары не создаётся

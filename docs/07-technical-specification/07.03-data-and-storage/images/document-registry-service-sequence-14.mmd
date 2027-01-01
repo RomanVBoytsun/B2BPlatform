@@ -1,0 +1,11 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ participant D as Registry DB
+ C->>R: Подтверждённая отмена O1
+ R->>D: Сохранить O1 ABORTED
+ R-->>C: Подтверждение
+ C-->>R: Запоздавшее резервирование O1
+ R->>D: Получить состояние
+ D-->>R: ABORTED
+ R-->>C: Конфликт

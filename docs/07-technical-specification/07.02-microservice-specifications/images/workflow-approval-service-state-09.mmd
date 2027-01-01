@@ -1,0 +1,7 @@
+stateDiagram-v2
+ [*] --> PENDING
+ PENDING --> ACTIVE: Участники назначены
+ ACTIVE --> COMPLETED: APPROVE
+ ACTIVE --> REJECTED: REJECT
+ PENDING --> CANCELLED
+ ACTIVE --> CANCELLED

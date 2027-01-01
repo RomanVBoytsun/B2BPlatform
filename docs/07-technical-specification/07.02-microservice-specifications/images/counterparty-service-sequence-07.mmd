@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as Исполнитель
+ participant C as Counterparty
+ participant T as Tenant Lifecycle
+ participant W as Workforce
+ participant A as Access Management
+ U->>C: Выбрать контактное лицо
+ C->>C: Проверить принадлежность контакта
+ C->>C: Проверить client_access.grant
+ C-->>U: Кандидат выбран
+ U->>T: Инициировать подключение
+ T->>C: Проверить актуальность выбора
+ T->>W: Подтвердить идентичность и принадлежность
+ T->>A: Первоначальное назначение администратора
+ A-->>T: Результат назначения
+ Note over C,A: Counterparty не назначает роль и не выдаёт Grant

@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant S as Микросервис
+ participant D as PostgreSQL
+ S->>D: BEGIN
+ S->>D: Изменить app и версию агрегата
+ S->>D: Сохранить обязательный Outbox в infra
+ alt Успех
+ S->>D: COMMIT
+ D-->>S: Устойчивый результат
+ else Ошибка
+ S->>D: ROLLBACK
+ end

@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Contract Service
+ participant D as Document Registry
+ U->>C: Зарегистрировать карточку для договора
+ C->>C: Проверить договор и полномочия
+ C->>D: createDocumentCard с устойчивым ключом
+ D->>D: Проверить контекст и атомарно сохранить карточку
+ D-->>C: documentId
+ alt Связь сохранена
+ C->>C: Зафиксировать ContractDocumentReference
+ C-->>U: Регистрация завершена
+ else Связь не подтверждена
+ C-->>U: LINK_PENDING
+ U->>C: Повтор с тем же ключом и телом
+ opt documentId ещё не сохранён координатором
+ C->>D: Повтор createDocumentCard
+ D-->>C: Тот же documentId
+ end
+ C->>C: Завершить связь без дублирования
+ C-->>U: Регистрация завершена
+ end

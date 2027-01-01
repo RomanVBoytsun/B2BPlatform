@@ -1,0 +1,19 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ participant D as Registry DB
+ C->>C: Устойчивый PREPARING
+ C->>R: Зарезервировать набор
+ R->>R: Проверить авторитетный контекст
+ R->>D: BEGIN и RESERVED
+ loop Все номера в стабильном порядке
+ R->>D: INSERT номера и регистрации владельца
+ end
+ alt Все ключи доступны
+ R->>D: COMMIT
+ R-->>C: Подтверждение
+ C->>C: RESERVED
+ else Конфликт любого ключа
+ R->>D: ROLLBACK всего набора
+ R-->>C: Отказ
+ end

@@ -1,0 +1,8 @@
+stateDiagram-v2
+ [*] --> STARTED
+ STARTED --> RUNNING: Оба маршрута настроены
+ STARTED --> REJECTED: Отказ активного маршрута
+ RUNNING --> REJECTED: Отказ участника
+ RUNNING --> COMPLETED: Оба маршрута и подтверждение итога
+ STARTED --> CANCELLED: Допустимая отмена
+ RUNNING --> CANCELLED: Допустимая отмена

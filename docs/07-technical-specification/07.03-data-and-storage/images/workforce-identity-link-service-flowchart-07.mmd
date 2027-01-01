@@ -1,0 +1,8 @@
+flowchart LR
+ E[Employee] -.-> P[Global Person]
+ S[AffiliationSlot] -.-> E
+ S -.-> H[Employment]
+ A[AccountReference] -.-> K[Keycloak]
+ I[ExternalIdentityLink] -.-> K
+ E -.-> O[Organization Service]
+ U[PlatformUser] -.-> R[Access Management]

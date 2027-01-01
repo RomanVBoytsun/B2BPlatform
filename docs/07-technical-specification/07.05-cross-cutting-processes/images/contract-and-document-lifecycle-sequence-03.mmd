@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor U as Сотрудник Исполнителя
+    participant C as Contract
+    participant R as Document Registry
+    U->>C: markContractSigned
+    C->>C: Проверить и сохранить PREPARING
+    opt Непустой набор предварительных номеров
+        C->>R: reserveContractLegalNumbers
+        R->>C: getContractSigningOperation
+        C-->>R: Точный контекст
+        R-->>C: Подтверждён весь резерв
+        C->>C: RESERVED
+    end
+    alt Все условия подтверждены
+        C->>C: SIGNED, снимки, история, COMMITTED, Outbox
+        C-->>U: 200
+        opt Непустой набор
+            C->>R: Settlement COMMITTED
+            R-->>C: Устойчивый ACK после публикации
+        end
+    else Доказано отсутствие эффекта
+        C->>C: ABORTED
+        opt Непустой набор, включая отмену до reserve
+            C->>R: Settlement ABORTED
+            R-->>C: ACK, резервы сняты или tombstone сохранён
+        end
+    else Исход неизвестен
+        C->>C: Сохранить операцию, сверка
+    end

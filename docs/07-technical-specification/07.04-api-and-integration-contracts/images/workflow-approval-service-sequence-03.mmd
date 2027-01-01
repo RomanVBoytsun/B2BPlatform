@@ -1,0 +1,20 @@
+sequenceDiagram
+ actor U as Назначенный участник
+ participant W as Workflow
+ participant D as Workflow DB
+ U->>W: submitApprovalDecision
+ W->>W: Проверить полномочия, Employment, назначение и ревизию
+ alt Активный допустимый шаг
+ W->>D: Сериализовать решение и переход
+ alt REJECT
+ W->>D: Закрыть цикл и незавершённые шаги
+ else Все CONFIRM
+ W->>D: Активировать PARTY_APPROVAL
+ else APPROVE
+ W->>D: Завершить маршрут
+ end
+ Note over W,D: Решение, переход и Outbox атомарны
+ W-->>U: 201 локальное решение
+ else Недопустимое или запоздалое решение
+ W-->>U: Отказ
+ end

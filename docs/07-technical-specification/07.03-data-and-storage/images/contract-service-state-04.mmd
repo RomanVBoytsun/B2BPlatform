@@ -1,0 +1,11 @@
+stateDiagram-v2
+ [*] --> DRAFT
+ DRAFT --> ON_APPROVAL: NEW
+ ON_APPROVAL --> APPROVED: Положительный результат
+ ON_APPROVAL --> DRAFT: Отрицательный результат и новая редакция
+ APPROVED --> SIGNED
+ DRAFT --> SIGNED: CONCLUDED
+ SIGNED --> COMPLETED
+ DRAFT --> CANCELLED
+ ON_APPROVAL --> CANCELLED
+ APPROVED --> CANCELLED

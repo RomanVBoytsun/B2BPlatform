@@ -1,0 +1,18 @@
+sequenceDiagram
+    actor U as Приглашённый сотрудник
+    participant W as Workforce
+    participant A as Access Management
+    participant I as Independent Audit
+    participant T as Tenant Lifecycle
+    U->>W: Принятие приглашения
+    W->>W: Подтвердить email и кадровое основание
+    W->>A: Подтверждённый кандидат
+    A->>A: Проверить единственность назначения
+    A->>I: Обязательный аудит
+    alt ACK получен и условия сохраняются
+        I-->>A: ACK
+        A->>A: Завершить первоначальное назначение
+        A-->>T: Назначение подтверждено
+    else Условия не выполнены
+        Note over A,T: Готовность не подтверждается
+    end

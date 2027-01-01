@@ -1,0 +1,23 @@
+sequenceDiagram
+    actor V as Владелец
+    participant P as Participation
+    participant A as Access Management
+    participant I as Independent Audit
+    participant T as Tenant Lifecycle
+    V->>P: Прекратить договор присоединения
+    P->>A: Закрыть допуск конкретного периода
+    A-->>P: Устойчивое ограничение
+    P->>P: Зафиксировать прекращение
+    A->>A: Завершить ранее допущенные операции
+    A->>I: Обязательный аудит отзывов
+    I-->>A: ACK
+    A-->>P: Исходящие доступы отозваны
+    P->>T: Переоценить основания использования
+    alt Сохраняется полученный клиентский доступ
+        T->>T: Изменить тип на CLIENT
+    else Все основания подтверждённо утрачены
+        T->>T: TERMINATED
+    end
+    T-->>P: Подтверждение результата
+    P->>I: Аудит прекращения
+    I-->>P: ACK

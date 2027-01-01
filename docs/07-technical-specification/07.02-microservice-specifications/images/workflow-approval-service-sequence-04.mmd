@@ -1,0 +1,18 @@
+sequenceDiagram
+ actor U as Администратор или Руководитель
+ participant W as Workflow & Approval
+ participant A as Access Management
+ participant F as Workforce
+ U->>W: Настроить участников маршрута
+ W->>A: Проверить полномочие
+ A-->>W: Результат проверки
+ W->>W: Проверить принадлежность маршрута
+ W->>F: Проверить назначаемых сотрудников
+ F-->>W: Кадровые основания
+ alt Все назначения допустимы
+ W->>W: Сохранить назначения
+ W->>W: Активировать PARTY_REVIEW
+ W-->>U: Маршрут активирован
+ else Условия нарушены
+ W-->>U: Отказ
+ end

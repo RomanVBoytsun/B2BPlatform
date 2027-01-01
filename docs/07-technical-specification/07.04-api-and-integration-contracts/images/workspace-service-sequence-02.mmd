@@ -1,0 +1,15 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant W as Workspace
+ participant A as Access Management
+ participant F as Workflow
+ U->>W: listMyTasks
+ W->>A: Проверить контекст и доступ
+ W->>W: Получить локальные проекции
+ W->>F: Подтвердить актуальные назначения
+ alt Обязательные проверки выполнены
+ W->>W: Исключить недоступные задачи, применить state
+ W-->>U: 200 items
+ else Проверка недоступна
+ W-->>U: 503 без защищённых сведений
+ end

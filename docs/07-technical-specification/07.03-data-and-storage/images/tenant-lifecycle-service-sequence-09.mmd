@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant T as Tenant Lifecycle
+ participant D as Central Owner DB
+ participant P as Provisioner
+ T->>D: Получить размещения
+ D-->>T: READY, FAILED, PROVISIONING
+ T->>T: Сохранить готовые
+ T->>P: Сверить незавершённые ресурсы
+ P-->>T: Фактическое состояние
+ alt Ресурс соответствует паре Б3
+ T->>T: Продолжить подготовку
+ else Результат не подтверждён
+ T->>T: Не подтверждать READY
+ end

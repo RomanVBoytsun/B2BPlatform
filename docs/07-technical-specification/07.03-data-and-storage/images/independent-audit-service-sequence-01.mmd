@@ -1,0 +1,15 @@
+sequenceDiagram
+ participant P as Доверенный producer
+ participant A as Independent Audit
+ participant D as Independent Audit DB
+ P->>A: Передать факт
+ A->>A: Проверить identity, scope и DTO
+ A->>D: BEGIN
+ A->>D: Inbox и AuditEvent
+ alt Устойчивый приём или идентичный повтор
+ D-->>A: COMMIT или исходная запись
+ A-->>P: Неизменяемый receipt
+ else Конфликт или ошибка
+ D-->>A: Отказ/ROLLBACK
+ A-->>P: Нет нового ACK
+ end

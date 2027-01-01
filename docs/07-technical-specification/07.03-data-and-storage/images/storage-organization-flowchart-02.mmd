@@ -1,0 +1,4 @@
+flowchart LR
+ L[LocalCounterparty] -.->|organization_id| O[Organization]
+ C[Contract] -.->|customer_counterparty_id| L
+ C -.->|executor_organization_id| O

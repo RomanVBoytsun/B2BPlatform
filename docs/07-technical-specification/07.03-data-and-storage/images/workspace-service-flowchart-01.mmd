@@ -1,0 +1,6 @@
+flowchart TD
+ F[Workflow] -->|События| W[Workspace]
+ W --> D[(Workspace DB организации)]
+ D --> A[app.task_projection]
+ D --> I[infra: Inbox]
+ W --> V[Персональное представление]

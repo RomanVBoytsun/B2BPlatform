@@ -1,0 +1,25 @@
+sequenceDiagram
+ participant C as Contract
+ participant R as Document Registry
+ participant B as Registry DB владельца
+ C->>R: reserveContractLegalNumbers
+ R->>C: getContractSigningOperation
+ C-->>R: Проверенный intent, версия, fingerprint
+ R->>B: Атомарно удержать все ключи
+ B-->>R: RESERVED
+ R-->>C: 200
+ alt Contract COMMITTED
+ C->>R: settleContractLegalNumbers COMMITTED
+ R->>C: getContractSigningOperation
+ C-->>R: COMMITTED с тем же контекстом
+ R->>B: Опубликовать весь набор и регистрации
+ R-->>C: 200 Settlement ACK
+ else Contract ABORTED
+ C->>R: settleContractLegalNumbers ABORTED
+ R->>C: getContractSigningOperation
+ C-->>R: ABORTED с тем же контекстом
+ R->>B: Снять резерв и сохранить tombstone
+ R-->>C: 200 Settlement ACK
+ else Исход неизвестен
+ Note over C,B: Резерв сохраняется, TTL запрещён
+ end

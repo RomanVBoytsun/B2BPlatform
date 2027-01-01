@@ -1,0 +1,10 @@
+sequenceDiagram
+ participant M as Механизм публикации
+ participant D as Workflow DB
+ M->>D: BEGIN, DRAFT, шаги и переходы
+ M->>M: Проверить полноту и вычислить hash
+ alt Корректно
+ M->>D: PUBLISHED, hash, published_at, COMMIT
+ else Нарушение
+ M->>D: ROLLBACK
+ end

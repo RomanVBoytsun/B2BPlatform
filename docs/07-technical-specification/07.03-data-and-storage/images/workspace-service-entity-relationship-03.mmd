@@ -1,0 +1,17 @@
+erDiagram
+ TASK_PROJECTION {
+ uuid task_id PK
+ uuid source_step_id
+ uuid process_instance_id
+ uuid contract_id
+ uuid owner_organization_id
+ integer approval_revision
+ uuid organization_id
+ uuid assigned_user_id
+ text assigned_role_code
+ text task_state
+ text title
+ timestamptz created_at
+ timestamptz updated_at
+ bigint source_version
+ }

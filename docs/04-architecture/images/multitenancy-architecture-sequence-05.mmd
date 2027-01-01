@@ -1,0 +1,28 @@
+sequenceDiagram
+ participant P as Participation and Accession
+ participant O as Organization
+ participant T as Tenant Lifecycle
+ participant W as Workforce and Identity Link
+ participant A as Access Management
+ participant U as Independent Audit
+ P->>P: Подтвердить вступление подписанного договора в силу
+ P->>O: Подтвердить глобальную идентичность и связь карточки
+ P->>T: Подготовить или использовать существующий тенант
+ T->>W: Проверить основания первоначальной готовности
+ T->>A: Проверить первоначальное назначение администратора
+ T->>T: Проверить готовность размещений
+ alt Все условия готовности выполнены
+ T-->>P: TenantReady
+ P->>P: Проверить полномочия и все условия FR-020
+ P->>U: Обязательное событие активации
+ alt Устойчивый ACK и условия сохраняются
+ U-->>P: Подтверждение
+ P->>P: Зафиксировать ACTIVE Participation
+ P--)T: Подтверждённое участие
+ T->>T: Тип Пользователь в существующем тенанте
+ else Нет подтверждения или условия утрачены
+ P->>P: Не активировать участие
+ end
+ else Готовность не подтверждена
+ T-->>P: Подготовка не завершена
+ end

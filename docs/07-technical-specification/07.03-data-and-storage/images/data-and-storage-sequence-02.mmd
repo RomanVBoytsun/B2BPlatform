@@ -1,0 +1,16 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant S as Микросервис
+ participant D as Локальная PostgreSQL DB
+ participant W as Outbox Worker
+ U->>S: Предметная команда
+ S->>S: Проверить условия
+ S->>D: BEGIN
+ S->>D: Изменить предметные данные app
+ S->>D: Сохранить событие infra.outbox_event
+ alt Все изменения допустимы
+ D-->>S: COMMIT
+ W->>D: Получить событие для доставки
+ else Ошибка
+ D-->>S: ROLLBACK
+ end

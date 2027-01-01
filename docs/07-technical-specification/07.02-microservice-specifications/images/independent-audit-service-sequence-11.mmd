@@ -1,0 +1,14 @@
+sequenceDiagram
+ participant C as Communication
+ participant A as Independent Audit
+ C->>C: Первоначальная ошибка доставки
+ C->>C: Сохранить факт в Outbox
+ C-->>A: Передать факт ошибки
+ loop Повторная попытка
+ C->>C: Выполнить допустимую попытку
+ C->>C: Зафиксировать попытку и результат
+ C-->>A: Передать факты
+ A->>A: Проверить и сохранить без дублей
+ A-->>C: ACK
+ end
+ Note over C,A: ACK не подтверждает доставку уведомления

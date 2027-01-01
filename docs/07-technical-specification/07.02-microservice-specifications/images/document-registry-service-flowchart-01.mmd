@@ -1,0 +1,10 @@
+flowchart TD
+ C[Contract Service] --> R[ContractDocumentReference]
+ R --> D[DocumentCard]
+ C --> N[ExternalLegalNumber]
+ P[Participation & Accession] --> N
+ subgraph DR[Document Registry Service]
+ D
+ N --> N1[Регистрация Заказчика]
+ N --> N2[Регистрация Исполнителя]
+ end

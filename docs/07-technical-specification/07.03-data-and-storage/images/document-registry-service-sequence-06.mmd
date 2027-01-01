@@ -1,0 +1,20 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant C as Contract
+ participant R as Document Registry
+ participant D as Registry DB
+ participant B as Contract DB
+ U->>C: Зарегистрировать документ
+ C->>C: Проверить договор и document.register
+ C->>R: createDocumentCard с Idempotency-Key
+ R->>R: Проверить Service Identity и Actor Context
+ alt Новая операция
+ R->>D: BEGIN
+ R->>D: Карточка, идемпотентность, Outbox document.registered.v1
+ R->>D: COMMIT
+ else Повтор
+ R->>D: Получить исходный результат
+ end
+ R-->>C: document_id
+ C->>B: Зафиксировать ContractDocumentReference
+ C-->>U: Регистрация завершена

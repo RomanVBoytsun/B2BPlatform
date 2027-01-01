@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant S as Предметный сервис
+    participant A as Access Management
+    S->>A: Acquire operationId, grantId, expectedAccessVersion
+    A->>A: Проверить идентичность сервиса
+    A->>A: Проверить исходящий допуск Participation
+    A->>A: Проверить ACTIVE и актуальную версию
+    alt Все условия выполнены
+        A->>A: Атомарно зарегистрировать permit
+        A-->>S: Допуск подтверждён
+        S->>S: Выполнить защищённую операцию
+        S->>S: Завершить передачу результата
+        S->>A: Release operationId
+        A->>A: Зафиксировать завершение
+    else Условия не выполнены
+        A-->>S: Отказ
+    end

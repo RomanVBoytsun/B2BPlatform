@@ -1,0 +1,25 @@
+sequenceDiagram
+ actor U as Сотрудник Владельца
+ participant P as Participation
+ participant I as Independent Audit
+ participant T as Tenant Lifecycle
+ participant E as Eligibility Authority
+ U->>P: activateParticipation
+ P->>P: Проверка основания, PENDING и Outbox
+ P->>I: Обязательный факт аудита
+ opt Ожидание
+ P-->>U: 202 operationRef
+ end
+ I-->>P: Устойчивый ACK
+ P->>T: Подготовить целевой тип
+ T-->>P: Готовность
+ P->>P: Повторная проверка, ACTIVE и Outbox
+ P->>E: Открыть допуск текущего поколения
+ alt Основания действуют
+ E-->>P: Допуск открыт
+ U->>P: Повтор исходной команды
+ P-->>U: 200 Participation
+ else Ограничение или неизвестность
+ E-->>P: Допуск закрыт
+ Note over P,E: Без новых прав, сверка или отмена
+ end

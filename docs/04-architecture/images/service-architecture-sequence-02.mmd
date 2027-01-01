@@ -1,0 +1,17 @@
+sequenceDiagram
+ participant C as Клиент
+ participant S as Прикладной слой
+ participant A as Access Management
+ participant D as Предметная модель
+ participant B as Собственная БД
+ C->>S: Команда
+ S->>A: Проверка допуска
+ alt Допущено
+ S->>D: Проверка инвариантов
+ D->>B: Локальный эффект и Outbox
+ B-->>S: Commit
+ S->>A: Освобождение permit по правилам операции
+ S-->>C: Подтверждённый или промежуточный результат
+ else Отказ
+ S-->>C: Отказ
+ end

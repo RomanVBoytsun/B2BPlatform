@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant C as Contract Service
+ participant W as Workflow & Approval
+ C->>W: startApprovalProcess
+ W->>W: Проверить contractId и approvalRevision
+ W->>W: Выбрать опубликованное определение
+ alt Экземпляр ещё не существует
+ W->>W: Создать экземпляр и два маршрута PENDING
+ W-->>C: Идентификатор процесса
+ else Повтор запуска той же ревизии
+ W-->>C: Существующий экземпляр
+ end

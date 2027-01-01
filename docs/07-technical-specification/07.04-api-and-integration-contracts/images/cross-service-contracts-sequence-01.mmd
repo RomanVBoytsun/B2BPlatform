@@ -1,0 +1,18 @@
+sequenceDiagram
+ participant S as Сервис-инициатор
+ participant A as Access Management
+ participant R as Получатель
+ S->>A: acquireOperationPermit
+ A-->>S: ACQUIRED
+ S->>R: Предметный запрос
+ R->>A: acquireOperationPermit (отдельный)
+ A-->>R: ACQUIRED
+ R->>R: Локальная операция и результат
+ R-->>S: Ответ
+ R->>A: releaseOperationPermit
+ S->>A: releaseOperationPermit
+ alt Неизвестный исход
+ A->>R: Защищённая сверка исхода
+ R-->>A: Подтверждённый исход / UNKNOWN
+ A->>A: RELEASED только после доказательства
+ end

@@ -1,0 +1,22 @@
+sequenceDiagram
+ actor U as Назначенный участник
+ participant W as Workflow & Approval
+ participant A as Access Management
+ participant F as Workforce
+ U->>W: submitApprovalDecision
+ W->>A: Проверить актуальные полномочия
+ W->>F: Проверить кадровое основание
+ W->>W: Проверить назначение, шаг и ревизию
+ alt Решение допустимо
+ W->>W: Атомарно сохранить решение, переход и Outbox
+ alt REJECT
+ W->>W: Закрыть дальнейшие решения
+ else Все согласующие подтвердили
+ W->>W: Активировать PARTY_APPROVAL
+ else Утверждающий принял APPROVE
+ W->>W: Завершить маршрут
+ end
+ W-->>U: Локальное решение принято
+ else Решение недопустимо
+ W-->>U: Отказ
+ end

@@ -1,0 +1,4 @@
+flowchart TD
+ P[Предметные микросервисы] --> O[Собственные Outbox]
+ O -->|HTTPS API| A[Independent Audit]
+ A --> D[Audit DB: Inbox и AuditEvent]

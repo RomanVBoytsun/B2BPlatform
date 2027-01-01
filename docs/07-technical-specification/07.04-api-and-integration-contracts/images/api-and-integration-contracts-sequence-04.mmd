@@ -1,0 +1,16 @@
+sequenceDiagram
+ participant S as Владелец
+ participant D as БД
+ participant A as Audit
+ S->>D: Ожидание + Outbox
+ Note over S,D: Ограничения действуют немедленно
+ loop До устойчивого ACK
+ S->>A: Аудиторский факт
+ A-->>S: ACK при устойчивом приёме
+ end
+ S->>S: Проверка условий завершения
+ alt Условия выполнены
+ S->>D: Окончательный переход
+ else Условия не выполнены
+ S->>D: Безопасное состояние по контракту
+ end

@@ -1,0 +1,24 @@
+sequenceDiagram
+    participant S as Предметный сервис
+    participant O as Локальная БД и Outbox
+    participant W as Worker
+    participant A as Independent Audit
+    participant D as Audit DB
+    S->>O: Устойчивое намерение и исходный факт
+    W->>O: Получить обязательство доставки
+    W->>A: acceptAuditEvent
+    A->>D: Inbox и AuditEvent атомарно
+    D-->>A: Commit
+    alt Ответ получен
+        A-->>W: AuditReceipt
+    else Ответ потерян
+        W->>A: Повтор того же eventId и submission
+        A-->>W: Исходный AuditReceipt
+    end
+    W->>O: Проверенный ACK в Outbox Delivery
+    S->>O: Повторная проверка ACK и основания
+    alt Основание актуально
+        S->>O: Критический переход
+    else Основание утрачено или неизвестно
+        S->>O: Не завершать переход
+    end

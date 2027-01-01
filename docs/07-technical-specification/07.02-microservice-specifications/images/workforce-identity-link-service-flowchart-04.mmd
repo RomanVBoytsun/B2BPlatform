@@ -1,0 +1,8 @@
+flowchart TD
+    subgraph G["Глобальная БД Workforce"]
+        P["Person — Account slot"]
+        U["User — Affiliation slot"]
+    end
+    G --- A["БД П1: Employee, Employment"]
+    G --- B["БД П2: Employee, Employment"]
+    G --- C["БД К1: Employee, Employment"]

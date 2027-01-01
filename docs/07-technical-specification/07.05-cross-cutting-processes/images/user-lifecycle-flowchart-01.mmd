@@ -1,0 +1,10 @@
+flowchart LR
+    E[Employee в Б3] --> M[Employment в Б3]
+    E -. подтверждённая связь .-> P[Global Person]
+    P -. подтверждённая связь .-> U[User]
+    P --> A[AccountReference]
+    A -. внешняя идентичность .-> K[Keycloak Account]
+    U --> F[Affiliation]
+    F -. точное основание .-> M
+    F -. текущая Account .-> A
+    F --> R[RoleAssignment]

@@ -1,0 +1,28 @@
+sequenceDiagram
+    participant E as Исполнитель
+    participant C as Contract Service
+    participant O as Organization Service
+    participant T as Tenant Lifecycle Service
+    participant P as Provisioning сервисов
+    participant A as Access Management Service
+    E->>C: Проверить заключённый договор и стороны
+    C-->>E: Подтверждённое договорное основание
+    E->>O: Сопоставить Клиента
+    O-->>E: Подтверждённый organization_id
+    E->>T: Получить или создать тенант организации
+    alt Тенант отсутствует
+        T->>P: Идемпотентно подготовить необходимые размещения
+        P-->>T: Размещения готовы / ошибка
+        T->>T: Проверить первичную настройку и ADMINISTRATOR
+    else Тенант существует
+        T->>T: Проверить состояние и готовность существующего тенанта
+    end
+    alt Готовность подтверждена
+        T-->>E: TenantReady
+        E->>A: Запросить выдачу ClientGrant
+        Note over A: Проверки и подтверждение по FR-026
+        A-->>E: Подтверждённый или промежуточный результат
+    else Готовность не подтверждена
+        T-->>E: Подготовка не завершена
+        Note over E,A: Выдача не активируется
+    end

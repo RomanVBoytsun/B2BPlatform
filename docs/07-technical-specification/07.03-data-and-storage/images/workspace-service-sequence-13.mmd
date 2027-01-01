@@ -1,0 +1,12 @@
+sequenceDiagram
+ actor U as Пользователь
+ participant A as Access Management
+ participant W as Workspace
+ participant D as Workspace DB
+ A->>A: Закрыть допуск по ClientGrant
+ Note over W,D: Проекция ещё ACTIVE
+ U->>W: Получить задачи
+ W->>A: Проверить доступ
+ A-->>W: Доступ отсутствует
+ W->>W: Исключить защищённые задачи
+ W-->>U: Только доступные сведения
