@@ -6,8 +6,8 @@ import uuid
 import psycopg
 from psycopg import sql
 
-DDL = Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts/z02-b02-activation-proposal.sql"
-T = "z02_b02_proposal.activation_operation"
+DDL = Path(__file__).resolve().parents[2] / "07-technical-specification/07.03-data-and-storage/scripts/client-access-activation-proposal.sql"
+T = "client_access_proposal.activation_operation"
 db = "b02_cc_" + uuid.uuid4().hex
 def uid(): return uuid.uuid4()
 with psycopg.connect(dbname="postgres", autocommit=True) as admin:
@@ -50,7 +50,7 @@ with psycopg.connect(dbname="postgres", autocommit=True) as admin:
             a,b=uid(),uid()
             o1,o2=uid(),uid()
             with psycopg.connect(dbname=db) as c:
-                c.execute("INSERT INTO z02_b02_proposal.pair_admission VALUES (%s,%s)",(a,b))
+                c.execute("INSERT INTO client_access_proposal.pair_admission VALUES (%s,%s)",(a,b))
             def insert(c,op):
                 c.execute(f"INSERT INTO {T} VALUES (%s,%s,%s,%s,%s,%s,%s,1,'PENDING',NULL)",(op,a,b,uid(),uid(),"a"*64,uid()))
             def verify(c,expected):

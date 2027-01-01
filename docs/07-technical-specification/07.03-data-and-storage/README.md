@@ -63,7 +63,7 @@ sequenceDiagram
  end
 ```
 
-DDL-черновики не считаются проверенными миграциями. Предложения Z-02 не являются утверждёнными решениями.
+DDL-черновики не считаются проверенными миграциями. Предварительные технические предложения не являются утверждёнными решениями.
 
 Авторитетные владельцы определяют состав, смысл, жизненный цикл и допустимое использование бизнес-данных; технологическое хранение обеспечивает изоляцию, доступность и целостность. Для юридически значимых фактов применяются согласованные правила версий, дат действия, оснований изменений и истории. Версии схем учитываются в каждой БД; несовместимая версия запрещает допуск до согласованного состояния. Требования миграций определяются ADR-134/137 и профильной спецификацией. Объектное файловое хранилище исключено из прототипа; направления последующей проработки данных определены в [04.10. Архитектура данных](../../04-architecture/04.10-data-architecture.md#направления-дальнейшей-детализации-данных).
 
@@ -97,11 +97,11 @@ DDL-черновики не считаются проверенными мигр
 - [shared-infrastructure-v1.0.2.sql](scripts/shared-infrastructure-v1.0.2.sql)
 - [shared-infrastructure-v1.sql](scripts/shared-infrastructure-v1.sql)
 
-Изолированные предложения Z-02 имеют статус предварительных технических материалов, не миграций продуктивных БД:
+Изолированные предложения по подключению, первоначальному администрированию и восстановлению имеют статус предварительных технических материалов, не миграций продуктивных БД:
 
-- [z02-b02-activation-proposal.sql](scripts/z02-b02-activation-proposal.sql)
-- [z02-b02-atomic-proposal.sql](scripts/z02-b02-atomic-proposal.sql)
-- [z02-coordination-proposal.sql](scripts/z02-coordination-proposal.sql)
-- [z02-initial-assignment-proposal.sql](scripts/z02-initial-assignment-proposal.sql)
-- [z02-invitation-proposal.sql](scripts/z02-invitation-proposal.sql)
-- [z02-recovery-authority-proposal.sql](scripts/z02-recovery-authority-proposal.sql)
+- [client-access-activation-proposal.sql](scripts/client-access-activation-proposal.sql)
+- [client-access-atomic-proposal.sql](scripts/client-access-atomic-proposal.sql)
+- [initial-administration-coordination-proposal.sql](scripts/initial-administration-coordination-proposal.sql)
+- [initial-administrator-assignment-proposal.sql](scripts/initial-administrator-assignment-proposal.sql)
+- [administration-invitation-proposal.sql](scripts/administration-invitation-proposal.sql)
+- [recovery-authority-proposal.sql](scripts/recovery-authority-proposal.sql)

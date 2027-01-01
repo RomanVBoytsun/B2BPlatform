@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Z02 bootstrap final audit payload — proposal",
+  "title": "Initial administration bootstrap final audit payload — proposal",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -5,7 +5,7 @@ import time
 import uuid
 import psycopg
 from psycopg import sql
-S="z02_b02_proposal"
+S="client_access_proposal"
 root=Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts"
 u=uuid.uuid4
 db="b02_atomic_"+u().hex
@@ -14,7 +14,7 @@ with psycopg.connect(dbname="postgres",autocommit=True) as admin:
     try:
         with psycopg.connect(dbname=db) as c:
             for name in ("activation","atomic"):
-                c.execute((root/f"z02-b02-{name}-proposal.sql").read_text())
+                c.execute((root/f"client-access-{name}-proposal.sql").read_text())
         for case,first,second,rollback in ((1,True,False,False),(2,False,True,False),(3,True,True,True),(4,True,True,False)):
             op,a,b,event1,event2=u(),u(),u(),u(),u()
             with psycopg.connect(dbname=db) as c:

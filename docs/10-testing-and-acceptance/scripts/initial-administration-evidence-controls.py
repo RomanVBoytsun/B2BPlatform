@@ -4,7 +4,7 @@ import importlib.util
 from pathlib import Path
 import sys
 
-spec = importlib.util.spec_from_file_location("z02_oracle", Path(__file__).with_name("z02-acceptance-harness.py"))
+spec = importlib.util.spec_from_file_location("initial_administration_oracle", Path(__file__).with_name("initial-administration-acceptance-harness.py"))
 oracle = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = oracle
 spec.loader.exec_module(oracle)
@@ -46,7 +46,7 @@ def digest(payload):
     return hashlib.sha256(raw).hexdigest()
 
 def envelope(case, commit, run, checks):
-    if case not in ("Z02-IT-05","Z02-IT-06","Z02-IT-07"):
+    if case not in ("ONBOARDING-IT-05","ONBOARDING-IT-06","ONBOARDING-IT-07"):
         raise ValueError("Unknown scenario")
     if len(commit)!=40 or any(c not in "0123456789abcdef" for c in commit):
         raise ValueError("Expected full commit SHA")
@@ -93,14 +93,14 @@ class ControlsTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             b.checkpoint(0)
     def test_digest(self):
-        e=envelope("Z02-IT-05","a"*40,"synthetic-run",model_checks("Z02-IT-05"))
+        e=envelope("ONBOARDING-IT-05","a"*40,"synthetic-run",model_checks("ONBOARDING-IT-05"))
         self.assertEqual(e["payload"]["status"],"MODEL_FAIL")
         self.assertEqual(e["sha256"],digest(e["payload"]))
         self.assertEqual(digest({"a":1,"b":2}),digest({"b":2,"a":1}))
         e["payload"]["checks"]["outcome"]=True
         self.assertNotEqual(e["sha256"],digest(e["payload"]))
     def test_complete(self):
-        for case in ("Z02-IT-05", "Z02-IT-06", "Z02-IT-07"):
+        for case in ("ONBOARDING-IT-05", "ONBOARDING-IT-06", "ONBOARDING-IT-07"):
             checks = dict.fromkeys(model_checks(case), True)
             self.assertEqual(envelope(case,"a"*40,"synthetic-run",checks)["payload"]["status"],"MODEL_PASS")
             for key in checks:
@@ -112,7 +112,7 @@ class ControlsTests(unittest.TestCase):
     def test_invalid(self):
         for checks in ({}, {"a":1}):
             with self.assertRaises(ValueError):
-                envelope("Z02-IT-05","a"*40,"synthetic-run",checks)
+                envelope("ONBOARDING-IT-05","a"*40,"synthetic-run",checks)
 
 if __name__=="__main__":
     unittest.main()

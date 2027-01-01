@@ -5,10 +5,10 @@ import time
 import uuid
 import psycopg
 from psycopg import sql
-S="z02_recovery_proposal"
+S="recovery_authority_proposal"
 u=uuid.uuid4
 db="ra_cc_"+u().hex
-ddl=(Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts/z02-recovery-authority-proposal.sql").read_text()
+ddl=(Path(__file__).resolve().parents[2]/"07-technical-specification/07.03-data-and-storage/scripts/recovery-authority-proposal.sql").read_text()
 with psycopg.connect(dbname="postgres",autocommit=True) as admin:
     admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db)))
     try:

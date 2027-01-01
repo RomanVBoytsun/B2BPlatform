@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Z02 internal operation outcome — proposal",
+  "title": "Initial administration internal operation outcome — proposal",
   "type": "object",
   "additionalProperties": false,
   "required": [

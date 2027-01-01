@@ -51,31 +51,31 @@ def execute(db, query, args=()):
 
 def cases(db, name):
     if name=="coordination":
-        execute(db,"INSERT INTO z02_proposal.target_state(tenant_id) VALUES (%s)",(u(1),))
-        execute(db,"INSERT INTO z02_proposal.pair_gate VALUES (%s,%s,1,1,'OPEN',1)",(u(1),u(2)))
-        q="INSERT INTO z02_proposal.initial_reservation VALUES (%s,%s,%s,%s,%s,1,1,'RESERVED')"
+        execute(db,"INSERT INTO initial_administration_proposal.target_state(tenant_id) VALUES (%s)",(u(1),))
+        execute(db,"INSERT INTO initial_administration_proposal.pair_gate VALUES (%s,%s,1,1,'OPEN',1)",(u(1),u(2)))
+        q="INSERT INTO initial_administration_proposal.initial_reservation VALUES (%s,%s,%s,%s,%s,1,1,'RESERVED')"
         a=(u(3),u(1),u(2),u(4),1)
         b=(u(5),u(1),u(2),u(6),2)
-        final="SELECT operation_id::text FROM z02_proposal.initial_reservation"
+        final="SELECT operation_id::text FROM initial_administration_proposal.initial_reservation"
         race(db,"CC-01",q,a,q,b,"one_live_reservation",False,final,[(u(3),)])
-        execute(db,"DELETE FROM z02_proposal.initial_reservation")
+        execute(db,"DELETE FROM initial_administration_proposal.initial_reservation")
         race(db,"CC-02",q,a,q,b,None,True,final,[(u(5),)])
-        q="INSERT INTO z02_proposal.change_intent(operation_id,tenant_id,owner_organization_id,expected_card_version,generation,fence,request_hash,state) VALUES (%s,%s,%s,1,1,1,%s,'REQUESTED')"
-        race(db,"CC-03",q,(u(7),u(1),u(2),b'a'),q,(u(8),u(1),u(2),b'b'),"one_open_intent",False,"SELECT operation_id::text FROM z02_proposal.change_intent",[(u(7),)])
-        q="SELECT tenant_id FROM z02_proposal.target_state WHERE tenant_id=%s FOR UPDATE"
-        race(db,"CC-06",q,(u(1),),q,(u(1),),None,False,"SELECT tenant_id::text FROM z02_proposal.target_state",[(u(1),)])
+        q="INSERT INTO initial_administration_proposal.change_intent(operation_id,tenant_id,owner_organization_id,expected_card_version,generation,fence,request_hash,state) VALUES (%s,%s,%s,1,1,1,%s,'REQUESTED')"
+        race(db,"CC-03",q,(u(7),u(1),u(2),b'a'),q,(u(8),u(1),u(2),b'b'),"one_open_intent",False,"SELECT operation_id::text FROM initial_administration_proposal.change_intent",[(u(7),)])
+        q="SELECT tenant_id FROM initial_administration_proposal.target_state WHERE tenant_id=%s FOR UPDATE"
+        race(db,"CC-06",q,(u(1),),q,(u(1),),None,False,"SELECT tenant_id::text FROM initial_administration_proposal.target_state",[(u(1),)])
     elif name=="assignment":
-        execute(db,"INSERT INTO z02_assignment_proposal.target_guard VALUES (%s)",(u(1),))
-        q="INSERT INTO z02_assignment_proposal.assignment_operation(operation_id,organization_id,reservation_id,state,request_hash,audit_event_id) VALUES (%s,%s,%s,'PENDING_AUDIT',%s,%s)"
-        race(db,"CC-04",q,(u(2),u(1),u(3),b'a',u(4)),q,(u(5),u(1),u(6),b'b',u(7)),"one_live_initial_operation",False,"SELECT operation_id::text FROM z02_assignment_proposal.assignment_operation",[(u(2),)])
+        execute(db,"INSERT INTO initial_administrator_assignment_proposal.target_guard VALUES (%s)",(u(1),))
+        q="INSERT INTO initial_administrator_assignment_proposal.assignment_operation(operation_id,organization_id,reservation_id,state,request_hash,audit_event_id) VALUES (%s,%s,%s,'PENDING_AUDIT',%s,%s)"
+        race(db,"CC-04",q,(u(2),u(1),u(3),b'a',u(4)),q,(u(5),u(1),u(6),b'b',u(7)),"one_live_initial_operation",False,"SELECT operation_id::text FROM initial_administrator_assignment_proposal.assignment_operation",[(u(2),)])
     else:
-        q="""INSERT INTO z02_invitation_proposal.invitation(invitation_id,tenant_id,owner_organization_id,generation,state,duration_days,business_zone,zone_rules_version,sent_at,expires_at,accepted_at,acceptance_operation_id,acceptance_no)
+        q="""INSERT INTO administration_invitation_proposal.invitation(invitation_id,tenant_id,owner_organization_id,generation,state,duration_days,business_zone,zone_rules_version,sent_at,expires_at,accepted_at,acceptance_operation_id,acceptance_no)
         VALUES (%s,%s,%s,1,'ACCEPTED',1,'UTC','fixture','2026-01-01T00:00:00Z','2026-01-02T00:00:00Z','2026-01-01T12:00:00Z',%s,%s)"""
-        race(db,"CC-05",q,(u(1),u(2),u(3),u(4),1),q,(u(5),u(2),u(3),u(4),2),"invitation_acceptance_operation_id_key",False,"SELECT invitation_id::text FROM z02_invitation_proposal.invitation",[(u(1),)])
+        race(db,"CC-05",q,(u(1),u(2),u(3),u(4),1),q,(u(5),u(2),u(3),u(4),2),"invitation_acceptance_operation_id_key",False,"SELECT invitation_id::text FROM administration_invitation_proposal.invitation",[(u(1),)])
 
 with psycopg.connect(dbname="postgres",autocommit=True) as admin:
-    for name, filename in (("coordination","z02-coordination-proposal.sql"),("assignment","z02-initial-assignment-proposal.sql"),("invitation","z02-invitation-proposal.sql")):
-        db="b2b_z02_cc_"+name
+    for name, filename in (("coordination","initial-administration-coordination-proposal.sql"),("assignment","initial-administrator-assignment-proposal.sql"),("invitation","administration-invitation-proposal.sql")):
+        db="b2b_onboarding_cc_"+name
         admin.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db)))
         try:
             with psycopg.connect(dbname=db,autocommit=True) as c:

@@ -1,11 +1,11 @@
 -- Isolated candidate only; not a production migration.
-CREATE SCHEMA z02_b02_proposal;
-CREATE TABLE z02_b02_proposal.pair_admission (
+CREATE SCHEMA client_access_proposal;
+CREATE TABLE client_access_proposal.pair_admission (
  executor_id uuid NOT NULL, client_id uuid NOT NULL,
  PRIMARY KEY (executor_id, client_id),
  CHECK (executor_id <> client_id)
 );
-CREATE TABLE z02_b02_proposal.activation_operation (
+CREATE TABLE client_access_proposal.activation_operation (
  operation_id uuid PRIMARY KEY,
  executor_id uuid NOT NULL, client_id uuid NOT NULL,
  reserved_grant_id uuid NOT NULL UNIQUE,
@@ -15,11 +15,11 @@ CREATE TABLE z02_b02_proposal.activation_operation (
  recovery_generation bigint NOT NULL CHECK (recovery_generation > 0),
  state text NOT NULL DEFAULT 'PENDING' CHECK (state IN ('PENDING','COMMITTED','NO_EFFECT')),
  resolved_at timestamptz,
- FOREIGN KEY (executor_id, client_id) REFERENCES z02_b02_proposal.pair_admission,
+ FOREIGN KEY (executor_id, client_id) REFERENCES client_access_proposal.pair_admission,
  CHECK ((state = 'PENDING') = (resolved_at IS NULL))
 );
-CREATE UNIQUE INDEX one_pending_per_pair ON z02_b02_proposal.activation_operation(executor_id, client_id) WHERE state = 'PENDING';
-CREATE FUNCTION z02_b02_proposal.guard_operation() RETURNS trigger LANGUAGE plpgsql AS $$
+CREATE UNIQUE INDEX one_pending_per_pair ON client_access_proposal.activation_operation(executor_id, client_id) WHERE state = 'PENDING';
+CREATE FUNCTION client_access_proposal.guard_operation() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF TG_OP = 'DELETE' THEN
    RAISE EXCEPTION 'operation history retained' USING ERRCODE = '23514';
@@ -38,7 +38,7 @@ BEGIN
  RETURN NEW;
 END;
 $$;
-CREATE TRIGGER guard_operation BEFORE INSERT OR UPDATE OR DELETE ON z02_b02_proposal.activation_operation
- FOR EACH ROW EXECUTE FUNCTION z02_b02_proposal.guard_operation();
+CREATE TRIGGER guard_operation BEFORE INSERT OR UPDATE OR DELETE ON client_access_proposal.activation_operation
+ FOR EACH ROW EXECUTE FUNCTION client_access_proposal.guard_operation();
 -- Does not implement grant/outbox atomicity, active grant admission, ACK validation,
 -- distributed predicate protection, restore fencing or privileged TRUNCATE prevention.

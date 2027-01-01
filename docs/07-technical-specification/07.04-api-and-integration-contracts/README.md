@@ -245,4 +245,4 @@ sequenceDiagram
 
 ## Предварительные машинные материалы
 
-Предложения Z02-B08 (OPEN) не являются действующими контрактами: [audit outcome](z02-audit-outcome-proposal.schema.json), [operation outcome](z02-operation-outcome-proposal.schema.json), [invitation SQL](../07.03-data-and-storage/scripts/z02-invitation-proposal.sql). Проверки реализации не подтверждены.
+Предложения B08 (OPEN) не являются действующими контрактами: [audit outcome](initial-administration-audit-outcome-proposal.schema.json), [operation outcome](initial-administration-operation-outcome-proposal.schema.json), [invitation SQL](../07.03-data-and-storage/scripts/administration-invitation-proposal.sql). Проверки реализации не подтверждены.

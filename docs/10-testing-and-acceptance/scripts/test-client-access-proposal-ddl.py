@@ -4,15 +4,15 @@ import uuid
 import psycopg
 
 ROOT = Path(__file__).resolve().parents[2]
-DDL = ROOT / "07-technical-specification/07.03-data-and-storage/scripts/z02-b02-activation-proposal.sql"
-T = "z02_b02_proposal.activation_operation"
+DDL = ROOT / "07-technical-specification/07.03-data-and-storage/scripts/client-access-activation-proposal.sql"
+T = "client_access_proposal.activation_operation"
 def uid():
     return uuid.uuid4()
 
 with psycopg.connect() as c:
     c.execute(DDL.read_text())
     a,b,d = uid(),uid(),uid()
-    c.execute("INSERT INTO z02_b02_proposal.pair_admission VALUES (%s,%s),(%s,%s)", (a,b,a,d))
+    c.execute("INSERT INTO client_access_proposal.pair_admission VALUES (%s,%s),(%s,%s)", (a,b,a,d))
     def insert(client=b, digest="a"*64, generation=1, state="PENDING", resolved=None):
         op = uid()
         c.execute(f"INSERT INTO {T} VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
@@ -45,5 +45,5 @@ with psycopg.connect() as c:
     assert c.execute(f"SELECT state FROM {T} WHERE operation_id=%s",(op,)).fetchone()[0] == "NO_EFFECT"
     print("B02-SQL-08 PASS")
     c.rollback()
-    assert c.execute("SELECT to_regnamespace('z02_b02_proposal')").fetchone()[0] is None
+    assert c.execute("SELECT to_regnamespace('client_access_proposal')").fetchone()[0] is None
     print("B02 rollback PASS")

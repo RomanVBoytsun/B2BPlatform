@@ -1,7 +1,7 @@
 -- DESIGN ONLY; isolated sketch, not a migration.
 BEGIN;
-CREATE SCHEMA z02_invitation_proposal;
-CREATE TABLE z02_invitation_proposal.invitation (
+CREATE SCHEMA administration_invitation_proposal;
+CREATE TABLE administration_invitation_proposal.invitation (
  invitation_id uuid PRIMARY KEY,
  tenant_id uuid NOT NULL,
  owner_organization_id uuid NOT NULL,
