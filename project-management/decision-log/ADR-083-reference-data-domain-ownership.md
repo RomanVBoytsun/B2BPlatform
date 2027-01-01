@@ -27,14 +27,6 @@
 - Сохранено единое место для хранения и версионирования справочных значений без переноса предметной ответственности от функционалов-владельцев.
 - Минимальный состав справочников прототипа определён при закрытии Q-003 в [07.01. Системные требования — фиксированные общесистемные справочные значения](../../docs/07-technical-specification/07.01-system-requirements.md#фиксированные-общесистемные-справочные-значения); предметное владение остаётся у соответствующих сервисов.
 
-## Связанные материалы
-
-- [НСИ — нормативно-справочная информация](../../docs/02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.01-reference-data/README.md)
-- [Сотрудники и должности](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.03-employees-and-positions/README.md)
-- [Пользователи, роли и права доступа](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.04-users-roles-and-access-rights/README.md)
-- [Управление контрагентами](../../docs/02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.02-counterparty-management/README.md)
-- [Открытые вопросы](../open-questions.md)
-
 ## Сверка с постановкой задачи от 2026-12-21
 
 [W096](../../docs/02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.01-reference-data/02.04.02.01.01-internal-reference-data.md#w096) уточняет минимальный состав общесистемных справочных наборов этапа 0 согласно разделу 07.01. [W840](../../docs/02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.01-reference-data/02.04.02.01.01-internal-reference-data.md#w840) закрепляет ведение справочников видов и статусов учётных карточек документов на этапе 2. Предметное владение и разграничение справочных данных и жизненного цикла не изменяются.

@@ -64,10 +64,3 @@
 5. Provisioner не является суперпользователем и не используется приложением.
 6. После миграции новые объекты получают только предусмотренные права Service Runtime.
 7. Повторное использование соединения PgBouncer не переносит организационный контекст или повышенные полномочия между запросами.
-
-## Связанные материалы
-
-- [ADR-127. Отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
-- [ADR-135. PgBouncer как пулер подключений PostgreSQL](ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)
-- [ADR-138. pgBackRest для резервирования и восстановления](ADR-138-pgbackrest-backup-and-restore-for-prototype.md)
-- [Архитектурная основа прототипа](../../docs/04-architecture/04.10-data-architecture.md)

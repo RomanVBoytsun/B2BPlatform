@@ -41,9 +41,3 @@
 6. Ошибка транзакционной миграции не оставляет частично применённый набор её DDL-операций.
 7. Runtime-роль не может запускать DDL и миграции.
 8. Успешно выполненные миграции сохраняют совместимость с предыдущей версией приложения до завершения общего релиза.
-
-## Связанные материалы
-
-- [ADR-134. Единый релиз микросервиса при миграции его БД](ADR-134-single-microservice-release-after-database-migrations.md)
-- [ADR-136. Разделение ролей PostgreSQL](ADR-136-postgresql-roles-for-prototype.md)
-- [ADR-135. PgBouncer как пулер подключений PostgreSQL](ADR-135-pgbouncer-postgresql-pooler-for-prototype.md)

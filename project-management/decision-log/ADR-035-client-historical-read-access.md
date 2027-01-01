@@ -17,9 +17,3 @@ ADR-036 устанавливает, что снятие признака «Кл�
 ## Статус решения
 
 Настоящее решение более не применяется. Для актуального правила см. [ADR-036](ADR-036-access-only-while-client-flag-active.md).
-
-## Связанные материалы
-
-- [Участники и бизнес-модель](../../docs/02-task-statement/02.02-participants-and-business-model.md)
-- [ADR-033. Отзыв клиентского доступа снятием признака «Клиент»](ADR-033-revoke-by-removing-client-flag.md)
-- [ADR-034. Сохранение клиентской истории и снятие признака при прекращении доступа Пользователя](ADR-034-client-history-and-user-platform-termination.md)

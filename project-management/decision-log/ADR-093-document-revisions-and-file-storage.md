@@ -32,9 +32,3 @@
 ## Актуальная применимость
 
 Разделение бизнес-редакций и файловых объектов сохраняется в общей модели. По ADR-105 и ADR-107 файловые операции, содержание и история редакций относятся к этапу 2; прототип согласует карточку договора без файловых редакций.
-
-## Связанные материалы
-
-- [Управление документами](../../docs/02-task-statement/02.04-functionality/02.04.03-document-management/02.04.03.01-document-management/02.04.03.01.02-document-management.md)
-- [Файловое пространство](../../docs/02-task-statement/02.04-functionality/02.04.03-document-management/02.04.03.02-file-and-archive-management/02.04.03.02.01-file-space.md)
-- [ADR-085. Устранение дублирования в группе «Документооборот»](ADR-085-document-management-deduplication.md)

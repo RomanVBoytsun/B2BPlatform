@@ -34,9 +34,3 @@
 4. Определить обработку ошибок, повторов, таймаутов и компенсирующих действий.
 5. Не предоставлять доступ к рабочему пространству до подтверждения его готовности и договорного основания.
 6. Состояние сквозного процесса не заменяет состояния Organization, PlatformParticipation, договора или Tenant.
-
-## Связанные материалы
-
-- [Управление организациями](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.02-organization-management/README.md)
-- [Присоединение к платформе](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.06-platform-onboarding/README.md)
-- [Управление тенантами](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.07-tenant-management/README.md)

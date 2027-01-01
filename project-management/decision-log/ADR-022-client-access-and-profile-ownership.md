@@ -51,10 +51,3 @@
 3. Какие действия Исполнитель может выполнять с карточкой после передачи Клиенту управления её основными параметрами.
 4. Как ведётся история изменений карточки и кто подтверждает спорные изменения.
 5. Какие возможности доступны Клиенту вне хозяйственных связей с конкретными Исполнителями; ограничения собственного тенанта Клиента уточнены [ADR-122](ADR-122-tenant-types-and-transitions.md).
-
-## Связанные материалы
-
-- [Участники и бизнес-модель](../../docs/02-task-statement/02.02-participants-and-business-model.md)
-- [Управление клиентским и гостевым доступом](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.08-client-and-guest-access-management/README.md)
-- [Управление контрагентами](../../docs/02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.02-counterparty-management/README.md)
-- [Управление организациями](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.02-organization-management/README.md)

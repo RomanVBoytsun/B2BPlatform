@@ -43,13 +43,3 @@ ADR-127 устанавливает отдельную БД для каждой �
 5. Повтор event_id не дублирует эффект.
 6. Повтор Idempotency-Key с тем же fingerprint возвращает исходный результат; с другим fingerprint даёт конфликт.
 7. Ни одна runtime identity одного сервиса не имеет доступа к infra-таблицам БД другого сервиса.
-
-## Связанные материалы
-
-- [ADR-127 — отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
-- [ADR-128 — PostgreSQL Outbox/Inbox и .NET Workers](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md)
-- [ADR-133 — минимальные контракты межсервисного взаимодействия](ADR-133-minimal-interservice-contracts-for-prototype.md)
-- [06.7 — общие правила проектирования API-контрактов](../../docs/07-technical-specification/07.04-api-and-integration-contracts/README.md)
-- [07.03.02. Общая инфраструктурная модель данных](../../docs/07-technical-specification/07.03-data-and-storage/07.03.02-shared-infrastructure-model.md)
-- [Канонический DDL-шаблон v1.0.2](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.2.sql)
-- [Миграция с v1.0.1 на v1.0.2](../../docs/07-technical-specification/07.03-data-and-storage/scripts/shared-infrastructure-v1.0.2-upgrade.sql)

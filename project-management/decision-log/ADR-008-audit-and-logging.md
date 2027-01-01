@@ -46,9 +46,3 @@
 - Установить требования к целостности, неизменяемости и срокам хранения.
 - Определить интеграционный механизм доставки событий.
 - Согласовать разграничение аудита безопасности, бизнес-аудита и технической диагностики.
-
-## Связанные материалы
-
-- [Независимый аудит](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.12-independent-audit/README.md)
-- [Мониторинг и диагностика](../../docs/06-deployment-model/06.09-monitoring-and-diagnostics.md)
-- [Управление бизнес-процессами](../../docs/02-task-statement/02.04-functionality/02.04.02-general-functional-capabilities/02.04.02.03-business-process-management/README.md)

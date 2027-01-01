@@ -17,8 +17,3 @@
 ## Актуальная применимость
 
 Публикация политик и регламентов и ознакомление остаются на этапе 2. Впоследствии [ADR-117](ADR-117-postpone-correspondence-and-mail-client.md) перенёс официальную корреспонденцию на этап 2; ADR-107 ограничил согласование этапа 0 карточкой договора без файловых редакций.
-
-## Связанные материалы
-
-- [Политики и регламенты](../../docs/02-task-statement/02.04-functionality/02.04.03-document-management/02.04.03.01-document-management/02.04.03.01.04-policies-and-regulations.md)
-- [Этапы развития платформы](../../docs/02-task-statement/02.03-development-stages.md)

@@ -27,10 +27,3 @@ ADR-086 и ADR-092 закрепили в прототипе создание з�
 ## Актуальная применимость
 
 ADR-116 прямо заменил прежнюю этапность задач по резолюциям, включая ADR-094; ADR-117 перенёс официальную корреспонденцию на этап 2. Уведомления о задачах по резолюциям не входят в этап 0. Само разграничение формирования события, исполнения и доставки сохраняется для соответствующего этапа.
-
-## Связанные материалы
-
-- [Корреспонденция](../../docs/02-task-statement/02.04-functionality/02.04.03-document-management/02.04.03.01-document-management/02.04.03.01.05-correspondence.md)
-- [Очередь задач](../../docs/02-task-statement/02.04-functionality/02.04.04-workspace/02.04.04.02-task-management/02.04.04.02.01-task-queue.md)
-- [Центр уведомлений](../../docs/02-task-statement/02.04-functionality/02.04.04-workspace/02.04.04.06-notification-system/02.04.04.06.01-notification-center.md)
-- [ADR-086. Уточнение границ задач, почты, уведомлений и клиентского чата](ADR-086-workspace-task-mail-notification-chat-boundaries.md)

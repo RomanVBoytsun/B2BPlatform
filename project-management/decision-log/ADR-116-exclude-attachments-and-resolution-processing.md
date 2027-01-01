@@ -17,10 +17,3 @@
 ## Актуальная применимость
 
 [ADR-117](ADR-117-postpone-correspondence-and-mail-client.md) впоследствии перенёс и саму регистрацию официальной корреспонденции на этап 2. Ограничение задач этапа 0 согласованием карточек договоров сохраняется.
-
-## Связанные материалы
-
-- [Корреспонденция](../../docs/02-task-statement/02.04-functionality/02.04.03-document-management/02.04.03.01-document-management/02.04.03.01.05-correspondence.md)
-- [Очередь задач](../../docs/02-task-statement/02.04-functionality/02.04.04-workspace/02.04.04.02-task-management/02.04.04.02.01-task-queue.md)
-- [Исполнение задач](../../docs/02-task-statement/02.04-functionality/02.04.04-workspace/02.04.04.02-task-management/02.04.04.02.02-task-execution.md)
-- [Этапы развития платформы](../../docs/02-task-statement/02.03-development-stages.md)

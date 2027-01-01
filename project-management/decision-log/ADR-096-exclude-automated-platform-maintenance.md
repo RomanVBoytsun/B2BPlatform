@@ -17,7 +17,3 @@
 ## Актуальная применимость
 
 В утверждённой структуре [управление режимами обслуживания платформы](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.01-platform-management/02.04.01.01.05-platform-maintenance-mode-management.md) имеет отложенный статус: состав работ и этап реализации не определены.
-
-## Связанные материалы
-
-- [Управление платформой](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.01-platform-management/README.md)

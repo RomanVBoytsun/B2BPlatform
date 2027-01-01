@@ -57,9 +57,3 @@
 - Установить правила идемпотентности, повторной доставки и сверки.
 - Разграничить технический лимит и коммерческий лимит.
 - Уточнить модель подписки, расчётного периода и корректировок.
-
-## Связанные материалы
-
-- [Учёт пользователей и использования платформы](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.10-user-and-platform-usage-accounting/README.md)
-- [Пользователи, роли и права доступа](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.04-users-roles-and-access-rights/README.md)
-- [Коммерческое управление платформой](../../docs/02-task-statement/02.04-functionality/02.04.10-owner-specialized-activities/02.04.10.03-platform-commercial-management/README.md)

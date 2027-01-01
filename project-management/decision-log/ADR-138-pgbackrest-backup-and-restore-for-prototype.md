@@ -42,15 +42,6 @@ T-04 устанавливает ежедневное резервировани�
 7. Backup Agent не имеет административных полномочий приложения и не использует роль Cluster Admin.
 8. Independent Audit DB не откатывается вместе с хозяйственными БД.
 
-## Связанные материалы
-
-- [ADR-136. Разделение ролей PostgreSQL](ADR-136-postgresql-roles-for-prototype.md)
-- [07.06.07. Резервное копирование и восстановление](../../docs/07-technical-specification/07.06-implementation-requirements/07.06.07-backup-and-recovery-implementation.md)
-- [ADR-127. Отдельная БД на организацию и микросервис](ADR-127-database-per-organization-and-microservice.md)
-- [PostgreSQL 18: Continuous Archiving and PITR](https://www.postgresql.org/docs/18/continuous-archiving.html)
-- [pgBackRest: User Guide](https://pgbackrest.org/user-guide.html)
-- [pgBackRest: Releases](https://pgbackrest.org/release.html)
-
 ## Уточнение AP-04 — 24.12.2026 (согласовано)
 
 Recovery Authority — компонент Tenant Lifecycle с выделенной Recovery Control DB в существующем кластере, вне заменяемого набора Б3. БД включается в инвентарь резервирования; восстановленная копия не доказывает актуальность поколения. RC-01–RC-10 и полный барьер восстановления обязательны. При полной потере authority автоматическое открытие запрещено; при неустранимой неопределённости область остаётся закрытой. Второй рабочий кластер и новые гарантии RPO/RTO не вводятся. Реализация fencing и испытания OPEN.

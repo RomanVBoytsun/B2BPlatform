@@ -40,8 +40,3 @@
 - Уточнить кардинальности связей Person–Employee–Employment–User–Account.
 - Определить жизненный цикл учётной записи при прекращении одного из нескольких оснований доступа.
 - Согласовать объединение и исправление ошибочно связанных записей с аудитом.
-
-## Связанные материалы
-
-- [Сотрудники и должности](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.03-employees-and-positions/README.md)
-- [Пользователи, роли и права доступа](../../docs/02-task-statement/02.04-functionality/02.04.01-core/02.04.01.04-users-roles-and-access-rights/README.md)
