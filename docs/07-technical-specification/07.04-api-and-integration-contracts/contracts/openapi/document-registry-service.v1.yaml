@@ -899,7 +899,7 @@
         "name": "X-Request-Id",
         "in": "header",
         "required": true,
-        "description": "Идентификатор конкретного HTTP-запроса по общему контракту ADR-133.",
+        "description": "Идентификатор конкретного HTTP-запроса по общему контракту разделу 04.12.",
         "schema": {
           "type": "string"
         }
@@ -908,7 +908,7 @@
         "name": "X-Correlation-Id",
         "in": "header",
         "required": true,
-        "description": "Сквозной идентификатор цепочки вызовов по общему контракту ADR-133.",
+        "description": "Сквозной идентификатор цепочки вызовов по общему контракту разделу 04.12.",
         "schema": {
           "type": "string"
         }

@@ -27,7 +27,7 @@
 - [FR-026](../../docs/03-functional-requirements/03.02-requirements-register/03.02.25-fr-026.md)
 - [FR-029](../../docs/03-functional-requirements/03.02-requirements-register/03.02.28-fr-029.md)
 - [07.05.04. Первоначальное администрирование и приглашения](../../docs/07-technical-specification/07.05-cross-cutting-processes/07.05.04-initial-administration-and-invitations.md)
-- [ADR-031](ADR-031-contract-before-access.md), [ADR-132](ADR-132-audit-acknowledgement-policy-for-prototype.md).
+- [03.02.25. FR-026. Предоставление доступа организации-Клиенту](../../docs/03-functional-requirements/03.02-requirements-register/03.02.25-fr-026.md), [ADR-132](ADR-132-audit-acknowledgement-policy-for-prototype.md).
 
 Новые исключения заменяют только прямо затронутые правила прошлых решений; другие требования и границы не пересматриваются.
 

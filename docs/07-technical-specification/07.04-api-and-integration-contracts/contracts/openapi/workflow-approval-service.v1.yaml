@@ -1071,7 +1071,7 @@
         "name": "X-Request-Id",
         "in": "header",
         "required": true,
-        "description": "Идентификатор внутреннего HTTP-запроса по ADR-133.",
+        "description": "Идентификатор внутреннего HTTP-запроса по разделу 04.12.",
         "schema": {
           "type": "string"
         }
@@ -1080,7 +1080,7 @@
         "name": "X-Correlation-Id",
         "in": "header",
         "required": true,
-        "description": "Сквозной идентификатор цепочки запросов по ADR-133.",
+        "description": "Сквозной идентификатор цепочки запросов по разделу 04.12.",
         "schema": {
           "type": "string"
         }
