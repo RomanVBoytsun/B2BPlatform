@@ -8,7 +8,6 @@
 
 | ID | Дата | Решение | Статус |
 |---|---|---|---|
-| [ADR-011](ADR-011-tenant-backup-ownership.md) | 2026-12-12 | Разделение предметного управления резервированием тенанта и технического резервного копирования | Принято |
 | [ADR-049](ADR-049-production-after-prototype.md) | 2026-12-12 | Переход к промышленной эксплуатации после прототипа с дальнейшим развитием на работающей платформе | Принято |
 | [ADR-067](ADR-067-exclude-data-import-export-from-prototype.md) | 2026-12-13 | Исключение импорта и экспорта данных из прототипа | Принято |
 | [ADR-075](ADR-075-pilot-before-production.md) | 2026-12-14 | Пилотная эксплуатация как отдельная стадия до промышленного запуска | Принято |
@@ -17,7 +16,5 @@
 | [ADR-096](ADR-096-exclude-automated-platform-maintenance.md) | 2026-12-15 | Не автоматизировать плановое обслуживание платформы | Принято |
 | [ADR-127](ADR-127-database-per-organization-and-microservice.md) | 2026-12-17 | Отдельная БД на организацию и микросервис | Принято |
 | [ADR-128](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md) | 2026-12-17 | PostgreSQL Outbox/Inbox и .NET Workers для прототипа | Принято |
-| [ADR-129](ADR-129-independent-audit-postgresql-database-for-prototype.md) | 2026-12-17 | Отдельная PostgreSQL DB независимого аудита для прототипа | Принято |
-| [ADR-138](ADR-138-pgbackrest-backup-and-restore-for-prototype.md) | 2026-12-17 | pgBackRest для резервирования и восстановления прототипа | Принято |
 | [ADR-139](ADR-139-technology-stack-approval.md) | 2026-12-17 | Согласование технологического стека прототипа | Принято Заказчиком |
 | [ADR-148](ADR-148-initial-client-administrator-and-invitations.md) | 2026-12-20 | Первоначальный администратор и приглашения | Принято Заказчиком |
