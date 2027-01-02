@@ -8,7 +8,6 @@
 
 | ID | Дата | Решение | Статус |
 |---|---|---|---|
-| [ADR-090](ADR-090-specialized-activities-deduplication-and-boundaries.md) | 2026-12-15 | Устранение дублирования и уточнение границ специализированной деятельности | Принято |
 | [ADR-096](ADR-096-exclude-automated-platform-maintenance.md) | 2026-12-15 | Не автоматизировать плановое обслуживание платформы | Принято |
 | [ADR-127](ADR-127-database-per-organization-and-microservice.md) | 2026-12-17 | Отдельная БД на организацию и микросервис | Принято |
 | [ADR-128](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md) | 2026-12-17 | PostgreSQL Outbox/Inbox и .NET Workers для прототипа | Принято |
