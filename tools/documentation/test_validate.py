@@ -124,7 +124,7 @@ class StructuralValidationTests(unittest.TestCase):
         self.write("docs/07-technical-specification/07.03-data-and-storage/scripts/baseline/test.sql",
                    "CREATE INDEX ix ON app.t (id);")
         self.append("Technical contract validation, [Q-011](../../project-management/open-questions.md#q-011)")
-        self.run_validator("Duplicate technical rule", "Duplicate executable SQL index", "Obsolete workflow reference", "Closed Q-011 must reference ADR-147")
+        self.run_validator("Duplicate technical rule", "Duplicate executable SQL index", "Obsolete workflow reference", "Closed Q-011 must reference the confirmed contract basis in 10.04")
 
     def test_ci_absent(self):
         (self.root / self.workflow).unlink()

@@ -465,7 +465,7 @@ def check_canonical_technical_storage():
         require("Technical contract validation" not in content,
                 f"Obsolete workflow reference: {path.relative_to(root)}")
         require(not re.search(r"open-questions\.md#q-011(?:\b|$)", content, re.I),
-                f"Closed Q-011 must reference ADR-147: {path.relative_to(root)}")
+                f"Closed Q-011 must reference the confirmed contract basis in 10.04: {path.relative_to(root)}")
 
 def check_ci():
     from run_checks import validate_workflow
