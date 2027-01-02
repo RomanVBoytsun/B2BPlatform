@@ -8,7 +8,6 @@
 
 | ID | Дата | Решение | Статус |
 |---|---|---|---|
-| [ADR-067](ADR-067-exclude-data-import-export-from-prototype.md) | 2026-12-13 | Исключение импорта и экспорта данных из прототипа | Принято |
 | [ADR-087](ADR-087-integration-management-deduplication.md) | 2026-12-15 | Устранение дублирования и уточнение границ управления интеграциями | Принято |
 | [ADR-090](ADR-090-specialized-activities-deduplication-and-boundaries.md) | 2026-12-15 | Устранение дублирования и уточнение границ специализированной деятельности | Принято |
 | [ADR-096](ADR-096-exclude-automated-platform-maintenance.md) | 2026-12-15 | Не автоматизировать плановое обслуживание платформы | Принято |
