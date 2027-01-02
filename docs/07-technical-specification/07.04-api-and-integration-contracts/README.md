@@ -120,7 +120,7 @@ DTO соответствуют [07.03. Данные и хранилища](../07
 
 ### 7. Асинхронные контракты
 
-Основание — [ADR-128. PostgreSQL Outbox/Inbox и фоновые обработчики .NET для прототипа](../../../project-management/decision-log/ADR-128-postgresql-outbox-inbox-workers-for-prototype.md).
+Основание — [04.12](../../04-architecture/04.12-integration-architecture.md).
 
 Событие — зафиксированный факт. Минимальный логический envelope по [04.12. Интеграционная архитектура](../../04-architecture/04.12-integration-architecture.md): event_id, event_type, schema_version, occurred_at, producer, actor/subject при применимости, organization_id и service scope, aggregate_id, aggregate_version, correlation_id, causation_id и минимальный payload. Обязательные serviceScope, actorSubject (nullable), sourceRecoveryGeneration и subjectChangeId (nullable при неприменимости), точный адрес получателя, digest и receipt определены в 07.04.13. Точные JSON имена и обязательность по типу — [07.04.13. Контракты асинхронного взаимодействия и интеграционные события](07.04.13-event-catalog.md). Секреты и избыточные данные исключены. Версия схемы integer, aggregate_version >= 1 ([07.03.02. Общая инфраструктурная модель данных](../07.03-data-and-storage/07.03.02-shared-infrastructure-model.md)). Валидация доверенными локальными схемами до эффекта; автоматическое разрешение внешних HTTP и файловых ссылок запрещено. Ошибка разрешения ссылки или превышение лимита обработки исключает бизнес-эффект.
 

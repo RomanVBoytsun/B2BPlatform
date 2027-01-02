@@ -64,7 +64,7 @@ text{font-family:Arial,sans-serif;fill:#172033}
 <path d="M800 873 V885" fill="none" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#purpleArrow)"/>
 <!-- Prototype event delivery -->
 <rect x="55" y="1020" width="1490" height="165" rx="18" fill="#fff7ed" stroke="#f59e0b" stroke-width="2"/>
-<text x="85" y="1057" class="group">Надёжная доставка событий в прототипе — ADR-128</text>
+<text x="85" y="1057" class="group">Надёжная доставка событий в прототипе — 04.12</text>
 <rect x="95" y="1080" width="390" height="75" rx="11" fill="#fff" stroke="#d97706"/><text x="290" y="1110" text-anchor="middle" class="name">Локальная транзакция</text><text x="290" y="1137" text-anchor="middle" class="desc">Business change + Outbox</text>
 <path d="M485 1118 H600" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrow)"/>
 <rect x="610" y="1080" width="390" height="75" rx="11" fill="#fff" stroke="#d97706"/><text x="805" y="1110" text-anchor="middle" class="name">.NET Background Worker</text><text x="805" y="1137" text-anchor="middle" class="desc">Повторы / at-least-once delivery</text>

@@ -8,8 +8,6 @@
 
 | ID | Дата | Решение | Статус |
 |---|---|---|---|
-| [ADR-096](ADR-096-exclude-automated-platform-maintenance.md) | 2026-12-15 | Не автоматизировать плановое обслуживание платформы | Принято |
 | [ADR-127](ADR-127-database-per-organization-and-microservice.md) | 2026-12-17 | Отдельная БД на организацию и микросервис | Принято |
-| [ADR-128](ADR-128-postgresql-outbox-inbox-workers-for-prototype.md) | 2026-12-17 | PostgreSQL Outbox/Inbox и .NET Workers для прототипа | Принято |
 | [ADR-139](ADR-139-technology-stack-approval.md) | 2026-12-17 | Согласование технологического стека прототипа | Принято Заказчиком |
 | [ADR-148](ADR-148-initial-client-administrator-and-invitations.md) | 2026-12-20 | Первоначальный администратор и приглашения | Принято Заказчиком |
