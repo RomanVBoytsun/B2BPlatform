@@ -745,9 +745,9 @@
   },
   {
     "source": "docs/05-technology-stack/05.13-verification/images/verification-sequence-02.mmd",
-    "source_sha256": "682a5e5ba302292d983e44b53e4ce65217f21eacee48de20bb539397e6d77d54",
+    "source_sha256": "1439ef6a83eb951e1700978324e63bc5e8fca9a1861a55a7825b38bad78d29c5",
     "render": "docs/05-technology-stack/05.13-verification/images/verification-sequence-02.svg",
-    "render_sha256": "20859ceaa4a2f82f372e6f3a8023e735326f4e6ff01128055f4c78b22689cafb"
+    "render_sha256": "5818bb1ce8f68fe8bae275f8c4c1909a9dcea4e36fad3e530522b724fad81ad5"
   },
   {
     "source": "docs/05-technology-stack/05.13-verification/images/verification-sequence-03.mmd",
